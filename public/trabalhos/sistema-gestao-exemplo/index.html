@@ -1,0 +1,838 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Friagem · sistema de gestão sob medida para empresa de serviços (exemplo)</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://vlfcandido.github.io/trabalhos/sistema-gestao-exemplo/">
+<meta name="theme-color" content="#0B5C6B">
+<meta name="description" content="Exemplo de trabalho para abrir e mexer: sistema de gestão de uma empresa de ar-condicionado, com agenda de visitas, cadastro de clientes, caixa, relatório e permissão por usuário. Empresa, pessoas e valores inventados.">
+<meta property="og:title" content="Friagem · sistema de gestão sob medida para empresa de serviços (exemplo)">
+<meta property="og:description" content="Exemplo de trabalho para abrir e mexer: sistema de gestão de uma empresa de ar-condicionado, com agenda de visitas, cadastro de clientes, caixa, relatório e permissão por usuário. Empresa, pessoas e valores inventados.">
+<meta property="og:image" content="https://vlfcandido.github.io/trabalhos/sistema-gestao-exemplo/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sistema de gestão Friagem para empresa de serviços, projeto de exemplo de Vinicius Candido">
+<meta property="og:url" content="https://vlfcandido.github.io/trabalhos/sistema-gestao-exemplo/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<script>
+/* Tema antes da primeira pintura, com a mesma chave das outras peças da vitrine. */
+(function(){try{var t=localStorage.getItem('tema');if(t)document.documentElement.dataset.theme=t}catch(e){}})();
+/* Métrica do portfólio só no endereço publicado: abrir a peça na máquina não suja a medição. */
+if(location.hostname==='vlfcandido.github.io'){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","yvd0mxjdrs");clarity("set","pagina","trabalho-sistema-gestao-exemplo");var cf=document.createElement("script");cf.defer=true;cf.src="https://static.cloudflareinsights.com/beacon.min.js";cf.setAttribute("data-cf-beacon",'{"token": "5cf570991ace4598819c22a1718848e0"}');document.head.appendChild(cf);}
+</script>
+<style>
+/* KIT:tokens ===== gelo, petróleo, visor de controle remoto e o vermelho do modo quente ===== */
+:root{
+  --gelo:#E8EEF0;--papel:#F9FBFB;--papel2:#DCE6E9;--tinta:#0F262D;--tinta2:#48606A;--linha:#C8D5D9;
+  --marca:#0B5C6B;--marca-tinta:#F2FBFC;--marca-suave:#D2E6EA;
+  --visor:#C6D4C9;--visor-tinta:#15251E;--visor-borda:#9FB3A5;
+  --quente:#C03D1D;--quente-suave:#F6DDD5;--ok:#226B4C;--ok-suave:#D3E9DD;--ambar:#7F5600;--ambar-suave:#F2E5C2;
+  --f:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --r1:6px;--r2:10px;--r3:18px;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --fita:26px;--topo:108px;--barra:60px;
+  color-scheme:light;
+}
+/* /KIT:tokens */
+/* KIT:tema ===== claro/escuro ===== */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --gelo:#08181D;--papel:#0E242B;--papel2:#163039;--tinta:#E3EEF0;--tinta2:#93AAB2;--linha:#21404A;
+  --marca:#58C6D7;--marca-tinta:#04222A;--marca-suave:#11363F;
+  --visor:#B5C8B9;--visor-tinta:#10201A;--visor-borda:#7F968A;
+  --quente:#F08A6E;--quente-suave:#3A1C14;--ok:#7FCDA6;--ok-suave:#12301F;--ambar:#E3B65F;--ambar-suave:#33280F;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --gelo:#08181D;--papel:#0E242B;--papel2:#163039;--tinta:#E3EEF0;--tinta2:#93AAB2;--linha:#21404A;
+  --marca:#58C6D7;--marca-tinta:#04222A;--marca-suave:#11363F;
+  --visor:#B5C8B9;--visor-tinta:#10201A;--visor-borda:#7F968A;
+  --quente:#F08A6E;--quente-suave:#3A1C14;--ok:#7FCDA6;--ok-suave:#12301F;--ambar:#E3B65F;--ambar-suave:#33280F;
+  color-scheme:dark}
+/* /KIT:tema */
+/* KIT:base ===== reset e tipografia ===== */
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--gelo);color:var(--tinta);font:400 16px/1.45 var(--f);overflow-x:hidden}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-stretch:76%;font-weight:700;line-height:1.08;letter-spacing:.005em}
+h1{font-size:25px}h2{font-size:21px}h3{font-size:18px}
+a{color:inherit}svg{display:block}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0;text-align:inherit}
+:focus-visible{outline:3px solid var(--marca);outline-offset:2px;border-radius:4px}
+[tabindex="-1"]:focus{outline:none}
+.ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.num{font-variant-numeric:tabular-nums}
+.mudo{color:var(--tinta2)}.pq{font-size:13.5px}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* /KIT:base */
+/* KIT:faixa ===== aviso de exemplo, sempre no topo ===== */
+.byline{background:#0F262D;color:#E8EEF0;font-size:12.5px;line-height:1.3;text-align:center;padding:5px 12px;min-height:var(--fita)}
+/* /KIT:faixa */
+
+/* ===== casca: topo fixo, palco e barra de telas ===== */
+.topo{position:sticky;top:0;z-index:30;background:var(--papel);border-bottom:1px solid var(--linha)}
+.topo-l1{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 16px;min-height:52px}
+.marca{display:flex;align-items:center;gap:9px;text-decoration:none;margin-right:auto;min-height:44px}
+.marca svg{width:30px;height:30px}
+.marca b{font-stretch:76%;font-weight:800;font-size:20px;letter-spacing:.01em;line-height:1}
+.marca small{display:block;font-size:11.5px;color:var(--tinta2);line-height:1.2;font-weight:400;font-stretch:100%;letter-spacing:0}
+.bt-ico{width:44px;height:44px;display:grid;place-items:center;border-radius:var(--r2);color:var(--tinta2)}
+.bt-ico:hover{background:var(--papel2);color:var(--tinta)}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:var(--r2);background:var(--marca);color:var(--marca-tinta);font-weight:700;text-decoration:none;white-space:nowrap;transition:transform .12s var(--ease)}
+.bt:active{transform:scale(.97)}
+.bt.claro{background:transparent;color:var(--tinta);box-shadow:inset 0 0 0 1.5px var(--linha)}
+.bt.claro:hover{box-shadow:inset 0 0 0 1.5px var(--tinta2)}
+.bt.mini{min-height:38px;padding:0 13px;font-size:14.5px}
+.bt.cheio{width:100%}
+.bt[disabled]{opacity:.5;cursor:not-allowed}
+
+/* quem está usando: três pessoas e o atalho das permissões */
+.pessoas{display:flex;gap:6px;padding:0 12px 8px 16px;align-items:stretch}
+.pessoa{flex:1;min-width:0;display:flex;align-items:center;gap:8px;min-height:46px;padding:4px 8px;border-radius:var(--r2);box-shadow:inset 0 0 0 1.5px var(--linha);line-height:1.15}
+.pessoa .av{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--papel2);font-weight:800;font-size:13px;flex:none}
+.pessoa b{display:block;font-size:14.5px;font-weight:700}
+.pessoa small{display:block;font-size:11.5px;color:var(--tinta2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pessoa[aria-checked="true"]{background:var(--marca);color:var(--marca-tinta);box-shadow:none}
+.pessoa[aria-checked="true"] small{color:inherit;opacity:.85}
+.pessoa[aria-checked="true"] .av{background:var(--marca-tinta);color:var(--marca)}
+.pessoas .bt-ico{box-shadow:inset 0 0 0 1.5px var(--linha);height:46px}
+.pessoas-rot{display:none}
+@media (max-width:479px){.pessoa .av{display:none}.pessoa{padding:4px 10px}}
+
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;background:var(--papel);border-top:1px solid var(--linha);padding-bottom:env(safe-area-inset-bottom)}
+.barra button{flex:1;min-height:var(--barra);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11.5px;color:var(--tinta2);position:relative}
+.barra button[aria-current="page"]{color:var(--marca);font-weight:700}
+.barra button[aria-current="page"]::before{content:"";position:absolute;top:0;left:22%;right:22%;height:3px;background:var(--marca);border-radius:0 0 3px 3px}
+.barra button[data-fechada] .ico{opacity:.45}
+.cad{position:absolute;top:8px;left:calc(50% + 6px);width:14px;height:14px;stroke-width:2.2;color:var(--tinta2)}
+.lado{display:none}
+
+main{padding:14px 16px calc(var(--barra) + 28px);max-width:1180px}
+.cab{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px 12px;margin-bottom:12px}
+.cab h1,.cab h2{margin-right:auto}
+.cab p{flex-basis:100%}
+.rodape{margin-top:26px;padding-top:12px;border-top:1px solid var(--linha);font-size:13px;color:var(--tinta2);display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}
+.link{color:var(--marca);font-weight:700;text-decoration:underline;text-underline-offset:3px;min-height:32px}
+
+/* ===== abertura e roteiro ===== */
+.intro{margin-bottom:12px}
+.intro p{margin-top:6px;color:var(--tinta2);font-size:15px;max-width:52ch}
+.roteiro{margin-top:10px;display:flex;align-items:center;gap:10px;background:var(--marca-suave);border-radius:var(--r2);padding:8px 8px 8px 12px;min-height:54px}
+.roteiro .txt{flex:1;min-width:0;line-height:1.25}
+.roteiro small{display:block;font-size:12.5px;color:var(--tinta2)}
+.roteiro b{font-weight:700;font-size:15.5px}
+.pontos{display:flex;gap:4px;margin-top:5px}
+.pontos i{width:18px;height:4px;border-radius:2px;background:var(--linha)}
+.pontos i.f{background:var(--marca)}
+
+/* ===== visor: o número do dia, como no controle do aparelho ===== */
+.visor{background:var(--visor);color:var(--visor-tinta);border-radius:var(--r2);border:1px solid var(--visor-borda);box-shadow:inset 0 2px 5px rgba(16,32,26,.22);padding:10px 14px 9px;display:grid;grid-template-columns:1fr auto;gap:2px 16px;align-items:end;margin-bottom:14px}
+.visor small{display:block;font-size:12.5px;opacity:.78;line-height:1.2}
+.visor .g{font-stretch:64%;font-weight:600;font-size:44px;line-height:.95;letter-spacing:.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.visor .m{font-stretch:64%;font-weight:600;font-size:27px;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.visor .d{text-align:right}
+.visor .pe{grid-column:1/-1;border-top:1px dashed var(--visor-borda);margin-top:6px;padding-top:6px;font-size:13.5px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.visor .pe b{font-variant-numeric:tabular-nums}
+
+/* ===== listas ===== */
+.sec{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 4px}
+.sec h2{font-size:19px}
+.lista{list-style:none;margin:0;padding:0;border-top:1px solid var(--linha)}
+.lista>li{border-bottom:1px solid var(--linha)}
+.os{display:grid;grid-template-columns:50px minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:9px 0;min-height:64px}
+.os .h{font-stretch:76%;font-weight:700;font-size:19px;font-variant-numeric:tabular-nums;align-self:start;padding-top:1px}
+.os .h small{display:block;font-size:11.5px;font-weight:400;font-stretch:100%;color:var(--tinta2)}
+.os .abre{min-width:0;display:block;width:100%;min-height:44px}
+.os .abre b{display:block;font-weight:600;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.os .abre span{display:block;font-size:13.5px;color:var(--tinta2);line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.os .fim{display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.os .v{font-variant-numeric:tabular-nums;font-weight:600;font-size:14.5px}
+.os.feita .h,.os.feita .abre b{color:var(--tinta2)}
+.st{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;line-height:1.2;white-space:nowrap}
+.st::before{content:"";width:9px;height:9px;border-radius:50%;box-shadow:inset 0 0 0 2px currentColor;flex:none}
+.st.and{color:var(--marca);font-weight:700}.st.and::before{background:currentColor}
+.st.ok{color:var(--ok)}.st.ok::before{background:currentColor}
+.st.rec{color:var(--ambar)}.st.venc{color:var(--quente);font-weight:700}.st.venc::before{background:currentColor}
+.vazio{padding:22px 0;color:var(--tinta2);border-bottom:1px solid var(--linha)}
+.vazio b{color:var(--tinta);display:block;margin-bottom:2px}
+.lin{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:10px 0;min-height:58px;width:100%}
+.lin b{display:block;font-weight:600;line-height:1.25}
+.lin span{display:block;font-size:13.5px;color:var(--tinta2);line-height:1.3}
+.lin .dir{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.neg{color:var(--quente)}
+
+/* dias da agenda */
+.dias{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:14px}
+.dia{min-height:58px;border-radius:var(--r2);box-shadow:inset 0 0 0 1.5px var(--linha);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;gap:1px}
+.dia small{font-size:11.5px;color:var(--tinta2)}
+.dia b{font-stretch:76%;font-size:19px;font-weight:700;font-variant-numeric:tabular-nums}
+.dia i{font-style:normal;font-size:11px;color:var(--tinta2)}
+.dia[aria-pressed="true"]{background:var(--tinta);color:var(--gelo);box-shadow:none}
+.dia[aria-pressed="true"] small,.dia[aria-pressed="true"] i{color:inherit;opacity:.8}
+.cols{display:grid;gap:18px}
+.cols h3{font-size:16px;margin-bottom:4px;display:flex;justify-content:space-between;align-items:baseline}
+.cols h3 small{font-weight:400;font-stretch:100%;font-size:13px;color:var(--tinta2)}
+
+/* busca, filtros e formulário */
+.campo{display:block;margin-bottom:12px}
+.campo>span{display:block;font-size:13.5px;font-weight:600;margin-bottom:4px}
+.campo input,.campo select,.busca input{width:100%;min-height:46px;border-radius:var(--r2);border:1.5px solid var(--linha);background:var(--papel);padding:0 12px;font-size:16px}
+.campo input:focus,.campo select:focus,.busca input:focus{outline:3px solid var(--marca);outline-offset:1px;border-color:var(--marca)}
+.dupla{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.erro{background:var(--quente-suave);color:var(--tinta);border-left:4px solid var(--quente);padding:9px 12px;border-radius:var(--r1);font-size:14.5px;margin-bottom:12px}
+.busca{margin-bottom:10px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.chip{min-height:38px;padding:0 13px;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--linha);font-size:14px}
+.chip[aria-pressed="true"]{background:var(--tinta);color:var(--gelo);box-shadow:none;font-weight:700}
+
+/* relatório */
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--linha);margin-bottom:18px}
+.quad div{padding:10px 0;border-bottom:1px solid var(--linha)}
+.quad div:nth-child(odd){padding-right:12px;border-right:1px solid var(--linha)}
+.quad div:nth-child(even){padding-left:12px}
+.quad small{display:block;font-size:13px;color:var(--tinta2)}
+.quad b{font-stretch:70%;font-size:27px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
+.barras{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:9px}
+.barras li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;font-size:14.5px;align-items:baseline}
+.barras .tr{grid-column:1/-1;height:10px;background:var(--papel2);border-radius:3px;overflow:hidden}
+.barras .tr i{display:block;height:100%;background:var(--marca);border-radius:3px;transition:width .5s var(--ease)}
+.barras b{font-variant-numeric:tabular-nums;font-weight:600}
+
+/* permissões */
+.perm{border-top:1px solid var(--linha)}
+.perm>div{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--linha)}
+.perm b{font-weight:600;display:block;line-height:1.25}
+.perm span{font-size:13.5px;color:var(--tinta2);display:block;line-height:1.3}
+.perm .cabp{font-size:13px;color:var(--tinta2);text-align:center;min-width:52px}
+.chave{width:52px;height:44px;display:grid;place-items:center}
+.chave i{width:46px;height:26px;border-radius:13px;background:var(--papel2);box-shadow:inset 0 0 0 1.5px var(--linha);position:relative;transition:background .15s}
+.chave i::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--papel);box-shadow:0 0 0 1.5px var(--tinta2);transition:transform .15s var(--ease)}
+.chave[aria-checked="true"] i{background:var(--marca);box-shadow:none}
+.chave[aria-checked="true"] i::after{transform:translateX(20px);box-shadow:none;background:var(--marca-tinta)}
+.chave[disabled]{opacity:.55;cursor:not-allowed}
+
+/* KIT:sheet ===== folha: sobe do rodapé no celular, centraliza no PC ===== */
+dialog{border:0;padding:0;background:var(--papel);color:var(--tinta);width:100%;max-width:100%;margin:auto 0 0;border-radius:var(--r3) var(--r3) 0 0;max-height:88dvh;overflow:auto;box-shadow:0 -12px 40px rgba(8,24,29,.3)}
+dialog::backdrop{background:rgba(8,24,29,.55)}
+dialog[open]{animation:sobe .22s var(--ease)}
+@keyframes sobe{from{transform:translateY(28px);opacity:0}}
+.folha{padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+.folha h2{margin-bottom:6px;padding-right:44px}
+.folha>p{margin-bottom:12px;color:var(--tinta2)}
+.folha .x{position:absolute;top:8px;right:8px}
+.folha .acoes{display:grid;gap:8px;margin-top:14px}
+.ficha{border-top:1px solid var(--linha);margin:10px 0 0}
+.ficha div{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px solid var(--linha);font-size:15px}
+.ficha div span:first-child{color:var(--tinta2)}
+.ficha div span:last-child{text-align:right;font-weight:600}
+.passos{display:flex;gap:0;margin:12px 0 2px;list-style:none;padding:0;font-size:12.5px}
+.passos li{flex:1;text-align:center;color:var(--tinta2);position:relative;padding-top:18px}
+.passos li::before{content:"";position:absolute;top:4px;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--papel);box-shadow:0 0 0 2px var(--linha);z-index:1}
+.passos li::after{content:"";position:absolute;top:8px;left:-50%;width:100%;height:2px;background:var(--linha)}
+.passos li:first-child::after{display:none}
+.passos li.f{color:var(--tinta);font-weight:700}
+.passos li.f::before{background:var(--marca);box-shadow:0 0 0 2px var(--marca)}
+.passos li.f::after{background:var(--marca)}
+/* /KIT:sheet */
+
+#aviso{position:fixed;left:12px;right:12px;bottom:calc(var(--barra) + 12px + env(safe-area-inset-bottom));z-index:60;display:flex;justify-content:center;pointer-events:none}
+#aviso div{background:var(--tinta);color:var(--gelo);padding:10px 14px;border-radius:var(--r2);font-size:14.5px;line-height:1.3;max-width:440px;box-shadow:0 8px 24px rgba(8,24,29,.35);animation:sobe .2s var(--ease)}
+
+/* o único movimento que não responde a toque: o anel que mostra onde tocar primeiro */
+.chama{animation:anel 1.5s var(--ease) 3}
+@keyframes anel{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--marca) 55%,transparent)}100%{box-shadow:0 0 0 13px transparent}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== PC ===== */
+@media (min-width:940px){
+  :root{--topo:66px}
+  body{display:grid;grid-template-columns:228px minmax(0,1fr);grid-template-rows:auto 1fr;min-height:100vh}
+  .byline{grid-column:1/-1}
+  .lado{display:flex;flex-direction:column;gap:2px;background:var(--papel);border-right:1px solid var(--linha);padding:14px 12px;position:sticky;top:0;height:calc(100vh - var(--fita));align-self:start}
+  .lado .marca{margin:0 0 14px 6px}
+  .lado nav{display:grid;gap:2px}
+  .lado nav button{display:flex;align-items:center;gap:11px;min-height:44px;padding:0 10px;border-radius:var(--r2);color:var(--tinta2);font-size:15.5px;width:100%;position:relative}
+  .lado nav button:hover{background:var(--papel2);color:var(--tinta)}
+  .lado nav button[aria-current="page"]{background:var(--marca-suave);color:var(--tinta);font-weight:700}
+  .lado nav .cad{position:static;margin-left:auto}
+  .lado .pe{margin-top:auto;font-size:13px;color:var(--tinta2);padding:0 6px;line-height:1.4}
+  .barra{display:none}
+  .topo .marca{display:none}
+  .topo{display:flex;align-items:center;gap:14px;padding:10px 28px}
+  .topo-l1{order:2;padding:0;margin-left:auto;min-height:0}
+  .pessoas{padding:0;flex:none;align-items:center}
+  .pessoas-rot{display:block;font-size:13.5px;color:var(--tinta2);margin-right:4px}
+  .pessoa{flex:none;padding:4px 14px 4px 8px}
+  main{padding:22px 28px 40px}
+  h1{font-size:31px}h2{font-size:24px}
+  .hoje{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:0 32px;align-items:start}
+  .intro{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:0 32px;align-items:end;margin-bottom:18px}
+  .roteiro{margin-top:0}
+  .hoje .principal{grid-column:1;grid-row:2/span 3}
+  .hoje .visor,.hoje .aolado{grid-column:2}
+  .visor .g{font-size:52px}
+  .cols{grid-template-columns:1fr 1fr;gap:32px}
+  .dias{max-width:560px}
+  .rel{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;align-items:start}
+  .quad{grid-template-columns:repeat(4,1fr);grid-column:1/-1}
+  .quad div,.quad div:nth-child(odd),.quad div:nth-child(even){padding:12px 16px 12px 0;border-right:0}
+  .duas{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:0 32px;align-items:start}
+  dialog{margin:auto;max-width:480px;border-radius:var(--r3);box-shadow:0 24px 60px rgba(8,24,29,.4)}
+  #aviso{bottom:24px}
+  main{padding-bottom:40px}
+}
+</style>
+</head>
+<body>
+<svg style="display:none" aria-hidden="true" focusable="false">
+  <symbol id="i-hoje" viewBox="0 0 24 24"><path d="M4 11.2 12 4.6l8 6.6v8a.8.8 0 0 1-.8.8H4.8a.8.8 0 0 1-.8-.8z"/><path d="M9.6 20v-5.4h4.8V20"/></symbol>
+  <symbol id="i-agenda" viewBox="0 0 24 24"><rect x="3.6" y="5.4" width="16.8" height="15" rx="2.6"/><path d="M3.6 10h16.8M8.4 3.6v3.4M15.6 3.6v3.4"/></symbol>
+  <symbol id="i-clientes" viewBox="0 0 24 24"><circle cx="9.4" cy="8.6" r="3.2"/><path d="M3 19.4c0-3.1 2.9-5 6.4-5s6.4 1.9 6.4 5M16.4 6.2a3.2 3.2 0 0 1 0 6.2M17.6 14.8c2 .5 3.4 2 3.4 4.2"/></symbol>
+  <symbol id="i-caixa" viewBox="0 0 24 24"><rect x="2.8" y="6.4" width="18.4" height="11.2" rx="2.4"/><circle cx="12" cy="12" r="2.6"/><path d="M6.2 9.8v4.4M17.8 9.8v4.4"/></symbol>
+  <symbol id="i-relatorio" viewBox="0 0 24 24"><path d="M4 20V10.5M10 20V4.5M16 20v-7M21 20H3"/></symbol>
+  <symbol id="i-permissoes" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+  <symbol id="i-cadeado" viewBox="0 0 24 24"><rect x="5" y="10.6" width="14" height="9.6" rx="2.2"/><path d="M8.4 10.6V8a3.6 3.6 0 0 1 7.2 0v2.6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-mais" viewBox="0 0 24 24"><path d="M12 5.4v13.2M5.4 12h13.2"/></symbol>
+  <symbol id="i-tema" viewBox="0 0 24 24"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2z"/></symbol>
+  <symbol id="i-marca" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0B5C6B"/><rect x="11" y="16" width="42" height="19" rx="6" fill="none" stroke="#F2FBFC" stroke-width="3.4"/><path d="M18 28.5h28" stroke="#F2FBFC" stroke-width="3.4" stroke-linecap="round"/><path d="M21 43c0 3 3 3 3 6M32 43c0 3 3 3 3 6M43 43c0 3 3 3 3 6" fill="none" stroke="#8FD9E5" stroke-width="3.4" stroke-linecap="round"/></symbol>
+</svg>
+
+<!-- KIT:faixa-html -->
+<div class="byline">Exemplo com dados inventados, feito por Vinicius Candido</div>
+<!-- /KIT:faixa-html -->
+
+<aside class="lado">
+  <a class="marca" href="#/hoje"><svg aria-hidden="true"><use href="#i-marca"/></svg><span><b>Friagem</b><small>ar-condicionado</small></span></a>
+  <nav id="nav-lado" aria-label="Telas do sistema"></nav>
+  <p class="pe">Empresa, pessoas e valores inventados. O que você mudar fica só neste navegador.<br><button class="link" data-ac="recomecar">Recomeçar o exemplo</button></p>
+</aside>
+
+<div class="palco">
+  <header class="topo">
+    <div class="topo-l1">
+      <a class="marca" href="#/hoje"><svg aria-hidden="true"><use href="#i-marca"/></svg><span><b>Friagem</b><small>ar-condicionado</small></span></a>
+      <button class="bt-ico" data-ac="tema" aria-label="Trocar entre tema claro e escuro"><svg class="ico" aria-hidden="true"><use href="#i-tema"/></svg></button>
+      <button class="bt mini" data-ac="quero">Quero um assim</button>
+    </div>
+    <div class="pessoas" id="pessoas" role="radiogroup" aria-label="Quem está usando o sistema"></div>
+  </header>
+  <main id="tela" tabindex="-1"><noscript><p>Este exemplo precisa de JavaScript ligado para funcionar.</p></noscript></main>
+</div>
+
+<nav class="barra" id="nav-barra" aria-label="Telas do sistema"></nav>
+<dialog id="folha" aria-labelledby="folha-t"></dialog>
+<div id="aviso" role="status" aria-live="polite"></div>
+
+<script>
+/* KIT:js ===== o sistema inteiro roda aqui, sem servidor; o estado mora no localStorage ===== */
+(function(){
+'use strict';
+const CHAVE='friagem-exemplo-v1';
+const PERFIL_99='https://www.99freelas.com.br/user/vinicius-candido-ia';
+const $=(s,r)=>(r||document).querySelector(s);
+const $$=(s,r)=>Array.from((r||document).querySelectorAll(s));
+
+const PESSOAS={
+  marta:{nome:'Marta',inteiro:'Marta Queiroz',papel:'dona',art:'A',de:'da'},
+  jo:{nome:'Jô',inteiro:'Jô Barreto',papel:'atendimento',art:'A',de:'da'},
+  davi:{nome:'Davi',inteiro:'Davi Lessa',papel:'técnico',art:'O',de:'do',tec:'davi'}
+};
+const TECNICOS={davi:'Davi',renan:'Renan'};
+const SERVICOS={
+  limpeza:{nome:'Limpeza de split',preco:180},
+  instalacao:{nome:'Instalação de split',preco:650},
+  preventiva:{nome:'Manutenção preventiva',preco:480},
+  gas:{nome:'Carga de gás',preco:280},
+  placa:{nome:'Conserto de placa',preco:420},
+  visita:{nome:'Visita técnica',preco:120}
+};
+const PERMISSOES=[
+  ['agenda','Agenda da equipe inteira','Sem isso, a pessoa vê só as próprias visitas.','a agenda da equipe inteira'],
+  ['clientes','Cadastro de clientes','Ver a lista, abrir a ficha e cadastrar.','o cadastro de clientes'],
+  ['caixa','Caixa e valores','Ver quanto custa cada serviço e registrar pagamento.','o caixa e os valores'],
+  ['relatorio','Relatório do mês','Faturamento por serviço e por técnico.','o relatório do mês']
+];
+const TELAS=[['hoje','Hoje'],['agenda','Agenda'],['clientes','Clientes'],['caixa','Caixa'],['relatorio','Relatório']];
+const TRAVA={agenda:null,clientes:'clientes',caixa:'caixa',relatorio:'relatorio'};
+const HORAS=['08:00','08:30','09:00','09:30','10:00','10:30','11:00','13:30','14:00','14:30','15:00','15:30','16:00','16:30','17:00'];
+
+/* ---------- utilidades ---------- */
+/** Escapa texto digitado antes de entrar no HTML. */
+function esc(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+/** Formata em reais, sem centavos quando o valor é inteiro. */
+function rs(v){return 'R$ '+Math.round(v).toLocaleString('pt-BR')}
+/** Minúsculas e sem acento, para a busca. */
+function plano(t){return String(t).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase()}
+/** Data real a partir do deslocamento em dias contado de hoje. */
+function data(d){const x=new Date();x.setHours(12,0,0,0);x.setDate(x.getDate()+d);return x}
+/** "qua 25/11" para um deslocamento em dias. */
+function rotDia(d){const x=data(d);return ['dom','seg','ter','qua','qui','sex','sáb'][x.getDay()]+' '+String(x.getDate()).padStart(2,'0')+'/'+String(x.getMonth()+1).padStart(2,'0')}
+/** "quarta, 25 de novembro" para o dia de hoje. */
+function hojePorExtenso(){return data(0).toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}
+/** Ícone do conjunto da página. */
+function ico(n,c){return '<svg class="'+(c||'ico')+'" aria-hidden="true"><use href="#i-'+n+'"/></svg>'}
+/** Registra um evento na métrica do portfólio, quando ela existe. */
+function medir(e){try{if(window.clarity)window.clarity('event',e)}catch(_){}}
+
+/* ---------- dados inventados ---------- */
+/** Monta a empresa de exemplo: clientes, 30 dias de visitas, a semana que vem e as despesas. */
+function semente(){
+  let s=20261125;
+  const r=()=>{s=(s*1664525+1013904223)%4294967296;return s/4294967296};
+  const clientes=[
+    ['Célia Antunes','casa','Vila Aurora',2],['Padaria Trigo Novo','empresa','Centro',3],['Otávio Brandão','casa','Jardim das Acácias',1],
+    ['Academia Pulso','empresa','Parque Verde',6],['Helena Sarmento','casa','Alto da Serra',2],['Lume Contabilidade','empresa','Centro',4],
+    ['Ivo Pacheco','casa','Vila Aurora',1],['Mercado Bom Retiro','empresa','Bom Retiro',5],['Rosa Miyake','casa','Jardim das Acácias',3],
+    ['Estúdio Ponto Alto','empresa','Alto da Serra',2],['Colégio Aurora','empresa','Vila Aurora',9],['Tadeu Figueira','casa','Parque Verde',1]
+  ].map((c,i)=>({id:i+1,nome:c[0],tipo:c[1],bairro:c[2],aparelhos:c[3],fone:'(00) 0000-0'+(101+i*7)}));
+  const ordens=[];let n=1432;
+  const tipos=['limpeza','limpeza','limpeza','preventiva','gas','instalacao','placa','visita'];
+  const nova=(dia,hora,cli,serv,tec,st,pago,forma,valor)=>ordens.push({id:++n,dia,hora,cli,serv,tec,st,pago:!!pago,forma:forma||'',valor:valor||SERVICOS[serv].preco});
+  for(let d=-29;d<=-1;d++){
+    if(data(d).getDay()===0)continue;
+    const q=3+Math.floor(r()*3),usadas={};
+    for(let k=0;k<q;k++){
+      const tec=k%2?'renan':'davi';let h;do{h=HORAS[Math.floor(r()*HORAS.length)]}while(usadas[tec+h]);usadas[tec+h]=1;
+      const serv=tipos[Math.floor(r()*tipos.length)],cli=1+Math.floor(r()*12);
+      const pago=r()<(d<-7?.97:.72);
+      nova(d,h,cli,serv,tec,'concluida',pago,pago?(r()<.6?'Pix':'cartão'):'');
+    }
+  }
+  nova(0,'08:00',2,'limpeza','davi','concluida',1,'Pix',360);
+  nova(0,'09:00',3,'visita','renan','concluida',1,'Pix',120);
+  nova(0,'10:30',1,'instalacao','davi','andamento');
+  nova(0,'13:30',4,'preventiva','renan','agendada');
+  nova(0,'15:00',5,'gas','davi','agendada');
+  nova(0,'16:30',6,'limpeza','renan','agendada',0,'',540);
+  for(let d=1;d<=6;d++){
+    if(data(d).getDay()===0)continue;
+    const q=2+Math.floor(r()*3),usadas={};
+    for(let k=0;k<q;k++){
+      const tec=k%2?'renan':'davi';let h;do{h=HORAS[Math.floor(r()*HORAS.length)]}while(usadas[tec+h]);usadas[tec+h]=1;
+      nova(d,h,1+Math.floor(r()*12),tipos[Math.floor(r()*tipos.length)],tec,'agendada');
+    }
+  }
+  const despesas=[['Gás R-410A, 2 cilindros',890,-3],['Combustível da semana',310,-1],['Aluguel da sala',1400,-5],['Suportes e tubulação',540,-8],['Internet e telefone',160,-10],['Combustível da semana',295,-8],['Contador',380,-12],['Bomba de vácuo, revisão',220,-17],['Combustível da semana',330,-15],['Uniformes',410,-22]]
+    .map((x,i)=>({id:i+1,desc:x[0],valor:x[1],dia:x[2]}));
+  return {v:1,pessoa:'marta',perm:{jo:{agenda:true,clientes:true,caixa:true,relatorio:false},davi:{agenda:false,clientes:false,caixa:false,relatorio:false}},
+    clientes,ordens,despesas,passos:{concluir:'',pessoa:'',relatorio:''}};
+}
+
+/* ---------- estado ---------- */
+let E;
+/** Lê o estado do navegador ou começa do exemplo novo. */
+function carregar(){try{const g=JSON.parse(localStorage.getItem(CHAVE));if(g&&g.v===1&&Array.isArray(g.ordens))return g}catch(_){}return semente()}
+/** Guarda o estado só no navegador de quem está mexendo. */
+function salvar(){try{localStorage.setItem(CHAVE,JSON.stringify(E))}catch(_){}}
+const UI={dia:0,filtro:'tudo',busca:'',anel:''};
+
+/** Diz se a pessoa atual tem a permissão pedida; a dona tem todas. */
+function pode(ch){return E.pessoa==='marta'||!!(E.perm[E.pessoa]||{})[ch]}
+/** Cliente pelo id. */
+function cli(id){return E.clientes.find(c=>c.id===id)||{nome:'Cliente removido',bairro:''}}
+/** Visitas de um dia que a pessoa atual pode ver, em ordem de horário. */
+function visitas(d){
+  const p=PESSOAS[E.pessoa];
+  return E.ordens.filter(o=>o.dia===d&&(pode('agenda')||(p.tec&&o.tec===p.tec))).sort((a,b)=>a.hora.localeCompare(b.hora));
+}
+/** Totais do caixa: recebido hoje, recebido e gasto em 30 dias, a receber e vencido. */
+function caixa(){
+  const t={hoje:0,mes:0,receber:0,vencido:0,despesas:0};
+  E.ordens.forEach(o=>{
+    if(o.st!=='concluida')return;
+    if(o.pago){if(o.dia>=-29)t.mes+=o.valor;if((o.pagoDia==null?o.dia:o.pagoDia)===0)t.hoje+=o.valor}
+    else{t.receber+=o.valor;if(o.dia+7<0)t.vencido+=o.valor}
+  });
+  E.despesas.forEach(d=>{if(d.dia>=-29)t.despesas+=d.valor});
+  return t;
+}
+
+/* ---------- casca ---------- */
+/** Tela pedida no endereço (#/agenda), com "hoje" como padrão. */
+function rota(){const r=(location.hash.match(/^#\/([a-z]+)/)||[])[1];return ['hoje','agenda','clientes','caixa','relatorio','permissoes'].includes(r)?r:'hoje'}
+/** Diz se a tela está fechada para a pessoa atual. */
+function fechada(t){return t==='permissoes'?false:!!TRAVA[t]&&!pode(TRAVA[t])}
+
+/** Desenha as pessoas, os menus e a tela atual. */
+function desenhar(){
+  let t=rota();
+  if(fechada(t)){history.replaceState(null,'','#/hoje');t='hoje'}
+  $('#pessoas').innerHTML='<span class="pessoas-rot">Usando como</span>'+Object.keys(PESSOAS).map(k=>{
+    const p=PESSOAS[k];
+    return '<button class="pessoa'+(UI.anel==='pessoa'&&k==='davi'?' chama':'')+'" role="radio" aria-checked="'+(E.pessoa===k)+'" data-ac="pessoa" data-id="'+k+'"><span class="av" aria-hidden="true">'+p.nome[0]+'</span><span><b>'+p.nome+'</b><small>'+p.papel+'</small></span></button>';
+  }).join('')+'<button class="bt-ico" data-ac="ir" data-id="permissoes" aria-label="Quem vê o quê: permissões de cada pessoa">'+ico('permissoes')+'</button>';
+  const itens=(extra)=>TELAS.concat(extra?[['permissoes','Quem vê o quê']]:[]).map(x=>{
+    const f=fechada(x[0]);
+    return '<button data-ac="ir" data-id="'+x[0]+'"'+(t===x[0]?' aria-current="page"':'')+(f?' data-fechada':'')+(UI.anel==='relatorio'&&x[0]==='relatorio'?' class="chama"':'')+'>'+ico(x[0])+(f?ico('cadeado','ico cad'):'')+'<span>'+x[1]+(f?'<span class="oculto"> (sem acesso)</span>':'')+'</span></button>';
+  }).join('');
+  $('#nav-barra').innerHTML=itens(false);
+  $('#nav-lado').innerHTML=itens(true);
+  $('#tela').innerHTML=({hoje:telaHoje,agenda:telaAgenda,clientes:telaClientes,caixa:telaCaixa,relatorio:telaRelatorio,permissoes:telaPermissoes})[t]()+
+    '<p class="rodape"><span>Exemplo com empresa, pessoas e valores inventados.</span><button class="link" data-ac="recomecar">Recomeçar o exemplo</button></p>';
+  UI.anel='';
+}
+
+/* ---------- peças de tela ---------- */
+/** Rótulo de situação de uma visita, com o pagamento quando a pessoa vê valores. */
+function situacao(o){
+  if(o.st==='agendada')return '<span class="st">agendada</span>';
+  if(o.st==='andamento')return '<span class="st and">em andamento</span>';
+  if(!pode('caixa'))return '<span class="st ok">concluída</span>';
+  if(o.pago)return '<span class="st ok">pago, '+esc(o.forma)+'</span>';
+  return o.dia+7<0?'<span class="st venc">vencido há '+(-(o.dia+7))+' d</span>':'<span class="st rec">a receber</span>';
+}
+/** Uma visita em linha: hora, serviço, cliente, valor e o próximo passo. */
+function linhaVisita(o,comDia){
+  const c=cli(o.cli),meu=E.pessoa==='davi'?o.tec==='davi':true;
+  let acao='';
+  if(o.dia===0&&meu&&o.st==='agendada')acao='<button class="bt mini claro" data-ac="iniciar" data-id="'+o.id+'">Iniciar</button>';
+  if(o.dia===0&&meu&&o.st==='andamento')acao='<button class="bt mini'+(UI.anel==='concluir'?' chama':'')+'" data-ac="concluir" data-id="'+o.id+'" data-alvo="concluir">Concluir</button>';
+  return '<li><div class="os'+(o.st==='concluida'?' feita':'')+'">'+
+    '<div class="h num">'+o.hora+(comDia?'<small>'+rotDia(o.dia)+'</small>':'<small>'+TECNICOS[o.tec]+'</small>')+'</div>'+
+    '<button class="abre" data-ac="os" data-id="'+o.id+'" aria-label="Abrir a ordem de serviço '+o.id+'"><b>'+SERVICOS[o.serv].nome+'</b><span>'+esc(c.nome)+', '+esc(c.bairro)+'</span></button>'+
+    '<div class="fim">'+(pode('caixa')?'<span class="v">'+rs(o.valor)+'</span>':'')+(acao||situacao(o))+'</div></div></li>';
+}
+
+/** Roteiro de três passos: mostra só o próximo, e vira convite quando acaba. */
+function roteiro(){
+  const p=E.passos,feitos=[p.concluir,p.pessoa,p.relatorio].filter(Boolean).length;
+  const pontos='<span class="pontos" aria-hidden="true">'+[0,1,2].map(i=>'<i'+(i<feitos?' class="f"':'')+'></i>').join('')+'</span>';
+  if(feitos===3)return '<div class="roteiro"><div class="txt"><small>Você usou agenda, caixa, permissão e relatório.</small><b>Dá para fazer um assim para o seu negócio.</b></div><button class="bt mini" data-ac="quero">Quero um assim</button></div>';
+  let passo,texto;
+  if(!p.concluir){passo='concluir';texto='Conclua a visita das 10:30'}
+  else if(!p.pessoa){passo='pessoa';texto='Entre como o Davi, o técnico'}
+  else{passo='relatorio';texto=E.pessoa==='marta'?'Abra o relatório do mês':'Volte para a Marta e abra o relatório'}
+  const ultimo=p.pessoa&&passo==='relatorio'?p.pessoa:p.concluir&&passo==='pessoa'?p.concluir:'';
+  return '<div class="roteiro"><div class="txt"><small>'+(ultimo?esc(ultimo):'Experimente em 20 segundos')+'</small><b>'+texto+'</b>'+pontos+'</div><button class="bt mini claro" data-ac="mostrar" data-id="'+passo+'">Mostrar</button></div>';
+}
+
+/** Visor do dia: dinheiro para quem vê o caixa, visitas para quem não vê. */
+function visor(){
+  const v=visitas(0),feitas=v.filter(o=>o.st==='concluida').length,t=caixa();
+  if(pode('caixa'))return '<section class="visor" aria-label="Caixa de hoje"><div><small>Recebido hoje</small><span class="g" id="visor-num">'+rs(t.hoje)+'</span></div><div class="d"><small>Visitas</small><span class="m">'+feitas+' de '+v.length+'</span></div><div class="pe"><span>A receber <b>'+rs(t.receber)+'</b></span>'+(t.vencido?'<span>Vencido <b>'+rs(t.vencido)+'</b></span>':'')+'</div></section>';
+  const prox=v.find(o=>o.st!=='concluida');
+  return '<section class="visor" aria-label="Visitas de hoje"><div><small>'+(E.pessoa==='davi'?'Suas visitas feitas hoje':'Visitas feitas hoje')+'</small><span class="g">'+feitas+' de '+v.length+'</span></div><div class="d"><small>Próxima</small><span class="m">'+(prox?prox.hora:'fim')+'</span></div><div class="pe"><span>'+PESSOAS[E.pessoa].art+' '+PESSOAS[E.pessoa].nome+' não vê valores. Quem decide é a Marta.</span></div></section>';
+}
+
+/* ---------- telas ---------- */
+/** Tela Hoje: abertura, visor e as visitas do dia. */
+function telaHoje(){
+  const v=visitas(0);
+  const abertas=E.ordens.filter(o=>o.st==='concluida'&&!o.pago).sort((a,b)=>a.dia-b.dia).slice(0,4);
+  const intro='<div class="intro"><div><h1>Sistema de gestão para você mexer</h1><p>A Friagem é uma empresa inventada. Pode tocar em tudo, nada sai do seu navegador.</p></div>'+roteiro()+'</div>';
+  return '<div class="hoje">'+intro+visor()+
+    '<section class="principal"><div class="sec"><h2>'+(E.pessoa==='davi'&&!pode('agenda')?'Suas visitas de hoje':'Visitas de hoje')+'</h2><span class="pq mudo">'+hojePorExtenso()+'</span></div>'+
+    (v.length?'<ul class="lista">'+v.map(o=>linhaVisita(o)).join('')+'</ul>':'<p class="vazio"><b>Nenhuma visita para mostrar.</b>'+PESSOAS[E.pessoa].art+' '+PESSOAS[E.pessoa].nome+' está sem acesso à agenda da equipe.</p>')+'</section>'+
+    (pode('caixa')&&abertas.length?'<section class="aolado"><div class="sec" style="margin-top:18px"><h2>Esperando pagamento</h2><button class="link pq" data-ac="ir" data-id="caixa">ver o caixa</button></div><ul class="lista">'+abertas.map(linhaReceber).join('')+'</ul></section>':'')+
+    '</div>';
+}
+/** Linha curta de um serviço concluído e ainda não pago. */
+function linhaReceber(o){
+  return '<li><div class="lin"><div><b>'+esc(cli(o.cli).nome)+'</b><span>'+SERVICOS[o.serv].nome+', '+rotDia(o.dia)+'</span></div><div class="dir"><span class="num"><b>'+rs(o.valor)+'</b></span>'+situacao(o)+'</div></div></li>';
+}
+
+/** Tela Agenda: sete dias, visitas por técnico e o botão de agendar. */
+function telaAgenda(){
+  const dias=[0,1,2,3,4,5,6].map(d=>{
+    const x=data(d),n=visitas(d).length;
+    return '<button class="dia" data-ac="dia" data-id="'+d+'" aria-pressed="'+(UI.dia===d)+'"><small>'+(d===0?'hoje':['dom','seg','ter','qua','qui','sex','sáb'][x.getDay()])+'</small><b>'+x.getDate()+'</b><i>'+(n?n+(n===1?' visita':' visitas'):'livre')+'</i></button>';
+  }).join('');
+  const v=visitas(UI.dia);
+  const tecs=pode('agenda')?['davi','renan']:[PESSOAS[E.pessoa].tec].filter(Boolean);
+  const cols=tecs.map(t=>{
+    const l=v.filter(o=>o.tec===t);
+    return '<section><h3>'+TECNICOS[t]+'<small>'+(l.length?l.length+(l.length===1?' visita':' visitas'):'dia livre')+'</small></h3>'+(l.length?'<ul class="lista">'+l.map(o=>linhaVisita(o)).join('')+'</ul>':'<p class="vazio">Sem visita marcada em '+rotDia(UI.dia)+'.</p>')+'</section>';
+  }).join('');
+  return '<div class="cab"><h1>Agenda</h1>'+(pode('agenda')?'<button class="bt" data-ac="agendar">'+ico('mais')+'Agendar visita</button>':'')+'</div>'+
+    '<div class="dias">'+dias+'</div>'+
+    (tecs.length?'<div class="cols">'+cols+'</div>':'<p class="vazio"><b>Agenda fechada para '+PESSOAS[E.pessoa].art.toLowerCase()+' '+PESSOAS[E.pessoa].nome+'.</b>A Marta libera em Quem vê o quê.</p>');
+}
+
+/** Tela Clientes: busca e lista do cadastro. */
+function telaClientes(){
+  return '<div class="cab"><h1>Clientes</h1><button class="bt" data-ac="novo-cliente">'+ico('mais')+'Novo cliente</button></div>'+
+    '<label class="busca"><span class="oculto">Buscar cliente por nome ou bairro</span><input id="busca" type="search" placeholder="Buscar por nome ou bairro" value="'+esc(UI.busca)+'" autocomplete="off"></label>'+
+    '<div id="lista-clientes">'+listaClientes()+'</div>';
+}
+/** Lista de clientes já filtrada pela busca. */
+function listaClientes(){
+  const q=plano(UI.busca.trim());
+  const l=E.clientes.filter(c=>!q||plano(c.nome+' '+c.bairro).includes(q)).sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR'));
+  if(!l.length)return '<p class="vazio"><b>Ninguém com “'+esc(UI.busca)+'”.</b>Confira o nome ou cadastre um cliente novo.</p>';
+  return '<ul class="lista">'+l.map(c=>{
+    const aberto=E.ordens.filter(o=>o.cli===c.id&&o.st==='concluida'&&!o.pago).reduce((s,o)=>s+o.valor,0);
+    return '<li><button class="lin" data-ac="cliente" data-id="'+c.id+'"><div><b>'+esc(c.nome)+'</b><span>'+esc(c.bairro)+', '+c.aparelhos+(c.aparelhos===1?' aparelho':' aparelhos')+'</span></div><div class="dir">'+(pode('caixa')&&aberto?'<span class="st rec">deve '+rs(aberto)+'</span>':'<span class="st ok">em dia</span>')+'</div></button></li>';
+  }).join('')+'</ul>';
+}
+
+/** Lançamentos do caixa: serviços concluídos e despesas, do mais novo ao mais antigo. */
+function lancamentos(){
+  const l=E.ordens.filter(o=>o.st==='concluida').map(o=>({tipo:o.pago?'recebido':'receber',dia:o.dia,o}))
+    .concat(E.despesas.map(d=>({tipo:'despesa',dia:d.dia,d})));
+  return l.filter(x=>UI.filtro==='tudo'||x.tipo===UI.filtro).sort((a,b)=>b.dia-a.dia||(b.o?b.o.id:0)-(a.o?a.o.id:0));
+}
+/** Tela Caixa: saldo de 30 dias, filtros e lançamentos. */
+function telaCaixa(){
+  const t=caixa(),l=lancamentos(),mostra=l.slice(0,30);
+  const chips=[['tudo','Tudo'],['receber','A receber'],['recebido','Recebido'],['despesa','Despesas']].map(c=>'<button class="chip" data-ac="filtro" data-id="'+c[0]+'" aria-pressed="'+(UI.filtro===c[0])+'">'+c[1]+'</button>').join('');
+  return '<div class="cab"><h1>Caixa</h1><button class="bt" data-ac="despesa">'+ico('mais')+'Lançar despesa</button></div><div class="duas"><div>'+
+    '<section class="visor" aria-label="Caixa dos últimos 30 dias"><div><small>Saldo dos últimos 30 dias</small><span class="g" id="visor-num">'+rs(t.mes-t.despesas)+'</span></div><div class="d"><small>A receber</small><span class="m">'+rs(t.receber)+'</span></div><div class="pe"><span>Recebido <b>'+rs(t.mes)+'</b></span><span>Despesas <b>'+rs(t.despesas)+'</b></span>'+(t.vencido?'<span>Vencido <b>'+rs(t.vencido)+'</b></span>':'')+'</div></section></div><div>'+
+    '<div class="chips" role="group" aria-label="Filtrar lançamentos">'+chips+'</div>'+
+    (mostra.length?'<ul class="lista">'+mostra.map(x=>{
+      if(x.tipo==='despesa')return '<li><div class="lin"><div><b>'+esc(x.d.desc)+'</b><span>Despesa, '+rotDia(x.d.dia)+'</span></div><div class="dir"><span class="num neg"><b>− '+rs(x.d.valor)+'</b></span></div></div></li>';
+      const o=x.o;
+      return '<li><div class="lin"><div><b>'+esc(cli(o.cli).nome)+'</b><span>'+SERVICOS[o.serv].nome+', '+rotDia(o.dia)+'</span></div><div class="dir"><span class="num"><b>'+rs(o.valor)+'</b></span>'+(o.pago?situacao(o):'<button class="bt mini claro" data-ac="receber" data-id="'+o.id+'">Receber</button>')+'</div></div></li>';
+    }).join('')+'</ul>'+(l.length>30?'<p class="pq mudo" style="margin-top:8px">Mostrando os 30 lançamentos mais recentes de '+l.length+'.</p>':''):'<p class="vazio"><b>Nada neste filtro.</b>Escolha outro para ver os lançamentos.</p>')+
+    '</div></div>';
+}
+
+/** Números do relatório dos últimos 30 dias. */
+function relatorio(){
+  const feitas=E.ordens.filter(o=>o.st==='concluida'&&o.dia>=-29);
+  const porServ={},porTec={davi:{n:0,v:0},renan:{n:0,v:0}};
+  let total=0;
+  feitas.forEach(o=>{porServ[o.serv]=(porServ[o.serv]||0)+o.valor;porTec[o.tec].n++;porTec[o.tec].v+=o.valor;total+=o.valor});
+  return {feitas,porServ,porTec,total,ticket:feitas.length?total/feitas.length:0,vencido:caixa().vencido};
+}
+/** Tela Relatório: quatro números, faturamento por serviço e por técnico. */
+function telaRelatorio(){
+  const r=relatorio(),maior=Math.max(1,...Object.values(r.porServ));
+  const barras=Object.keys(r.porServ).sort((a,b)=>r.porServ[b]-r.porServ[a]).map(k=>'<li><span>'+SERVICOS[k].nome+'</span><b>'+rs(r.porServ[k])+'</b><span class="tr" aria-hidden="true"><i style="width:'+Math.round(r.porServ[k]/maior*100)+'%"></i></span></li>').join('');
+  const maiorT=Math.max(1,r.porTec.davi.v,r.porTec.renan.v);
+  const tecs=['davi','renan'].map(k=>'<li><span>'+TECNICOS[k]+', '+r.porTec[k].n+' visitas</span><b>'+rs(r.porTec[k].v)+'</b><span class="tr" aria-hidden="true"><i style="width:'+Math.round(r.porTec[k].v/maiorT*100)+'%"></i></span></li>').join('');
+  return '<div class="cab"><h1>Relatório</h1><button class="bt claro" data-ac="csv">Baixar em CSV</button><p class="pq mudo">Últimos 30 dias, contando o que você fez agora.</p></div><div class="rel">'+
+    '<div class="quad"><div><small>Faturado</small><b>'+rs(r.total)+'</b></div><div><small>Visitas concluídas</small><b>'+r.feitas.length+'</b></div><div><small>Valor médio por visita</small><b>'+rs(r.ticket)+'</b></div><div><small>Vencido sem receber</small><b'+(r.vencido?' class="neg"':'')+'>'+rs(r.vencido)+'</b></div></div>'+
+    '<section><div class="sec"><h2>Por serviço</h2></div><ul class="barras">'+barras+'</ul></section>'+
+    '<section><div class="sec"><h2>Por técnico</h2></div><ul class="barras">'+tecs+'</ul></section></div>';
+}
+
+/** Tela Quem vê o quê: uma chave por pessoa e por parte do sistema. */
+function telaPermissoes(){
+  const dona=E.pessoa==='marta';
+  const linhas=PERMISSOES.map(p=>'<div><div><b>'+p[1]+'</b><span>'+p[2]+'</span></div>'+['jo','davi'].map(k=>'<button class="chave" role="switch" aria-checked="'+!!E.perm[k][p[0]]+'" aria-label="'+p[1]+' para '+PESSOAS[k].nome+'" data-ac="perm" data-id="'+k+':'+p[0]+'"'+(dona?'':' disabled')+'><i></i></button>').join('')+'</div>').join('');
+  return '<div class="cab"><h1>Quem vê o quê</h1><p class="pq mudo">A Marta é a dona e vê tudo. Ela escolhe o que a Jô e o Davi enxergam, e a mudança vale na hora.</p></div>'+
+    (dona?'':'<p class="erro">Só a Marta muda as permissões. <button class="link" data-ac="pessoa" data-id="marta">Entrar como Marta</button></p>')+
+    '<div class="perm" style="max-width:640px"><div><span></span><span class="cabp">Jô</span><span class="cabp">Davi</span></div>'+linhas+'</div>';
+}
+
+/* ---------- folha ---------- */
+const folha=$('#folha');
+/** Abre a folha com o conteúdo dado. */
+function abrir(html){
+  folha.innerHTML='<div class="folha"><button class="bt-ico x" data-ac="fechar" aria-label="Fechar">'+ico('x')+'</button>'+html+'</div>';
+  if(!folha.open)folha.showModal();
+}
+/** Fecha a folha. */
+function fechar(){if(folha.open)folha.close()}
+folha.addEventListener('click',e=>{if(e.target===folha)fechar()});
+
+let tAviso;
+/** Mostra um aviso curto no pé da tela. */
+function avisar(t){const a=$('#aviso');a.innerHTML='<div>'+esc(t)+'</div>';clearTimeout(tAviso);tAviso=setTimeout(()=>{a.innerHTML=''},3600)}
+/** Faz o número do visor contar do valor antigo ao novo. */
+function contar(de,para){
+  const el=$('#visor-num');if(!el||de===para)return;
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){el.textContent=rs(para);return}
+  const t0=performance.now();
+  (function q(t){const k=Math.min(1,(t-t0)/700),e=1-Math.pow(1-k,3);el.textContent=rs(de+(para-de)*e);if(k<1)requestAnimationFrame(q)})(t0);
+}
+
+/** Folha da ordem de serviço, com situação e próximo passo. */
+function folhaOS(id){
+  const o=E.ordens.find(x=>x.id===id);if(!o)return;
+  const c=cli(o.cli),n={agendada:1,andamento:2,concluida:3}[o.st],meu=E.pessoa!=='davi'||o.tec==='davi';
+  let ac='';
+  if(o.dia===0&&meu&&o.st==='agendada')ac='<button class="bt cheio" data-ac="iniciar" data-id="'+o.id+'">Iniciar a visita</button>';
+  if(o.dia===0&&meu&&o.st==='andamento')ac='<button class="bt cheio" data-ac="concluir" data-id="'+o.id+'">Concluir a visita</button>';
+  if(o.st==='concluida'&&!o.pago&&pode('caixa'))ac='<button class="bt cheio" data-ac="receber" data-id="'+o.id+'">Registrar pagamento</button>';
+  abrir('<h2 id="folha-t">Ordem de serviço '+o.id+'</h2><p>'+SERVICOS[o.serv].nome+' para '+esc(c.nome)+'</p>'+
+    '<ol class="passos"><li class="'+(n>=1?'f':'')+'">Agendada</li><li class="'+(n>=2?'f':'')+'">Em andamento</li><li class="'+(n>=3?'f':'')+'">Concluída</li></ol>'+
+    '<div class="ficha"><div><span>Quando</span><span>'+rotDia(o.dia)+', '+o.hora+'</span></div><div><span>Onde</span><span>'+esc(c.bairro)+'</span></div><div><span>Técnico</span><span>'+TECNICOS[o.tec]+'</span></div>'+
+    (pode('caixa')?'<div><span>Valor</span><span>'+rs(o.valor)+'</span></div><div><span>Pagamento</span><span>'+(o.st!=='concluida'?'depois da visita':o.pago?'pago, '+esc(o.forma):'a receber')+'</span></div>':'')+'</div>'+
+    '<div class="acoes">'+ac+'<button class="bt claro cheio" data-ac="fechar">Fechar</button></div>');
+}
+
+/** Conclui a visita, com ou sem pagamento, e conta o passo do roteiro. */
+function concluir(id,forma){
+  const o=E.ordens.find(x=>x.id===id);if(!o)return;
+  const antes=caixa().hoje;
+  o.st='concluida';
+  if(forma){o.pago=true;o.forma=forma;o.pagoDia=0}
+  const depois=caixa().hoje;
+  if(!E.passos.concluir)E.passos.concluir=forma?'Feito. O caixa de hoje subiu '+rs(depois-antes)+'.':'Feito. A visita foi para o a receber.';
+  salvar();fechar();desenhar();contar(antes,depois);
+  avisar(forma?'Visita concluída. '+rs(o.valor)+' entrou no caixa de hoje.':pode('caixa')?'Visita concluída. '+rs(o.valor)+' ficou a receber.':'Visita concluída. A Jô registra o pagamento.');
+  medir('demo-gestao-concluir');
+}
+
+/** Formulário de agendamento; aceita um cliente já escolhido. */
+function folhaAgendar(idCli,erro,v){
+  v=v||{cli:idCli||E.clientes[0].id,serv:'limpeza',dia:UI.dia,hora:'09:00',tec:'davi'};
+  const op=(l,sel)=>l.map(x=>'<option value="'+x[0]+'"'+(String(x[0])===String(sel)?' selected':'')+'>'+esc(x[1])+'</option>').join('');
+  abrir('<h2 id="folha-t">Agendar visita</h2><form id="f-agendar">'+(erro?'<p class="erro" role="alert">'+esc(erro)+'</p>':'')+
+    '<label class="campo"><span>Cliente</span><select name="cli">'+op(E.clientes.slice().sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR')).map(c=>[c.id,c.nome]),v.cli)+'</select></label>'+
+    '<label class="campo"><span>Serviço</span><select name="serv">'+op(Object.keys(SERVICOS).map(k=>[k,SERVICOS[k].nome+(pode('caixa')?', '+rs(SERVICOS[k].preco):'')]),v.serv)+'</select></label>'+
+    '<div class="dupla"><label class="campo"><span>Dia</span><select name="dia">'+op([0,1,2,3,4,5,6].map(d=>[d,d===0?'hoje':rotDia(d)]),v.dia)+'</select></label>'+
+    '<label class="campo"><span>Horário</span><select name="hora">'+op(HORAS.map(h=>[h,h]),v.hora)+'</select></label></div>'+
+    '<label class="campo"><span>Técnico</span><select name="tec">'+op(Object.keys(TECNICOS).map(k=>[k,TECNICOS[k]]),v.tec)+'</select></label>'+
+    '<div class="acoes"><button class="bt cheio" type="submit">Agendar visita</button><button class="bt claro cheio" type="button" data-ac="fechar">Cancelar</button></div></form>');
+}
+/** Formulário de cliente novo. */
+function folhaNovoCliente(erro,v){
+  v=v||{nome:'',bairro:'',aparelhos:1};
+  abrir('<h2 id="folha-t">Novo cliente</h2><form id="f-cliente">'+(erro?'<p class="erro" role="alert">'+esc(erro)+'</p>':'')+
+    '<label class="campo"><span>Nome ou empresa</span><input name="nome" value="'+esc(v.nome)+'" autocomplete="off" maxlength="40"></label>'+
+    '<div class="dupla"><label class="campo"><span>Bairro</span><input name="bairro" value="'+esc(v.bairro)+'" autocomplete="off" maxlength="30"></label>'+
+    '<label class="campo"><span>Aparelhos</span><input name="aparelhos" type="number" inputmode="numeric" min="1" max="99" value="'+esc(v.aparelhos)+'"></label></div>'+
+    '<div class="acoes"><button class="bt cheio" type="submit">Cadastrar cliente</button><button class="bt claro cheio" type="button" data-ac="fechar">Cancelar</button></div></form>');
+}
+/** Formulário de despesa. */
+function folhaDespesa(erro,v){
+  v=v||{desc:'',valor:''};
+  abrir('<h2 id="folha-t">Lançar despesa</h2><form id="f-despesa">'+(erro?'<p class="erro" role="alert">'+esc(erro)+'</p>':'')+
+    '<label class="campo"><span>O que foi</span><input name="desc" value="'+esc(v.desc)+'" autocomplete="off" maxlength="40" placeholder="Combustível, peça, aluguel"></label>'+
+    '<label class="campo"><span>Valor em reais</span><input name="valor" type="number" inputmode="decimal" min="1" step="0.01" value="'+esc(v.valor)+'"></label>'+
+    '<div class="acoes"><button class="bt cheio" type="submit">Lançar despesa</button><button class="bt claro cheio" type="button" data-ac="fechar">Cancelar</button></div></form>');
+}
+/** Ficha do cliente com o histórico de visitas. */
+function folhaCliente(id){
+  const c=cli(id),h=E.ordens.filter(o=>o.cli===id).sort((a,b)=>b.dia-a.dia||b.hora.localeCompare(a.hora)).slice(0,5);
+  abrir('<h2 id="folha-t">'+esc(c.nome)+'</h2><p>'+(c.tipo==='empresa'?'Empresa':'Residência')+' em '+esc(c.bairro)+'</p>'+
+    '<div class="ficha"><div><span>Aparelhos</span><span>'+c.aparelhos+'</span></div><div><span>Telefone</span><span>'+esc(c.fone||'sem telefone')+'</span></div></div>'+
+    '<h3 style="margin-top:16px">Últimas visitas</h3>'+(h.length?'<ul class="lista" style="margin-top:6px">'+h.map(o=>'<li><div class="lin"><div><b>'+SERVICOS[o.serv].nome+'</b><span>'+rotDia(o.dia)+' às '+o.hora+', '+TECNICOS[o.tec]+'</span></div><div class="dir">'+situacao(o)+'</div></div></li>').join('')+'</ul>':'<p class="vazio">Ainda sem visita. Agende a primeira.</p>')+
+    '<div class="acoes">'+(pode('agenda')?'<button class="bt cheio" data-ac="agendar" data-id="'+id+'">Agendar visita</button>':'')+'<button class="bt claro cheio" data-ac="fechar">Fechar</button></div>');
+}
+/** Convite de volta: leva ao perfil no 99Freelas. */
+function folhaQuero(){
+  abrir('<h2 id="folha-t">Quer um sistema assim?</h2><p>Este exemplo foi feito por Vinicius Candido. O seu teria as telas e as regras do seu negócio.</p><p>Recebeu este link numa proposta? Volte ao 99Freelas e responda por lá.</p>'+
+    '<div class="acoes"><a class="bt cheio" href="'+PERFIL_99+'" target="_blank" rel="noopener" data-ac="perfil">Abrir o perfil no 99Freelas</a><button class="bt claro cheio" data-ac="fechar">Continuar mexendo</button></div>');
+  medir('demo-gestao-quero');
+}
+
+/* ---------- ações ---------- */
+const ACOES={
+  /** Vai para uma tela, ou explica por que ela está fechada. */
+  ir(id){
+    if(fechada(id)){
+      const p=PESSOAS[E.pessoa],nome=(TELAS.find(x=>x[0]===id)||[])[1].toLowerCase();
+      abrir('<h2 id="folha-t">'+p.art+' '+p.nome+' não vê '+(id==='clientes'?'os ':'o ')+nome+'</h2><p>Cada pessoa enxerga só a parte dela. Quem libera é a Marta, na tela Quem vê o quê.</p><div class="acoes"><button class="bt cheio" data-ac="pessoa" data-id="marta">Entrar como Marta</button><button class="bt claro cheio" data-ac="fechar">Continuar como '+p.nome+'</button></div>');
+      return;
+    }
+    fechar();location.hash='#/'+id;
+  },
+  pessoa(id){
+    E.pessoa=id;
+    if(id==='davi'&&!E.passos.pessoa)E.passos.pessoa=pode('caixa')?'O Davi entrou com o que a Marta liberou.':'O Davi vê só as visitas dele, sem valores.';
+    salvar();fechar();desenhar();
+    avisar('Você está usando como '+PESSOAS[id].inteiro+', '+PESSOAS[id].papel+'.');
+    medir('demo-gestao-pessoa');
+  },
+  tema(){
+    const h=document.documentElement,escuro=h.dataset.theme?h.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
+    h.dataset.theme=escuro?'light':'dark';try{localStorage.setItem('tema',h.dataset.theme)}catch(_){}
+  },
+  quero(){folhaQuero()},
+  perfil(){medir('demo-gestao-perfil-99')},
+  fechar(){fechar()},
+  os(id){folhaOS(+id)},
+  iniciar(id){const o=E.ordens.find(x=>x.id===+id);if(!o)return;o.st='andamento';salvar();fechar();desenhar();avisar('Visita das '+o.hora+' em andamento.')},
+  concluir(id){
+    const o=E.ordens.find(x=>x.id===+id);if(!o)return;
+    if(!pode('caixa')){concluir(o.id,'');return}
+    abrir('<h2 id="folha-t">Como '+esc(cli(o.cli).nome)+' pagou?</h2><p>'+SERVICOS[o.serv].nome+', '+rs(o.valor)+'</p><div class="acoes"><button class="bt cheio" data-ac="pagar" data-id="'+o.id+':Pix">Pix, na hora</button><button class="bt claro cheio" data-ac="pagar" data-id="'+o.id+':cartão">Cartão, na hora</button><button class="bt claro cheio" data-ac="pagar" data-id="'+o.id+':">Fica a receber</button></div>');
+  },
+  pagar(id){const p=id.split(':');concluir(+p[0],p[1])},
+  receber(id){
+    const o=E.ordens.find(x=>x.id===+id);if(!o)return;
+    const antes=rota()==='caixa'?caixa().mes-caixa().despesas:caixa().hoje;
+    o.pago=true;o.forma='Pix';o.pagoDia=0;salvar();fechar();desenhar();
+    contar(antes,rota()==='caixa'?caixa().mes-caixa().despesas:caixa().hoje);
+    avisar(rs(o.valor)+' de '+cli(o.cli).nome+' recebido por Pix.');
+  },
+  dia(id){UI.dia=+id;desenhar()},
+  filtro(id){UI.filtro=id;desenhar()},
+  agendar(id){folhaAgendar(id?+id:0)},
+  'novo-cliente'(){folhaNovoCliente()},
+  despesa(){folhaDespesa()},
+  cliente(id){folhaCliente(+id)},
+  perm(id){const p=id.split(':');E.perm[p[0]][p[1]]=!E.perm[p[0]][p[1]];salvar();desenhar();avisar(PESSOAS[p[0]].art+' '+PESSOAS[p[0]].nome+(E.perm[p[0]][p[1]]?' passou a ver ':' deixou de ver ')+PERMISSOES.find(x=>x[0]===p[1])[3]+'.')},
+  /** Leva até o lugar do próximo passo e acende o anel nele. */
+  mostrar(id){
+    UI.anel=id;
+    if(id==='concluir'&&rota()!=='hoje'){location.hash='#/hoje';return}
+    desenhar();
+    const alvo=id==='concluir'?$('[data-alvo="concluir"]'):$('.chama');
+    if(alvo)alvo.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+    else if(id==='concluir')avisar('Toque em Iniciar numa visita de hoje e depois em Concluir.');
+  },
+  csv(){
+    const r=relatorio();
+    const linhas=[['os','dia','hora','cliente','servico','tecnico','valor','situacao']].concat(r.feitas.map(o=>[o.id,rotDia(o.dia),o.hora,cli(o.cli).nome,SERVICOS[o.serv].nome,TECNICOS[o.tec],o.valor,o.pago?'pago '+o.forma:'a receber']));
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob(['﻿'+linhas.map(l=>l.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(';')).join('\n')],{type:'text/csv;charset=utf-8'}));
+    a.download='relatorio-friagem-exemplo.csv';document.body.appendChild(a);a.click();a.remove();
+    avisar('Relatório baixado com '+r.feitas.length+' visitas.');
+  },
+  recomecar(){E=semente();salvar();UI.dia=0;UI.filtro='tudo';UI.busca='';fechar();if(rota()!=='hoje')location.hash='#/hoje';else desenhar();avisar('Exemplo de volta ao começo.')}
+};
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-ac]');if(!b||b.disabled)return;
+  const f=ACOES[b.dataset.ac];if(f)f(b.dataset.id);
+});
+document.addEventListener('input',e=>{
+  if(e.target.id==='busca'){UI.busca=e.target.value;$('#lista-clientes').innerHTML=listaClientes()}
+});
+document.addEventListener('submit',e=>{
+  e.preventDefault();
+  const d=Object.fromEntries(new FormData(e.target));
+  if(e.target.id==='f-agendar'){
+    const v={cli:+d.cli,serv:d.serv,dia:+d.dia,hora:d.hora,tec:d.tec};
+    if(E.ordens.some(o=>o.dia===v.dia&&o.hora===v.hora&&o.tec===v.tec)){
+      const outro=v.tec==='davi'?'renan':'davi';
+      folhaAgendar(0,'O '+TECNICOS[v.tec]+' já tem visita às '+v.hora+' '+(v.dia===0?'hoje':'em '+rotDia(v.dia))+'. Troque o horário ou escolha o '+TECNICOS[outro]+'.',v);return;
+    }
+    const id=Math.max(...E.ordens.map(o=>o.id))+1;
+    E.ordens.push({id,dia:v.dia,hora:v.hora,cli:v.cli,serv:v.serv,tec:v.tec,st:'agendada',pago:false,forma:'',valor:SERVICOS[v.serv].preco});
+    UI.dia=v.dia;salvar();fechar();
+    if(rota()!=='agenda')location.hash='#/agenda';else desenhar();
+    avisar('Visita agendada para '+(v.dia===0?'hoje':rotDia(v.dia))+' às '+v.hora+' com o '+TECNICOS[v.tec]+'.');
+    medir('demo-gestao-agendar');
+  }
+  if(e.target.id==='f-cliente'){
+    const nome=(d.nome||'').trim(),bairro=(d.bairro||'').trim(),ap=Math.max(1,Math.min(99,parseInt(d.aparelhos,10)||1));
+    if(nome.length<2){folhaNovoCliente('Escreva o nome do cliente para cadastrar.',{nome,bairro,aparelhos:ap});return}
+    if(E.clientes.some(c=>plano(c.nome)===plano(nome))){folhaNovoCliente('Já existe um cliente chamado '+nome+'. Abra a ficha dele na lista.',{nome,bairro,aparelhos:ap});return}
+    E.clientes.push({id:Math.max(...E.clientes.map(c=>c.id))+1,nome,tipo:'casa',bairro:bairro||'sem bairro',aparelhos:ap,fone:''});
+    UI.busca='';salvar();fechar();desenhar();avisar(nome+' entrou no cadastro.');
+  }
+  if(e.target.id==='f-despesa'){
+    const desc=(d.desc||'').trim(),valor=parseFloat(String(d.valor).replace(',','.'));
+    if(desc.length<2||!(valor>0)){folhaDespesa('Diga o que foi a despesa e um valor maior que zero.',{desc,valor:d.valor});return}
+    const antes=caixa().mes-caixa().despesas;
+    E.despesas.push({id:Date.now(),desc,valor,dia:0});UI.filtro='tudo';
+    salvar();fechar();desenhar();contar(antes,caixa().mes-caixa().despesas);avisar('Despesa de '+rs(valor)+' lançada.');
+  }
+});
+window.addEventListener('hashchange',()=>{
+  const t=rota();
+  if(t==='relatorio'&&!fechada(t)&&!E.passos.relatorio){E.passos.relatorio='O relatório já conta o que você fez.';salvar();medir('demo-gestao-relatorio')}
+  desenhar();scrollTo(0,0);$('#tela').focus({preventScroll:true});
+});
+
+E=carregar();
+if(rota()==='relatorio'&&!fechada('relatorio')&&!E.passos.relatorio){E.passos.relatorio='O relatório já conta o que você fez.';salvar()}
+if(!E.passos.concluir&&rota()==='hoje')UI.anel='concluir';
+desenhar();
+})();
+/* /KIT:js */
+</script>
+</body>
+</html>
