@@ -10,7 +10,8 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "curriculo": "node scripts/gerar-curriculo.mjs"
+    "curriculo": "node scripts/gerar-curriculo.mjs",
+    "trabalhos": "node scripts/gerar-trabalhos.mjs"
   },
   "type": "module",
   "dependencies": {

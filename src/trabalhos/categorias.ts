@@ -1,8 +1,10 @@
-// Mapa de /trabalhos/ por categoria (02/12/2026, prévia). O Clarity mostrou que 79% saíam de /trabalhos/ antes de
-// rolar 20%: a página tinha 22 cartões altos em três blocos e as peças de cliente ficavam depois dos exemplos.
+// Mapa de /trabalhos/ por categoria (02/12/2026). O Clarity mostrou que 79% saíam de /trabalhos/ antes de rolar
+// 20%: a página tinha 22 cartões altos em três blocos e as peças de cliente ficavam depois dos exemplos.
 // Agora /trabalhos/ é uma página de portas, uma por categoria, e cada categoria tem página curta própria.
-// As páginas são HTML estático em public/trabalhos/; este módulo é a fonte que o teste confere contra elas.
-// Só constantes e funções puras: nada roda ao importar.
+// Este módulo é a fonte única: `src/trabalhos/paginas.ts` monta o HTML a partir dele e `npm run trabalhos` grava
+// as páginas em public/trabalhos/. Só constantes e funções puras: nada roda ao importar.
+// Histórico do mesmo dia: a prévia tinha limite de 5 por página, só "Sistema e painel" pronta (`pronta`) e uma
+// lista `FORA_DAS_PAGINAS` com a Atlética Maré Alta. O dono aprovou e subiu o limite para 6, com "ver todos".
 import { DEPOIMENTOS, PECAS, type Depoimento } from '../home/conteudo'
 
 /** De onde veio o trabalho: feito para cliente, exemplo com dados inventados ou produto próprio. */
@@ -10,7 +12,7 @@ export type Origem = 'cliente' | 'exemplo' | 'proprio'
 
 /** Um trabalho dentro de uma categoria. */
 export interface Trabalho {
-  /** Identificador estável: a pasta da peça ou o nome do arquivo da miniatura. */
+  /** Identificador estável: o nome da capa em public/trabalhos/img/ (e da miniatura em img/mini/). */
   slug: string
   nome: string
   origem: Origem
@@ -22,6 +24,10 @@ export interface Trabalho {
   linha: string
   /** O que o botão do cartão diz. */
   botao: string
+  /** Texto alternativo da miniatura. */
+  alt: string
+  /** Ponto do print que fica à vista quando a miniatura é cortada (padrão: o canto de cima, à esquerda). */
+  foco?: 'centro'
 }
 
 /** Uma avaliação do 99Freelas ligada a uma categoria: o depoimento da home e a nota daquela avaliação. */
@@ -40,27 +46,32 @@ export interface Categoria {
   resolve: string
   /** Página da categoria, a partir da raiz do site. É o endereço que a proposta manda direto. */
   href: string
-  /** `true` quando a página da categoria já existe em public/. Nesta prévia, só "Sistema e painel". */
-  pronta: boolean
-  /** Os trabalhos que a página mostra, na ordem dos cartões: de 3 a 5, cliente na frente (a de vídeo não tem teto). */
+  /** Descrição da página para buscador e para o cartão de link (meta description). Só para página montada aqui. */
+  descricao?: string
+  /**
+   * Os trabalhos da categoria, do melhor para o resto, com os de cliente na frente. A página mostra os
+   * `MAXIMO_VISIVEL` primeiros; os outros abrem em "Ver todos", na mesma página.
+   */
   trabalhos: readonly Trabalho[]
   /** Três miniaturas da porta (slugs de public/trabalhos/img/mini/). */
   miniaturas: readonly [string, string, string]
   /** Uma ou duas avaliações do 99 que falam de trabalho desta categoria. Vazio quando nenhuma cabe. */
   avaliacoes: readonly AvaliacaoDaCategoria[]
   /**
-   * Contagem escrita à mão, só para a porta que leva a uma página que este módulo não governa
+   * Contagem escrita à mão, só para a porta que leva a uma página que este módulo não monta
    * (/trabalhos/criativo/ mostra todos os vídeos, inclusive os de sistema). O teste confere contra a página.
    */
   contagem?: string
 }
 
-/** Limites de trabalhos por página de categoria (decisão do dono: página curta). */
+/** Quantos cartões a página de categoria mostra antes do "Ver todos" (decisão do dono, 02/12/2026). */
+export const MAXIMO_VISIVEL = 6
+
+/** O mínimo de trabalhos para uma categoria ter página. */
 export const MINIMO_POR_CATEGORIA = 3
-export const MAXIMO_POR_CATEGORIA = 5
 
 /**
- * Monta o trabalho de um exemplo navegável a partir de `PECAS`: nome, endereço e linha vêm de lá.
+ * Monta o trabalho de um exemplo navegável a partir de `PECAS`: nome, endereço, linha e alt vêm de lá.
  *
  * @param slug slug de uma peça de `PECAS`.
  * @param ramo o ramo do negócio do exemplo.
@@ -69,14 +80,14 @@ export const MAXIMO_POR_CATEGORIA = 5
 function exemplo(slug: (typeof PECAS)[number]['slug'], ramo: string): Trabalho {
   const peca = PECAS.find((p) => p.slug === slug)
   if (!peca) throw new Error(`categorias: a peça ${slug} não está em PECAS`)
-  return { slug, nome: peca.nome, origem: 'exemplo', ramo, href: `/${peca.href}`, linha: peca.resumo, botao: 'Abrir e testar' }
+  return { slug, nome: peca.nome, origem: 'exemplo', ramo, href: `/${peca.href}`, linha: peca.resumo, botao: 'Abrir e testar', alt: peca.alt }
 }
 
 /**
  * Monta o trabalho de uma peça de vídeo de /trabalhos/criativo/.
  *
  * @param slug pasta da peça em public/trabalhos/criativo/.
- * @param dados nome, origem, ramo, linha e o texto do botão (com a duração do vídeo).
+ * @param dados nome, origem, ramo, linha, alt e o texto do botão (com a duração do vídeo).
  * @returns o trabalho pronto para o cartão.
  */
 function video(slug: string, dados: Omit<Trabalho, 'slug' | 'href'>): Trabalho {
@@ -85,45 +96,56 @@ function video(slug: string, dados: Omit<Trabalho, 'slug' | 'href'>): Trabalho {
 
 /**
  * As cinco portas, na ordem da página. Cada trabalho aparece em uma categoria só.
- * O mapa completo, com o que ficou fora das páginas e o que ainda não tem print, está em docs/categorias.md.
+ * O mapa comentado, com o que ainda falta entrar, está em docs/categorias.md.
  */
 export const CATEGORIAS: readonly Categoria[] = [
   {
-    id: 'ia', nome: 'Atendimento com IA', href: '/trabalhos/ia/', pronta: false,
+    id: 'ia', nome: 'Atendimento com IA', href: '/trabalhos/ia/',
     resolve: 'O WhatsApp responde na hora, marca o horário e chama você quando precisa.',
+    descricao: 'Atendimento com IA no WhatsApp feito por Vinicius Candido: um trabalho de cliente e exemplos para abrir e testar, com agenda, lembrete e passagem para a equipe.',
     miniaturas: ['pet-shop-whatsapp-ia-exemplo', 'seu-buscador', 'anuncio-temagente'],
     avaliacoes: [{ projeto: 'Agentes de IA em Python', nota: '5,0' }],
     trabalhos: [
       video('seu-buscador', {
         nome: 'Seu Buscador', origem: 'cliente', ramo: 'Preço de fornecedor', botao: 'Ver o vídeo de 30 s',
         linha: 'A lista que chega no WhatsApp é lida e o mesmo item aparece lado a lado, com o preço de cada fornecedor.',
+        alt: 'Seu Buscador: a lista do fornecedor lida e o preço comparado no site',
       }),
       exemplo('pet-shop-whatsapp-ia-exemplo', 'Pet shop'),
       video('tutorial-petshop', {
         nome: 'Pelo Solto em 30 segundos', origem: 'exemplo', ramo: 'Pet shop', botao: 'Ver o vídeo de 30 s',
         linha: 'O atendimento do pet shop na própria tela: o banho marcado, o caso que vai para a equipe e o painel do dono.',
+        alt: 'Painel do pet shop de exemplo dentro do tutorial, com zoom e cursor',
       }),
       video('anuncio-temagente', {
         nome: 'Tem Agente', origem: 'proprio', ramo: 'Agente de atendimento', botao: 'Ver o vídeo de 21 s',
         linha: 'A mesma mensagem duas vezes: sem resposta o cliente vai embora; com o agente, o horário fica marcado.',
+        alt: 'Anúncio do Tem Agente com a conversa no WhatsApp respondida em 3 segundos',
       }),
     ],
   },
   {
-    id: 'loja', nome: 'Loja e catálogo', href: '/trabalhos/loja/', pronta: false,
+    id: 'loja', nome: 'Loja e catálogo', href: '/trabalhos/loja/',
     resolve: 'O cliente escolhe sozinho e o pedido chega pronto, com o estoque certo.',
-    miniaturas: ['loja-woocommerce-exemplo', 'catalogo-whatsapp-exemplo', 'consignacao-veiculos-exemplo'],
+    descricao: 'Lojas virtuais e catálogos feitos por Vinicius Candido: uma loja de atacado de cliente, no ar, e exemplos de loja, catálogo com pedido no WhatsApp e site de veículos para abrir e testar.',
+    miniaturas: ['limey-atacado', 'loja-woocommerce-exemplo', 'catalogo-whatsapp-exemplo'],
     avaliacoes: [{ projeto: 'Correção de loja WooCommerce', nota: '5,0' }],
-    // A loja Limey Atacado (cliente, no ar) entra na frente quando tiver print: ver docs/categorias.md.
     trabalhos: [
+      {
+        slug: 'limey-atacado', nome: 'Limey Atacado', origem: 'cliente', ramo: 'Moda no atacado',
+        href: 'https://limeyatacado.com/', botao: 'Abrir a loja',
+        linha: 'Atacado de moda no ar: o pedido mínimo avisado no topo, a busca por peça e a vitrine das que mais saem.',
+        alt: 'Loja Limey Atacado com o aviso de pedido mínimo e a vitrine das peças que mais saem',
+      },
       exemplo('loja-woocommerce-exemplo', 'Atacado de moda'),
       exemplo('catalogo-whatsapp-exemplo', 'Loja de novelos'),
       exemplo('consignacao-veiculos-exemplo', 'Carros usados'),
     ],
   },
   {
-    id: 'sistema', nome: 'Sistema e painel', href: '/trabalhos/sistema/', pronta: true,
+    id: 'sistema', nome: 'Sistema e painel', href: '/trabalhos/sistema/',
     resolve: 'O controle que hoje vive na planilha e no caderno, numa tela só.',
+    descricao: 'Sistemas e painéis feitos por Vinicius Candido: três trabalhos de cliente e exemplos de gestão, agendamento e carteirinha digital para abrir e testar, com avaliações de clientes no 99Freelas.',
     miniaturas: ['match5', 'escritorio-arquitetura-exemplo', 'imob-global'],
     // Nota 5,0 nas duas, lida do perfil público (freelas-99/conhecimento/perfil/avaliacoes-99.md, 17/11/2026).
     avaliacoes: [
@@ -131,33 +153,60 @@ export const CATEGORIAS: readonly Categoria[] = [
       { projeto: 'Planilha online com acesso restrito', nota: '5,0' },
     ],
     trabalhos: [
+      // O cliente passou a chamar o produto de Puzzle5; o cartão segue Match5 enquanto o vídeo disser Match5.
       video('match5', {
         nome: 'Match5', origem: 'cliente', ramo: 'Evento esportivo', botao: 'Ver o vídeo de 30 s',
         linha: 'O campeonato de ginástica num lugar só: app do atleta, app do público e o painel de quem organiza.',
+        alt: 'Match5: os aplicativos do atleta e do público e o painel do organizador',
       }),
       video('acervo-da-familia', {
         nome: 'Acervo', origem: 'cliente', ramo: 'Livro de família', botao: 'Ver o vídeo de 30 s',
         linha: 'Conversas, fotos e documentos da família viram capítulos de um livro, sem perder ninguém em menus.',
+        alt: 'Acervo: o livro da família aberto no sistema',
       }),
       {
         slug: 'imob-global', nome: 'IMOB GLOBAL', origem: 'cliente', ramo: 'Rede de imobiliárias',
-        href: 'https://imob-global-prototipo.pages.dev/', botao: 'Abrir o protótipo',
+        href: 'https://imob-global-prototipo.pages.dev/', botao: 'Abrir o protótipo', foco: 'centro',
         linha: 'Imobiliárias e corretores da cidade num app só: quem procura acha o imóvel autorizado e escolhe quem atende.',
+        alt: 'Tela inicial do aplicativo IMOB GLOBAL, com a busca de imóveis',
       },
-      exemplo('escritorio-arquitetura-exemplo', 'Escritório de arquitetura'),
+      // Os exemplos seguem a ordem de PECAS (as mais bonitas na frente). O Friagem é o mais novo e abre em "Ver todos".
+      exemplo('atletica-associados-exemplo', 'Associação atlética'),
       exemplo('consultorio-exemplo', 'Terapia online'),
+      exemplo('escritorio-arquitetura-exemplo', 'Escritório de arquitetura'),
+      {
+        slug: 'sistema-gestao-exemplo', nome: 'Friagem', origem: 'exemplo', ramo: 'Ar-condicionado',
+        href: '/trabalhos/sistema-gestao-exemplo/', botao: 'Abrir e testar',
+        linha: 'Agenda de visitas, clientes, caixa e relatório da empresa de serviços, com permissão por usuário.',
+        alt: 'Sistema de gestão Friagem com as visitas do dia e o que está esperando pagamento',
+      },
     ],
   },
   {
-    id: 'site', nome: 'Site e página', href: '/trabalhos/site/', pronta: false,
+    id: 'site', nome: 'Site e página', href: '/trabalhos/site/',
     resolve: 'Rápido no celular, com o assunto na primeira tela e o contato a dois toques.',
-    miniaturas: ['viveras-life', 'site-contabilidade-exemplo', 'plataforma-astrologia-exemplo'],
+    descricao: 'Sites e páginas feitos por Vinicius Candido: site de psicóloga, de escritório de advocacia e de imóveis para estudantes, feitos para clientes, e exemplos de site institucional e portal para abrir e testar.',
+    miniaturas: ['ana-penteado', 'rocha-fernandes', 'site-contabilidade-exemplo'],
+    // Nenhuma das avaliações da home fala de site: o lugar fica vazio (docs/categorias.md).
     avaliacoes: [],
-    // Os sites de cliente novos (Stylehome, Ana Penteado, Rocha Fernandes) entram quando tiverem print.
     trabalhos: [
+      {
+        slug: 'ana-penteado', nome: 'Ana Penteado', origem: 'cliente', ramo: 'Psicóloga',
+        href: 'https://anapenteado-site.vlfcandido.workers.dev/', botao: 'Abrir o site',
+        linha: 'Site de psicoterapia com cada atendimento explicado e o agendamento no WhatsApp a um toque.',
+        alt: 'Site da psicóloga Ana Penteado, com a chamada para falar no WhatsApp',
+      },
+      {
+        slug: 'rocha-fernandes', nome: 'Grupo Rocha Fernandes', origem: 'cliente', ramo: 'Advocacia',
+        href: 'https://gruporochafernandes.adv.br/', botao: 'Abrir o site',
+        linha: 'Site de escritório de advocacia com as áreas de atuação e a chamada no WhatsApp na primeira tela.',
+        alt: 'Site do Grupo Rocha Fernandes, com as áreas de atuação e o botão do WhatsApp',
+      },
+      // O site do Viveras Life ainda não está no ar: por enquanto entra o vídeo dele, que já é público.
       video('viveras-life', {
         nome: 'Viveras Life', origem: 'cliente', ramo: 'Imóveis para estudantes', botao: 'Ver o vídeo de 28 s',
         linha: 'Quem procura quarto na Itália vê o apartamento em 3D, simula o preço com as datas e pede a reserva.',
+        alt: 'Viveras Life: o apartamento em 3D e o simulador de preço',
       }),
       exemplo('site-contabilidade-exemplo', 'Escritório de contabilidade'),
       exemplo('liga-varzea', 'Portal de futebol'),
@@ -167,7 +216,7 @@ export const CATEGORIAS: readonly Categoria[] = [
   {
     // A página de vídeo e arte já existe (/trabalhos/criativo/) e mostra todos os vídeos, inclusive os de sistema.
     // Aqui ficam só os que não entram em outra categoria; a porta conta o que a página mostra (o teste confere).
-    id: 'video', nome: 'Vídeo e arte', href: '/trabalhos/criativo/', pronta: true, contagem: '14 vídeos, 6 de cliente',
+    id: 'video', nome: 'Vídeo e arte', href: '/trabalhos/criativo/', contagem: '14 vídeos, 6 de cliente',
     resolve: 'Anúncio, reel e vídeo do seu produto, do roteiro ao arquivo final.',
     miniaturas: ['reel-sainte-chapelle', 'casa-norte', 'assinatura-padaria'],
     avaliacoes: [],
@@ -175,38 +224,39 @@ export const CATEGORIAS: readonly Categoria[] = [
       video('reel-sainte-chapelle', {
         nome: 'Sainte Chapelle', origem: 'cliente', ramo: 'Reel de viagem', botao: 'Ver o vídeo de 45 s',
         linha: 'O material gravado virou um passeio por Paris, com corte no ritmo da fala e legenda queimada.',
+        alt: 'Reel da Sainte Chapelle com legenda queimada',
       }),
       video('casa-norte', {
         nome: 'Casa Norte', origem: 'exemplo', ramo: 'Filme de produto', botao: 'Ver o vídeo de 40 s',
         linha: 'O painel, o WhatsApp e a loja de um atacado inventado, vendendo do mesmo estoque numa peça só.',
+        alt: 'Painel do sistema da Casa Norte com o pedido faturado',
       }),
       video('assinatura-padaria', {
         nome: 'Torra do Bairro', origem: 'exemplo', ramo: 'Story de padaria', botao: 'Ver o vídeo de 6 s',
         linha: 'A padaria queria vender assinatura: o horário da entrega virou o argumento do anúncio.',
+        alt: 'Story da padaria Torra do Bairro com o selo de preço',
       }),
       video('reels-pilates', {
         nome: 'Estúdio Alonga', origem: 'exemplo', ramo: 'Reel de pilates', botao: 'Ver o vídeo de 9 s',
         linha: 'Três cenas para encher a aula experimental: a dor, a grade da semana e o convite no WhatsApp.',
+        alt: 'Reel do Estúdio Alonga com a grade de horários da semana',
       }),
       video('anuncio-app-lembrina', {
         nome: 'Lembrina', origem: 'exemplo', ramo: 'Anúncio de aplicativo', botao: 'Ver o vídeo de 30 s',
         linha: 'A reunião da escola passou no meio de 300 mensagens: o anúncio começa nessa culpa.',
+        alt: 'Anúncio do aplicativo Lembrina',
       }),
       video('documentario-rio-saara', {
         nome: 'O rio sob o Saara', origem: 'exemplo', ramo: 'Mini documentário', botao: 'Ver o vídeo de 26 s',
         linha: 'Um fato grande em 26 segundos, com narração em espanhol e cenas feitas com IA, sem filmagem.',
+        alt: 'Tubos gigantes de concreto no deserto do Saara',
       }),
     ],
   },
 ]
 
-/**
- * Exemplos navegáveis que não cabem no limite de cinco da categoria onde estariam. Continuam no ar e na home
- * (vitrine e mural); o dono decide em docs/categorias.md se trocam de lugar com algum cartão.
- */
-export const FORA_DAS_PAGINAS: readonly { slug: string; categoria: Categoria['id'] }[] = [
-  { slug: 'atletica-associados-exemplo', categoria: 'sistema' },
-]
+/** As categorias cuja página este módulo monta (a de vídeo e arte é /trabalhos/criativo/, que já existia). */
+export const CATEGORIAS_COM_PAGINA: readonly Categoria[] = CATEGORIAS.filter((c) => c.id !== 'video')
 
 /** Rótulo do selo de origem no cartão. */
 export const ROTULO_DA_ORIGEM: Record<Origem, string> = {
@@ -216,16 +266,35 @@ export const ROTULO_DA_ORIGEM: Record<Origem, string> = {
 }
 
 /**
- * Texto da contagem da porta: quantos trabalhos a página mostra e quantos são de cliente.
+ * Texto da contagem da porta: quantos trabalhos a categoria tem e quantos são de cliente.
  *
  * @param categoria uma entrada de `CATEGORIAS`.
- * @returns por exemplo "5 trabalhos, 3 de cliente"; sem cliente, só "3 trabalhos".
+ * @returns por exemplo "7 trabalhos, 3 de cliente"; sem cliente, só "3 trabalhos".
  */
 export function contagemDaPorta(categoria: Categoria): string {
   if (categoria.contagem) return categoria.contagem
   const total = categoria.trabalhos.length
   const deCliente = categoria.trabalhos.filter((t) => t.origem === 'cliente').length
   return deCliente ? `${total} trabalhos, ${deCliente} de cliente` : `${total} trabalhos`
+}
+
+const POR_EXTENSO = ['nenhum', 'um', 'dois', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove', 'dez']
+
+/**
+ * Frase que diz do que a categoria é feita, para a linha de abertura da página.
+ *
+ * @param categoria uma entrada de `CATEGORIAS`.
+ * @returns por exemplo "Três trabalhos de cliente e quatro exemplos para abrir e testar."
+ */
+export function composicaoDaCategoria(categoria: Categoria): string {
+  const conta = (o: Origem) => categoria.trabalhos.filter((t) => t.origem === o).length
+  const partes: string[] = []
+  const deCliente = conta('cliente'), exemplos = conta('exemplo'), proprios = conta('proprio')
+  if (deCliente) partes.push(`${POR_EXTENSO[deCliente]} ${deCliente === 1 ? 'trabalho' : 'trabalhos'} de cliente`)
+  if (exemplos) partes.push(`${POR_EXTENSO[exemplos]} ${exemplos === 1 ? 'exemplo' : 'exemplos'}`)
+  if (proprios) partes.push(`${POR_EXTENSO[proprios]} ${proprios === 1 ? 'produto próprio' : 'produtos próprios'}`)
+  const lista = partes.length > 1 ? `${partes.slice(0, -1).join(', ')} e ${partes[partes.length - 1]}` : partes[0]
+  return `${lista.charAt(0).toUpperCase()}${lista.slice(1)} para abrir e ver.`
 }
 
 /**

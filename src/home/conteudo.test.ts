@@ -276,7 +276,8 @@ describe('home por demanda', () => {
   it('são dez peças, e a home e /trabalhos/ dizem dez', () => {
     expect(PECAS).toHaveLength(10)
     expect(c.experimente.lede).toMatch(/^Dez projetos de exemplo/)
-    expect(c.experimente.verTodas).toBe('Abrir e testar as dez')
+    // 02/12/2026: o botão leva às portas por categoria. Antes: 'Abrir e testar as dez'.
+    expect(c.experimente.verTodas).toBe('Ver trabalhos por categoria')
     // 02/12/2026: a página de portas não conta mais os exemplos (antes: 'Os dez projetos são exemplos navegáveis').
     const pagina = readFileSync('public/trabalhos/index.html', 'utf8')
     expect(pagina).not.toMatch(/\bnove (sites|projetos)\b/i)

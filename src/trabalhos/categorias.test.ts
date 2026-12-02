@@ -1,13 +1,16 @@
-// Guarda de /trabalhos/ por categoria (02/12/2026). As páginas são HTML estático; este teste confere os dois lados:
-// o mapa de src/trabalhos/categorias.ts e o que está escrito em public/trabalhos/.
+// Guarda de /trabalhos/ por categoria (02/12/2026). O mapa mora em src/trabalhos/categorias.ts, quem monta o HTML é
+// src/trabalhos/paginas.ts e `npm run trabalhos` grava em public/trabalhos/. Este teste confere o mapa, o que as
+// páginas mostram e se o que está gravado é o que o módulo monta hoje.
 import { existsSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
+import { lerCabeca } from '../../scripts/seo/jsonld.ts'
 import { SECOES } from '../components/Cabecalho'
-import { DEPOIMENTOS, NOME_PECAS, PECAS, PERFIL_99 } from '../home/conteudo'
+import { DEPOIMENTOS, NOME_TRABALHOS, PECAS, PERFIL_99 } from '../home/conteudo'
 import {
-  CATEGORIAS, FORA_DAS_PAGINAS, MAXIMO_POR_CATEGORIA, MINIMO_POR_CATEGORIA, ROTULO_DA_ORIGEM,
-  avaliacoesDaCategoria, contagemDaPorta,
+  CATEGORIAS, CATEGORIAS_COM_PAGINA, MAXIMO_VISIVEL, MINIMO_POR_CATEGORIA, ROTULO_DA_ORIGEM,
+  avaliacoesDaCategoria, composicaoDaCategoria, contagemDaPorta,
 } from './categorias'
+import { montarPaginas } from './paginas'
 
 /** Tira as tags e junta os espaços, para comparar o texto que a pessoa lê. */
 const texto = (html: string) => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
@@ -24,43 +27,41 @@ const VIDEOS_DE_ANTES = [
 
 const portas = readFileSync('public/trabalhos/index.html', 'utf8')
 const folha = readFileSync('public/trabalhos/trabalhos.css', 'utf8')
-/** Categorias cuja página este módulo governa (a de vídeo e arte é /trabalhos/criativo/, que já existia). */
-const prontas = CATEGORIAS.filter((c) => c.pronta && c.id !== 'video')
 
 describe('mapa das categorias', () => {
   it('são cinco portas, com o nome que o cliente procura, na ordem da página', () => {
     expect(CATEGORIAS.map((c) => c.nome)).toEqual([
       'Atendimento com IA', 'Loja e catálogo', 'Sistema e painel', 'Site e página', 'Vídeo e arte',
     ])
-    expect(new Set(CATEGORIAS.map((c) => c.href)).size).toBe(5)
+    expect(CATEGORIAS.map((c) => c.href)).toEqual([
+      '/trabalhos/ia/', '/trabalhos/loja/', '/trabalhos/sistema/', '/trabalhos/site/', '/trabalhos/criativo/',
+    ])
   })
   it('cada um dos 22 trabalhos de antes está em uma categoria só', () => {
-    const mapeados = [...CATEGORIAS.flatMap((c) => c.trabalhos.map((t) => t.slug)), ...FORA_DAS_PAGINAS.map((f) => f.slug)]
+    const mapeados = CATEGORIAS.flatMap((c) => c.trabalhos.map((t) => t.slug))
     expect(new Set(mapeados).size, 'trabalho repetido em duas categorias').toBe(mapeados.length)
     for (const slug of [...PECAS.map((p) => p.slug), ...VIDEOS_DE_ANTES]) expect(mapeados, slug).toContain(slug)
   })
-  it('cada página mostra de três a cinco trabalhos', () => {
-    for (const c of CATEGORIAS.filter((x) => x.id !== 'video')) {
-      expect(c.trabalhos.length, c.id).toBeGreaterThanOrEqual(MINIMO_POR_CATEGORIA)
-      expect(c.trabalhos.length, c.id).toBeLessThanOrEqual(MAXIMO_POR_CATEGORIA)
-    }
-  })
-  it('trabalho de cliente vem na frente dos exemplos', () => {
+  it('toda categoria tem pelo menos três trabalhos, com os de cliente na frente', () => {
     for (const c of CATEGORIAS) {
+      expect(c.trabalhos.length, c.id).toBeGreaterThanOrEqual(MINIMO_POR_CATEGORIA)
       const origens = c.trabalhos.map((t) => t.origem)
       const primeiroQueNaoE = origens.findIndex((o) => o !== 'cliente')
       if (primeiroQueNaoE !== -1) expect(origens.slice(primeiroQueNaoE), c.id).not.toContain('cliente')
     }
   })
-  it('todo trabalho tem miniatura, e o que mora no site tem página', () => {
+  it('todo trabalho tem capa e miniatura, e o que mora no site tem página', () => {
     for (const t of CATEGORIAS.flatMap((c) => c.trabalhos)) {
+      expect(existsSync(`public/trabalhos/img/${t.slug}.jpg`), t.slug).toBe(true)
       expect(existsSync(`public/trabalhos/img/mini/${t.slug}.webp`), t.slug).toBe(true)
       if (t.href.startsWith('/')) expect(existsSync(arquivoDe(t.href)), t.href).toBe(true)
+      else expect(t.href, t.slug).toMatch(/^https:\/\//)
     }
   })
-  it('a peça que a cliente não aprovou não entra em lugar nenhum', () => {
-    const tudo = JSON.stringify(CATEGORIAS) + portas + prontas.map((c) => readFileSync(arquivoDe(c.href), 'utf8')).join('')
+  it('a peça que a cliente não aprovou e os sites que ainda não estão no ar ficam de fora', () => {
+    const tudo = JSON.stringify(CATEGORIAS) + montarPaginas().map((p) => p.html).join('')
     expect(tudo).not.toMatch(/tatiane|Colagem em movimento/i)
+    expect(tudo).not.toMatch(/viveras-previa|stylehome/i)
   })
   it('a avaliação de cada categoria existe nos depoimentos da home', () => {
     for (const c of CATEGORIAS) {
@@ -70,22 +71,64 @@ describe('mapa das categorias', () => {
       )
     }
   })
+  it('a linha de abertura diz do que a categoria é feita', () => {
+    const de = (id: string) => composicaoDaCategoria(CATEGORIAS.find((c) => c.id === id)!)
+    expect(de('ia')).toBe('Um trabalho de cliente, dois exemplos e um produto próprio para abrir e ver.')
+    expect(de('sistema')).toBe('Três trabalhos de cliente e quatro exemplos para abrir e ver.')
+  })
+})
+
+describe('páginas gravadas', () => {
+  // Mudou categorias.ts ou paginas.ts e esqueceu de rodar `npm run trabalhos`: este teste avisa.
+  it.each(montarPaginas())('$arquivo é o que o módulo monta hoje', ({ arquivo, html }) => {
+    expect(existsSync(arquivo), `${arquivo} não existe: rode npm run trabalhos`).toBe(true)
+    expect(readFileSync(arquivo, 'utf8') === html, `${arquivo} está fora de dia: rode npm run trabalhos`).toBe(true)
+  })
+  it('toda porta leva a uma página que existe', () => {
+    for (const c of CATEGORIAS) expect(existsSync(arquivoDe(c.href)), c.href).toBe(true)
+    expect(montarPaginas().map((p) => p.arquivo)).toEqual(['public/trabalhos/index.html', ...CATEGORIAS_COM_PAGINA.map((c) => arquivoDe(c.href))])
+  })
+  it('cada página tem título, descrição, endereço canônico e imagem próprios, que existem', () => {
+    const cabecas = montarPaginas().map((p) => ({ arquivo: p.arquivo, ...lerCabeca(p.html)! }))
+    for (const campo of ['titulo', 'descricao', 'canonica', 'imagem'] as const) {
+      expect(new Set(cabecas.map((c) => c[campo])).size, campo).toBe(cabecas.length)
+    }
+    for (const c of cabecas) {
+      expect(c.canonica, c.arquivo).toBe(`https://vlfcandido.github.io/${c.arquivo.replace(/^public\/|index\.html$/g, '')}`)
+      expect(c.descricao.length, c.arquivo).toBeGreaterThan(100)
+      expect(c.descricao.length, c.arquivo).toBeLessThanOrEqual(220)
+      expect(existsSync(`public${new URL(c.imagem!).pathname}`), c.imagem!).toBe(true)
+      expect(c.titulo, c.arquivo).not.toMatch(/Experimente ao vivo/)
+    }
+  })
+  it('nada depende de animação de rolagem para aparecer', () => {
+    for (const { html } of montarPaginas()) {
+      expect(html).not.toMatch(/class="[^"]*\brv\b/)
+      expect(html).not.toContain('loading="lazy"')
+    }
+    expect(folha).not.toMatch(/\.(porta|cartao|avaliacao)[^{}]*\{[^}]*opacity:\s*0/)
+  })
+  it('o menu é o do site e não fala mais em "Experimente ao vivo"', () => {
+    for (const { arquivo, html } of montarPaginas()) {
+      const nav = html.slice(html.indexOf('<nav id="cab-nav"'), html.indexOf('</nav>'))
+      const rotulos = [...nav.matchAll(/<a href="[^"]+"[^>]*>([^<]+)<\/a>/g)].map((m) => m[1])
+      expect(rotulos, arquivo).toEqual([NOME_TRABALHOS, 'Projetos', ...SECOES.map((s) => s.rotulo)])
+      expect(html, arquivo).not.toContain('Experimente ao vivo')
+    }
+  })
 })
 
 describe('/trabalhos/ é a página de portas', () => {
   const links = [...portas.matchAll(/<a class="porta porta-(tinta|papel|sol)" href="([^"]+)">(.*?)<\/a>/gs)]
   it('tem uma porta por categoria, na ordem, com nome, linha e contagem', () => {
     expect(links.map((m) => m[2])).toEqual(CATEGORIAS.map((c) => c.href))
-    CATEGORIAS.forEach((c, i) => {
-      const dentro = texto(links[i][3])
-      expect(dentro, c.id).toBe(`${c.nome} ${c.resolve} ${contagemDaPorta(c)}`)
-    })
+    CATEGORIAS.forEach((c, i) => expect(texto(links[i][3]), c.id).toBe(`${c.nome} ${c.resolve} ${contagemDaPorta(c)}`))
   })
-  it('cada porta mostra as três miniaturas da categoria, que existem', () => {
+  it('cada porta mostra três miniaturas de trabalhos da própria categoria', () => {
     CATEGORIAS.forEach((c, i) => {
       const minis = [...links[i][3].matchAll(/<img src="\/trabalhos\/img\/mini\/([^"]+)\.webp"/g)].map((m) => m[1])
       expect(minis, c.id).toEqual([...c.miniaturas])
-      for (const m of minis) expect(existsSync(`public/trabalhos/img/mini/${m}.webp`), m).toBe(true)
+      for (const m of minis) expect(c.trabalhos.map((t) => t.slug), `${c.id}: ${m}`).toContain(m)
     })
   })
   it('a porta de vídeo e arte conta o que a página de criativo mostra', () => {
@@ -95,13 +138,6 @@ describe('/trabalhos/ é a página de portas', () => {
     const video = CATEGORIAS.find((c) => c.id === 'video')
     expect(video?.contagem).toBe(`${conta(deCliente) + conta(inventadas)} vídeos, ${conta(deCliente)} de cliente`)
   })
-  it('nada depende de animação de rolagem para aparecer', () => {
-    for (const html of [portas, ...prontas.map((c) => readFileSync(arquivoDe(c.href), 'utf8'))]) {
-      expect(html).not.toMatch(/class="[^"]*\brv\b/)
-      expect(html).not.toContain('loading="lazy"')
-    }
-    expect(folha).not.toMatch(/\.(porta|cartao|avaliacao)[^{}]*\{[^}]*opacity:\s*0/)
-  })
   it('o link antigo com âncora abre a peça, para as dez de PECAS', () => {
     const lista = /var p=(\[[^\]]+\])/.exec(portas)?.[1] ?? '[]'
     expect(JSON.parse(lista)).toEqual(PECAS.map((p) => p.slug))
@@ -110,17 +146,21 @@ describe('/trabalhos/ é a página de portas', () => {
     expect(texto(portas)).toContain('Falar com o Vinicius')
     expect(portas).toMatch(/href="https:\/\/wa\.me\/\d+\?text=/)
   })
-  // Prévia de 02/12/2026: só "Sistema e painel" tem página. Antes de publicar, as outras três precisam existir.
-  it.todo('toda porta leva a uma página que existe (faltam /trabalhos/ia/, /trabalhos/loja/ e /trabalhos/site/)')
 })
 
-describe.each(prontas)('página da categoria $nome', (categoria) => {
+describe.each(CATEGORIAS_COM_PAGINA)('página da categoria $nome', (categoria) => {
   const pagina = readFileSync(arquivoDe(categoria.href), 'utf8')
   const cartoes = [...pagina.matchAll(/<article class="cartao" id="([^"]+)">(.*?)<\/article>/gs)]
-  it('mostra os trabalhos do mapa, na ordem', () => {
+  it('mostra todos os trabalhos do mapa, na ordem, com até seis à vista e o resto em "Ver todos"', () => {
     expect(cartoes.map((m) => m[1])).toEqual(categoria.trabalhos.map((t) => t.slug))
-    expect(texto(pagina)).toContain(categoria.resolve)
     expect(pagina).toContain(`<h1>${categoria.nome}</h1>`)
+    expect(texto(pagina)).toContain(`${categoria.resolve} ${composicaoDaCategoria(categoria)}`)
+    const [aVista, resto = ''] = pagina.split('<details class="mais">')
+    const ids = (html: string) => [...html.matchAll(/<article class="cartao" id="([^"]+)">/g)].map((m) => m[1])
+    expect(ids(aVista)).toEqual(categoria.trabalhos.slice(0, MAXIMO_VISIVEL).map((t) => t.slug))
+    expect(ids(resto)).toEqual(categoria.trabalhos.slice(MAXIMO_VISIVEL).map((t) => t.slug))
+    if (categoria.trabalhos.length > MAXIMO_VISIVEL) expect(texto(resto)).toContain(`Ver todos os ${categoria.trabalhos.length} trabalhos`)
+    else expect(pagina).not.toContain('Ver todos')
   })
   it('cada cartão tem miniatura, origem marcada, nome, a linha do problema e um botão só, que abre o trabalho', () => {
     categoria.trabalhos.forEach((t, i) => {
@@ -129,10 +169,12 @@ describe.each(prontas)('página da categoria $nome', (categoria) => {
       expect(html, t.slug).toContain(`<span class="selo selo-${t.origem}">${ROTULO_DA_ORIGEM[t.origem]}</span> ${t.ramo}`)
       expect(html, t.slug).toContain(`<h2>${t.nome}</h2>`)
       expect(html, t.slug).toContain(`<p class="cartao-linha">${t.linha}</p>`)
-      const botoes = [...html.matchAll(/<a class="btn abre" href="([^"]+)"[^>]*>([^<]+)</g)]
+      const botoes = [...html.matchAll(/<a class="btn abre" href="([^"]+)"([^>]*)>([^<]+)</g)]
       // O botão estica sobre o cartão inteiro (.abre::after): miniatura, nome e texto abrem o mesmo lugar.
-      expect(botoes.map((b) => [b[1], b[2]]), t.slug).toEqual([[t.href, t.botao]])
+      expect(botoes.map((b) => [b[1], b[3]]), t.slug).toEqual([[t.href, t.botao]])
       expect((html.match(/<a\b/g) ?? []).length, t.slug).toBe(1)
+      // Site de cliente abre em outra aba; o que mora no site abre na mesma.
+      expect(botoes[0][2].includes('target="_blank"'), t.slug).toBe(!t.href.startsWith('/'))
     })
     expect(folha).toMatch(/\.abre::after\{content:"";position:absolute;inset:0/)
   })
@@ -143,22 +185,24 @@ describe.each(prontas)('página da categoria $nome', (categoria) => {
     expect(pagina).toContain('class="btn btn-tinta fala-fixa"')
   })
   it('as avaliações do 99 saem como o cliente escreveu, com nota e selo, sem link para o perfil', () => {
-    const bloco = pagina.slice(pagina.indexOf('<ul class="avaliacoes"'), pagina.indexOf('</ul>', pagina.indexOf('<ul class="avaliacoes"')))
-    const frases = [...bloco.matchAll(/<blockquote><p>([^<]+)<\/p><\/blockquote>/g)].map((m) => m[1])
     const esperadas = avaliacoesDaCategoria(categoria)
+    const inicio = pagina.indexOf('<ul class="avaliacoes"')
+    if (!esperadas.length) {
+      // Sem avaliação que caiba, o lugar fica vazio: nenhuma frase emprestada de outra categoria.
+      expect(inicio).toBe(-1)
+      expect(pagina).toContain('class="cat cat-sem-avaliacao"')
+      return
+    }
+    const bloco = pagina.slice(inicio, pagina.indexOf('</ul>', inicio))
+    const frases = [...bloco.matchAll(/<blockquote><p>([^<]+)<\/p><\/blockquote>/g)].map((m) => m[1])
     expect(frases).toEqual(esperadas.map((a) => a.frase))
     for (const a of esperadas) expect(texto(bloco)).toContain(`Nota ${a.nota} ${a.projeto} ${a.quando} Avaliação no 99Freelas`)
     expect(bloco).not.toContain('<a ')
     expect(pagina.slice(pagina.indexOf('<main'), pagina.indexOf('</main>'))).not.toContain(PERFIL_99)
   })
-  it('o menu é o do site, e a volta leva às portas', () => {
-    const nav = pagina.slice(pagina.indexOf('<nav'), pagina.indexOf('</nav>'))
-    const itens = [...nav.matchAll(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map((m) => [m[1], m[2]])
-    expect(itens).toEqual([['../', NOME_PECAS], ['../../#/projetos', 'Projetos'], ...SECOES.map((s) => [`../../#${s.id}`, s.rotulo])])
+  it('a volta leva às portas e a página leva o próprio nome no Clarity', () => {
     expect(pagina).toContain('<a class="volta" href="../">')
-  })
-  it('usa a folha de estilo das portas e marca a página no Clarity', () => {
-    expect(pagina).toContain('<link rel="stylesheet" href="/trabalhos/trabalhos.css">')
     expect(pagina).toContain(`clarity("set","pagina","trabalhos-${categoria.id}")`)
+    expect(pagina).toContain('<link rel="stylesheet" href="/trabalhos/trabalhos.css">')
   })
 })
