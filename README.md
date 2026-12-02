@@ -21,6 +21,18 @@ npm run preview    # serve dist/ em http://localhost:4173
 O teste `src/conteudo.test.ts` barra o deploy se o conteúdo tiver termo proibido, e-mail,
 telefone ou link sem https. A lista fica em `src/lib/termos-proibidos.ts`.
 
+## SEO (gerado no build)
+
+O plugin `scripts/seo/plugin.ts` roda no fim do `npm run build` e escreve no `dist/`:
+
+- `sitemap.xml`, com a capa e cada `index.html` de `public/trabalhos/`; o `lastmod` é a data do último commit da página.
+- JSON-LD: `Person` e `ProfessionalService` na capa (`src/seo/capa.ts`) e `CreativeWork` em cada página de exemplo,
+  lido do título e da descrição que a página já tem.
+- A capa pré-renderizada dentro de `#root` (`src/prerender.tsx`); o navegador hidrata em cima (`src/main.tsx`).
+
+Componente da capa não lê `window`, `document` nem `localStorage` no render: só em efeito, senão o build quebra.
+`public/robots.txt` e o arquivo de verificação do Google Search Console (`public/google*.html`) são estáticos.
+
 ## Publicar no GitHub Pages
 
 1. Criar o repositório no GitHub (ex.: `vlfcandido/portfolio-site`) e adicionar como remoto:

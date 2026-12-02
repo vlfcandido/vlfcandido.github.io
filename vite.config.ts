@@ -4,6 +4,7 @@ import tailwindcss from '@tailwindcss/vite'
 import { readdirSync, readFileSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { defineConfig } from 'vite'
+import { seo } from './scripts/seo/plugin.ts'
 
 /**
  * Conta os `it(` de cada arquivo de teste em src/, no momento do build.
@@ -30,7 +31,8 @@ function contarTestes(raiz: string): { nome: string; total: number }[] {
 // Sem a variável, o site assume a raiz do domínio.
 export default defineConfig({
   base: process.env.BASE_PATH ?? '/',
-  plugins: [react(), tailwindcss()],
+  // seo(): sitemap, JSON-LD e pré-render da capa, escritos no dist/ ao fim do build (02/12/2026).
+  plugins: [react(), tailwindcss(), seo()],
   define: { __TESTES_DO_SITE__: JSON.stringify(contarTestes(join(import.meta.dirname, 'src'))) },
   test: { environment: 'node' },
 })
