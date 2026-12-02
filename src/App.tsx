@@ -12,6 +12,8 @@ import { PaginaProjetos } from './paginas/Projetos'
 
 /** Troca um hash de versão antiga pelo atual sem criar entrada nova no histórico. */
 function normalizarHash(): string {
+  // Pré-render (02/12/2026): no build não há janela, e a capa é a página sem hash.
+  if (typeof window === 'undefined') return ''
   // 15/10/2026: consulta colada no hash (#/projetos?_i=1) vai para o lugar dela, antes do hash.
   const comConsulta = separarConsultaDoHash(window.location.hash)
   if (comConsulta) {
