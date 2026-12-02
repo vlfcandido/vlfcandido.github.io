@@ -22,7 +22,14 @@ const ENTRADA_SSR = 'src/prerender.tsx'
 const PASTA_SSR = 'node_modules/.prerender-capa'
 
 /** Páginas de public/trabalhos/ que são índice, não peça: o tipo do schema.org muda. */
-const TIPO_POR_PASTA: Readonly<Record<string, string>> = { criativo: 'CollectionPage' }
+// 02/12/2026: as páginas de categoria (ia, loja, sistema e site) são índices como o de criativo.
+const TIPO_POR_PASTA: Readonly<Record<string, string>> = {
+  criativo: 'CollectionPage',
+  ia: 'CollectionPage',
+  loja: 'CollectionPage',
+  sistema: 'CollectionPage',
+  site: 'CollectionPage',
+}
 
 /** O que o módulo SSR exporta. */
 interface ModuloSsr {
