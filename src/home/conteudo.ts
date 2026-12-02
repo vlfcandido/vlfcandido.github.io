@@ -156,7 +156,8 @@ export const PERFIL_99 = 'https://www.99freelas.com.br/user/vinicius-candido-ia'
  * Prova no 99Freelas, lida do perfil público em 26/11/2026: nota, avaliações, projetos concluídos e selo.
  * Mudou no perfil, muda aqui; o hero e o bloco de depoimentos leem deste lugar só.
  */
-export const PROVA_99 = { nota: '5,0', avaliacoes: 11, concluidos: 12, selo: 'Talent', perfil: PERFIL_99 } as const
+// 02/12/2026: perfil público do 99 diz 5,0 em 11 avaliações e 13 concluídos (antes 12).
+export const PROVA_99 = { nota: '5,0', avaliacoes: 11, concluidos: 13, selo: 'Talent', perfil: PERFIL_99 } as const
 
 /**
  * Mural "O que você precisa" (26/11/2026): as oito demandas das capas do perfil no 99Freelas, na mesma ordem, com o
