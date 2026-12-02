@@ -1,0 +1,212 @@
+/* Folha de /trabalhos/ (portas) e das páginas de categoria (02/12/2026). HTML estático, CSS puro.
+   Uma folha só para as páginas: quem entra pela porta já tem o estilo da categoria em cache.
+   Antes: o estilo morava dentro de public/trabalhos/index.html, com os cartões altos e a entrada animada (.rv)
+   que deixava a tela vazia de quem rolava rápido. Aqui nada depende de animação para aparecer. */
+
+/* Paleta e letra do site (os mesmos valores de src/identidade.css, com os nomes desta página). */
+:root{--papel:#f7f4ee;--alto:#fffdf8;--raso:#ece7db;--linha:#d9d3c3;--tinta:#17150f;--suave:#5b564a;--sol:#f6b90a;--sol-forte:#e0a800;--on-sol:#17150f;--sombra:0 1px 2px rgba(23,21,15,.08),0 14px 30px -18px rgba(23,21,15,.35);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-tema="claro"]){--papel:#161512;--alto:#1f1d19;--raso:#2a2823;--linha:#3b3830;--tinta:#f3efe6;--suave:#b3ad9f;--sol:#ffc83d;--sol-forte:#ffd466;--on-sol:#161512;--sombra:0 1px 2px rgba(0,0,0,.4),0 14px 30px -18px rgba(0,0,0,.7);color-scheme:dark}}
+:root[data-tema="escuro"]{--papel:#161512;--alto:#1f1d19;--raso:#2a2823;--linha:#3b3830;--tinta:#f3efe6;--suave:#b3ad9f;--sol:#ffc83d;--sol-forte:#ffd466;--on-sol:#161512;--sombra:0 1px 2px rgba(0,0,0,.4),0 14px 30px -18px rgba(0,0,0,.7);color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--papel);color:var(--tinta);font:400 1.0625rem/1.6 Inter,ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-optical-sizing:auto;font-weight:600;text-wrap:balance;margin:0}
+p{margin:0}
+a{color:var(--tinta);text-decoration-color:var(--sol);text-decoration-thickness:2px;text-underline-offset:3px}
+img{display:block;max-width:100%}
+.wrap{max-width:1280px;margin:0 auto;padding:0 16px}
+@media(min-width:640px){.wrap{padding:0 32px}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--sol);outline-offset:3px;border-radius:6px}
+
+/* Cabeçalho e rodapé iguais aos do site, em CSS puro (esta página é HTML estático). */
+:root{--mola:cubic-bezier(.2,.8,.2,1);--raio-p:8px}
+.cab{position:relative;z-index:20;border-bottom:1px solid var(--linha);background:var(--papel)}
+.cab-grade{max-width:1280px;margin:0 auto;padding:0 16px;display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;grid-template-areas:"marca tema whats menu" "nav nav nav nav";grid-template-rows:56px auto;align-items:center;column-gap:4px}
+.cab-marca{grid-area:marca;justify-self:start;display:inline-flex;flex-direction:column;justify-content:center;min-height:44px;padding-right:8px;border-radius:var(--raio-p);color:var(--tinta);text-decoration:none}
+.cab-nome{font:600 1.125rem/1.2 Fraunces,Georgia,serif;font-optical-sizing:auto;letter-spacing:-.01em;white-space:nowrap}
+.cab-site{font-size:.75rem;line-height:1.33;color:var(--suave);letter-spacing:.01em;white-space:nowrap}
+.cab-nav{grid-area:nav;min-width:0}
+.cab-nav ul{list-style:none;display:flex;flex-direction:column;margin:0 -8px;padding:4px 0 12px}
+.cab-nav a{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 8px;border-radius:var(--raio-p);font:500 1.0625rem Inter,system-ui,sans-serif;color:var(--suave);text-decoration:none;white-space:nowrap}
+.cab-nav a[aria-current]{color:var(--tinta)}
+.cab-nav a::after{content:"";position:absolute;left:8px;right:8px;bottom:8px;height:3px;border-radius:999px;background:var(--sol);transform:scaleX(0);transform-origin:left;transition:transform .26s var(--mola)}
+.cab-nav a[aria-current]::after{transform:scaleX(1)}
+.cab-nav[data-aberto="false"]{display:none}
+.cab-nav[data-aberto="true"] li{animation:menu-entra .26s var(--mola) both}
+@keyframes menu-entra{from{opacity:0;transform:translateY(-6px)}}
+.cab-tema{grid-area:tema;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:999px;background:none;color:var(--suave);cursor:pointer}
+.cab-tema svg{transition:transform .4s var(--mola)}
+:root[data-tema="escuro"] .cab-tema svg{transform:rotate(90deg)}
+.cab-zap{grid-area:whats;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;width:44px;border-radius:999px;background:var(--sol);color:var(--on-sol);font:600 .9375rem Inter,system-ui,sans-serif;text-decoration:none;white-space:nowrap}
+.cab-zap svg{width:18px;height:18px;fill:currentColor;flex:none}
+.cab-zap-texto,.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.cab-menu{grid-area:menu;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;margin-right:-8px;border:0;border-radius:999px;background:none;color:var(--tinta);font:600 .9375rem Inter,system-ui,sans-serif;cursor:pointer}
+.cab-menu[aria-expanded="true"]{background:var(--raso)}
+.cab-menu:active{transform:scale(.96)}
+@media(min-width:640px){.cab-grade{padding:0 32px}}
+@media(min-width:768px){
+  .cab{position:sticky;top:0;background:color-mix(in srgb,var(--papel) 88%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px)}
+  .cab-grade{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"marca tema whats" "nav nav nav";grid-template-rows:56px minmax(48px,auto);column-gap:8px}
+  .cab-menu{display:none}
+  .cab-nav[data-aberto="false"]{display:block}
+  .cab-nav ul{flex-direction:row;flex-wrap:nowrap;align-items:center;gap:0 4px;padding:0}
+  .cab-nav a{font-size:.9375rem}
+  .cab-nav[data-aberto="true"] li{animation:none}
+  .cab-zap{width:auto;padding:8px 16px 8px 12px}
+  .cab-zap-texto{position:static;width:auto;height:auto;overflow:visible;clip:auto}
+}
+@media(min-width:1024px){
+  .cab-grade{grid-template-columns:auto minmax(0,1fr) auto auto;grid-template-areas:"marca nav tema whats";grid-template-rows:64px;column-gap:16px}
+  .cab-nav ul{justify-content:flex-end;margin:0}
+  .cab-nav a{padding:0 12px}
+  .cab-nav a::after{left:12px;right:12px;bottom:10px}
+}
+@media(hover:hover){.cab-nav a:hover,.cab-tema:hover,.rod-links a:hover,.rod-site:hover{color:var(--tinta);background:var(--raso)}}
+.rod{border-top:1px solid var(--linha);background:var(--papel)}
+.rod-in{max-width:1280px;margin:0 auto;padding:48px 16px max(48px,calc(env(safe-area-inset-bottom) + 32px))}
+@media(min-width:640px){.rod-in{padding-inline:32px}}
+.rod-topo{display:flex;flex-direction:column;gap:16px}
+@media(min-width:768px){.rod-topo{flex-direction:row;align-items:center;justify-content:space-between}}
+.rod-assina{margin:0;font:400 1.125rem Fraunces,Georgia,serif;font-optical-sizing:auto}
+.rod-assina mark{color:inherit;background:linear-gradient(transparent 58%,color-mix(in srgb,var(--sol) 70%,transparent) 58%);padding:0}
+:root[data-tema="escuro"] .rod-assina mark{background:linear-gradient(transparent 50%,color-mix(in srgb,var(--sol) 16%,transparent) 50%,color-mix(in srgb,var(--sol) 16%,transparent) 80%,var(--sol) 80%,var(--sol) 93%,transparent 93%)}
+@media(prefers-color-scheme:dark){:root:not([data-tema="claro"]) .rod-assina mark{background:linear-gradient(transparent 50%,color-mix(in srgb,var(--sol) 16%,transparent) 50%,color-mix(in srgb,var(--sol) 16%,transparent) 80%,var(--sol) 80%,var(--sol) 93%,transparent 93%)}}
+.rod-site{display:inline-flex;align-items:center;min-height:44px;margin-inline:-12px;padding-inline:12px;border-radius:var(--raio-p);color:var(--suave);font-size:.875rem;text-decoration:none}
+.rod-links{list-style:none;display:flex;flex-wrap:wrap;gap:4px 8px;margin:0 -12px;padding:0}
+.rod-links a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding-inline:12px;border-radius:var(--raio-p);font-weight:500;text-decoration:none}
+.rod-nota{margin-top:32px;border-top:1px solid var(--linha);padding-top:24px;font-size:.875rem;color:var(--suave)}
+.rod-nota p{margin:0 0 4px}
+.cab :focus-visible,.rod :focus-visible{outline:3px solid var(--sol);outline-offset:3px;box-shadow:0 0 0 3px var(--tinta);border-radius:var(--raio-p)}
+@media(prefers-reduced-motion:reduce){.cab-nav a::after,.cab-tema svg{transition:none}.cab-nav[data-aberto="true"] li{animation:none}}
+
+/* ---------- Peças comuns às duas páginas ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;font:600 .95rem/1.2 Inter,system-ui,sans-serif;text-decoration:none;background:var(--sol);color:var(--on-sol);transition:background .2s}
+.btn svg{width:18px;height:18px;fill:currentColor;flex:none}
+.btn-tinta{background:var(--tinta);color:var(--papel)}
+@media(hover:hover){.btn:hover{background:var(--sol-forte)}.btn-tinta:hover{background:color-mix(in srgb,var(--tinta) 86%,var(--papel))}}
+.nota{padding-block:0 40px;color:var(--suave);font-size:.9rem}
+.nota p{max-width:78ch;padding-top:20px;border-top:1px solid var(--linha)}
+
+/* ---------- /trabalhos/: a página de portas ----------
+   No PC as cinco portas ficam lado a lado e cabem na primeira tela, com a pilha de telas sangrando por baixo,
+   como o desenho das capas do mural. No celular cada porta é uma faixa baixa, texto à esquerda e pilha à direita.
+   Os fundos alternam tinta, papel e sol, na ordem das portas, com os mesmos tokens das capas. */
+.topo{display:grid;gap:8px;padding-block:28px 18px}
+.topo h1{font-size:clamp(2rem,4.6vw,3rem);line-height:1.05;letter-spacing:-.02em}
+.topo-lede{max-width:54ch;color:var(--suave);line-height:1.5}
+@media(min-width:1024px){.topo{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;column-gap:48px;padding-block:44px 24px}}
+
+.portas{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.porta{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 132px;column-gap:12px;min-height:162px;height:100%;padding:16px;border-radius:18px;overflow:hidden;text-decoration:none;background:var(--p-fundo);color:var(--p-texto);transition:transform .22s var(--mola);-webkit-tap-highlight-color:transparent}
+.porta-tinta{--p-fundo:var(--tinta);--p-texto:var(--papel);--p-suave:color-mix(in srgb,var(--papel) 74%,var(--tinta));--p-grifo:var(--sol);--p-conta:var(--sol);--p-on-conta:var(--on-sol)}
+.porta-papel{--p-fundo:var(--alto);--p-texto:var(--tinta);--p-suave:var(--suave);--p-grifo:var(--sol);--p-conta:var(--tinta);--p-on-conta:var(--papel);box-shadow:inset 0 0 0 1px var(--linha)}
+.porta-sol{--p-fundo:var(--sol);--p-texto:var(--on-sol);--p-suave:color-mix(in srgb,var(--on-sol) 80%,var(--sol));--p-grifo:#fffdf8;--p-conta:var(--on-sol);--p-on-conta:#fffdf8}
+.porta-texto{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0}
+.porta-nome{font-size:1.35rem;line-height:1.1;letter-spacing:-.01em;color:inherit}
+/* O grifo de marca-texto do site aparece quando a pessoa aponta a porta: responde ao gesto, não enfeita parado. */
+.porta-nome span{background:linear-gradient(var(--p-grifo),var(--p-grifo)) no-repeat 0 94%/0 .26em;transition:background-size .3s var(--mola)}
+.porta-sol .porta-nome span,.porta-papel .porta-nome span{background-position:0 90%}
+.porta-resolve{font-size:.92rem;line-height:1.4;color:var(--p-suave)}
+.porta-conta{margin-top:auto;display:inline-flex;align-items:center;min-height:28px;padding:0 11px;border-radius:999px;background:var(--p-conta);color:var(--p-on-conta);font:600 .8rem/1.2 Inter,system-ui,sans-serif;white-space:nowrap}
+/* A pilha: três telas de trabalhos da categoria, em cascata. */
+.porta-pilha{position:relative;display:block}
+.porta-pilha img{position:absolute;width:104px;height:65px;object-fit:cover;object-position:top left;border-radius:8px;background:var(--raso);box-shadow:0 0 0 1px rgba(23,21,15,.22),0 10px 18px -10px rgba(0,0,0,.55);transition:transform .25s var(--mola)}
+.porta-pilha img:nth-child(1){left:0;top:0}
+.porta-pilha img:nth-child(2){left:14px;top:33px}
+.porta-pilha img:nth-child(3){left:28px;top:66px}
+@media(hover:hover){
+  .porta:hover{transform:translateY(-4px)}
+  .porta:hover .porta-nome span{background-size:100% .26em}
+  .porta:hover .porta-pilha img:nth-child(2){transform:translate(3px,-5px)}
+  .porta:hover .porta-pilha img:nth-child(3){transform:translate(6px,-10px)}
+}
+.porta:active{transform:scale(.985)}
+.porta:focus-visible{outline:3px solid var(--sol);outline-offset:3px;box-shadow:0 0 0 3px var(--tinta);border-radius:18px}
+@media(min-width:700px){
+  .portas{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .portas>li:last-child:nth-child(odd){grid-column:1/-1}
+}
+@media(min-width:1100px){
+  .portas{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+  .portas>li:last-child:nth-child(odd){grid-column:auto}
+  .porta{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;min-height:452px;padding:20px 20px 0}
+  .porta-texto{gap:8px}
+  .porta-resolve{min-height:5.6em}
+  .porta-nome{font-size:1.6rem;line-height:1.08;min-height:2.16em}
+  .porta-pilha{height:206px;margin-top:20px}
+  .porta-pilha img{width:176px;height:110px;border-radius:10px}
+  .porta-pilha img:nth-child(2){left:12px;top:56px}
+  .porta-pilha img:nth-child(3){left:24px;top:112px}
+}
+.duvida{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-block:16px 40px;padding:14px 16px 14px 20px;border-radius:18px;background:var(--raso)}
+.duvida p{max-width:60ch;line-height:1.45}
+
+/* ---------- Página de categoria ----------
+   Ordem no celular: título e botão, os cartões, depois as avaliações. No PC as avaliações sobem para o lado do
+   título, no espaço que ficaria vazio à direita. */
+.cat{display:grid;gap:22px;padding-block:14px 40px;grid-template-areas:"intro" "cartoes" "avaliacoes"}
+.cat-intro{grid-area:intro;display:grid;gap:8px;justify-items:start}
+.volta{display:inline-flex;align-items:center;gap:6px;min-height:44px;font:600 .92rem/1.2 Inter,system-ui,sans-serif;color:var(--suave);text-decoration:none}
+.volta svg{width:16px;height:16px;flex:none}
+@media(hover:hover){.volta:hover{color:var(--tinta)}}
+.cat-intro h1{font-size:clamp(2rem,4.6vw,3rem);line-height:1.05;letter-spacing:-.02em}
+.cat-lede{max-width:52ch;color:var(--suave);line-height:1.5}
+.cat-intro .btn{margin-top:8px}
+@media(min-width:1024px){
+  .cat{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"intro avaliacoes" "cartoes cartoes";column-gap:32px;row-gap:28px;align-items:end;padding-block:24px 48px}
+}
+
+/* Cartão baixo: a miniatura ocupa a altura inteira à esquerda e o cartão todo abre o trabalho (o botão estica). */
+.cartoes{grid-area:cartoes;list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.cartao{position:relative;display:grid;grid-template-columns:112px minmax(0,1fr);min-height:172px;height:100%;border:1px solid var(--linha);border-radius:18px;overflow:hidden;background:var(--alto);transition:transform .22s var(--mola),border-color .2s}
+.cartao-img{background:var(--raso);border-right:1px solid var(--linha)}
+.cartao-img img{width:100%;height:100%;object-fit:cover;object-position:top left}
+.cartao-corpo{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:14px 14px 14px 16px;min-width:0}
+.origem{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font:500 .78rem/1.2 Inter,system-ui,sans-serif;color:var(--suave)}
+.selo{display:inline-flex;align-items:center;min-height:22px;padding:0 9px;border-radius:999px;font-weight:600;white-space:nowrap}
+.selo-cliente{background:var(--tinta);color:var(--papel)}
+.selo-exemplo{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--suave) 55%,transparent);color:var(--suave)}
+.cartao h2{font-size:1.25rem;line-height:1.12;letter-spacing:-.01em}
+.cartao-linha{font-size:.92rem;line-height:1.4;color:var(--suave)}
+.cartao .btn{margin-top:auto;min-height:40px;padding:8px 16px;font-size:.9rem}
+.cartao-corpo>.cartao-linha{margin-bottom:6px}
+.abre::after{content:"";position:absolute;inset:0;border-radius:18px}
+.abre:focus-visible{outline:none}
+.abre:focus-visible::after{outline:3px solid var(--sol);outline-offset:-3px}
+@media(hover:hover){.cartao:hover{transform:translateY(-3px);border-color:var(--tinta)}.cartao:hover .btn:not(.btn-tinta){background:var(--sol-forte)}}
+/* O último quadro da grade é o convite: mesma medida de um cartão, no amarelo do site. */
+.cartao-fala{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:8px;padding:18px 20px;border-color:transparent;background:var(--sol);color:var(--on-sol)}
+.cartao-fala .cartao-linha{color:color-mix(in srgb,var(--on-sol) 82%,var(--sol));max-width:44ch}
+.cartao-fala .btn{margin-top:6px;min-height:44px}
+@media(hover:hover){.cartao-fala:hover{transform:none;border-color:transparent}}
+@media(min-width:900px){
+  .cartoes{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .cartao{grid-template-columns:216px minmax(0,1fr);min-height:178px}
+  .cartao-corpo{padding:18px 20px;gap:7px}
+  .cartao h2{font-size:1.4rem}
+  .cartao-fala{padding:22px 28px}
+}
+
+/* Avaliações do 99Freelas: a frase como o cliente escreveu, a nota e de onde veio. O markup acompanha o bloco
+   de depoimentos da home (figure, blockquote, figcaption). */
+.avaliacoes{grid-area:avaliacoes;list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.avaliacao{margin:0;padding:14px 16px;border-radius:14px;background:var(--raso);display:grid;gap:8px}
+.avaliacao blockquote{margin:0}
+.avaliacao blockquote p{font-size:.95rem;line-height:1.45;text-wrap:pretty}
+.avaliacao blockquote p::before{content:"\201C"}
+.avaliacao blockquote p::after{content:"\201D"}
+.avaliacao figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:.8rem;line-height:1.3;color:var(--suave)}
+.avaliacao-nota{display:inline-flex;align-items:center;gap:4px;font-weight:700;color:var(--tinta)}
+.avaliacao-nota svg{width:14px;height:14px;fill:var(--sol);stroke:var(--tinta);stroke-width:1;stroke-linejoin:round}
+.avaliacao-projeto{font-weight:600;color:var(--tinta)}
+.avaliacao-selo{margin-left:auto;display:inline-flex;align-items:center;min-height:22px;padding:0 9px;border-radius:999px;background:var(--alto);box-shadow:inset 0 0 0 1px var(--linha);font-weight:600;white-space:nowrap}
+
+/* No celular o WhatsApp do cabeçalho sai da tela ao rolar: o convite fica preso embaixo e some quando outro
+   botão de conversa está à vista (o script da página cuida disso; sem script ele fica sempre visível). */
+.fala-fixa{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:30;box-shadow:0 10px 24px -10px rgba(0,0,0,.55),0 0 0 1px rgba(23,21,15,.12);transition:transform .26s var(--mola),opacity .2s}
+.fala-fixa[data-some="true"]{transform:translateY(calc(100% + 24px));opacity:0;pointer-events:none}
+.com-barra{padding-bottom:72px}
+@media(min-width:768px){.fala-fixa{display:none}.com-barra{padding-bottom:0}}
+
+@media(prefers-reduced-motion:reduce){.porta,.porta-nome span,.porta-pilha img,.cartao,.btn,.fala-fixa{transition:none}.porta:hover,.cartao:hover{transform:none}}

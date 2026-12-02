@@ -28,126 +28,7 @@ try{var t=localStorage.getItem('tema');if(t==='claro'||t==='escuro'){document.do
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Inter:wght@400..700&display=swap">
-<style>
-:root{--papel:#f7f4ee;--alto:#fffdf8;--raso:#ece7db;--linha:#d9d3c3;--tinta:#17150f;--suave:#5b564a;--sol:#f6b90a;--sol-forte:#e0a800;--on-sol:#17150f;--sombra:0 1px 2px rgba(23,21,15,.08),0 14px 30px -18px rgba(23,21,15,.35);color-scheme:light}
-@media(prefers-color-scheme:dark){:root:not([data-tema="claro"]){--papel:#161512;--alto:#1f1d19;--raso:#2a2823;--linha:#3b3830;--tinta:#f3efe6;--suave:#b3ad9f;--sol:#ffc83d;--sol-forte:#ffd466;--on-sol:#161512;--sombra:0 1px 2px rgba(0,0,0,.4),0 14px 30px -18px rgba(0,0,0,.7);color-scheme:dark}}
-:root[data-tema="escuro"]{--papel:#161512;--alto:#1f1d19;--raso:#2a2823;--linha:#3b3830;--tinta:#f3efe6;--suave:#b3ad9f;--sol:#ffc83d;--sol-forte:#ffd466;--on-sol:#161512;--sombra:0 1px 2px rgba(0,0,0,.4),0 14px 30px -18px rgba(0,0,0,.7);color-scheme:dark}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--papel);color:var(--tinta);font:400 1.0625rem/1.6 Inter,ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-h1,h2,h3,.sans{font-family:Fraunces,Georgia,serif;font-optical-sizing:auto;font-weight:600;text-wrap:balance}
-a{color:var(--tinta);text-decoration-color:var(--sol);text-decoration-thickness:2px;text-underline-offset:3px}
-.wrap{max-width:1280px;margin:0 auto;padding:0 16px}
-@media(min-width:640px){.wrap{padding:0 32px}}
-.topo{padding-block:56px 24px}
-.topo .eyebrow{font:600 .8rem Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--suave)}
-.topo h1,.topo h2{font-size:clamp(2rem,5.4vw,3.4rem);line-height:1.05;margin:.35em 0 .4em;letter-spacing:-.02em}
-.topo p{max-width:62ch;color:var(--suave);margin:0}
-.grade{display:grid;gap:24px;padding-block:24px 72px;grid-template-columns:1fr}
-@media(min-width:860px){.grade{grid-template-columns:1fr 1fr;gap:32px}}
-/* cartão que sobra sozinho na última linha ocupa a largura inteira, com a imagem ao lado do texto */
-@media(min-width:860px){.grade>.cartao:last-child:nth-child(odd){grid-column:1/-1;flex-direction:row}.grade>.cartao:last-child:nth-child(odd) .img{flex:0 0 54%;aspect-ratio:auto;min-height:100%}.grade>.cartao:last-child:nth-child(odd) .corpo{padding:28px 28px 26px;justify-content:center}}
-.cartao{background:var(--alto);border:1px solid var(--linha);border-radius:18px;overflow:hidden;box-shadow:var(--sombra);display:flex;flex-direction:column;transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s}
-.cartao:hover,.cartao:focus-within{transform:translateY(-4px)}
-.cartao .img{display:block;aspect-ratio:16/10;overflow:hidden;background:var(--raso)}
-.cartao .img img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.cartao:hover .img img{transform:scale(1.03)}
-.corpo{padding:20px 20px 22px;display:flex;flex-direction:column;gap:12px;flex:1}
-.corpo h2{margin:0;font-size:1.45rem;line-height:1.15;letter-spacing:-.01em}
-.corpo p{margin:0}
-.tag{display:inline-block;font:600 .78rem Inter,system-ui,sans-serif;color:var(--suave);background:var(--raso);border-radius:999px;padding:4px 10px;margin:0 6px 6px 0}
-.exemplo{font:600 .78rem Inter,system-ui,sans-serif;color:var(--suave)}
-.acoes{margin-top:auto;display:flex;gap:12px;flex-wrap:wrap;padding-top:6px}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:999px;font:600 .95rem Inter,system-ui,sans-serif;text-decoration:none;background:var(--sol);color:var(--on-sol);transition:background .2s}
-.btn:hover{background:var(--sol-forte)}
-.btn.sec{background:transparent;color:var(--tinta);border:1px solid var(--linha)}
-.btn.sec:hover{background:var(--raso)}
-/* Demanda na frente (26/11/2026): a etiqueta é o que o cliente procura, com o mesmo nome das capas do mural da
-   home. Tinta sobre papel, na letra do site. Antes, no mesmo dia: Archivo condensada em azul, tomate e verde. */
-.demanda{align-self:flex-start;display:inline-flex;align-items:center;min-height:28px;padding:0 12px;border-radius:999px;background:var(--tinta);color:var(--papel);font:600 .86rem/1.2 Inter,system-ui,sans-serif;letter-spacing:.01em}
-.atalhos{padding-block:4px 0}
-.atalhos ul{list-style:none;display:flex;gap:8px;margin:0 -16px;padding:4px 16px;overflow-x:auto;scrollbar-width:none}
-.atalhos ul::-webkit-scrollbar{display:none}
-.atalhos a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--linha);border-radius:999px;background:var(--alto);font:600 .92rem Inter,system-ui,sans-serif;text-decoration:none;white-space:nowrap}
-@media(hover:hover){.atalhos a:hover{border-color:var(--tinta);background:var(--raso)}}
-@media(min-width:640px){.atalhos ul{flex-wrap:wrap;overflow:visible;margin:0;padding:4px 0}}
-/* O cartão a que o atalho leva para abaixo do cabeçalho fixo e ganha o contorno de marca-texto. */
-html{scroll-behavior:smooth}
-.cartao,#clientes-video{scroll-margin-top:24px}
-@media(min-width:768px){.cartao,#clientes-video{scroll-margin-top:128px}}
-@media(min-width:1024px){.cartao,#clientes-video{scroll-margin-top:88px}}
-.cartao:target{outline:3px solid var(--sol);outline-offset:4px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-.nota{padding-block:0 56px;color:var(--suave);font-size:.95rem}
-.nota::before{content:"";display:block;border-top:1px solid var(--linha);margin-bottom:28px} /* fio na largura do conteúdo, não da faixa com o recuo */
-.nota p{max-width:70ch;margin:0 0 8px}
-.rv{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .25s}
-.rv.on{opacity:1;transform:none}
-.rv.on:hover,.rv.on:focus-within{transform:translateY(-4px)}
-:focus-visible{outline:3px solid var(--sol);outline-offset:3px;border-radius:6px}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
-
-/* Cabeçalho e rodapé iguais aos do site, em CSS puro (esta página é HTML estático). */
-:root{--mola:cubic-bezier(.2,.8,.2,1);--raio-p:8px}
-.cab{position:relative;z-index:20;border-bottom:1px solid var(--linha);background:var(--papel)}
-.cab-grade{max-width:1280px;margin:0 auto;padding:0 16px;display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;grid-template-areas:"marca tema whats menu" "nav nav nav nav";grid-template-rows:56px auto;align-items:center;column-gap:4px}
-.cab-marca{grid-area:marca;justify-self:start;display:inline-flex;flex-direction:column;justify-content:center;min-height:44px;padding-right:8px;border-radius:var(--raio-p);color:var(--tinta);text-decoration:none}
-.cab-nome{font:600 1.125rem/1.2 Fraunces,Georgia,serif;font-optical-sizing:auto;letter-spacing:-.01em;white-space:nowrap}
-.cab-site{font-size:.75rem;line-height:1.33;color:var(--suave);letter-spacing:.01em;white-space:nowrap}
-.cab-nav{grid-area:nav;min-width:0}
-.cab-nav ul{list-style:none;display:flex;flex-direction:column;margin:0 -8px;padding:4px 0 12px}
-.cab-nav a{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 8px;border-radius:var(--raio-p);font:500 1.0625rem Inter,system-ui,sans-serif;color:var(--suave);text-decoration:none;white-space:nowrap}
-.cab-nav a[aria-current]{color:var(--tinta)}
-.cab-nav a::after{content:"";position:absolute;left:8px;right:8px;bottom:8px;height:3px;border-radius:999px;background:var(--sol);transform:scaleX(0);transform-origin:left;transition:transform .26s var(--mola)}
-.cab-nav a[aria-current]::after{transform:scaleX(1)}
-.cab-nav[data-aberto="false"]{display:none}
-.cab-nav[data-aberto="true"] li{animation:menu-entra .26s var(--mola) both}
-@keyframes menu-entra{from{opacity:0;transform:translateY(-6px)}}
-.cab-tema{grid-area:tema;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:999px;background:none;color:var(--suave);cursor:pointer}
-.cab-tema svg{transition:transform .4s var(--mola)}
-:root[data-tema="escuro"] .cab-tema svg{transform:rotate(90deg)}
-.cab-zap{grid-area:whats;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;width:44px;border-radius:999px;background:var(--sol);color:var(--on-sol);font:600 .9375rem Inter,system-ui,sans-serif;text-decoration:none;white-space:nowrap}
-.cab-zap svg{width:18px;height:18px;fill:currentColor;flex:none}
-.cab-zap-texto,.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.cab-menu{grid-area:menu;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;margin-right:-8px;border:0;border-radius:999px;background:none;color:var(--tinta);font:600 .9375rem Inter,system-ui,sans-serif;cursor:pointer}
-.cab-menu[aria-expanded="true"]{background:var(--raso)}
-.cab-menu:active{transform:scale(.96)}
-@media(min-width:640px){.cab-grade{padding:0 32px}}
-@media(min-width:768px){
-  .cab{position:sticky;top:0;background:color-mix(in srgb,var(--papel) 88%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px)}
-  .cab-grade{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"marca tema whats" "nav nav nav";grid-template-rows:56px minmax(48px,auto);column-gap:8px}
-  .cab-menu{display:none}
-  .cab-nav[data-aberto="false"]{display:block}
-  .cab-nav ul{flex-direction:row;flex-wrap:nowrap;align-items:center;gap:0 4px;padding:0}
-  .cab-nav a{font-size:.9375rem}
-  .cab-nav[data-aberto="true"] li{animation:none}
-  .cab-zap{width:auto;padding:8px 16px 8px 12px}
-  .cab-zap-texto{position:static;width:auto;height:auto;overflow:visible;clip:auto}
-}
-@media(min-width:1024px){
-  .cab-grade{grid-template-columns:auto minmax(0,1fr) auto auto;grid-template-areas:"marca nav tema whats";grid-template-rows:64px;column-gap:16px}
-  .cab-nav ul{justify-content:flex-end;margin:0}
-  .cab-nav a{padding:0 12px}
-  .cab-nav a::after{left:12px;right:12px;bottom:10px}
-}
-@media(hover:hover){.cab-nav a:hover,.cab-tema:hover,.rod-links a:hover,.rod-site:hover{color:var(--tinta);background:var(--raso)}}
-.rod{border-top:1px solid var(--linha);background:var(--papel)}
-.rod-in{max-width:1280px;margin:0 auto;padding:48px 16px max(48px,calc(env(safe-area-inset-bottom) + 32px))}
-@media(min-width:640px){.rod-in{padding-inline:32px}}
-.rod-topo{display:flex;flex-direction:column;gap:16px}
-@media(min-width:768px){.rod-topo{flex-direction:row;align-items:center;justify-content:space-between}}
-.rod-assina{margin:0;font:400 1.125rem Fraunces,Georgia,serif;font-optical-sizing:auto}
-.rod-assina mark{color:inherit;background:linear-gradient(transparent 58%,color-mix(in srgb,var(--sol) 70%,transparent) 58%);padding:0}
-:root[data-tema="escuro"] .rod-assina mark{background:linear-gradient(transparent 50%,color-mix(in srgb,var(--sol) 16%,transparent) 50%,color-mix(in srgb,var(--sol) 16%,transparent) 80%,var(--sol) 80%,var(--sol) 93%,transparent 93%)}
-@media(prefers-color-scheme:dark){:root:not([data-tema="claro"]) .rod-assina mark{background:linear-gradient(transparent 50%,color-mix(in srgb,var(--sol) 16%,transparent) 50%,color-mix(in srgb,var(--sol) 16%,transparent) 80%,var(--sol) 80%,var(--sol) 93%,transparent 93%)}}
-.rod-site{display:inline-flex;align-items:center;min-height:44px;margin-inline:-12px;padding-inline:12px;border-radius:var(--raio-p);color:var(--suave);font-size:.875rem;text-decoration:none}
-.rod-links{list-style:none;display:flex;flex-wrap:wrap;gap:4px 8px;margin:0 -12px;padding:0}
-.rod-links a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding-inline:12px;border-radius:var(--raio-p);font-weight:500;text-decoration:none}
-.rod-nota{margin-top:32px;border-top:1px solid var(--linha);padding-top:24px;font-size:.875rem;color:var(--suave)}
-.rod-nota p{margin:0 0 4px}
-.cab :focus-visible,.rod :focus-visible{outline:3px solid var(--sol);outline-offset:3px;box-shadow:0 0 0 3px var(--tinta);border-radius:var(--raio-p)}
-@media(prefers-reduced-motion:reduce){.cab-nav a::after,.cab-tema svg{transition:none}.cab-nav[data-aberto="true"] li{animation:none}}
-</style>
+<link rel="stylesheet" href="/trabalhos/trabalhos.css">
 </head>
 <body>
 <header class="cab">
@@ -164,264 +45,64 @@ html{scroll-behavior:smooth}
     <a class="cab-zap" href="https://wa.me/5545936180413?text=Oi%2C%20Vinicius!%20Vi%20seus%20trabalhos%20no%20portf%C3%B3lio%20e%20quero%20conversar." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.4 4.8 5-1.3A9.8 9.8 0 1 0 12 2.2zm0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.8 2c0 1.2.9 2.3 1 2.5.1.2 1.7 2.6 4.2 3.6 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3z"/></svg><span class="cab-zap-texto">WhatsApp</span><span class="sr"> (abre em nova aba)</span></a>
   </div>
 </header>
-<main id="conteudo">
-  <section class="topo wrap">
-    <div class="eyebrow">Para abrir e mexer</div>
-    <h1>Experimente ao vivo</h1>
-    <p>Cada um é um site funcionando no navegador, com pessoas, clubes e números inventados. Não são casos de cliente. São peças de exemplo, para você abrir, clicar e testar sem instalar nada. Mostram como eu penso a tela, o fluxo e os detalhes pequenos que costumam ficar de fora.</p>
+<main id="conteudo" class="wrap">
+  <!-- 02/12/2026 (prévia): /trabalhos/ virou página de portas, uma por categoria. Antes: 22 cartões altos em três
+       blocos (exemplos, cliente, criativo), com 13 atalhos no topo; 79% das visitas saíam antes de rolar 20%.
+       O mapa de cada trabalho está em src/trabalhos/categorias.ts e docs/categorias.md; o teste confere esta página. -->
+  <section class="topo">
+    <h1>Escolha o que você precisa</h1>
+    <p class="topo-lede">Cinco tipos de trabalho. Em cada um, o que já fiz para cliente e exemplos para você abrir e testar.</p>
   </section>
-  <!-- 26/11/2026: atalhos por demanda, com o mesmo nome das capas do mural da home. Cada um leva ao cartão. -->
-  <nav class="wrap atalhos" aria-label="Ir direto ao que você procura">
-    <ul><li><a href="#pet-shop-whatsapp-ia-exemplo">IA no WhatsApp</a></li><li><a href="#plataforma-astrologia-exemplo">Produto e UX</a></li><li><a href="#atletica-associados-exemplo">Carteirinha digital</a></li><li><a href="#consultorio-exemplo">Agendamento online</a></li><li><a href="#liga-varzea">Integração por API</a></li><li><a href="#consignacao-veiculos-exemplo">Site de veículos</a></li><li><a href="#loja-woocommerce-exemplo">Loja virtual</a></li><li><a href="#catalogo-whatsapp-exemplo">Catálogo digital</a></li><li><a href="#escritorio-arquitetura-exemplo">Sistema sob medida</a></li><li><a href="#site-contabilidade-exemplo">Site institucional</a></li><li><a href="#clientes-video">Vídeo e arte</a></li></ul>
+  <nav aria-label="Trabalhos por categoria">
+    <ul class="portas">
+      <li><a class="porta porta-tinta" href="/trabalhos/ia/">
+        <div class="porta-texto">
+          <h2 class="porta-nome"><span>Atendimento com IA</span></h2>
+          <p class="porta-resolve">O WhatsApp responde na hora, marca o horário e chama você quando precisa.</p>
+          <p class="porta-conta">4 trabalhos, 1 de cliente</p>
+        </div>
+        <div class="porta-pilha" aria-hidden="true"><img src="/trabalhos/img/mini/pet-shop-whatsapp-ia-exemplo.webp" width="480" height="300" alt="" decoding="async"><img src="/trabalhos/img/mini/seu-buscador.webp" width="480" height="300" alt="" decoding="async"><img src="/trabalhos/img/mini/anuncio-temagente.webp" width="480" height="300" alt="" decoding="async"></div>
+      </a></li>
+      <li><a class="porta porta-papel" href="/trabalhos/loja/">
+        <div class="porta-texto">
+          <h2 class="porta-nome"><span>Loja e catálogo</span></h2>
+          <p class="porta-resolve">O cliente escolhe sozinho e o pedido chega pronto, com o estoque certo.</p>
+          <p class="porta-conta">3 trabalhos</p>
+        </div>
+        <div class="porta-pilha" aria-hidden="true"><img src="/trabalhos/img/mini/loja-woocommerce-exemplo.webp" width="480" height="300" alt="" decoding="async"><img src="/trabalhos/img/mini/catalogo-whatsapp-exemplo.webp" width="480" height="300" alt="" decoding="async"><img src="/trabalhos/img/mini/consignacao-veiculos-exemplo.webp" width="480" height="300" alt="" decoding="async"></div>
+      </a></li>
+      <li><a class="porta porta-sol" href="/trabalhos/sistema/">
+        <div class="porta-texto">
+          <h2 class="porta-nome"><span>Sistema e painel</span></h2>
+          <p class="porta-resolve">O controle que hoje vive na planilha e no caderno, numa tela só.</p>
+          <p class="porta-conta">5 trabalhos, 3 de cliente</p>
+        </div>
+        <div class="porta-pilha" aria-hidden="true"><img src="/trabalhos/img/mini/match5.webp" width="480" height="300" alt="" decoding="async"><img src="/trabalhos/img/mini/escritorio-arquitetura-exemplo.webp" width="480" height="300" alt="" decoding="async"><img src="/trabalhos/img/mini/imob-global.webp" width="480" height="300" alt="" decoding="async"></div>
+      </a></li>
+      <li><a class="porta porta-papel" href="/trabalhos/site/">
+        <div class="porta-texto">
+          <h2 class="porta-nome"><span>Site e página</span></h2>
+          <p class="porta-resolve">Rápido no celular, com o assunto na primeira tela e o contato a dois toques.</p>
+          <p class="porta-conta">4 trabalhos, 1 de cliente</p>
+        </div>
+        <div class="porta-pilha" aria-hidden="true"><img src="/trabalhos/img/mini/viveras-life.webp" width="480" height="300" alt="" decoding="async"><img src="/trabalhos/img/mini/site-contabilidade-exemplo.webp" width="480" height="300" alt="" decoding="async"><img src="/trabalhos/img/mini/plataforma-astrologia-exemplo.webp" width="480" height="300" alt="" decoding="async"></div>
+      </a></li>
+      <li><a class="porta porta-tinta" href="/trabalhos/criativo/">
+        <div class="porta-texto">
+          <h2 class="porta-nome"><span>Vídeo e arte</span></h2>
+          <p class="porta-resolve">Anúncio, reel e vídeo do seu produto, do roteiro ao arquivo final.</p>
+          <p class="porta-conta">14 vídeos, 6 de cliente</p>
+        </div>
+        <div class="porta-pilha" aria-hidden="true"><img src="/trabalhos/img/mini/reel-sainte-chapelle.webp" width="480" height="300" alt="" decoding="async"><img src="/trabalhos/img/mini/casa-norte.webp" width="480" height="300" alt="" decoding="async"><img src="/trabalhos/img/mini/assinatura-padaria.webp" width="480" height="300" alt="" decoding="async"></div>
+      </a></li>
+    </ul>
   </nav>
-  <section class="wrap grade" aria-label="Experimente ao vivo">
-    <article class="cartao rv" id="pet-shop-whatsapp-ia-exemplo">
-      <a class="img" href="/trabalhos/pet-shop-whatsapp-ia-exemplo/" tabindex="-1" aria-hidden="true"><img src="/trabalhos/img/pet-shop-whatsapp-ia-exemplo.jpg" width="1000" height="625" loading="lazy" alt="Pelo Solto com a conversa no WhatsApp e o agendamento do banho e tosa do Tofu"></a>
-      <div class="corpo">
-        <span class="demanda">IA no WhatsApp</span>
-        <h2>Pelo Solto</h2>
-        <span class="exemplo">Atendimento com IA no WhatsApp · exemplo, dados fictícios</span>
-        <p>A mensagem chega na hora do secador e ninguém pode responder. Aqui a IA entende o pedido, consulta a agenda do banho e tosa, marca o horário, manda lembrete e chama a equipe quando o caso precisa de gente.</p>
-        <div><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">SVG</span><span class="tag">Atendimento com IA</span></div>
-        <div class="acoes"><a class="btn" href="/trabalhos/pet-shop-whatsapp-ia-exemplo/">Abrir e testar</a><a class="btn sec" href="/trabalhos/pet-shop-whatsapp-ia-exemplo/#painel">Ver o painel</a></div>
-      </div>
-    </article>
-    <article class="cartao rv" id="plataforma-astrologia-exemplo">
-      <a class="img" href="/trabalhos/plataforma-astrologia-exemplo/" tabindex="-1" aria-hidden="true"><img src="/trabalhos/img/plataforma-astrologia-exemplo.jpg" width="1000" height="625" loading="lazy" alt="Capa do parecer Céu Interior, com o mapa astral de exemplo e o resumo do parecer"></a>
-      <div class="corpo">
-        <span class="demanda">Produto e UX</span>
-        <h2>Céu Interior</h2>
-        <span class="exemplo">Parecer de produto e UX para plataforma de astrologia · exemplo, dados fictícios</span>
-        <p>A vontade de pagar chega no chat, mas a compra acontece numa página de preços longe dali. O parecer mostra onde a venda trava, com antes e depois de cada tela e uma lista priorizada.</p>
-        <div><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">SVG</span><span class="tag">Análise de UX</span></div>
-        <div class="acoes"><a class="btn" href="/trabalhos/plataforma-astrologia-exemplo/">Abrir e testar</a><a class="btn sec" href="/trabalhos/plataforma-astrologia-exemplo/#chat">Ver a venda no chat</a></div>
-      </div>
-    </article>
-    <article class="cartao rv" id="atletica-associados-exemplo">
-      <a class="img" href="/trabalhos/atletica-associados-exemplo/" tabindex="-1" aria-hidden="true"><img src="/trabalhos/img/atletica-associados-exemplo.jpg" width="1000" height="625" loading="lazy" alt="Página inicial da Atlética Maré Alta, com a carteirinha digital e o QR code"></a>
-      <div class="corpo">
-        <span class="demanda">Carteirinha digital</span>
-        <h2>Atlética Maré Alta</h2>
-        <span class="exemplo">Carteirinha digital e gestão de associados · exemplo, dados fictícios</span>
-        <p>Carteirinha vencida passava na porta, e o print de um sócio em dia também. Aqui o QR muda a cada 30 segundos, o Pix renova a validade sozinho e a diretoria vê quem está atrasado.</p>
-        <div><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">SVG</span><span class="tag">Carteirinha digital</span></div>
-        <div class="acoes"><a class="btn" href="/trabalhos/atletica-associados-exemplo/">Abrir e testar</a><a class="btn sec" href="/trabalhos/atletica-associados-exemplo/#carteirinha">Ver a carteirinha</a></div>
-      </div>
-    </article>
-    <article class="cartao rv" id="consultorio-exemplo">
-      <a class="img" href="/trabalhos/consultorio-exemplo/" tabindex="-1" aria-hidden="true"><img src="/trabalhos/img/consultorio-exemplo.jpg" width="1000" height="625" loading="lazy" alt="Tela inicial da plataforma de psicologia online Consultório Exemplo, com busca por tema e horário"></a>
-      <div class="corpo">
-        <span class="demanda">Agendamento online</span>
-        <h2>Consultório Exemplo</h2>
-        <span class="exemplo">Plataforma de terapia online · exemplo, dados fictícios</span>
-        <p>Todo mês o sistema reconfere o CRP de cada psicólogo. Perfil com registro irregular sai da busca, a agenda é pausada e os pacientes marcados são avisados. É esse detalhe que dá confiança a quem escolhe um terapeuta. Em volta dele está o caminho inteiro, com busca, agenda, pagamento e as áreas do paciente, do psicólogo e da administração.</p>
-        <div><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">SVG</span><span class="tag">Quatro áreas de acesso</span></div>
-        <div class="acoes"><a class="btn" href="/trabalhos/consultorio-exemplo/">Abrir e testar</a><a class="btn sec" href="/trabalhos/consultorio-exemplo/#admin/crp">Ver o painel</a></div>
-      </div>
-    </article>
-    <article class="cartao rv" id="liga-varzea">
-      <a class="img" href="/trabalhos/liga-varzea/" tabindex="-1" aria-hidden="true"><img src="/trabalhos/img/liga-varzea.jpg" width="1000" height="625" loading="lazy" alt="Tela inicial do portal de dados Liga Várzea FC, com título, fonte de dados e painel de sincronização"></a>
-      <div class="corpo">
-        <span class="demanda">Integração por API</span>
-        <h2>Liga Várzea FC</h2>
-        <span class="exemplo">Portal de dados de futebol · exemplo, dados fictícios</span>
-        <p>Quem mantém um site de futebol perde tempo corrigindo número que a API entrega errado e vendo a correção sumir na próxima atualização. Este portal lê de uma base própria, mostra de onde veio cada número e guarda o que a equipe corrigiu à mão.</p>
-        <div><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">SVG</span><span class="tag">Painel administrativo</span></div>
-        <div class="acoes"><a class="btn" href="/trabalhos/liga-varzea/">Abrir e testar</a><a class="btn sec" href="/trabalhos/liga-varzea/#/admin">Ver o painel</a></div>
-      </div>
-    </article>
-    <article class="cartao rv" id="consignacao-veiculos-exemplo">
-      <a class="img" href="/trabalhos/consignacao-veiculos-exemplo/" tabindex="-1" aria-hidden="true"><img src="/trabalhos/img/consignacao-veiculos-exemplo.jpg" width="1000" height="625" loading="lazy" alt="Página inicial do Pátio Aberto, com busca de carros e a ficha clara de um anúncio"></a>
-      <div class="corpo">
-        <span class="demanda">Site de veículos</span>
-        <h2>Pátio Aberto</h2>
-        <span class="exemplo">Site de consignação de veículos · exemplo, dados fictícios</span>
-        <p>Anúncio de carro usado mistura o que a loja conferiu com o que o dono declarou, e o comprador não sabe o que é garantia. Aqui cada ficha separa as três informações antes da visita.</p>
-        <div><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">SVG</span><span class="tag">Painel da loja</span></div>
-        <div class="acoes"><a class="btn" href="/trabalhos/consignacao-veiculos-exemplo/">Abrir e testar</a><a class="btn sec" href="/trabalhos/consignacao-veiculos-exemplo/#estoque">Ver o estoque</a></div>
-      </div>
-    </article>
-    <article class="cartao rv" id="loja-woocommerce-exemplo">
-      <a class="img" href="/trabalhos/loja-woocommerce-exemplo/" tabindex="-1" aria-hidden="true"><img src="/trabalhos/img/loja-woocommerce-exemplo.jpg" width="1000" height="625" loading="lazy" alt="Página inicial da loja Trama Atacado, com a grade de tamanhos no celular"></a>
-      <div class="corpo">
-        <span class="demanda">Loja virtual</span>
-        <h2>Trama Atacado</h2>
-        <span class="exemplo">Loja WooCommerce para atacado de moda · exemplo, dados fictícios</span>
-        <p>No atacado, a grade de tamanhos vira seis toques e o pedido mínimo só aparece no fim. Aqui a grade inteira cabe numa tela e cada pedido leva a mesma chave do pagamento ao ERP e ao WhatsApp.</p>
-        <div><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">WooCommerce</span><span class="tag">Rastreamento</span></div>
-        <div class="acoes"><a class="btn" href="/trabalhos/loja-woocommerce-exemplo/">Abrir e testar</a><a class="btn sec" href="/trabalhos/loja-woocommerce-exemplo/#fio">Ver o fio do pedido</a></div>
-      </div>
-    </article>
-    <article class="cartao rv" id="catalogo-whatsapp-exemplo">
-      <a class="img" href="/trabalhos/catalogo-whatsapp-exemplo/" tabindex="-1" aria-hidden="true"><img src="/trabalhos/img/catalogo-whatsapp-exemplo.jpg" width="1000" height="625" loading="lazy" alt="Vitrine do catálogo Novelo, com o carrinho e a prévia da mensagem no WhatsApp"></a>
-      <div class="corpo">
-        <span class="demanda">Catálogo digital</span>
-        <h2>Novelo</h2>
-        <span class="exemplo">Catálogo com pedido pronto no WhatsApp · exemplo, dados fictícios</span>
-        <p>Fechar um pedido no WhatsApp custa seis perguntas e o cliente some no meio. Aqui o carrinho vira uma mensagem completa, o estoque sai do Bling e a peça fica reservada por 30 minutos.</p>
-        <div><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">SVG</span><span class="tag">Painel da loja</span></div>
-        <div class="acoes"><a class="btn" href="/trabalhos/catalogo-whatsapp-exemplo/">Abrir e testar</a><a class="btn sec" href="/trabalhos/catalogo-whatsapp-exemplo/#painel">Ver o painel</a></div>
-      </div>
-    </article>
-    <article class="cartao rv" id="escritorio-arquitetura-exemplo">
-      <a class="img" href="/trabalhos/escritorio-arquitetura-exemplo/" tabindex="-1" aria-hidden="true"><img src="/trabalhos/img/escritorio-arquitetura-exemplo.jpg" width="1000" height="625" loading="lazy" alt="Tela do sistema de gestão Atelier Linha, com o painel de projetos do escritório"></a>
-      <div class="corpo">
-        <span class="demanda">Sistema sob medida</span>
-        <h2>Atelier Linha</h2>
-        <span class="exemplo">Sistema de gestão para escritório de arquitetura · exemplo, dados fictícios</span>
-        <p>Revisão pedida além do contrato vira hora trabalhada que ninguém cobra. Aqui cada etapa mostra o que foi vendido, o que foi usado e o que o cliente aprovou, com a margem do projeto à vista.</p>
-        <div><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">SVG</span><span class="tag">Sistema de gestão</span></div>
-        <div class="acoes"><a class="btn" href="/trabalhos/escritorio-arquitetura-exemplo/">Abrir e testar</a><a class="btn sec" href="/trabalhos/escritorio-arquitetura-exemplo/#projeto">Ver o projeto</a></div>
-      </div>
-    </article>
-    <article class="cartao rv" id="site-contabilidade-exemplo">
-      <a class="img" href="/trabalhos/site-contabilidade-exemplo/" tabindex="-1" aria-hidden="true"><img src="/trabalhos/img/site-contabilidade-exemplo.jpg" width="1000" height="625" loading="lazy" alt="Página inicial da Doze Avos Contabilidade, com os quatro assuntos mais pedidos"></a>
-      <div class="corpo">
-        <span class="demanda">Site institucional</span>
-        <h2>Doze Avos Contabilidade</h2>
-        <span class="exemplo">Site de escritório de contabilidade · exemplo, dados fictícios</span>
-        <p>Quem procura contador quer resolver uma coisa e desiste quando o site demora ou esconde o contato. Aqui o assunto está na primeira tela, o pedido sai em dois toques e chega ao escritório com o assunto e a origem do visitante.</p>
-        <div><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">SVG</span><span class="tag">Site institucional</span></div>
-        <div class="acoes"><a class="btn" href="/trabalhos/site-contabilidade-exemplo/">Abrir e testar</a><a class="btn sec" href="/trabalhos/site-contabilidade-exemplo/#contato">Ver o pedido de contato</a></div>
-      </div>
-    </article>
+  <section class="duvida">
+    <p>Não sabe em qual tipo o seu projeto entra? Me conta em duas linhas o que você precisa.</p>
+    <a class="btn" href="https://wa.me/5545936180413?text=Oi%2C%20Vinicius!%20Vi%20seus%20trabalhos%20e%20n%C3%A3o%20sei%20em%20qual%20tipo%20o%20meu%20projeto%20entra." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.4 4.8 5-1.3A9.8 9.8 0 1 0 12 2.2zm0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.8 2c0 1.2.9 2.3 1 2.5.1.2 1.7 2.6 4.2 3.6 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3z"/></svg>Falar com o Vinicius<span class="sr"> (abre o WhatsApp em nova aba)</span></a>
   </section>
-  <section class="topo wrap" aria-labelledby="clientes-video">
-    <div class="eyebrow">Vídeo para cliente</div>
-    <h2 id="clientes-video">Peças feitas para clientes</h2>
-    <p>Vídeo de sistema, de plataforma, tutorial e reel, feitos para clientes de verdade e publicados com autorização deles. Abaixo, as peças de marca inventada, feitas do zero.</p>
-  </section>
-  <section class="wrap grade" aria-label="Vídeo para cliente">
-    <article class="cartao rv" data-peca="viveras-life">
-      <a class="img" href="/trabalhos/criativo/viveras-life/" tabindex="-1" aria-hidden="true"><img src="/trabalhos/img/viveras-life.jpg" width="1000" height="625" loading="lazy" alt="Viveras Life"></a>
-      <div class="corpo">
-        <span class="exemplo">Imóveis para estudantes · cliente</span>
-        <h2>Viveras Life</h2>
-        <p>Quem procura quarto na Itália vê o apartamento em 3D, simula o preço com as datas e pede a reserva no mesmo site.</p>
-        <div><span class="tag">Vídeo 16:9</span><span class="tag">28 s</span><span class="tag">Italiano</span><span class="tag">Captura de tela</span><span class="tag">mp4</span></div>
-        <div class="acoes"><a class="btn" href="/trabalhos/criativo/viveras-life/">Ver a peça</a><a class="btn sec" href="/trabalhos/criativo/viveras-life/video.mp4" download>Baixar o vídeo</a></div>
-      </div>
-    </article>
-    <article class="cartao rv" data-peca="match5">
-      <a class="img" href="/trabalhos/criativo/match5/" tabindex="-1" aria-hidden="true"><img src="/trabalhos/img/match5.jpg" width="1000" height="625" loading="lazy" alt="Match5"></a>
-      <div class="corpo">
-        <span class="exemplo">Evento esportivo · cliente</span>
-        <h2>Match5</h2>
-        <p>Apps do atleta e do público, a agenda das provas e o painel de quem organiza o campeonato de ginástica.</p>
-        <div><span class="tag">Vídeo 16:9</span><span class="tag">30 s</span><span class="tag">Apps + painel</span><span class="tag">Legenda em português</span><span class="tag">mp4</span></div>
-        <div class="acoes"><a class="btn" href="/trabalhos/criativo/match5/">Ver a peça</a><a class="btn sec" href="/trabalhos/criativo/match5/video.mp4" download>Baixar o vídeo</a></div>
-      </div>
-    </article>
-    <article class="cartao rv" data-peca="acervo-da-familia">
-      <a class="img" href="/trabalhos/criativo/acervo-da-familia/" tabindex="-1" aria-hidden="true"><img src="/trabalhos/img/acervo-da-familia.jpg" width="1000" height="625" loading="lazy" alt="Acervo"></a>
-      <div class="corpo">
-        <span class="exemplo">Livro de família · cliente</span>
-        <h2>Acervo</h2>
-        <p>As conversas, fotos e documentos da família viram capítulos de um livro, mostrado tela por tela no tutorial.</p>
-        <div><span class="tag">Vídeo 16:9</span><span class="tag">30 s</span><span class="tag">Tutorial</span><span class="tag">Português</span><span class="tag">mp4</span></div>
-        <div class="acoes"><a class="btn" href="/trabalhos/criativo/acervo-da-familia/">Ver a peça</a><a class="btn sec" href="/trabalhos/criativo/acervo-da-familia/video.mp4" download>Baixar o vídeo</a></div>
-      </div>
-    </article>
-    <article class="cartao rv" data-peca="seu-buscador">
-      <a class="img" href="/trabalhos/criativo/seu-buscador/" tabindex="-1" aria-hidden="true"><img src="/trabalhos/img/seu-buscador.jpg" width="1000" height="625" loading="lazy" alt="Seu Buscador"></a>
-      <div class="corpo">
-        <span class="exemplo">Preço de fornecedor · cliente</span>
-        <h2>Seu Buscador</h2>
-        <p>A lista que chega no WhatsApp é lida, o fornecedor é identificado e o mesmo item aparece lado a lado, com o preço de cada um.</p>
-        <div><span class="tag">Vídeo 16:9</span><span class="tag">30 s</span><span class="tag">Narração em português</span><span class="tag">Captura de tela</span><span class="tag">mp4</span></div>
-        <div class="acoes"><a class="btn" href="/trabalhos/criativo/seu-buscador/">Ver a peça</a><a class="btn sec" href="/trabalhos/criativo/seu-buscador/video.mp4" download>Baixar o vídeo</a></div>
-      </div>
-    </article>
-    <article class="cartao rv" data-peca="reel-sainte-chapelle">
-      <a class="img" href="/trabalhos/criativo/reel-sainte-chapelle/" tabindex="-1" aria-hidden="true"><img src="/trabalhos/img/reel-sainte-chapelle.jpg" width="1000" height="625" loading="lazy" alt="Sainte Chapelle"></a>
-      <div class="corpo">
-        <span class="exemplo">Reel de viagem · cliente</span>
-        <h2>Sainte Chapelle</h2>
-        <p>O material gravado virou um passeio por Paris com narração em inglês, corte no ritmo da fala e legendas queimadas.</p>
-        <div><span class="tag">Vídeo 9:16</span><span class="tag">45 s</span><span class="tag">Edição</span><span class="tag">Legenda queimada</span><span class="tag">mp4</span></div>
-        <div class="acoes"><a class="btn" href="/trabalhos/criativo/reel-sainte-chapelle/">Ver a peça</a><a class="btn sec" href="/trabalhos/criativo/reel-sainte-chapelle/video.mp4" download>Baixar o vídeo</a></div>
-      </div>
-    </article>
-  </section>
-  <section class="topo wrap" aria-labelledby="criativo">
-    <div class="eyebrow">Criativo</div>
-    <h2 id="criativo">Anúncio, arte e vídeo</h2>
-    <p>Peças feitas do zero: nome, oferta, texto, direção de arte, animação e o vídeo final, prontas para Instagram, TikTok, YouTube e status. Os anúncios e o documentário são vídeos feitos com IA, com narração e cenas geradas, sem depender de filmagem nem de foto pronta.</p>
-  </section>
-  <section class="wrap grade" aria-label="Criativo">
-    <article class="cartao rv" data-peca="casa-norte">
-      <a class="img" href="/trabalhos/criativo/casa-norte/" tabindex="-1" aria-hidden="true"><img src="/trabalhos/img/casa-norte.jpg" width="1000" height="625" loading="lazy" alt="Painel do sistema da Casa Norte Atacado com o pedido 2148 faturado"></a>
-      <div class="corpo">
-        <span class="exemplo">Filme de produto · marca inventada · feito com IA</span>
-        <h2>Casa Norte</h2>
-        <p>O atacado inventado que mostra os três produtos na mesma peça: o painel com o pedido faturado às nove, o WhatsApp respondendo com o estoque real e a loja vendendo do mesmo estoque.</p>
-        <div><span class="tag">Filme 16:9</span><span class="tag">40 s</span><span class="tag">Telas gravadas</span><span class="tag">Narração</span><span class="tag">mp4</span></div>
-        <div class="acoes"><a class="btn" href="/trabalhos/criativo/casa-norte/">Ver a peça</a><a class="btn sec" href="/trabalhos/criativo/casa-norte/video.mp4" download>Baixar o vídeo</a></div>
-      </div>
-    </article>
-    <article class="cartao rv" data-peca="assinatura-padaria">
-      <a class="img" href="/trabalhos/criativo/assinatura-padaria/" tabindex="-1" aria-hidden="true"><img src="/trabalhos/img/assinatura-padaria.jpg" width="1000" height="625" loading="lazy" alt="Story da padaria Torra do Bairro com o pão, a lista da assinatura e o selo de R$ 39 por mês"></a>
-      <div class="corpo">
-        <span class="exemplo">Story de assinatura · marca inventada</span>
-        <h2>Torra do Bairro</h2>
-        <p>Padaria que vende pão avulso queria vender assinatura mensal. O horário da entrega virou o argumento do anúncio e o preço entrou como selo carimbado, antes de virar pergunta.</p>
-        <div><span class="tag">Story 9:16</span><span class="tag">6 s</span><span class="tag">Direção de arte</span><span class="tag">Animação CSS</span><span class="tag">mp4</span></div>
-        <div class="acoes"><a class="btn" href="/trabalhos/criativo/assinatura-padaria/">Ver a peça</a><a class="btn sec" href="/trabalhos/criativo/assinatura-padaria/video.mp4" download>Baixar o vídeo</a></div>
-      </div>
-    </article>
-    <article class="cartao rv" data-peca="reels-pilates">
-      <a class="img" href="/trabalhos/criativo/reels-pilates/" tabindex="-1" aria-hidden="true"><img src="/trabalhos/img/reels-pilates.jpg" width="1000" height="625" loading="lazy" alt="Reel do Estúdio Alonga com a grade de horários da semana e as vagas de cada turma"></a>
-      <div class="corpo">
-        <span class="exemplo">Reel de captação · marca inventada</span>
-        <h2>Estúdio Alonga</h2>
-        <p>Estúdio de pilates com turma de seis pessoas precisava de aluno para a aula experimental. Três cenas: a dor, a grade real da semana com as vagas, e o convite no WhatsApp.</p>
-        <div><span class="tag">Reel 9:16</span><span class="tag">9 s</span><span class="tag">Roteiro</span><span class="tag">Legenda queimada</span><span class="tag">mp4</span></div>
-        <div class="acoes"><a class="btn" href="/trabalhos/criativo/reels-pilates/">Ver a peça</a><a class="btn sec" href="/trabalhos/criativo/">Todas as peças</a></div>
-      </div>
-    </article>
-    <article class="cartao rv" data-peca="anuncio-app-lembrina">
-      <a class="img" href="/trabalhos/criativo/anuncio-app-lembrina/" tabindex="-1" aria-hidden="true"><img src="/trabalhos/img/anuncio-app-lembrina.jpg" width="1000" height="625" loading="lazy" alt="Anúncio do aplicativo Lembrina com a mãe que perdeu a reunião da escola"></a>
-      <div class="corpo">
-        <span class="exemplo">Anúncio de aplicativo · marca inventada · feito com IA</span>
-        <h2>Lembrina</h2>
-        <p>A reunião da escola passou no meio de 300 mensagens do grupo. O anúncio começa nessa culpa, mostra o aviso na tela de bloqueio e só então entra a marca.</p>
-        <div><span class="tag">Anúncio 9:16</span><span class="tag">30 s</span><span class="tag">Narração</span><span class="tag">Atriz por IA</span><span class="tag">mp4</span></div>
-        <div class="acoes"><a class="btn" href="/trabalhos/criativo/anuncio-app-lembrina/">Ver a peça</a><a class="btn sec" href="/trabalhos/criativo/anuncio-app-lembrina/video.mp4" download>Baixar o vídeo</a></div>
-      </div>
-    </article>
-    <article class="cartao rv" data-peca="anuncio-temagente">
-      <a class="img" href="/trabalhos/criativo/anuncio-temagente/" tabindex="-1" aria-hidden="true"><img src="/trabalhos/img/anuncio-temagente.jpg" width="1000" height="625" loading="lazy" alt="Anúncio do Tem Agente com a conversa no WhatsApp respondida em 3 segundos"></a>
-      <div class="corpo">
-        <span class="exemplo">Anúncio em motion · feito com IA</span>
-        <h2>Tem Agente</h2>
-        <p>A mesma mensagem duas vezes: às 21h47 ninguém responde e o cliente fecha com o concorrente; com o agente de IA, a resposta sai em 3 segundos e o horário fica marcado.</p>
-        <div><span class="tag">Anúncio 9:16</span><span class="tag">21 s</span><span class="tag">Motion de interface</span><span class="tag">Legenda queimada</span><span class="tag">mp4</span></div>
-        <div class="acoes"><a class="btn" href="/trabalhos/criativo/anuncio-temagente/">Ver a peça</a><a class="btn sec" href="/trabalhos/criativo/anuncio-temagente/video.mp4" download>Baixar o vídeo</a></div>
-      </div>
-    </article>
-    <article class="cartao rv" data-peca="documentario-rio-saara">
-      <a class="img" href="/trabalhos/criativo/documentario-rio-saara/" tabindex="-1" aria-hidden="true"><img src="/trabalhos/img/documentario-rio-saara.jpg" width="1000" height="625" loading="lazy" alt="Homem caminha ao lado de tubos gigantes de concreto no deserto do Saara"></a>
-      <div class="corpo">
-        <span class="exemplo">Mini documentário em espanhol · feito com IA</span>
-        <h2>O rio sob o Saara</h2>
-        <p>Um fato grande em 26 segundos: a rede de tubos que leva água por baixo do Saara, com narração em espanhol e cenas de cinema sem nenhuma filmagem.</p>
-        <div><span class="tag">Vídeo 16:9</span><span class="tag">26 s</span><span class="tag">Narração em espanhol</span><span class="tag">Cenas por IA</span><span class="tag">mp4</span></div>
-        <div class="acoes"><a class="btn" href="/trabalhos/criativo/documentario-rio-saara/">Ver a peça</a><a class="btn sec" href="/trabalhos/criativo/">Todas as peças</a></div>
-      </div>
-    </article>
-    <article class="cartao rv" data-peca="tutorial-petshop">
-      <a class="img" href="/trabalhos/criativo/tutorial-petshop/" tabindex="-1" aria-hidden="true"><img src="/trabalhos/img/tutorial-petshop.jpg" width="1000" height="625" loading="lazy" alt="Tela do painel do pet shop de exemplo dentro do tutorial, com zoom e cursor"></a>
-      <div class="corpo">
-        <span class="exemplo">Tutorial de tela · pet shop de exemplo</span>
-        <h2>Pelo Solto em 30 segundos</h2>
-        <p>O atendimento com IA no WhatsApp do pet shop, mostrado na própria tela: o banho marcado, o remédio que vai para a equipe e o painel do dono. Fecha com o convite.</p>
-        <div><span class="tag">Vídeo 16:9</span><span class="tag">30 s</span><span class="tag">Narração em português</span><span class="tag">Zoom e cursor</span><span class="tag">mp4</span></div>
-        <div class="acoes"><a class="btn" href="/trabalhos/criativo/tutorial-petshop/">Ver a peça</a><a class="btn sec" href="/trabalhos/criativo/">Todas as peças</a></div>
-      </div>
-    </article>
-  </section>
-  <section class="nota wrap">
-    <p>Os dez projetos são exemplos navegáveis, feitos para mostrar o trabalho. Nenhum representa um negócio real e todos os nomes, marcas, registros e números são inventados.</p>
+  <section class="nota">
+    <p>Os exemplos usam nomes, marcas e números inventados. Os trabalhos de cliente aparecem com autorização deles.</p>
   </section>
 </main>
 <footer class="rod">
@@ -460,9 +141,8 @@ html{scroll-behavior:smooth}
 })();
 </script>
 <script>
-(function(){var l=document.querySelectorAll('.rv');if(!('IntersectionObserver' in window)){l.forEach(function(e){e.classList.add('on')});return}
-var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');o.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
-l.forEach(function(e,i){e.style.transitionDelay=(i*90)+'ms';o.observe(e)})})();
+// Link antigo com âncora (/trabalhos/#<peça>) levava ao cartão; a página virou portas, então abre a peça direto.
+(function(){var p=["pet-shop-whatsapp-ia-exemplo","plataforma-astrologia-exemplo","atletica-associados-exemplo","consultorio-exemplo","liga-varzea","consignacao-veiculos-exemplo","loja-woocommerce-exemplo","catalogo-whatsapp-exemplo","escritorio-arquitetura-exemplo","site-contabilidade-exemplo"],h=location.hash.slice(1);if(p.indexOf(h)>-1)location.replace('/trabalhos/'+h+'/')})();
 </script>
 <script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","yvd0mxjdrs");clarity("set","pagina","trabalhos");</script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5cf570991ace4598819c22a1718848e0"}'></script>
