@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useLayoutEffect, useState } from 'react'
 import { comTransicao, temViewTransition, poucoMovimento } from '../lib/transicao'
 
 type Tema = 'claro' | 'escuro'
@@ -23,9 +23,14 @@ function pintarBarra(tema: Tema) {
  * tema aplicado pelo index.html antes da pintura (antes começava em "claro" e trocava o ícone depois de montar);
  * com View Transition o site inteiro esmaece de uma vez; sem ela, as transições de cor ficam desligadas por um
  * quadro, para nada trocar de cor em tempos diferentes.
+ * 02/12/2026 (pré-render): o tema só existe no navegador, então o HTML do build sai sem o ícone e o tema é lido
+ * num `useLayoutEffect`, que roda antes da pintura: o ícone certo aparece direto, sem piscar nem girar.
+ * Antes: `useState<Tema>(temaAtual)`, que lia `document` no render e quebraria a hidratação no tema escuro.
  */
 export function BotaoTema() {
-  const [tema, setTema] = useState<Tema>(temaAtual)
+  const [lido, setTema] = useState<Tema | null>(null)
+  useLayoutEffect(() => setTema(temaAtual()), [])
+  const tema: Tema = lido ?? 'claro'
 
   function alternar() {
     const novo: Tema = tema === 'escuro' ? 'claro' : 'escuro'
@@ -52,7 +57,7 @@ export function BotaoTema() {
   return (
     <button type="button" onClick={alternar} aria-label={rotulo} title={rotulo} data-tema={tema} className="botao-tema toque">
       <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-        {tema === 'escuro' ? (
+        {lido === null ? null : tema === 'escuro' ? (
           <g fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
             <circle cx="12" cy="12" r="4.2" />
             <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" />

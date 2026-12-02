@@ -64,7 +64,9 @@ export function Rodape() {
           </ul>
         </div>
         <div className="mt-8 space-y-1 border-t border-linha pt-6 text-sm text-grafite">
-          <p>
+          {/* 02/12/2026 (pré-render): o ano do HTML é o do build; na virada do ano o navegador calcularia outro e a
+              hidratação acusaria diferença. Com `suppressHydrationWarning` o texto do build fica até o próximo deploy. */}
+          <p suppressHydrationWarning>
             {perfil.nome}, {new Date().getFullYear()}. Marcas e logos são das próprias empresas. Os exemplos usam
             dados fictícios. Ilustrações geradas com IA e editadas por Vinicius Candido.
           </p>
