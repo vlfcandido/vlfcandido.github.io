@@ -9,7 +9,7 @@ import { PaginaInicio } from '../paginas/Inicio'
 import { Depoimentos } from './Depoimentos'
 import { Mural } from './Mural'
 import { IDS_DOS_DESENHOS, desenhoDaDemanda } from './lib/desenhos'
-import { DEMANDAS, DEPOIMENTOS, NOME_PECAS, PERFIL_99 } from './conteudo'
+import { DEMANDAS, DEPOIMENTOS, NOME_TRABALHOS, PERFIL_99 } from './conteudo'
 
 /** Tira as tags e junta os espaços, para comparar o texto que a pessoa lê. */
 const texto = (html: string) => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
@@ -83,9 +83,10 @@ describe('menu de /trabalhos/', () => {
   const rotulos = (html: string) => linksDe(html.slice(html.indexOf('<nav'), html.indexOf('</nav>'))).map((l) => l.rotulo)
   const pagina = readFileSync('public/trabalhos/index.html', 'utf8')
   it('tem os mesmos itens do cabeçalho do site, na mesma ordem', () => {
-    // O cabeçalho do site monta o menu assim: as peças, "Projetos" e as âncoras de SECOES (Cabecalho.tsx).
-    const doSite = [NOME_PECAS, 'Projetos', ...SECOES.map((x) => x.rotulo)]
-    expect(doSite).toEqual(['Experimente ao vivo', 'Projetos', 'Criativo', 'Quem sou'])
+    // O cabeçalho do site monta o menu assim: os trabalhos, "Projetos" e as âncoras de SECOES (Cabecalho.tsx).
+    // 02/12/2026: o primeiro item era 'Experimente ao vivo' (NOME_PECAS) até /trabalhos/ virar portas por categoria.
+    const doSite = [NOME_TRABALHOS, 'Projetos', ...SECOES.map((x) => x.rotulo)]
+    expect(doSite).toEqual(['Trabalhos', 'Projetos', 'Criativo', 'Quem sou'])
     expect(rotulos(pagina)).toEqual(doSite)
   })
   it('cada item leva a um lugar que existe na home', () => {

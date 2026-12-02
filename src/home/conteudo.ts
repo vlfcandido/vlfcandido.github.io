@@ -57,6 +57,13 @@ export interface Depoimento {
  */
 export const NOME_PECAS = 'Experimente ao vivo'
 
+/**
+ * Nome de /trabalhos/ (a página de portas por categoria) no menu do site, no título da aba e nos links de volta
+ * das peças (02/12/2026). Antes o menu dizia "Experimente ao vivo", que agora é só o nome da vitrine de exemplos
+ * da home e de #/projetos: /trabalhos/ passou a ter também trabalho de cliente.
+ */
+export const NOME_TRABALHOS = 'Trabalhos'
+
 /** Peças navegáveis de /trabalhos/ (HTML estático em public/trabalhos/). */
 // 14/10/2026 (fix da Task 5): ganharam imagem e alt, porque entram no topo da página de projetos.
 // 18/10/2026: o Pelo Solto abre a vitrine (decisão do dono: é o exemplo principal de IA e agentes). A ordem de
@@ -444,7 +451,9 @@ export function conteudoHome() {
       // 26/11/2026: dez, com o site institucional. Antes: 'Nove projetos de exemplo…' e 'Abrir e testar as nove'.
       lede: 'Dez projetos de exemplo para abrir e mexer. Sites, sistemas, lojas e atendimento com IA, com dados inventados.',
       cta: 'Abrir e testar',
-      verTodas: 'Abrir e testar as dez',
+      // 02/12/2026: o botão leva a /trabalhos/, que virou página de portas por categoria e não lista mais as dez.
+      // Antes: 'Abrir e testar as dez'.
+      verTodas: 'Ver trabalhos por categoria',
       // 09/11/2026: as peças de criativo (vídeo e arte) moram em /trabalhos/criativo/ e entram por aqui.
       verCriativo: 'Vídeo e arte',
     },

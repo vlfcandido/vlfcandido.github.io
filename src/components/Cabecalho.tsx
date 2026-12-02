@@ -3,7 +3,7 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState, type MouseEvent, type RefObject } from 'react'
 import { flushSync } from 'react-dom'
 import { perfil } from '../conteudo'
-import { NOME_PECAS } from '../home/conteudo'
+import { NOME_TRABALHOS } from '../home/conteudo'
 import { caminhoPublico } from '../lib/assets'
 import { irParaSecao } from '../lib/destino'
 import { HASH_PROJETOS, type Rota } from '../lib/rota'
@@ -102,7 +102,7 @@ function mesmaAncora(e: MouseEvent<HTMLAnchorElement>, id: string) {
 }
 
 /**
- * Cabeçalho: o nome em Fraunces com o endereço do site, "Experimente ao vivo", "Projetos", as âncoras da home,
+ * Cabeçalho: o nome em Fraunces com o endereço do site, "Trabalhos", "Projetos", as âncoras da home,
  * o tema e o WhatsApp. No celular é estático (nada fixo por cima da página) e a navegação fica num menu recolhível, aberto
  * no próprio fluxo da página (empurra o conteúdo, nunca cobre); a partir do tablet ele acompanha a rolagem
  * (`md:sticky`) e a navegação fica sempre à vista.
@@ -152,11 +152,12 @@ export function Cabecalho({ rota }: { rota: Rota }) {
         </button>
         <nav id={idNav} aria-label="Seções" className="cabecalho-nav" data-aberto={aberto}>
           <ul ref={lista} onMouseLeave={() => setPassando(null)}>
-            {/* Peças navegáveis (HTML estático em public/trabalhos/), na mesma aba: elas têm volta própria.
-                18/10/2026: primeiro item do menu, com o nome único que a home, /trabalhos/ e os cartões usam. */}
+            {/* /trabalhos/ (HTML estático em public/trabalhos/), na mesma aba: as páginas de lá têm volta própria.
+                02/12/2026: o item passou a se chamar "Trabalhos", porque a página virou portas por categoria, com
+                trabalho de cliente e exemplo. Antes: "Experimente ao vivo" (NOME_PECAS), desde 18/10/2026. */}
             <li>
               <a href={caminhoPublico(import.meta.env.BASE_URL, 'trabalhos/')} data-id="exemplos" onMouseEnter={() => setPassando('exemplos')} onClick={fechar}>
-                {NOME_PECAS}
+                {NOME_TRABALHOS}
               </a>
             </li>
             {/* Casos de trabalho real: o nome "Projetos" é o mesmo da seção da home e do título de #/projetos. */}
