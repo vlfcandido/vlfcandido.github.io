@@ -68,7 +68,7 @@ describe('página de case', () => {
     expect(l.peca).toBe('diario-de-obra')
     expect(l.regua.map((n) => n.valor)).toEqual(['1.033', '17 → 14', '7.972 / 7.968'])
     l.regua.forEach((n) => expect(n.origem.trim()).not.toBe(''))
-    expect(l.periodo).toBe('out/2026 a nov/2026')
+    expect(l.periodo).toBe('out/2026 a dez/2026')
   })
 
   it('o case da Limey não traz contato, credencial nem valor de contrato', () => {

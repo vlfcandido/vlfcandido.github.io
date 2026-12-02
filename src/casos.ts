@@ -135,8 +135,10 @@ export function listarCasos(): CaseDetalhe[] {
       peca: 'diario-de-obra',
       tituloPeca: 'A reforma, camada por camada',
       legendaPeca: 'Cada etapa tem o antes, o depois e a medida do dia em que fechou.',
-      status: { texto: 'No ar em manutenção durante a virada; 1ª etapa entregue.', tom: 'atencao' },
-      periodo: 'out/2026 a nov/2026',
+      // 02/12/2026: a loja abriu ao público e as duas etapas foram entregues. Antes: 'No ar em manutenção durante a
+      // virada; 1ª etapa entregue.' (tom atencao).
+      status: { texto: 'No ar em limeyatacado.com; as duas etapas entregues.', tom: 'vivo' },
+      periodo: 'out/2026 a dez/2026',
       regua: [
         { valor: '1.033', rotulo: 'produtos à venda, contra 11 no começo', origem: 'catálogo do site, 29/10/2026' },
         {
@@ -175,12 +177,17 @@ export function listarCasos(): CaseDetalhe[] {
           texto:
             'A vitrine recebeu filtros de Tamanho, Cor, Grupo e Mais filtros em gaveta, busca com texto próprio no celular e carregamento em levas de 16. No carrinho, o frete passou a ser cotado ali: Correios, Jadlog, Azul e JeT pelo Melhor Envio, mais a TDS pela tabela e a excursão, com a mais barata primeiro. O fechamento virou quatro passos, com endereço obrigatório e Pix ou cartão. Antes do tema, o protótipo navegável já estava publicado em Cloudflare Workers para abrir no celular.',
         },
+        {
+          titulo: 'A loja aberta',
+          texto:
+            'Com a loja aberta ao público, o frete foi calibrado pelas folhas de peso do galpão, o painel de pedidos passou a ter a trilha de situação com "Confirmar pagamento" e "Informar valor do frete", e a medição entrou no ar: GA4, GTM, Pixel da Meta e o feed do Google Shopping com o preço por peça. A equipe recebeu um tutorial em vídeo de como editar um pedido no painel.',
+        },
       ],
+      // 02/12/2026: antes a lista dizia que a medição e o backup esperavam acesso e que a loja estava em manutenção.
       falta: [
-        'A medição de Google e Meta está pronta no diagnóstico, mas parada: falta acesso às contas de GA4, GTM, Google Ads e Meta Business.',
-        'O backup automático também espera acesso ao painel da hospedagem; o plugin que existia quebrava com erro 500.',
-        'Parte do catálogo ainda está sem foto, peso ou medida, o que segura a curadoria da vitrine e a cotação real do frete.',
-        'A loja está no ar em manutenção para o público durante a virada; o outro site segue vendendo e não é tocado.',
+        'A medição já está no ar (GA4, GTM, Pixel da Meta e o feed do Google Shopping); falta a primeira campanha, que é decisão do cliente.',
+        'O backup diário do banco roda no servidor; o dos arquivos espera uma conta de armazenamento da loja.',
+        'O Pix com taxa fixa espera a conta do meio de pagamento, aberta pelo cliente.',
       ],
     },
     {
