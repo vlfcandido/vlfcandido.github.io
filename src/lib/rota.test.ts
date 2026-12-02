@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { ANCORAS_ANTIGAS, filtroDoHash, hashAtual, hashDoProjeto, movimentoDaTroca, projetoDoHash, rotaDoHash, secaoDoHash, separarConsultaDoHash } from './rota'
+import { ANCORAS_ANTIGAS, filtroDoHash, hashAtual, hashDoProjeto, hashNormalizado, movimentoDaTroca, podeHidratar, projetoDoHash, rotaDoHash, secaoDoHash, separarConsultaDoHash } from './rota'
 
 describe('rotaDoHash', () => {
   it('vazio é início', () => expect(rotaDoHash('')).toBe('inicio'))
@@ -92,4 +92,33 @@ describe('separarConsultaDoHash', () => {
     expect(separarConsultaDoHash('#/projetos?utm_source=x&a=b')).toEqual({ hash: '#/projetos', consulta: 'utm_source=x&a=b' })
   })
   it('hash sem consulta fica como está', () => expect(separarConsultaDoHash('#/projetos')).toBeNull())
+})
+
+describe('hashNormalizado', () => {
+  it('hash atual volta igual', () => {
+    expect(hashNormalizado('')).toBe('')
+    expect(hashNormalizado('#quem')).toBe('#quem')
+    expect(hashNormalizado('#/projetos/aprovaos')).toBe('#/projetos/aprovaos')
+  })
+  it('tira a consulta colada e traduz a âncora antiga', () => {
+    expect(hashNormalizado('#/projetos?_i=1')).toBe('#/projetos')
+    expect(hashNormalizado('#cases')).toBe('#/projetos')
+    expect(hashNormalizado('#cases?utm_source=x')).toBe('#/projetos')
+    expect(hashNormalizado('#clientes')).toBe('#empresas')
+  })
+})
+
+describe('podeHidratar (pré-render da capa)', () => {
+  it('hidrata a capa e as âncoras dela quando o HTML veio pronto', () => {
+    for (const hash of ['', '#/', '#quem', '#empresas', '#clientes', '#quem?utm_source=x']) expect(podeHidratar(true, hash), hash).toBe(true)
+  })
+  it('não hidrata em #/projetos, num case nem em âncora antiga que leva para lá', () => {
+    for (const hash of ['#/projetos', '#/projetos/aprovaos', '#/projetos/tipo/frontend', '#/projetos?_i=1', '#cases', '#stack']) {
+      expect(podeHidratar(true, hash), hash).toBe(false)
+    }
+  })
+  it('sem conteúdo na raiz (servidor de desenvolvimento) nunca hidrata', () => {
+    expect(podeHidratar(false, '')).toBe(false)
+    expect(podeHidratar(false, '#/projetos')).toBe(false)
+  })
 })

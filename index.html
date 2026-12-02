@@ -39,6 +39,20 @@
         }
       } catch (e) {}
     </script>
+    <script>
+      // Pré-render (02/12/2026): o HTML já traz a capa dentro de #root. Quem chega por #/projetos (ou por uma âncora
+      // antiga que leva para lá) não pode ver a capa piscar antes de o JS montar a página certa; o src/main.tsx
+      // esvazia a raiz e tira esta marca. A lista de âncoras espelha ANCORAS_ANTIGAS (src/lib/rota.ts); o teste confere.
+      try {
+        var h = location.hash.split('?')[0]
+        if (h === '#/projetos' || h.indexOf('#/projetos/') === 0 || ['#cases', '#projetos', '#stack', '#ferramentas'].indexOf(h) >= 0) {
+          document.documentElement.dataset.prerender = 'fora'
+        }
+      } catch (e) {}
+    </script>
+    <style>
+      :root[data-prerender='fora'] #root { display: none; }
+    </style>
     <!-- Fontes locais (18/10/2026): o preload chega antes da primeira pintura e o @font-face vive em
          src/identidade.css. Antes o CSS do Google Fonts trocava a fonte depois do primeiro paint e empurrava o hero. -->
     <link rel="preload" href="./src/assets/fontes/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin />
