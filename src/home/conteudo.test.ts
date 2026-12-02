@@ -130,17 +130,14 @@ describe('conteúdo da home', () => {
   })
   // 15/10/2026 (revisor de detalhes): as empresas da home e de #/projetos vêm de uma fonte só.
   it('as empresas da home são as da fonte única ONDE_TRABALHEI', () => expect([...SLUGS_EMPRESAS]).toEqual([...ONDE_TRABALHEI]))
-  // 15/10/2026: cada exemplo navegável existe, aparece em /trabalhos/ com o mesmo nome e tem miniatura; e /trabalhos/
-  // não tem cartão que não esteja em PECAS (a 3ª peça volta acrescentando os dois lados).
-  it('as peças de PECAS e os cartões de /trabalhos/ são os mesmos, com página, miniatura e nome', () => {
-    const pagina = readFileSync('public/trabalhos/index.html', 'utf8')
-    const cartoes = [...pagina.matchAll(/<article class="cartao rv" id="([^"]+)"/g)].map((m) => m[1])
-    expect(cartoes).toEqual(PECAS.map((p) => p.slug))
+  // 15/10/2026: cada exemplo navegável existe e tem miniatura.
+  // 02/12/2026: /trabalhos/ virou página de portas e os cartões foram para as páginas de categoria. Antes este
+  // teste conferia um cartão por peça em public/trabalhos/index.html (`<article class="cartao rv" id="...">`, com o
+  // link e o `<h2>` do nome). Quem confere a peça na categoria agora é src/trabalhos/categorias.test.ts.
+  it('as peças de PECAS têm página e miniatura', () => {
     for (const p of PECAS) {
       expect(existsSync(`public/${p.href}index.html`), p.href).toBe(true)
       expect(existsSync(`public/${p.imagem}`), p.imagem).toBe(true)
-      expect(pagina, p.slug).toContain(`href="/${p.href}"`)
-      expect(pagina, p.nome).toContain(`<h2>${p.nome}</h2>`)
     }
   })
   // 15/10/2026: com FOTO_PRONTA ligada, os 6 arquivos da foto têm de existir (senão o quadro fica vazio).
@@ -280,8 +277,8 @@ describe('home por demanda', () => {
     expect(PECAS).toHaveLength(10)
     expect(c.experimente.lede).toMatch(/^Dez projetos de exemplo/)
     expect(c.experimente.verTodas).toBe('Abrir e testar as dez')
+    // 02/12/2026: a página de portas não conta mais os exemplos (antes: 'Os dez projetos são exemplos navegáveis').
     const pagina = readFileSync('public/trabalhos/index.html', 'utf8')
-    expect(pagina).toContain('Os dez projetos são exemplos navegáveis')
     expect(pagina).not.toMatch(/\bnove (sites|projetos)\b/i)
   })
   it('a peça do site institucional traz a faixa do portfólio, o aviso de exemplo e nenhum fato sobre o autor', () => {
@@ -319,20 +316,6 @@ describe('home por demanda', () => {
 })
 
 // 26/11/2026: /trabalhos/ é HTML estático e saía do passo da home (menu antigo, rótulos próprios).
-describe('/trabalhos/ conversa com a home', () => {
-  const pagina = readFileSync('public/trabalhos/index.html', 'utf8')
-  it('cada cartão abre pela demanda, com o rótulo da peça em PECAS', () => {
-    for (const p of PECAS) {
-      const cartao = pagina.slice(pagina.indexOf(`<article class="cartao rv" id="${p.slug}"`))
-      const etiqueta = /<span class="demanda">([^<]+)<\/span>\s*<h2>([^<]+)<\/h2>/.exec(cartao)
-      expect(etiqueta?.[1], p.slug).toBe(p.categoria)
-      expect(etiqueta?.[2], p.slug).toBe(p.nome)
-    }
-  })
-  it('os atalhos do topo levam a cartões que existem, um por peça', () => {
-    const nav = pagina.slice(pagina.indexOf('<nav class="wrap atalhos"'), pagina.indexOf('</nav>', pagina.indexOf('<nav class="wrap atalhos"')))
-    const atalhos = [...nav.matchAll(/<a href="#([^"]+)">([^<]+)<\/a>/g)].map((m) => [m[1], m[2]])
-    expect(atalhos.slice(0, PECAS.length)).toEqual(PECAS.map((p) => [p.slug, p.categoria]))
-    for (const [id] of atalhos) expect(pagina, id).toContain(`id="${id}"`)
-  })
-})
+// 02/12/2026: a página virou portas por categoria. Saíram daqui os dois testes do formato antigo ('cada cartão abre
+// pela demanda, com o rótulo da peça em PECAS' e 'os atalhos do topo levam a cartões que existem, um por peça'):
+// não há mais etiqueta de demanda nem atalho por peça. O formato novo é conferido em src/trabalhos/categorias.test.ts.
