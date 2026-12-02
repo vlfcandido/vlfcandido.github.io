@@ -126,3 +126,28 @@ export function separarConsultaDoHash(hash: string): { hash: string; consulta: s
   const i = hash.indexOf('?')
   return i < 0 ? null : { hash: hash.slice(0, i), consulta: hash.slice(i + 1) }
 }
+
+/**
+ * Hash como o site o trata depois de limpar: sem a consulta colada e com a âncora antiga já traduzida.
+ * É a mesma conta que o `App` faz ao abrir; aqui ela não mexe no histórico.
+ *
+ * @param hash valor de `location.hash`.
+ * @returns o hash atual equivalente.
+ */
+export function hashNormalizado(hash: string): string {
+  const limpo = separarConsultaDoHash(hash)?.hash ?? hash
+  return hashAtual(limpo) ?? limpo
+}
+
+/**
+ * Decide se o navegador hidrata a capa que veio pronta no HTML (pré-render de 02/12/2026) ou monta do zero.
+ * O HTML publicado traz sempre a capa; quem chega por `#/projetos` (ou por uma âncora antiga que leva para lá)
+ * precisa de outra página, e hidratar por cima daria erro de hidratação.
+ *
+ * @param temConteudo `true` quando `#root` já veio com filhos (build com pré-render).
+ * @param hash valor de `location.hash`.
+ * @returns `true` para hidratar; `false` para limpar a raiz e montar com `createRoot`.
+ */
+export function podeHidratar(temConteudo: boolean, hash: string): boolean {
+  return temConteudo && rotaDoHash(hashNormalizado(hash)) === 'inicio'
+}
