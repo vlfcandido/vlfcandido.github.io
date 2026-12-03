@@ -8,7 +8,7 @@ import { caminhoPublico } from '../lib/assets'
 import { AcaoPrincipal } from './AcaoPrincipal'
 import { TelaDoTrabalho } from './TelaDoTrabalho'
 import { ABERTURA, MARCAS_TOPO, PROVA_99, numerosDeProva } from './conteudo'
-import { telasDaLoja } from './trabalhos'
+import { telasDaLoja } from './telas'
 
 /** Abertura: a dor, um botão só, a tela do Pelo Solto e a prova de credencial. */
 export function Abertura() {
