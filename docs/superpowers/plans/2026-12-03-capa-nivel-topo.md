@@ -36,10 +36,10 @@
 
 **Files:**
 - Create: `scripts/capturar-capa.py`
-- Create: `public/trabalhos/img/capa/pelo-solto.jpg`, `limey-atacado.jpg`, `match5.jpg`, `acervo-da-familia.jpg`
+- Create: `public/trabalhos/img/capa/pelo-solto.jpg`, `limey-atacado.jpg` (as peças de vídeo usam o poster que já existe)
 
 **Interfaces:**
-- Produces: quatro JPEGs de 1600 px de largura, altura da página inteira, um por trabalho, com o nome do slug.
+- Produces: dois JPEGs de 1600 px de largura e até 2.000 px de altura (Pelo Solto e Limey). Match5 e Acervo usam `trabalhos/criativo/<slug>/poster.jpg`, que já é a tela da peça.
 
 - [ ] **Step 1: Escrever o script de captura**
 
