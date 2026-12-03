@@ -4,7 +4,7 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { TelaDoTrabalho } from './TelaDoTrabalho'
-import { telasDaLoja } from './trabalhos'
+import { telasDaLoja } from './telas'
 
 const capa = telasDaLoja().capa
 const html = renderToStaticMarkup(createElement(TelaDoTrabalho, { tela: capa, prioridade: true }))

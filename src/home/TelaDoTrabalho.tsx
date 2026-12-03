@@ -3,7 +3,7 @@
 // usa listener passivo e um cálculo por quadro, para a rolagem do celular não engasgar.
 import { useEffect, useRef } from 'react'
 import { caminhoPublico } from '../lib/assets'
-import type { TelaDaLoja } from './trabalhos'
+import type { TelaDaLoja } from './telas'
 
 /** Props da moldura: a tela e se ela abre a página (carrega sem esperar). */
 export interface PropsTela {

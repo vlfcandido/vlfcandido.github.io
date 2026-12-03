@@ -3,7 +3,7 @@
 import { existsSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { casoDe } from '../casos'
-import { telasDaLoja } from './trabalhos'
+import { telasDaLoja } from './telas'
 
 describe('conteúdo da abertura e da faixa', () => {
   it('a abertura usa a tela do Pelo Solto', () => {

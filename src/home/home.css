@@ -1168,3 +1168,19 @@ body:has(.home) .flutuante { display: none; }
 
 /* No celular a moldura da abertura é mais alta, para caber a conversa e não só o cabeçalho do WhatsApp. */
 @media (max-width: 899px) { .abertura-tela .tela-moldura { aspect-ratio: 4 / 5; } }
+
+/* Faixa de trabalhos (03/12/2026): três cartões com a tela e os três tempos do case. */
+.trabalhos-titulo { margin: 0 0 24px; font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; }
+.trabalhos-lista { display: grid; gap: 40px; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 1024px) { .trabalhos-lista { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; } }
+.trabalho { display: flex; flex-direction: column; height: 100%; }
+.trabalho-nome { margin: 16px 0 0; font-size: 1.125rem; font-weight: 700; }
+.trabalho-ramo { margin: 2px 0 0; font-size: 0.875rem; color: var(--capa-suave); }
+.trabalho-tempos { margin: 16px 0 0; display: grid; gap: 12px; }
+.trabalho-tempos div { display: grid; gap: 2px; }
+.trabalho-tempos dt { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--capa-suave); }
+.trabalho-tempos dd { margin: 0; font-size: 0.9375rem; line-height: 1.5; }
+.trabalho-resultado { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* Os posters das peças de vídeo são 16:9 exatos; no cartão da faixa a moldura acompanha para não sobrar faixa. */
+.trabalho .tela-moldura { aspect-ratio: 16 / 9; }
