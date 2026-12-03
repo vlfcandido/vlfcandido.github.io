@@ -1049,10 +1049,10 @@
   transition: background-color 150ms ease, transform 150ms ease;
 }
 .acao-linha { min-height: 44px; padding: 8px 18px; font-size: 0.9375rem; background: transparent;
-  color: var(--capa-tinta, #17181c); border: 1px solid var(--capa-linha, #e4e6ea); }
+  color: inherit; border: 1px solid color-mix(in srgb, currentColor 25%, transparent); }
 @media (hover: hover) {
   .home .cta:hover, .acao-principal:hover { background: #ffc61a; }
-  .acao-linha:hover { background: var(--capa-faixa, #f3f4f6); }
+  .acao-linha:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
 }
 .home .cta:active, .acao-principal:active, .acao-linha:active { transform: scale(.98); }
 .home :focus-visible, .acao-linha:focus-visible { outline: 2px solid var(--capa-tinta, #17181c); outline-offset: 3px; }
@@ -1141,3 +1141,28 @@ body:has(.home) .cabecalho { background: #ffffff; }
 /* Texto só para o leitor de tela (o aviso de "abre em nova aba", por exemplo): fora da tela, dentro da árvore. */
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
   clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+/* A capa é branca de ponta a ponta; sem isto o papel creme do site aparecia como moldura dos dois lados. */
+body:has(.home) { background: #ffffff; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"]) body:has(.home) { background: #0f1013; }
+}
+:root[data-tema="escuro"] body:has(.home) { background: #0f1013; }
+
+/* No celular o botão da capa é o do hero; no cabeçalho ele espremia a marca e o menu (03/12). */
+@media (max-width: 767px) { .cabecalho .acao-linha { display: none; } }
+/* A capa tem um botão só, e ele vira "Responder pela proposta no 99" para quem vem de lá: o flutuante sai da home. */
+body:has(.home) .flutuante { display: none; }
+
+/* No PC o "Quem sou" usa as duas colunas: texto à esquerda, a prova e o botão à direita. Antes a faixa inteira
+   ficava com a metade direita vazia. */
+@media (min-width: 900px) {
+  .quem-sou { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); column-gap: 64px;
+    grid-template-areas: "cabeca marcas" "texto links" "cred acao"; align-content: start; }
+  .quem-cabeca { grid-area: cabeca; }
+  .quem-texto { grid-area: texto; }
+  .quem-credencial { grid-area: cred; }
+  .quem-marcas { grid-area: marcas; align-self: start; margin-top: 0; }
+  .quem-links { grid-area: links; margin-top: 16px; }
+  .quem-acao { grid-area: acao; margin-top: 24px; }
+}
