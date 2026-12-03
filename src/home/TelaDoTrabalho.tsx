@@ -54,7 +54,8 @@ export function TelaDoTrabalho({ tela, prioridade = false }: PropsTela) {
     }
   }, [])
 
-  const destino = tela.externo ? tela.href : caminhoPublico(base, tela.href)
+  // Rota interna da própria página (case em `#/projetos/<slug>`) vai como está; o resto ganha a base do site.
+  const destino = tela.externo || tela.href.startsWith('#') ? tela.href : caminhoPublico(base, tela.href)
   const externo = tela.externo ? { target: '_blank', rel: 'noopener' } : {}
   return (
     <a className="tela-trabalho toque" href={destino} {...externo}>

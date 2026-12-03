@@ -39,18 +39,19 @@ export function telasDaLoja(): { capa: TelaDaLoja; faixa: readonly TrabalhoDaLoj
     },
     faixa: [
       {
-        id: 'match5',
-        nome: 'Match5',
+        // 03/12/2026: o cartão do Match5 vira o case do Puzzle5, com a história que veio da conversa da cliente.
+        id: 'puzzle5',
+        nome: 'Puzzle5',
         ramo: 'Evento esportivo',
         origem: 'cliente',
         imagem: 'trabalhos/criativo/match5/poster.jpg',
-        alt: 'Match5: os aplicativos do atleta e do público e o painel do organizador',
-        href: 'trabalhos/criativo/match5/',
+        alt: 'Puzzle5: os aplicativos do atleta e do público e o painel do organizador',
+        href: '#/projetos/puzzle5',
         externo: false,
-        problema: 'O app do atleta, o do público e o painel de quem organiza não cabiam em um anúncio.',
-        feito: 'Roteiro, telas próprias e narração em 30 segundos, com legenda em português.',
-        resultado: 'O evento se explica sozinho antes da primeira inscrição.',
-        legenda: 'Vídeo de apresentação da plataforma.',
+        problema: 'Evento internacional onde as pessoas não se conhecem e não têm com quem falar.',
+        feito: 'Protótipo na mesma noite, peça única por participante, painel da organizadora, telão e oito idiomas.',
+        resultado: '282 pessoas e 71 pares no evento de Thessaloniki.',
+        legenda: 'O app do atleta, o app do público e o painel de quem organiza.',
       },
       {
         id: 'limey',
