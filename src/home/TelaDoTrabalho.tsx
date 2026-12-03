@@ -27,7 +27,9 @@ export function TelaDoTrabalho({ tela, prioridade = false }: PropsTela) {
     const foto = imagem.current
     if (!quadro || !foto) return
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      // Sem movimento, a imagem fica parada no meio: o topo do print costuma ser barra de navegador, não a tela.
       quadro.dataset.pan = 'desligado'
+      foto.style.transform = ''
       return
     }
     let pedido = 0

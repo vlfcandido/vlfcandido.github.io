@@ -1059,7 +1059,14 @@
 
 /* Abertura: texto à esquerda e cartões de dor à direita no PC; empilhado no celular. */
 .abertura { display: grid; gap: 32px; }
-@media (min-width: 900px) { .abertura { grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr); align-items: center; gap: 56px; } }
+@media (min-width: 900px) {
+  /* 03/12/2026: a tela do Pelo Solto ocupa a coluna da direita; a prova fica embaixo do texto. */
+  .abertura { grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr); align-items: center;
+    column-gap: 56px; row-gap: 28px; grid-template-areas: "texto tela" "prova tela"; }
+  .abertura-texto { grid-area: texto; }
+  .abertura-tela { grid-area: tela; }
+  .abertura .prova-linha { grid-area: prova; margin-top: 0; }
+}
 .abertura-titulo { margin: 0; font-size: clamp(2rem, 4.6vw, 3.25rem); line-height: 1.06; letter-spacing: -0.02em; font-weight: 700; }
 .abertura-subtitulo { margin: 16px 0 0; font-size: 1.125rem; color: var(--capa-suave); }
 .abertura-acao { margin-top: 24px; }
@@ -1071,28 +1078,7 @@
 .prova-numero-link { color: inherit; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px;
   text-underline-offset: 3px; }
 
-.abertura-dores { background: var(--capa-faixa); border-radius: 16px; padding: 20px; }
-.dores-lista { display: grid; margin: 0; padding: 0; list-style: none; }
-.dores-lista > li { grid-area: 1 / 1; }
-.dor { display: flex; flex-direction: column; gap: 14px; padding: 24px; border-radius: 12px;
-  background: var(--capa-fundo); border: 1px solid var(--capa-linha); text-decoration: none; color: inherit;
-  opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity 260ms ease, transform 260ms ease; }
-.dor[data-vez="true"], .dor[data-vez] { opacity: 1; visibility: visible; transform: none; }
-.dor-frase { font-size: 1.25rem; line-height: 1.35; font-weight: 600; }
-.dor-exemplo { font-size: 0.9375rem; font-weight: 600; color: var(--capa-tinta); text-decoration: underline;
-  text-decoration-color: var(--capa-sol); text-decoration-thickness: 3px; text-underline-offset: 4px; }
-.dores-controle { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; }
-.dores-bolinhas { display: inline-flex; gap: 8px; }
-.dor-bolinha { width: 24px; height: 24px; padding: 0; border-radius: 999px; border: 1px solid var(--capa-suave);
-  background: transparent; cursor: pointer; }
-.dor-bolinha::after { content: ""; display: block; width: 8px; height: 8px; margin: auto; border-radius: 999px;
-  background: transparent; }
-.dor-bolinha[aria-current="true"] { border-color: var(--capa-tinta); }
-.dor-bolinha[aria-current="true"]::after { background: var(--capa-tinta); }
-.dores-pausa { min-height: 32px; padding: 4px 10px; border: 0; border-radius: 999px; background: transparent;
-  color: var(--capa-suave); font: inherit; font-size: 0.8125rem; font-weight: 600; cursor: pointer; }
-.dores-pausa:hover { background: var(--capa-fundo); color: var(--capa-tinta); }
-@media (prefers-reduced-motion: reduce) { .dor { transition: none; } }
+/* 03/12/2026: os cartões de dor saíram da abertura; a moldura da tela e a faixa de trabalhos tomaram o lugar. */
 
 /* Categorias: cinco links leves, sem miniatura. */
 .categorias-titulo { margin: 0 0 20px; font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; }
@@ -1179,3 +1165,6 @@ body:has(.home) .flutuante { display: none; }
 .tela-legenda { display: block; margin-top: 10px; font-size: 0.875rem; line-height: 1.45; color: var(--capa-suave); }
 @media (hover: hover) { .tela-trabalho:hover .tela-moldura { border-color: var(--capa-tinta); } }
 @media (prefers-reduced-motion: reduce) { .tela-imagem { will-change: auto; } }
+
+/* No celular a moldura da abertura é mais alta, para caber a conversa e não só o cabeçalho do WhatsApp. */
+@media (max-width: 899px) { .abertura-tela .tela-moldura { aspect-ratio: 4 / 5; } }
