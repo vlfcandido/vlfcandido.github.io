@@ -7,7 +7,7 @@ import { DEPOIMENTOS, PROVA_99, conteudoHome } from './conteudo'
 export function Depoimentos() {
   const { depoimentos } = conteudoHome()
   return (
-    <section id="depoimentos" aria-labelledby="depoimentos-titulo" className="secao depoimentos">
+    <section id="depoimentos" data-numero="04" data-secao="depoimentos" aria-labelledby="depoimentos-titulo" className="secao depoimentos">
       <h2 id="depoimentos-titulo" className="titulo-bloco alvo-secao lg:!text-[1.75rem]">
         <span className="titulo-texto">{depoimentos.titulo}</span>
       </h2>

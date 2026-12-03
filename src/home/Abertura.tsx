@@ -18,7 +18,7 @@ export function Abertura() {
     (e): e is (typeof empresasDiretas)[number] & { logo: string } => Boolean(e?.logo),
   )
   return (
-    <section id="inicio" data-numero="01" data-rotulo="abertura" className="secao abertura">
+    <section id="inicio" data-numero="01" data-secao="abertura" className="secao abertura">
       <div className="abertura-texto">
         <h1 className="abertura-titulo">{ABERTURA.titulo}</h1>
         <p className="abertura-subtitulo">{ABERTURA.subtitulo}</p>
