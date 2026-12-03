@@ -388,7 +388,50 @@ git commit -m "case: a Limey abre pelo problema e pelos números"
 
 ---
 
-### Task 9: Fechamento, print e publicação
+### Task 9: Categoria UI/UX
+
+**Files:**
+- Modify: `src/trabalhos/categorias.ts`
+- Modify: `src/trabalhos/categorias.test.ts`
+- Modify: `src/home/home.css` (grade de seis categorias)
+- Regenerate: `public/trabalhos/ui-ux/index.html`, `public/trabalhos/index.html`, `public/sitemap.xml`
+
+**Interfaces:**
+- Consumes: `CATEGORIAS` (mesmo arquivo).
+- Produces: sexta entrada `{ id: 'ui-ux', nome: 'UI/UX', href: '/trabalhos/ui-ux/', resolve, descricao, miniaturas, avaliacoes: [], trabalhos }`; IMOB GLOBAL, Viveras Life e Acervo saem de `sistema` e `site` e entram nela.
+
+- [ ] **Step 1: Ajustar os testes**
+
+Em `categorias.test.ts`: a contagem passa de cinco para seis portas; a lista de 22 trabalhos continua com cada um em uma categoria só (IMOB GLOBAL, Viveras e Acervo mudam de casa, nenhum some); UI/UX precisa de pelo menos três trabalhos, com os de cliente na frente; `miniaturas` com três da própria categoria.
+
+- [ ] **Step 2: Rodar e ver falhar**
+
+Run: `npx vitest run src/trabalhos/categorias.test.ts`
+Expected: FAIL em "são cinco portas".
+
+- [ ] **Step 3: Implementar a categoria**
+
+Entrada nova em `CATEGORIAS`, na ordem depois de `sistema`, com `resolve: 'A tela que o cliente entende antes de você explicar.'` e `descricao` citando os três protótipos. Mover as entradas `imob-global` (de `sistema`), `viveras-life` e `acervo-da-familia` (de `site`/`sistema`) para `trabalhos` dela, sem duplicar.
+
+- [ ] **Step 4: Regenerar páginas e conferir**
+
+Run: `npm run trabalhos && npx vitest run src/trabalhos/categorias.test.ts`
+Expected: páginas gravadas batem; `public/trabalhos/ui-ux/index.html` existe.
+
+- [ ] **Step 5: Seis portas na capa**
+
+No CSS, `.categorias-lista` passa a `repeat(3, minmax(0, 1fr))` a partir de 720 px e `repeat(6, ...)` a partir de 1100 px; abaixo de 720 px segue uma coluna.
+
+- [ ] **Step 6: Commit**
+
+```bash
+git add src/trabalhos/categorias.ts src/trabalhos/categorias.test.ts src/home/home.css public/trabalhos public/sitemap.xml
+git commit -m "trabalhos: sexta porta de UI/UX, com IMOB GLOBAL, Viveras e Acervo"
+```
+
+---
+
+### Task 10: Fechamento, print e publicação
 
 **Files:**
 - Modify: `docs/superpowers/specs/2026-12-03-capa-nivel-topo-design.md` (registro do que ficou)
