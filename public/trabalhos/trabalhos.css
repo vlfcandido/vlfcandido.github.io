@@ -90,7 +90,7 @@ img{display:block;max-width:100%}
 .nota p{max-width:78ch;padding-top:20px;border-top:1px solid var(--linha)}
 
 /* ---------- /trabalhos/: a página de portas ----------
-   No PC as cinco portas ficam lado a lado e cabem na primeira tela, com a pilha de telas sangrando por baixo,
+   No PC as seis portas ficam em duas linhas de três, com a pilha de telas sangrando por baixo,
    como o desenho das capas do mural. No celular cada porta é uma faixa baixa, texto à esquerda e pilha à direita.
    Os fundos alternam tinta, papel e sol, na ordem das portas, com os mesmos tokens das capas. */
 .topo{display:grid;gap:8px;padding-block:28px 18px}
@@ -129,7 +129,7 @@ img{display:block;max-width:100%}
   .portas>li:last-child:nth-child(odd){grid-column:1/-1}
 }
 @media(min-width:1100px){
-  .portas{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+  .portas{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
   .portas>li:last-child:nth-child(odd){grid-column:auto}
   .porta{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;min-height:452px;padding:20px 20px 0}
   .porta-texto{gap:8px}

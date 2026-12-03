@@ -29,12 +29,13 @@ const portas = readFileSync('public/trabalhos/index.html', 'utf8')
 const folha = readFileSync('public/trabalhos/trabalhos.css', 'utf8')
 
 describe('mapa das categorias', () => {
-  it('são cinco portas, com o nome que o cliente procura, na ordem da página', () => {
+  it('são seis portas, com o nome que o cliente procura, na ordem da página', () => {
     expect(CATEGORIAS.map((c) => c.nome)).toEqual([
-      'Atendimento com IA', 'Loja e catálogo', 'Sistema e painel', 'Site e página', 'Vídeo e arte',
+      'Atendimento com IA', 'Loja e catálogo', 'Sistema e painel', 'Site e página', 'UI/UX', 'Vídeo e arte',
     ])
     expect(CATEGORIAS.map((c) => c.href)).toEqual([
-      '/trabalhos/ia/', '/trabalhos/loja/', '/trabalhos/sistema/', '/trabalhos/site/', '/trabalhos/criativo/',
+      '/trabalhos/ia/', '/trabalhos/loja/', '/trabalhos/sistema/', '/trabalhos/site/', '/trabalhos/ui-ux/',
+      '/trabalhos/criativo/',
     ])
   })
   it('cada um dos 22 trabalhos de antes está em uma categoria só', () => {
@@ -74,7 +75,8 @@ describe('mapa das categorias', () => {
   it('a linha de abertura diz do que a categoria é feita', () => {
     const de = (id: string) => composicaoDaCategoria(CATEGORIAS.find((c) => c.id === id)!)
     expect(de('ia')).toBe('Um trabalho de cliente, dois exemplos e um produto próprio para abrir e ver.')
-    expect(de('sistema')).toBe('Três trabalhos de cliente e quatro exemplos para abrir e ver.')
+    expect(de('sistema')).toBe('Um trabalho de cliente e quatro exemplos para abrir e ver.')
+    expect(de('ux')).toBe('Três trabalhos de cliente para abrir e ver.')
   })
 })
 
