@@ -374,6 +374,37 @@ export function listarProjetos(): ItemProjeto[] {
       ],
     },
     {
+      // 03/12/2026: terceiro trabalho para cliente com case próprio. Nasceu como PlayLink, virou Match5 em 26/10 e
+      // Puzzle5 em 27/11, quando o público passou a dizer "deu puzzle" e ela quis sair da comparação com aplicativo
+      // de namoro. Números lidos no painel do evento durante Thessaloniki, não de fechamento oficial.
+      slug: 'puzzle5',
+      origem: 'cliente',
+      nome: 'Puzzle5',
+      resultado: '282 pessoas e 71 pares no primeiro evento internacional, de 25 a 29 de novembro.',
+      tipos: ['sistemas'],
+      status: 'producao',
+      etiquetas: ['PWA', 'QR code', 'painel', 'telão'],
+      stack: [
+        'PWA que abre no navegador, sem instalar',
+        'QR code no crachá',
+        'Cloudflare Workers',
+        'painel da organizadora',
+        'telão do evento',
+      ],
+      problema:
+        'Evento internacional em que as pessoas não se conhecem e não têm com quem falar. Cada participante precisava de uma peça única, e o par tinha que ser alguém de outro país.',
+      feito:
+        'Protótipo na mesma noite da conversa, jogo com peça por participante, painel da organizadora, telão do evento, mural de fotos e oito idiomas. Rodou de 25 a 29 de novembro em Thessaloniki e entrou em preparação para Budva.',
+      numeros: [
+        '282 pessoas e 71 pares formados em Thessaloniki',
+        '17 países no mesmo evento',
+        'Primeiro par em menos de 2 minutos no teste com 5 pessoas',
+        '8 idiomas, do português ao árabe',
+        '28 peças na festa de Halloween, primeiro uso real',
+        '430 pessoas simultâneas no teste de carga em vídeo',
+      ],
+    },
+    {
       slug: 'sicoob',
       origem: 'empresa',
       nome: 'Sicoob',

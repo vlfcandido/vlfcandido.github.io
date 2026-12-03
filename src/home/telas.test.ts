@@ -10,12 +10,12 @@ describe('conteúdo da abertura e da faixa', () => {
     expect(telasDaLoja().capa.imagem).toBe('trabalhos/img/capa/pelo-solto-celular.jpg')
   })
   it('a faixa tem três trabalhos de cliente, na ordem do dono', () => {
-    expect(telasDaLoja().faixa.map((t) => t.nome)).toEqual(['Match5', 'Limey Atacado', 'Acervo'])
+    expect(telasDaLoja().faixa.map((t) => t.nome)).toEqual(['Puzzle5', 'Limey Atacado', 'Acervo'])
     expect(telasDaLoja().faixa.every((t) => t.origem === 'cliente')).toBe(true)
   })
   it('todo destino existe em public/', () => {
     for (const t of [telasDaLoja().capa, ...telasDaLoja().faixa]) {
-      if (t.externo) continue
+      if (t.externo || t.href.startsWith('#')) continue
       expect(existsSync(`public/${t.href}`), t.href).toBe(true)
       expect(existsSync(`public/${t.imagem}`), t.imagem).toBe(true)
     }

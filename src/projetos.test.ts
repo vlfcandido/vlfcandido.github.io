@@ -100,7 +100,7 @@ describe('galeria de projetos', () => {
   })
   it('a galeria tem a seção de clientes, separada dos próprios e das empresas', () => {
     const s = separarGaleria(itens)
-    expect(s.clientes.map((i) => i.slug)).toEqual(['loja-virtual', 'limey-atacado'])
+    expect(s.clientes.map((i) => i.slug)).toEqual(['loja-virtual', 'limey-atacado', 'puzzle5'])
     expect(s.proprios.map((i) => i.slug)).not.toContain('loja-virtual')
   })
   it('app de score: prova de conceito, sem link de código e sem citar país do cliente', () => {
