@@ -71,7 +71,7 @@ export function telasDaLoja(): { capa: TelaDaLoja; faixa: readonly TrabalhoDaLoj
         nome: 'Acervo',
         ramo: 'Livro de família',
         origem: 'cliente',
-        imagem: 'trabalhos/criativo/acervo-da-familia/poster.jpg',
+        imagem: 'trabalhos/img/capa/acervo-capitulo.jpg',
         alt: 'Acervo: o livro da família aberto no sistema',
         href: 'trabalhos/criativo/acervo-da-familia/',
         externo: false,
