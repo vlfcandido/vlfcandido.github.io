@@ -11,7 +11,7 @@ const html = renderToStaticMarkup(createElement(Abertura))
 describe('Abertura', () => {
   it('abre pela dor, num h1 só, com o cardápio no subtítulo', () => {
     expect(html.match(/<h1\b/g)).toHaveLength(1)
-    expect(html).toContain(ABERTURA.titulo)
+    for (const linha of ABERTURA.linhas) expect(html).toContain(linha)
     expect(html).toContain(ABERTURA.subtitulo)
   })
 

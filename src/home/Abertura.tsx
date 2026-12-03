@@ -20,7 +20,13 @@ export function Abertura() {
   return (
     <section id="inicio" data-numero="01" data-secao="abertura" className="secao abertura">
       <div className="abertura-texto">
-        <h1 className="abertura-titulo">{ABERTURA.titulo}</h1>
+        <h1 className="abertura-titulo">
+          {ABERTURA.linhas.map((linha) => (
+            <span key={linha} className="abertura-linha">
+              {linha}
+            </span>
+          ))}
+        </h1>
         <p className="abertura-subtitulo">{ABERTURA.subtitulo}</p>
         <div className="abertura-acao">
           <AcaoPrincipal />

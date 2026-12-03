@@ -146,9 +146,15 @@ export const PROVA_99 = { nota: '5,0', avaliacoes: 11, concluidos: 13, selo: 'Ta
  * fica de 10 a 12 s e volta, e os sites de serviço que vendem bem abrem pelo problema de quem compra. A lista de
  * serviços desce para o subtítulo. Texto pelo humanizer, sem dois-pontos nem travessão (o teste de escrita confere).
  */
+// 03/12/2026, escolha do dono: a frase de atendimento prendia o site a um nicho só. A nova abre pelo resultado
+// e cobre as cinco frentes (site, loja, sistema, IA e vídeo) sem prometer prazo. Cada frase é uma linha do h1, para
+// a quebra cair entre as duas e não no meio de "construo ela".
+const LINHAS_DA_ABERTURA = ['A ferramenta certa muda o seu negócio.', 'Eu construo ela, do zero ao ar.'] as const
+
 export const ABERTURA = {
-  titulo: 'Seu cliente chama, ninguém responde e o pedido vai embora. Eu resolvo isso.',
-  subtitulo: 'Site, loja, sistema e IA.',
+  linhas: LINHAS_DA_ABERTURA,
+  titulo: LINHAS_DA_ABERTURA.join(' '),
+  subtitulo: 'Site, loja, sistema, IA e vídeo, com o resultado na frente.',
 } as const
 
 /** Título do bloco das cinco portas, usado na capa e no catálogo do JSON-LD. */
@@ -499,12 +505,13 @@ export function conteudoHome() {
       { titulo: 'Vídeo e arte', resultado: 'O vídeo que já está gravado vira peça pronta para publicar, no formato de cada rede.', exemplo: 'Corte vertical com legenda' },
     ] satisfies Frente[],
     quemSou: {
-      titulo: 'Quem vai fazer o seu sistema',
+      // 03/12/2026: 'seu sistema' estreitava a mesma oferta que a abertura passou a cobrir inteira.
+      titulo: 'Quem vai fazer o seu projeto',
       texto: [
         `Sou o Vinicius Candido, engenheiro de software há ${n.anos} anos.`,
         'Construí sistemas que aguentam escala de banco e de birô de crédito.',
         // Task 10: antes 'Hoje levo esse cuidado para negócios que precisam de um sistema que funcione de verdade.'
-        'Hoje levo o mesmo cuidado para o sistema do seu negócio.',
+        'Hoje levo o mesmo cuidado para o projeto do seu negócio.',
       ],
       // 15/10/2026: a foto vem de FOTO_BASE/FOTO_PRONTA. Antes: foto 'img/vinicius-640.jpg' (arquivo nunca criado).
       // 15/10/2026: antes 'Foto de Vinicius Candido'.
