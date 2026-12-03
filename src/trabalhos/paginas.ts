@@ -185,7 +185,7 @@ const NOTA = `<section class="nota">
   </section>`
 
 /** Fundo de cada porta, na ordem: tinta, papel e sol, como as capas do mural da home. */
-const FUNDO_DA_PORTA: Record<Categoria['id'], 'tinta' | 'papel' | 'sol'> = { ia: 'tinta', loja: 'papel', sistema: 'sol', site: 'papel', video: 'tinta' }
+const FUNDO_DA_PORTA: Record<Categoria['id'], 'tinta' | 'papel' | 'sol'> = { ia: 'tinta', loja: 'papel', sistema: 'sol', site: 'papel', ux: 'tinta', video: 'sol' }
 
 /** Uma porta: o link inteiro, com nome, linha, contagem e a pilha de três telas. */
 function porta(c: Categoria): string {
@@ -217,7 +217,7 @@ export function montarPortas(): string {
     descricao: `Trabalhos de Vinicius Candido por categoria: ${listaDeCategorias()}. Em cada uma, trabalhos feitos para clientes e exemplos para abrir e testar.`,
     caminho: '/trabalhos/',
     imagem: '/trabalhos/og.png',
-    altDaImagem: 'As cinco categorias de trabalho de Vinicius Candido, cada uma com três telas de exemplo',
+    altDaImagem: 'As seis categorias de trabalho de Vinicius Candido, cada uma com três telas de exemplo',
   })}
 <body>
 ${cabecalho('./', 'page')}
@@ -225,7 +225,7 @@ ${cabecalho('./', 'page')}
   <!-- Página montada por src/trabalhos/paginas.ts (npm run trabalhos). Não edite à mão: mude categorias.ts. -->
   <section class="topo">
     <h1>Escolha o que você precisa</h1>
-    <p class="topo-lede">Cinco tipos de trabalho. Em cada um, o que já fiz para cliente e exemplos para você abrir e testar.</p>
+    <p class="topo-lede">Seis tipos de trabalho. Em cada um, o que já fiz para cliente e exemplos para você abrir e testar.</p>
   </section>
   <nav aria-label="Trabalhos por categoria">
     <ul class="portas">

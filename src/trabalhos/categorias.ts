@@ -40,7 +40,7 @@ export interface AvaliacaoDaCategoria {
 
 /** Uma porta de /trabalhos/. */
 export interface Categoria {
-  id: 'ia' | 'loja' | 'sistema' | 'site' | 'video'
+  id: 'ia' | 'loja' | 'sistema' | 'site' | 'ux' | 'video'
   nome: string
   /** Uma linha do que a categoria resolve, na língua de quem compra. */
   resolve: string
@@ -95,7 +95,7 @@ function video(slug: string, dados: Omit<Trabalho, 'slug' | 'href'>): Trabalho {
 }
 
 /**
- * As cinco portas, na ordem da página. Cada trabalho aparece em uma categoria só.
+ * As seis portas, na ordem da página. Cada trabalho aparece em uma categoria só.
  * O mapa comentado, com o que ainda falta entrar, está em docs/categorias.md.
  */
 export const CATEGORIAS: readonly Categoria[] = [
@@ -146,7 +146,7 @@ export const CATEGORIAS: readonly Categoria[] = [
     id: 'sistema', nome: 'Sistema e painel', href: '/trabalhos/sistema/',
     resolve: 'O controle que hoje vive na planilha e no caderno, numa tela só.',
     descricao: 'Sistemas e painéis feitos por Vinicius Candido: três trabalhos de cliente e exemplos de gestão, agendamento e carteirinha digital para abrir e testar, com avaliações de clientes no 99Freelas.',
-    miniaturas: ['match5', 'escritorio-arquitetura-exemplo', 'imob-global'],
+    miniaturas: ['match5', 'escritorio-arquitetura-exemplo', 'sistema-gestao-exemplo'],
     // Nota 5,0 nas duas, lida do perfil público (freelas-99/conhecimento/perfil/avaliacoes-99.md, 17/11/2026).
     avaliacoes: [
       { projeto: 'Web app para eventos', nota: '5,0' },
@@ -159,17 +159,6 @@ export const CATEGORIAS: readonly Categoria[] = [
         linha: 'O campeonato de ginástica num lugar só: app do atleta, app do público e o painel de quem organiza.',
         alt: 'Match5: os aplicativos do atleta e do público e o painel do organizador',
       }),
-      video('acervo-da-familia', {
-        nome: 'Acervo', origem: 'cliente', ramo: 'Livro de família', botao: 'Ver o vídeo de 30 s',
-        linha: 'Conversas, fotos e documentos da família viram capítulos de um livro, sem perder ninguém em menus.',
-        alt: 'Acervo: o livro da família aberto no sistema',
-      }),
-      {
-        slug: 'imob-global', nome: 'IMOB GLOBAL', origem: 'cliente', ramo: 'Rede de imobiliárias',
-        href: 'https://imob-global-prototipo.pages.dev/', botao: 'Abrir o protótipo', foco: 'centro',
-        linha: 'Imobiliárias e corretores da cidade num app só: quem procura acha o imóvel autorizado e escolhe quem atende.',
-        alt: 'Tela inicial do aplicativo IMOB GLOBAL, com a busca de imóveis',
-      },
       // Os exemplos seguem a ordem de PECAS (as mais bonitas na frente). O Friagem é o mais novo e abre em "Ver todos".
       exemplo('atletica-associados-exemplo', 'Associação atlética'),
       exemplo('consultorio-exemplo', 'Terapia online'),
@@ -202,15 +191,37 @@ export const CATEGORIAS: readonly Categoria[] = [
         linha: 'Site de escritório de advocacia com as áreas de atuação e a chamada no WhatsApp na primeira tela.',
         alt: 'Site do Grupo Rocha Fernandes, com as áreas de atuação e o botão do WhatsApp',
       },
+      exemplo('site-contabilidade-exemplo', 'Escritório de contabilidade'),
+      exemplo('liga-varzea', 'Portal de futebol'),
+      exemplo('plataforma-astrologia-exemplo', 'Plataforma de astrologia'),
+    ],
+  },
+  {
+    // Decisão do dono em 03/12/2026: a IMOB GLOBAL pediu uma porta própria, e Viveras Life e Acervo são a mesma
+    // conversa de tela. Cada um saiu da categoria de antes para não aparecer em duas.
+    id: 'ux', nome: 'UI/UX', href: '/trabalhos/ui-ux/',
+    resolve: 'A tela que o cliente entende sem explicação, do primeiro rascunho ao protótipo clicável.',
+    descricao: 'UI/UX feito por Vinicius Candido: aplicativo de imobiliárias, site de imóveis para estudantes e livro digital de família, com o vídeo ou o protótipo de cada um para abrir e testar.',
+    miniaturas: ['imob-global', 'viveras-life', 'acervo-da-familia'],
+    avaliacoes: [],
+    trabalhos: [
+      {
+        slug: 'imob-global', nome: 'IMOB GLOBAL', origem: 'cliente', ramo: 'Rede de imobiliárias',
+        href: 'https://imob-global-prototipo.pages.dev/', botao: 'Abrir o protótipo', foco: 'centro',
+        linha: 'Imobiliárias e corretores da cidade num app só: quem procura acha o imóvel autorizado e escolhe quem atende.',
+        alt: 'Tela inicial do aplicativo IMOB GLOBAL, com a busca de imóveis',
+      },
       // O site do Viveras Life ainda não está no ar: por enquanto entra o vídeo dele, que já é público.
       video('viveras-life', {
         nome: 'Viveras Life', origem: 'cliente', ramo: 'Imóveis para estudantes', botao: 'Ver o vídeo de 28 s',
         linha: 'Quem procura quarto na Itália vê o apartamento em 3D, simula o preço com as datas e pede a reserva.',
         alt: 'Viveras Life: o apartamento em 3D e o simulador de preço',
       }),
-      exemplo('site-contabilidade-exemplo', 'Escritório de contabilidade'),
-      exemplo('liga-varzea', 'Portal de futebol'),
-      exemplo('plataforma-astrologia-exemplo', 'Plataforma de astrologia'),
+      video('acervo-da-familia', {
+        nome: 'Acervo', origem: 'cliente', ramo: 'Livro de família', botao: 'Ver o vídeo de 30 s',
+        linha: 'Conversas, fotos e documentos da família viram capítulos de um livro, sem perder ninguém em menus.',
+        alt: 'Acervo: o livro da família aberto no sistema',
+      }),
     ],
   },
   {
