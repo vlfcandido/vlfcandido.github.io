@@ -1,6 +1,7 @@
 import { existsSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { DEMANDAS, conteudoHome, rotuloDaDemanda } from '../home/conteudo'
+import { ABERTURA, conteudoHome } from '../home/conteudo'
+import { CATEGORIAS } from '../trabalhos/categorias'
 import { links, perfil } from '../conteudo'
 import { empregos } from '../trajetoria'
 import { CARGO, ID_DA_PESSOA, URL_DO_SITE, autorDasPecas, jsonLdDaCapa } from './capa'
@@ -44,13 +45,13 @@ describe('JSON-LD da capa', () => {
     expect(sameAs.some((u: string) => u.includes('github.com'))).toBe(true)
   })
 
-  it('o serviço lista as demandas do mural, atende o Brasil e aponta para a pessoa', () => {
+  it('o serviço lista as cinco categorias da capa, atende o Brasil e aponta para a pessoa', () => {
     const servico = no('ProfessionalService')
     expect(servico.areaServed).toEqual({ '@type': 'Country', name: 'Brasil' })
     expect(servico.founder).toEqual({ '@id': ID_DA_PESSOA })
-    expect(servico.description).toBe(conteudoHome().promessa.titulo)
+    expect(servico.description).toBe(ABERTURA.titulo)
     const nomes = servico.hasOfferCatalog.itemListElement.map((o: No) => o.itemOffered.name)
-    expect(nomes).toEqual(DEMANDAS.map(rotuloDaDemanda))
+    expect(nomes).toEqual(CATEGORIAS.map((c) => c.nome))
   })
 
   it('não publica nota nem avaliação da própria pessoa (o Google não mostra estrela que o negócio dá a si)', () => {

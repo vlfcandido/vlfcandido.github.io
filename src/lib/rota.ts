@@ -27,11 +27,15 @@ export const ANCORAS_ANTIGAS: Readonly<Record<string, string>> = {
   '#ferramentas': HASH_PROJETOS,
   // 14/10/2026 (site novo): antes '#resultados' e '#como-funciona', seções que não existem mais; e '#empresas'
   // saiu do mapa (ia para projetos) porque virou seção da home.
-  '#clientes': '#empresas',
-  '#como-trabalho': '#como',
+  // 02/12/2026 (capa nova): a seção de empresas saiu da capa; o link antigo desce para o Quem sou, que traz a
+  // trajetória em logos.
+  '#clientes': '#quem',
+  '#empresas': '#quem',
+  '#como-trabalho': '#categorias',
   // Fix final (14/10/2026): a seção dos 3 trabalhos virou "Destaques" (o menu dizia "Trabalhos" e /trabalhos/ é outra
   // página). Link salvo com #trabalhos cai no mesmo lugar.
-  '#trabalhos': '#destaques',
+  // 02/12/2026 (capa nova): a seção de destaques saiu da capa; #trabalhos desce para as categorias.
+  '#trabalhos': '#categorias',
 }
 
 /**
