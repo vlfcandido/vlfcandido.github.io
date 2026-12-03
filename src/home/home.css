@@ -1196,3 +1196,9 @@ body:has(.home) .flutuante { display: none; }
 /* Assinatura da capa (03/12/2026): canto de 2 px em tudo que tem caixa, e número tabular nos valores. */
 .home .depoimento { border-radius: 2px; }
 .home :is(.trabalho-resultado, .depoimentos-nota strong, .prova-numeros) { font-variant-numeric: tabular-nums; }
+
+/* Celular estreito (03/12/2026): o logo largo da prova não pode empurrar a página; as seções respiram menos
+   para a capa caber em menos telas. */
+.prova-marcas { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.logo-empresa { max-width: 100%; height: auto; object-fit: contain; }
+@media (max-width: 767px) { .home > .secao { padding: 36px 20px; } }
