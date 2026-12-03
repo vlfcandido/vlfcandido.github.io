@@ -1166,3 +1166,16 @@ body:has(.home) .flutuante { display: none; }
   .quem-links { grid-area: links; margin-top: 16px; }
   .quem-acao { grid-area: acao; margin-top: 24px; }
 }
+
+/* Moldura de navegador da capa (03/12/2026): o quadro tem proporção fixa e a imagem é mais alta, então ela
+   anda dentro do quadro com a rolagem. O pan é desligado em `prefers-reduced-motion` pelo próprio componente. */
+.tela-trabalho { display: block; color: inherit; text-decoration: none; }
+.tela-moldura { position: relative; display: block; overflow: hidden; border: 1px solid var(--capa-linha);
+  border-radius: 2px; background: var(--capa-faixa); aspect-ratio: 16 / 10; }
+.tela-barra { display: flex; align-items: center; gap: 6px; height: 26px; padding: 0 12px;
+  border-bottom: 1px solid var(--capa-linha); background: var(--capa-faixa); }
+.tela-barra i { width: 8px; height: 8px; border-radius: 999px; background: color-mix(in srgb, currentColor 22%, transparent); }
+.tela-imagem { display: block; width: 100%; height: auto; will-change: transform; }
+.tela-legenda { display: block; margin-top: 10px; font-size: 0.875rem; line-height: 1.45; color: var(--capa-suave); }
+@media (hover: hover) { .tela-trabalho:hover .tela-moldura { border-color: var(--capa-tinta); } }
+@media (prefers-reduced-motion: reduce) { .tela-imagem { will-change: auto; } }
