@@ -8,7 +8,7 @@ import { telasDaLoja } from './telas'
 export function Trabalhos() {
   const { faixa } = telasDaLoja()
   return (
-    <section id="trabalhos" data-numero="02" data-rotulo="trabalhos" className="secao trabalhos"
+    <section id="trabalhos" data-numero="02" data-secao="trabalhos" className="secao trabalhos"
       aria-labelledby="trabalhos-titulo">
       <h2 id="trabalhos-titulo" className="trabalhos-titulo">Trabalhos</h2>
       <ul className="trabalhos-lista">

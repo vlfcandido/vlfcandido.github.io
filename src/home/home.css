@@ -1020,7 +1020,6 @@
   --capa-linha: #e4e6ea;
   --capa-sol: #f5b800;
   --capa-on-sol: #17181c;
-  --fonte-titulo: var(--fonte-texto);
   display: block;
   background: var(--capa-fundo);
   color: var(--capa-tinta);
@@ -1038,13 +1037,13 @@
 .home > .secao { width: 100%; max-width: 1120px; margin-inline: auto; padding: 56px 24px; border-top: 0; }
 @media (min-width: 1024px) { .home > .secao { padding-block: 72px; } }
 .home > .secao + .secao { border-top: 1px solid var(--capa-linha); }
-.home h1, .home h2, .home h3 { font-family: var(--fonte-texto); text-wrap: balance; }
+.home h1, .home h2, .home h3 { font-family: var(--fonte-titulo); font-optical-sizing: auto; letter-spacing: -0.012em; text-wrap: balance; }
 .home p { text-wrap: pretty; }
 
 /* Botão principal: o mesmo no topo, na abertura e no fim. Amarelo é a única cor de destaque da capa. */
 .home .cta, .acao-principal, .acao-linha {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px;
-  padding: 14px 28px; border-radius: 999px; font-weight: 700; font-size: 1.0625rem; line-height: 1.2;
+  padding: 14px 28px; border-radius: 2px; font-weight: 700; font-size: 1.0625rem; line-height: 1.2;
   background: var(--capa-sol, #f5b800); color: var(--capa-on-sol, #17181c); text-decoration: none;
   transition: background-color 150ms ease, transform 150ms ease;
 }
@@ -1184,3 +1183,16 @@ body:has(.home) .flutuante { display: none; }
 
 /* Os posters das peças de vídeo são 16:9 exatos; no cartão da faixa a moldura acompanha para não sobrar faixa. */
 .trabalho .tela-moldura { aspect-ratio: 16 / 9; }
+
+/* Número de ordem no canto de cada seção (03/12/2026): dá ritmo de revista e orienta a rolagem no celular.
+   O rótulo sai do próprio HTML, então leitor de tela e buscador também leem. */
+.home > .secao[data-numero] { position: relative; }
+.home > .secao[data-numero]::before {
+  content: attr(data-numero) " · " attr(data-secao);
+  position: absolute; top: 26px; left: 24px; font-size: 0.6875rem; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--capa-suave);
+}
+
+/* Assinatura da capa (03/12/2026): canto de 2 px em tudo que tem caixa, e número tabular nos valores. */
+.home .depoimento { border-radius: 2px; }
+.home :is(.trabalho-resultado, .depoimentos-nota strong, .prova-numeros) { font-variant-numeric: tabular-nums; }

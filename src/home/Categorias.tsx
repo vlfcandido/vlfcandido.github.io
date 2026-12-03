@@ -7,7 +7,7 @@ import { CATEGORIAS_TITULO } from './conteudo'
 /** Categorias da capa: as cinco portas na ordem de `CATEGORIAS`, a mesma fonte da página /trabalhos/. */
 export function Categorias() {
   return (
-    <section id="categorias" className="secao categorias" aria-labelledby="categorias-titulo">
+    <section id="categorias" data-numero="03" data-secao="categorias" className="secao categorias" aria-labelledby="categorias-titulo">
       <h2 id="categorias-titulo" className="categorias-titulo">{CATEGORIAS_TITULO}</h2>
       <ul className="categorias-lista">
         {CATEGORIAS.map((c) => (

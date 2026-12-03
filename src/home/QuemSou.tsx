@@ -43,7 +43,7 @@ export function QuemSou() {
     (e): e is (typeof empresasDiretas)[number] & { logo: string } => Boolean(e?.logo),
   )
   return (
-    <section id="quem" className="secao quem-sou tela" aria-labelledby="quem-titulo">
+    <section id="quem" data-numero="05" data-secao="quem sou" className="secao quem-sou tela" aria-labelledby="quem-titulo">
       <div className="quem-cabeca">
         <Retrato alt={quemSou.alt} />
         <h2 id="quem-titulo" className="quem-titulo">{quemSou.titulo}</h2>
