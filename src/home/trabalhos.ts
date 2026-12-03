@@ -31,7 +31,7 @@ export function telasDaLoja(): { capa: TelaDaLoja; faixa: readonly TrabalhoDaLoj
   const produtosALavenda = casoDe('limey-atacado')?.regua[0]?.valor ?? '1.033'
   return {
     capa: {
-      imagem: 'trabalhos/img/capa/pelo-solto.jpg',
+      imagem: 'trabalhos/img/capa/pelo-solto-celular.jpg',
       alt: 'Pelo Solto: a conversa no WhatsApp com o agendamento do Tofu confirmado',
       href: 'trabalhos/pet-shop-whatsapp-ia-exemplo/',
       legenda: 'Exemplo que você abre e testa. O WhatsApp responde sozinho e passa para a equipe quando o assunto é de gente.',
