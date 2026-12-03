@@ -121,6 +121,12 @@ tinha:
    "no ar, para assistir"). Cada cartão leva o rótulo discreto de origem, como /trabalhos/.
 5. **Numeração.** A página inteira: 01 abertura, 02 trabalhos, 03 categorias, 04 depoimentos, 05 quem sou.
 
+### 6. Sexta categoria UI/UX (dono, 03/12)
+
+Pedido do dono no meio da semana: o IMOB GLOBAL entra no portfólio como UI/UX. Vira a sexta porta de
+/trabalhos/, com IMOB GLOBAL, Viveras Life e Acervo, os três de cliente. Cada trabalho segue em uma categoria
+só, como o teste do repo exige. A capa passa a ter seis links na seção das categorias.
+
 ## O que fica para o construtor decidir
 
 - O recorte exato da tela do Pelo Solto na moldura (topo da página, 16:10).
