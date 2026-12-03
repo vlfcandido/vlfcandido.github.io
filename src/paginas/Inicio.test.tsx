@@ -12,7 +12,7 @@ describe('numeração da capa', () => {
     expect(numeros).toEqual(['01', '02', '03', '04', '05'])
   })
   it('cada seção diz o próprio nome ao lado do número', () => {
-    const rotulos = [...html.matchAll(/data-secao="([a-zç ]+)"/g)].map((m) => m[1])
-    expect(rotulos).toEqual(['abertura', 'trabalhos', 'categorias', 'depoimentos', 'quem sou'])
+    const rotulos = [...html.matchAll(/data-secao="([a-zçáéíóúâêôãõ ]+)"/g)].map((m) => m[1])
+    expect(rotulos).toEqual(['abertura', 'o que já entreguei', 'categorias', 'depoimentos', 'quem sou'])
   })
 })
