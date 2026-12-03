@@ -23,25 +23,6 @@ export interface ExemploIa {
 }
 /** Um atalho de categoria da vitrine de projetos, com o filtro da galeria. */
 export interface CategoriaTrabalho { rotulo: string; filtro: string }
-/** Fundo de uma capa do mural: tinta, papel ou sol, os três tons da paleta do site. */
-export type FundoCapa = 'tinta' | 'papel' | 'sol'
-/** Uma demanda do mural "O que você precisa": a capa ilustrada e a prova que ela abre. */
-export interface Demanda {
-  /** Também é o nome do desenho em `lib/desenhos.ts`. */
-  id: 'ia' | 'integracao' | 'agendamento' | 'catalogo' | 'sistema' | 'loja' | 'carteirinha' | 'site'
-  /** As duas linhas do título, como na capa do 99. A segunda leva o grifo de marca-texto. */
-  titulo: readonly [string, string]
-  /** A frase da capa: a promessa da demanda. */
-  frase: string
-  fundo: FundoCapa
-  /** Slug da peça de `PECAS` que prova a demanda. Sem peça, vale `href`. */
-  peca?: string
-  /** Destino quando a demanda ainda não tem peça (relativo à base do site ou hash da galeria). */
-  href?: string
-  /** O que o link faz, para leitor de tela (ex.: "Abrir o exemplo Pelo Solto"). */
-  destino: string
-}
-/** Um depoimento público do 99Freelas, sem nome de pessoa nem de empresa. */
 export interface Depoimento {
   /** Trecho copiado do perfil público, como o cliente escreveu (erro de digitação fica). */
   frase: string
@@ -160,62 +141,19 @@ export const PERFIL_99 = 'https://www.99freelas.com.br/user/vinicius-candido-ia'
 export const PROVA_99 = { nota: '5,0', avaliacoes: 11, concluidos: 13, selo: 'Talent', perfil: PERFIL_99 } as const
 
 /**
- * Mural "O que você precisa" (26/11/2026): as oito demandas das capas do perfil no 99Freelas, na mesma ordem, com o
- * mesmo título e a mesma frase de cada capa. A ordem veio do ranking de pedidos do 99. Cada capa abre a peça que
- * prova a demanda.
- * Histórico do mesmo dia: a primeira versão era em cartaz de rua (cor chapada azul, tomate e verde, Archivo
- * condensada em caixa alta e um objeto em CSS), que o dono reprovou: "queria vários desenhinhos ilustrados svg de
- * exemplos de sites... queria uma paleta só entre nosso site e esses negócios". Agora são as capas ilustradas, na
- * paleta e nas fontes do site, com os fundos alternando tinta, papel e sol na ordem das capas. Antes cada entrada
- * tinha `manchete`, `apoio`, `cor`, `objeto` e `tamanho`; a de integração dizia '1.164 partidas, 128 correções
- * guardadas' e a oitava era 'Site que vende', sem peça.
+ * Abertura da capa nova (02/12/2026, decisão do dono: "o problema primeiro").
+ * O título é a dor do cliente, e não o cardápio de serviços: o Clarity mostrou que quase todo visitante vem do 99,
+ * fica de 10 a 12 s e volta, e os sites de serviço que vendem bem abrem pelo problema de quem compra. A lista de
+ * serviços desce para o subtítulo. Texto pelo humanizer, sem dois-pontos nem travessão (o teste de escrita confere).
  */
-export const DEMANDAS = [
-  { id: 'ia', titulo: ['IA no', 'WhatsApp'], frase: 'responde em segundos, 24 horas', fundo: 'tinta',
-    peca: 'pet-shop-whatsapp-ia-exemplo', destino: 'Abrir o exemplo Pelo Solto' },
-  { id: 'integracao', titulo: ['Integração', 'por API'], frase: 'a API erra, a correção fica', fundo: 'papel',
-    peca: 'liga-varzea', destino: 'Abrir o exemplo Liga Várzea FC' },
-  { id: 'agendamento', titulo: ['Agendamento', 'online'], frase: 'com pagamento na hora de marcar', fundo: 'sol',
-    peca: 'consultorio-exemplo', destino: 'Abrir o exemplo Consultório Exemplo' },
-  { id: 'catalogo', titulo: ['Catálogo', 'digital'], frase: 'pedido pronto no WhatsApp', fundo: 'papel',
-    peca: 'catalogo-whatsapp-exemplo', destino: 'Abrir o exemplo Novelo' },
-  { id: 'sistema', titulo: ['Sistema', 'sob medida'], frase: 'adeus, planilha', fundo: 'sol',
-    peca: 'escritorio-arquitetura-exemplo', destino: 'Abrir o exemplo Atelier Linha' },
-  { id: 'loja', titulo: ['Loja', 'virtual'], frase: 'que mede cada venda', fundo: 'papel',
-    peca: 'loja-woocommerce-exemplo', destino: 'Abrir o exemplo Trama Atacado' },
-  { id: 'carteirinha', titulo: ['Carteirinha', 'digital'], frase: 'vencida não passa na porta', fundo: 'tinta',
-    peca: 'atletica-associados-exemplo', destino: 'Abrir o exemplo Atlética Maré Alta' },
-  // 26/11/2026 (dono: "faltou um site institucional"): a oitava capa ganhou peça, a Doze Avos Contabilidade.
-  { id: 'site', titulo: ['Site', 'institucional'], frase: 'rápido no celular, do zero ou no que você já tem', fundo: 'sol',
-    peca: 'site-contabilidade-exemplo', destino: 'Abrir o exemplo Doze Avos Contabilidade' },
-] as const satisfies readonly Demanda[]
+export const ABERTURA = {
+  titulo: 'Seu cliente chama, ninguém responde e o pedido vai embora. Eu resolvo isso.',
+  subtitulo: 'Site, loja, sistema e IA.',
+} as const
 
-/**
- * Nome de uma demanda em uma linha, o título da capa. É a categoria da peça na vitrine e a etiqueta em /trabalhos/.
- *
- * @param demanda uma entrada de `DEMANDAS`.
- * @returns as duas linhas do título juntas (ex.: "Integração por API").
- */
-export function rotuloDaDemanda(demanda: Demanda): string {
-  return demanda.titulo.join(' ')
-}
+/** Título do bloco das cinco portas, usado na capa e no catálogo do JSON-LD. */
+export const CATEGORIAS_TITULO = 'O que você precisa'
 
-/**
- * Endereço que a capa de uma demanda abre: a peça de `PECAS` ou, sem peça, o `href` da própria demanda.
- *
- * @param demanda uma entrada de `DEMANDAS`.
- * @returns caminho relativo à base do site (peça em /trabalhos/) ou hash da galeria (começa com `#`).
- */
-export function destinoDaDemanda(demanda: Demanda): string {
-  const peca = PECAS.find((p) => p.slug === demanda.peca)
-  return peca?.href ?? demanda.href ?? ''
-}
-
-/**
- * Depoimentos do 99Freelas na home (26/11/2026). Só trecho que está no perfil público, copiado como o cliente
- * escreveu, sem corrigir ("pudessemos", "agil" e "tecnico" ficam). Sem nome de pessoa nem de empresa: a frase, o
- * tipo do projeto e o mês. Um por tipo de trabalho, para conversar com o mural.
- */
 export const DEPOIMENTOS: readonly Depoimento[] = [
   {
     frase: 'Vinicius foi mais do que incrível! Entendeu exatamente a proposta e me surpreendeu com um piloto que fez com que pudessemos testar a versão em 24h.',
@@ -339,15 +277,6 @@ export function conteudoHome() {
         { valor: PROVA_99.selo, rotulo: `selo do 99Freelas, com ${PROVA_99.concluidos} projetos concluídos`, href: PROVA_99.perfil },
         { valor: String(n.anos), rotulo: 'anos de software' },
       ] as { valor: string; rotulo: string; href?: string }[],
-    },
-    // 26/11/2026: mural das oito demandas, logo abaixo da abertura (as capas moram em `DEMANDAS`).
-    mural: {
-      titulo: 'O que você precisa',
-      lede: {
-        // Antes: 'Toque no cartaz…' e 'Clique no cartaz…' (o mural era de cartazes).
-        toque: 'Toque no que você procura e abra um exemplo funcionando, com dados inventados.',
-        clique: 'Clique no que você procura e abra um exemplo funcionando, com dados inventados.',
-      },
     },
     // 26/11/2026: depoimentos do 99Freelas ao lado do "Quem vai fazer o seu sistema" (as frases moram em
     // `DEPOIMENTOS`). No PC o bloco ocupa as duas colunas que ficavam vazias à esquerda.

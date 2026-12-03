@@ -8,7 +8,7 @@ import { listarProjetos } from '../projetos'
 import { links } from '../conteudo'
 import { montarCurriculoHtml } from '../curriculo'
 import { ANOS_DE_SOFTWARE } from '../trajetoria'
-import { CURRICULO_PDF, DEMANDAS, DEPOIMENTOS, FOTO_BASE, FOTO_LARGURAS, FOTO_PRONTA, FRASES_MARCADAS, MARCAS_TOPO, PECAS, PERFIL_99, PROVA_99, SLUGS_EMPRESAS, conteudoHome, destinoDaDemanda, numerosDeProva, periodoDe, rotuloDaDemanda } from './conteudo'
+import { CURRICULO_PDF, DEPOIMENTOS, FOTO_BASE, FOTO_LARGURAS, FOTO_PRONTA, FRASES_MARCADAS, MARCAS_TOPO, PECAS, PERFIL_99, PROVA_99, SLUGS_EMPRESAS, conteudoHome, numerosDeProva, periodoDe } from './conteudo'
 import { AGENTE, RAMOS } from './lib/agente'
 
 const c = conteudoHome()
@@ -87,8 +87,6 @@ describe('conteúdo da home', () => {
     // 26/11/2026: entram a credencial (no lugar do subtítulo), a prova do 99Freelas, o mural e o bloco de
     // depoimentos. As frases dos clientes ficam de fora: são cópia do perfil público e não se reescreve.
     const visivel = [c.promessa.titulo, c.promessa.credencial, ...c.promessa.prova.flatMap((x) => [x.valor, x.rotulo]),
-      c.mural.titulo, c.mural.lede.toque, c.mural.lede.clique,
-      ...DEMANDAS.flatMap((d) => [...d.titulo, d.frase, d.destino]),
       c.depoimentos.titulo, c.depoimentos.nota, c.depoimentos.link, c.depoimentos.origem,
       ...DEPOIMENTOS.flatMap((d) => [d.projeto, d.quando]), c.animacao.titulo, c.animacao.legenda, c.prototipo.titulo, c.prototipo.texto,
       ...c.destaques.flatMap((d) => [d.dor, d.detalhe]), ...c.passos.flatMap((x) => [x.titulo, x.texto]), c.garantia,
@@ -240,39 +238,6 @@ describe('home por demanda', () => {
     expect(c.quemSou.texto[0]).toContain('há 14 anos')
     expect(montarCurriculoHtml()).toContain('14 anos de software')
   })
-  // 26/11/2026: o mural passou de cartaz de rua para as capas ilustradas, com o título e a frase de cada capa do 99.
-  it('o mural tem as oito capas do 99, na ordem, com o título e a frase de cada uma', () => {
-    expect(DEMANDAS.map((d) => [rotuloDaDemanda(d), d.frase])).toEqual([
-      ['IA no WhatsApp', 'responde em segundos, 24 horas'],
-      ['Integração por API', 'a API erra, a correção fica'],
-      ['Agendamento online', 'com pagamento na hora de marcar'],
-      ['Catálogo digital', 'pedido pronto no WhatsApp'],
-      ['Sistema sob medida', 'adeus, planilha'],
-      ['Loja virtual', 'que mede cada venda'],
-      ['Carteirinha digital', 'vencida não passa na porta'],
-      ['Site institucional', 'rápido no celular, do zero ou no que você já tem'],
-    ])
-    expect(new Set(DEMANDAS.map((d) => d.id)).size).toBe(8)
-  })
-  it('os fundos alternam tinta, papel e sol na ordem das capas', () => {
-    expect(DEMANDAS.map((d) => d.fundo)).toEqual(['tinta', 'papel', 'sol', 'papel', 'sol', 'papel', 'tinta', 'sol'])
-  })
-  it('cada capa leva a uma peça que existe, com o mesmo nome na vitrine e em /trabalhos/', () => {
-    for (const d of DEMANDAS) {
-      const peca = PECAS.find((p) => p.slug === d.peca)
-      expect(peca, d.id).toBeDefined()
-      expect(peca?.categoria, d.id).toBe(rotuloDaDemanda(d))
-      expect(destinoDaDemanda(d), d.id).toBe(peca?.href)
-      expect(existsSync(`public/${peca?.href}index.html`), d.id).toBe(true)
-      // O leitor de tela ouve para onde a capa leva, com o nome da peça.
-      expect(d.destino, d.id).toBe(`Abrir o exemplo ${peca?.nome}`)
-    }
-  })
-  // 26/11/2026 (dono: "faltou um site institucional"): a capa deixou de apontar para a galeria de projetos.
-  it('a capa "Site institucional" abre a peça do escritório de contabilidade', () => {
-    const site = DEMANDAS.find((d) => d.id === 'site')
-    expect(site ? destinoDaDemanda(site) : '').toBe('trabalhos/site-contabilidade-exemplo/')
-  })
   it('são dez peças, e a home e /trabalhos/ dizem dez', () => {
     expect(PECAS).toHaveLength(10)
     expect(c.experimente.lede).toMatch(/^Dez projetos de exemplo/)
@@ -296,7 +261,7 @@ describe('home por demanda', () => {
   // O dono pediu uma paleta só entre o site e o mural: a letra e as cores de cartaz não voltam.
   it('a Archivo e as cores de cartaz saíram do site e de /trabalhos/', () => {
     expect(existsSync('src/assets/fontes/archivo-latin.woff2')).toBe(false)
-    for (const arquivo of ['src/identidade.css', 'src/home/mural.css', 'public/trabalhos/index.html']) {
+    for (const arquivo of ['src/identidade.css', 'src/home/home.css', 'public/trabalhos/index.html']) {
       const texto = readFileSync(arquivo, 'utf8')
       expect(/font-family:[^;]*Archivo|family=Archivo/.test(texto), arquivo).toBe(false)
       expect(/#2440ff|#ff4a2e|#1fc46b|#ffd21f/i.test(texto), arquivo).toBe(false)

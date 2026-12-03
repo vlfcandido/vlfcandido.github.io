@@ -1,60 +1,80 @@
-// Bloco 6: quem vai fazer o sistema (retrato e 3 linhas) e a chamada final para o WhatsApp, numa tela só.
+// Bloco "Quem sou" da capa nova (02/12/2026): foto, três linhas, a trajetória numa linha de logos e o botão
+// principal no fim. O LinkedIn desceu da abertura para cá, como link e não como botão, e o currículo em PDF
+// continua ao lado dele. O texto de cada linha vem de `conteudoHome().quemSou`.
+import { empresasDiretas } from '../clientes'
+import { logoClara } from '../components/Logo'
 import { caminhoPublico } from '../lib/assets'
-import { WHATSAPP } from '../lib/whatsapp'
 import { LINKEDIN } from '../visuais'
-import { FOTO_BASE, FOTO_LARGURAS, FOTO_PRONTA, conteudoHome } from './conteudo'
-import { Marcacao } from './Marcacao'
+import { CURRICULO_PDF, FOTO_BASE, FOTO_LARGURAS, FOTO_PRONTA, MARCAS_TOPO, conteudoHome } from './conteudo'
+import { AcaoPrincipal } from './AcaoPrincipal'
 
 /**
- * Retrato do "Quem sou". Com `FOTO_PRONTA` (conteudo.ts), um avatar redondo com a foto do LinkedIn (96 px no celular,
- * 80 px no PC; arquivos de 105 e 210 px em AVIF, WebP e JPEG, nunca ampliados). Sem a foto, o quadro 4:5 com o
- * monograma "VC". 15/10/2026: antes a constante era local (TEM_FOTO) e a foto previa um retrato 4:5 em 640 px.
+ * Retrato do "Quem sou": a foto do LinkedIn em AVIF, WebP e JPEG, sem ampliar.
+ *
+ * @param props.alt texto alternativo da foto.
  */
 function Retrato({ alt }: { alt: string }) {
   const base = import.meta.env.BASE_URL
-  if (!FOTO_PRONTA)
+  if (!FOTO_PRONTA) {
     return (
-      <div className="quadro-retrato flex items-center justify-center" role="img" aria-label="Monograma VC, de Vinicius Candido">
-        <span aria-hidden="true" className="font-[family-name:var(--fonte-titulo)] text-4xl font-medium tracking-tight">
-          <Marcacao tipo="circulo" semente={9}>VC</Marcacao>
-        </span>
+      <div className="retrato-vazio" role="img" aria-label="Monograma VC, de Vinicius Candido">
+        <span aria-hidden="true">VC</span>
       </div>
     )
-  const conjunto = (ext: string) => FOTO_LARGURAS.map((l) => `${caminhoPublico(base, `${FOTO_BASE}-${l}.${ext}`)} ${l}w`).join(', ')
+  }
+  const conjunto = (ext: string) =>
+    FOTO_LARGURAS.map((l) => `${caminhoPublico(base, `${FOTO_BASE}-${l}.${ext}`)} ${l}w`).join(', ')
   const tamanhos = '(min-width: 1024px) 80px, 96px'
   return (
-    <picture className="avatar-retrato block" data-vivo>
+    <picture className="retrato">
       <source type="image/avif" srcSet={conjunto('avif')} sizes={tamanhos} />
       <source type="image/webp" srcSet={conjunto('webp')} sizes={tamanhos} />
-      <img src={caminhoPublico(base, `${FOTO_BASE}-210.jpg`)} srcSet={conjunto('jpg')} sizes={tamanhos} width={210} height={210} alt={alt} loading="lazy" decoding="async" className="block h-full w-full object-cover" />
+      <img src={caminhoPublico(base, `${FOTO_BASE}-210.jpg`)} srcSet={conjunto('jpg')} sizes={tamanhos} width={210}
+        height={210} alt={alt} loading="lazy" decoding="async" />
     </picture>
   )
 }
 
-/** Sexto bloco da home: quem sou, o LinkedIn e a chamada final com o WhatsApp. */
+/** Quem sou, a trajetória em logos, os dois links de conferência e o botão principal no fim da capa. */
 export function QuemSou() {
-  const { quemSou, chamada } = conteudoHome()
+  const { quemSou, promessa } = conteudoHome()
+  const base = import.meta.env.BASE_URL
+  const marcas = MARCAS_TOPO.map((slug) => empresasDiretas.find((e) => e.slug === slug)).filter(
+    (e): e is (typeof empresasDiretas)[number] & { logo: string } => Boolean(e?.logo),
+  )
   return (
-    <section id="quem" className="secao tela">
-      <div className={`alvo-secao grid grid-cols-[6rem_1fr] gap-4 lg:grid-cols-[5rem_1fr] ${FOTO_PRONTA ? 'items-center' : 'items-end'}`}>
+    <section id="quem" className="secao quem-sou tela" aria-labelledby="quem-titulo">
+      <div className="quem-cabeca">
         <Retrato alt={quemSou.alt} />
-        <h2 className="titulo-bloco lg:!text-[1.75rem]"><span className="titulo-texto">{quemSou.titulo}</span></h2>
+        <h2 id="quem-titulo" className="quem-titulo">{quemSou.titulo}</h2>
       </div>
-      <div className="mt-4 space-y-2 text-grafite">
+      <div className="quem-texto">
         {quemSou.texto.map((t) => (
           <p key={t}>{t}</p>
         ))}
       </div>
-      <a href={LINKEDIN} target="_blank" rel="noopener" className="link-secundario toque mt-4 self-start">
-        LinkedIn
-        <span className="seta" aria-hidden="true">↗</span>
-      </a>
-      <div className="mt-8 rounded-[var(--raio-m)] border border-linha bg-folha p-6 text-center">
-        <p className="font-[family-name:var(--fonte-titulo)] text-2xl leading-tight font-semibold text-balance">{chamada.titulo}</p>
-        <a className="cta toque mt-4" href={WHATSAPP} target="_blank" rel="noopener">
-          {chamada.cta}
-          <span className="seta" aria-hidden="true">→</span>
+      {/* A credencial com as três empresas fica aqui: é o que o JSON-LD publica e o buscador precisa ler na página. */}
+      <p className="quem-credencial">{promessa.credencial}</p>
+      <ul className="quem-marcas" aria-label="Onde trabalhei">
+        {marcas.map((e) => (
+          <li key={e.slug}>
+            <img className="logo-empresa" data-slug={e.slug} data-clara={logoClara(e.slug)}
+              src={caminhoPublico(base, e.logo)} alt={e.nome} height={22} loading="lazy" decoding="async" />
+          </li>
+        ))}
+      </ul>
+      <div className="quem-links">
+        <a className="link-secundario toque" href={LINKEDIN} target="_blank" rel="noopener">
+          LinkedIn
+          <span className="seta" aria-hidden="true">↗</span>
         </a>
+        <a className="link-secundario toque" href={caminhoPublico(base, CURRICULO_PDF)} target="_blank" rel="noopener">
+          Currículo em PDF
+          <span className="seta" aria-hidden="true">↗</span>
+        </a>
+      </div>
+      <div className="quem-acao">
+        <AcaoPrincipal />
       </div>
     </section>
   )

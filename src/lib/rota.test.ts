@@ -12,8 +12,8 @@ describe('rotaDoHash', () => {
 
 describe('hashAtual', () => {
   it('âncora antiga de projetos vai para a página de projetos', () => expect(hashAtual('#projetos')).toBe('#/projetos'))
-  it('como-trabalho virou como', () => expect(hashAtual('#como-trabalho')).toBe('#como'))
-  it('clientes virou empresas', () => expect(hashAtual('#clientes')).toBe('#empresas'))
+  it('como-trabalho desce para as categorias', () => expect(hashAtual('#como-trabalho')).toBe('#categorias'))
+  it('clientes e empresas descem para o Quem sou', () => expect(hashAtual('#clientes')).toBe('#quem'))
   it('hash atual não muda', () => expect(hashAtual('#destaques')).toBeNull())
   it('rota atual não muda', () => expect(hashAtual('#/projetos')).toBeNull())
   it('nenhum destino é outra âncora antiga', () =>
@@ -72,15 +72,15 @@ describe('site novo (14/10/2026)', () => {
 })
 
 describe('âncoras antigas apontam para a home nova (14/10/2026)', () => {
-  const IDS_DA_HOME = ['inicio', 'prototipo', 'empresas', 'destaques', 'como', 'quem']
+  const IDS_DA_HOME = ['inicio', 'categorias', 'depoimentos', 'quem']
   it('todo destino de seção é um id que existe na home', () => {
     for (const destino of Object.values(ANCORAS_ANTIGAS)) {
       const id = secaoDoHash(destino)
       if (id) expect(IDS_DA_HOME, destino).toContain(id)
     }
   })
-  it('link direto #empresas fica na home, na seção', () => {
-    expect(hashAtual('#empresas')).toBeNull()
+  it('link direto #empresas desce para o Quem sou', () => {
+    expect(hashAtual('#empresas')).toBe('#quem')
     expect(rotaDoHash('#empresas')).toBe('inicio')
     expect(secaoDoHash('#empresas')).toBe('empresas')
   })
@@ -104,7 +104,7 @@ describe('hashNormalizado', () => {
     expect(hashNormalizado('#/projetos?_i=1')).toBe('#/projetos')
     expect(hashNormalizado('#cases')).toBe('#/projetos')
     expect(hashNormalizado('#cases?utm_source=x')).toBe('#/projetos')
-    expect(hashNormalizado('#clientes')).toBe('#empresas')
+    expect(hashNormalizado('#clientes')).toBe('#quem')
   })
 })
 

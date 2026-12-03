@@ -3,7 +3,8 @@
 // O teste confere que cada valor aparece de fato na página. Nada roda ao importar.
 import { empresasDiretas } from '../clientes'
 import { perfil } from '../conteudo'
-import { DEMANDAS, FOTO_BASE, MARCAS_TOPO, conteudoHome, rotuloDaDemanda } from '../home/conteudo'
+import { ABERTURA, CATEGORIAS_TITULO, FOTO_BASE, MARCAS_TOPO, conteudoHome } from '../home/conteudo'
+import { CATEGORIAS } from '../trabalhos/categorias'
 import { SITE } from '../lib/site'
 import { empregos } from '../trajetoria'
 import { GITHUB, LINKEDIN } from '../visuais'
@@ -38,7 +39,7 @@ export function autorDasPecas(): Record<string, unknown> {
  * @returns objeto pronto para `JSON.stringify`, com `@context` e `@graph`.
  */
 export function jsonLdDaCapa(): Record<string, unknown> {
-  const { promessa, mural } = conteudoHome()
+  const { promessa } = conteudoHome()
   const atual = empregos.find((e) => e.atual)
   // As marcas do título da capa, na ordem em que aparecem; a do emprego atual vira `worksFor`, as outras `alumniOf`.
   const marcas = MARCAS_TOPO.map((slug) => empresasDiretas.find((e) => e.slug === slug)).filter((e) => e !== undefined)
@@ -61,15 +62,16 @@ export function jsonLdDaCapa(): Record<string, unknown> {
     name: perfil.nome,
     url: URL_DO_SITE,
     image: `${URL_DO_SITE}og.jpg`,
-    description: promessa.titulo,
+    // 02/12/2026 (capa nova): a descrição do serviço é a dor que a capa abre, e o catálogo são as cinco portas.
+    description: ABERTURA.titulo,
     areaServed: { '@type': 'Country', name: 'Brasil' },
     founder: { '@id': ID_DA_PESSOA },
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
-      name: mural.titulo,
-      itemListElement: DEMANDAS.map((d) => ({
+      name: CATEGORIAS_TITULO,
+      itemListElement: CATEGORIAS.map((c) => ({
         '@type': 'Offer',
-        itemOffered: { '@type': 'Service', name: rotuloDaDemanda(d), description: d.frase },
+        itemOffered: { '@type': 'Service', name: c.nome, description: c.resolve },
       })),
     },
   }

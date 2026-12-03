@@ -8,9 +8,8 @@ import { caminhoPublico } from '../lib/assets'
 import { irParaSecao } from '../lib/destino'
 import { HASH_PROJETOS, type Rota } from '../lib/rota'
 import { SITE } from '../lib/site'
-import { WHATSAPP } from '../lib/whatsapp'
 import { BotaoTema } from './BotaoTema'
-import { IconeConversa } from './IconeConversa'
+import { AcaoPrincipal } from '../home/AcaoPrincipal'
 
 /**
  * Âncoras da home, na ordem de leitura. 18/10/2026: "IA e agentes" entrou logo depois de Projetos, porque é a
@@ -19,7 +18,7 @@ import { IconeConversa } from './IconeConversa'
  * 26/11/2026: exportada, para o teste conferir que o menu de /trabalhos/ (HTML estático) tem os mesmos itens.
  */
 export const SECOES = [
-  { id: 'criativos', rotulo: 'Criativo' },
+  { id: 'categorias', rotulo: 'Categorias' },
   { id: 'quem', rotulo: 'Quem sou' },
 ] as const
 
@@ -43,7 +42,7 @@ function useSecaoAVista(ativo: boolean): string | null {
     )
     // As seções fora do menu entram na conta só para apagar o traço quando a pessoa sobe de volta.
     // 26/11/2026: o mural e os depoimentos entram na conta, senão "Criativo" e "Quem sou" ficavam acesos sobre eles.
-    for (const id of ['inicio', 'demandas', 'experimente', 'destaques', 'empresas', 'depoimentos', ...SECOES.map((s) => s.id)]) {
+    for (const id of ['inicio', 'categorias', 'depoimentos', ...SECOES.map((s) => s.id)]) {
       const el = document.getElementById(id)
       if (el) obs.observe(el)
     }
@@ -181,12 +180,8 @@ export function Cabecalho({ rota }: { rota: Rota }) {
           </ul>
         </nav>
         <BotaoTema />
-        <a href={WHATSAPP} target="_blank" rel="noopener" className="cta cta-compacta toque">
-          <IconeConversa tamanho={18} />
-          {/* No celular só o ícone (o texto fica para leitor de tela); o WhatsApp com texto está logo abaixo, na prova. */}
-          <span className="cta-compacta-texto">WhatsApp</span>
-          <span className="sr-only"> (abre em nova aba)</span>
-        </a>
+        {/* 02/12/2026 (capa nova): o botão do topo é o mesmo da abertura, e ele sabe se o visitante veio do 99. */}
+        <AcaoPrincipal variante="linha" />
       </div>
     </header>
   )
