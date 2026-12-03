@@ -158,9 +158,9 @@ export function listarCasos(): CaseDetalhe[] {
       },
       historia: [
         {
-          titulo: 'O pedido',
+          titulo: 'O problema',
           texto:
-            'A loja de atacado estava no WooCommerce e não vinha vendendo. O escopo fechou em duas etapas: segurança, estoque e medição primeiro; a reformulação da loja depois. Funcionalidade nova só entra depois de orçada.',
+            'A loja de atacado não vinha vendendo. O escopo fechou em duas etapas: segurança, estoque e medição primeiro; a reformulação da loja depois. Funcionalidade nova só entra depois de orçada.',
         },
         {
           titulo: 'A loja destravada',
