@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { listarCasos, type IdPeca } from './casos'
+import { casoDe, listarCasos, type IdPeca } from './casos'
 import { PECAS } from './components/case/pecas'
 import { encontrarTermosProibidos } from './lib/termos-proibidos'
 import { listarProjetos } from './projetos'
@@ -103,5 +103,13 @@ describe('página de case', () => {
     const t = JSON.stringify(caso('contabilizei'))
     expect(t).not.toMatch(/\d[\d.]*\s*(contatos|leads|conversas|por dia|\/dia)/i)
     expect(caso('contabilizei').regua).toEqual([])
+  })
+})
+
+describe('case do Limey abre pelo problema (03/12/2026)', () => {
+  it('o primeiro trecho se chama O problema e diz que a loja não vendia', () => {
+    const primeiro = casoDe('limey-atacado')!.historia[0]
+    expect(primeiro.titulo).toBe('O problema')
+    expect(primeiro.texto).toMatch(/não vinha vendendo/)
   })
 })
