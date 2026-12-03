@@ -7,7 +7,7 @@ import { telasDaLoja } from './telas'
 
 describe('conteúdo da abertura e da faixa', () => {
   it('a abertura usa a tela do Pelo Solto', () => {
-    expect(telasDaLoja().capa.imagem).toBe('trabalhos/img/capa/pelo-solto-celular.jpg')
+    expect(telasDaLoja().capa.imagem).toBe('trabalhos/img/capa/imob-global-celular.jpg')
   })
   it('a faixa tem três trabalhos de cliente, na ordem do dono', () => {
     expect(telasDaLoja().faixa.map((t) => t.nome)).toEqual(['Puzzle5', 'Limey Atacado', 'Acervo'])

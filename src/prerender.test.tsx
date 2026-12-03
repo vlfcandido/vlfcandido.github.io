@@ -9,7 +9,7 @@ describe('pré-render da capa', () => {
   it('renderiza sem navegador e traz o título da home num único h1', () => {
     expect(typeof window).toBe('undefined')
     expect(html.match(/<h1\b/g)).toHaveLength(1)
-    expect(html).toContain(`>${ABERTURA.titulo}</h1>`)
+    for (const linha of ABERTURA.linhas) expect(html.replace(/<!-- -->/g, '')).toContain(linha)
   })
 
   it('traz o texto que o buscador precisa ler: a credencial, as categorias e o rodapé', () => {

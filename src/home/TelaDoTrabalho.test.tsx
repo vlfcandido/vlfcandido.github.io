@@ -11,7 +11,8 @@ const html = renderToStaticMarkup(createElement(TelaDoTrabalho, { tela: capa, pr
 
 describe('moldura da tela', () => {
   it('a moldura é um link com a imagem, a legenda e a barra de navegador', () => {
-    expect(html).toContain(`href="/${capa.href}"`)
+    // Externo abre como veio; os internos ganham a barra do site na frente.
+    expect(html).toContain(capa.externo ? `href="${capa.href}"` : `href="/${capa.href}"`)
     expect(html).toContain(`alt="${capa.alt}"`)
     expect(html).toContain('tela-moldura')
     expect(html).toContain('tela-barra')

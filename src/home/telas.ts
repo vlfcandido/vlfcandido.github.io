@@ -31,11 +31,13 @@ export function telasDaLoja(): { capa: TelaDaLoja; faixa: readonly TrabalhoDaLoj
   const produtosALavenda = casoDe('limey-atacado')?.regua[0]?.valor ?? '1.033'
   return {
     capa: {
-      imagem: 'trabalhos/img/capa/pelo-solto-celular.jpg',
-      alt: 'Pelo Solto: a conversa no WhatsApp com o agendamento do Tofu confirmado',
-      href: 'trabalhos/pet-shop-whatsapp-ia-exemplo/',
-      legenda: 'Exemplo que você abre e testa. O WhatsApp responde sozinho e passa para a equipe quando o assunto é de gente.',
-      externo: false,
+      // 03/12/2026, pedido do dono: "imob global pode ir pra primeira tela tá lindo o projeto". A abertura passa a
+      // provar com o protótipo de imobiliária, que abre fora do site.
+      imagem: 'trabalhos/img/capa/imob-global-celular.jpg',
+      alt: 'IMOB GLOBAL: a tela de busca de imóvel da rede de imobiliárias, com a foto da casa e o corretor autorizado a atender',
+      href: 'https://imob-global-prototipo.pages.dev/',
+      legenda: 'Exemplo que você abre e testa. Quem busca vê o imóvel e fala só com o corretor autorizado a atender.',
+      externo: true,
     },
     faixa: [
       {
