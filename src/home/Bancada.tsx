@@ -6,10 +6,10 @@
 import { useEffect, useRef, useState } from 'react'
 
 /** Em que milissegundo da volta cada passo acende (o índice + 1 é o número do passo). */
-export const PASSOS_DA_BANCADA = [300, 1000, 1900, 2600, 3300, 4100, 4600, 5200, 5600, 6000, 6600, 7300, 8000] as const
+export const PASSOS_DA_BANCADA = [300, 1100, 2200, 3000, 3800, 4700, 5200, 5900, 6400, 6900, 7600, 8400, 9300] as const
 
 /** Quanto o quadro final fica parado antes de a volta recomeçar, e a pausa com a tela limpa. */
-const FIM_DA_VOLTA = 10800
+const FIM_DA_VOLTA = 12600
 const PAUSA = 700
 
 /**
@@ -71,9 +71,10 @@ export function Bancada() {
           <text x="55" y="57" className="b-t b-t-claro b-mini">Atendimento com IA</text>
 
           <g {...em(1)}>
-            <rect className="b-bolha-cliente" x="64" y="74" width="96" height="34" rx="10" />
-            <text x="72" y="88" className="b-t">Tem o tênis</text>
-            <text x="72" y="101" className="b-t">branco no 39?</text>
+            <rect className="b-bolha-cliente" x="58" y="74" width="102" height="36" rx="10" />
+            <text x="66" y="88" className="b-t">Tem o tênis</text>
+            <text x="66" y="101" className="b-t">branco no 39?</text>
+            <path d="M144 104l2 2 3.5-3.8M148 104l2 2 3.5-3.8" className={`b-lido ${passo >= 3 ? 'b-lido-azul' : ''}`} />
           </g>
           <g className="b-surge b-digitando" data-on={passo >= 2 && passo < 3 ? '' : undefined}>
             <rect className="b-bolha" x="24" y="116" width="44" height="22" rx="10" />
@@ -83,11 +84,11 @@ export function Bancada() {
             <rect className="b-bolha" x="24" y="116" width="112" height="34" rx="10" />
             <text x="32" y="130" className="b-t">Tem sim! Separei</text>
             <text x="32" y="143" className="b-t">um par pra você.</text>
-            <circle cx="136" cy="118" r="7" className="b-sol" />
-            <text x="136" y="121" className="b-t b-mini b-forte" textAnchor="middle">IA</text>
+            <circle cx="136" cy="118" r="8" className="b-sol" />
+            <path d="M136 112.6l1.4 3.9 3.9 1.5-3.9 1.4-1.4 3.9-1.4-3.9-3.9-1.4 3.9-1.5z" className="b-estrela" />
           </g>
           <g {...em(4)}>
-            <rect className="b-bolha" x="24" y="158" width="118" height="46" rx="10" />
+            <rect className="b-bolha" x="24" y="158" width="130" height="46" rx="10" />
             <rect className="b-faixa" x="30" y="164" width="34" height="34" rx="6" />
             <path className="b-tenis" d="M34 188c4-1 8-7 10-11 3 3 8 5 13 6 3 1 4 3 4 5z" />
             <text x="70" y="177" className="b-t b-forte">Tênis branco</text>
@@ -98,10 +99,15 @@ export function Bancada() {
             <text x="32" y="228" className="b-t">Pago! Chega quinta.</text>
             <text x="32" y="241" className="b-t">A nota vai no e-mail.</text>
           </g>
-          <rect className="b-faixa" x="24" y="296" width="136" height="20" rx="10" />
+          <rect className="b-faixa" x="24" y="296" width="116" height="20" rx="10" />
+          <text x="34" y="309" className="b-t b-mini b-suave">Mensagem</text>
+          <circle cx="152" cy="306" r="10" className="b-whats" />
+          <path d="M148 306h8M153 302.5l3.5 3.5-3.5 3.5" className="b-seta-envio" />
 
           {/* Do link do WhatsApp para a loja */}
-          <path className="b-fio" pathLength={1} data-on={passo >= 4 ? '' : undefined} d="M142 182C164 182 160 104 184 104" />
+          <path className="b-fio" pathLength={1} data-on={passo >= 4 ? '' : undefined} d="M154 182C172 182 164 104 184 104" />
+          <circle r="4" className="b-viajante" data-on={passo >= 4 && passo < 6 ? '' : undefined}
+            style={{ offsetPath: "path('M154 182C172 182 164 104 184 104')" }} />
 
           {/* Navegador com a loja */}
           <rect className="b-aparelho" x="184" y="24" width="200" height="172" rx="10" />
@@ -126,7 +132,7 @@ export function Bancada() {
             <text x="194" y="170" className="b-t b-mini b-suave">Frete calculado pelo CEP</text>
             <rect className="b-faixa" x="194" y="178" width="180" height="6" rx="3" />
           </g>
-          <g className="b-surge b-toque" data-on={passo >= 6 && passo < 8 ? '' : undefined}>
+          <g className="b-toque" data-on={passo >= 6 && passo < 8 ? '' : undefined}>
             <circle cx="348" cy="136" r="12" className="b-anel" />
             <path d="M344 132l0 15 3.6-3.4 2.4 5.6 2.6-1.1-2.4-5.4h5z" className="b-cursor" />
           </g>
@@ -134,15 +140,18 @@ export function Bancada() {
           {/* Integração */}
           <text x="212" y="214" className="b-t b-mini b-forte b-suave">Integração</text>
           <path className="b-fio" pathLength={1} data-on={passo >= 8 ? '' : undefined} d="M200 196V303" />
+          <circle r="4" className="b-viajante b-viajante-longo" data-on={passo >= 8 && passo < 11 ? '' : undefined}
+            style={{ offsetPath: "path('M200 196V303')" }} />
           {[
-            { k: 8, y: 224, texto: 'Estoque: 7 → 6 pares' },
-            { k: 9, y: 256, texto: 'Nota fiscal emitida' },
-            { k: 10, y: 288, texto: 'Entrega agendada' },
+            { k: 8, y: 224, texto: 'Estoque: 7 → 6 pares', icone: 'M226 233l6-3 6 3v7l-6 3-6-3zM226 233l6 3 6-3M232 236v7' },
+            { k: 9, y: 256, texto: 'Nota fiscal emitida', icone: 'M227 261h8l3 3v11h-11zM230 267h5M230 271h5' },
+            { k: 10, y: 288, texto: 'Entrega agendada', icone: 'M225 296h9v8h-9zM234 299h4l2 3v2h-6M228 306a1.6 1.6 0 1 0 0 .1M237 306a1.6 1.6 0 1 0 0 .1' },
           ].map((c) => (
             <g key={c.k} {...em(c.k)}>
               <path className="b-fio-curto" d={`M200 ${c.y + 13}h12`} />
               <rect className="b-cartao" x="212" y={c.y} width="172" height="26" rx="8" />
-              <text x="222" y={c.y + 17} className="b-t">{c.texto}</text>
+              <path d={c.icone} className="b-icone" />
+              <text x="246" y={c.y + 17} className="b-t">{c.texto}</text>
               <circle cx="370" cy={c.y + 13} r="7" className="b-sol" />
               <path d={`M366.5 ${c.y + 13}l2.4 2.4 4.4-4.6`} className="b-check" />
             </g>
@@ -164,8 +173,12 @@ export function Bancada() {
           {/* Testes */}
           <rect className="b-aparelho" x="212" y="340" width="172" height="140" rx="14" />
           <text x="226" y="362" className="b-t b-forte">Testes</text>
-          {[0, 1, 2, 3].map((i) => (
-            <rect key={i} x={226 + (i % 2) * 10} y={376 + i * 12} width={[110, 84, 120, 70][i]} height="5" rx="2.5" className="b-faixa-forte" />
+          {['o Pix confirma o pedido', 'o estoque baixa 1 par', 'a nota sai com o CPF'].map((nome, i) => (
+            <g key={nome} className="b-surge" data-on={passo >= 12 ? '' : undefined} style={{ transitionDelay: passo >= 12 ? `${i * 180}ms` : '0ms' }}>
+              <circle cx="231" cy={380 + i * 16} r="5" className="b-ok" />
+              <path d={`M228.6 ${380 + i * 16}l1.7 1.7 3-3.2`} className="b-check-claro" />
+              <text x="242" y={383.5 + i * 16} className="b-t b-mini">{nome}</text>
+            </g>
           ))}
           <rect x="226" y="432" width="144" height="8" rx="4" className="b-faixa" />
           <rect x="226" y="432" width={passo >= 12 ? 144 : 0} height="8" rx="4" className="b-sol b-enche" />

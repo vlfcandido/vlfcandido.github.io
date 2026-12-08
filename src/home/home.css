@@ -1237,7 +1237,25 @@ body:has(.home) .flutuante { display: none; }
 .bancada-svg .b-t { font-size: 10.5px; fill: var(--capa-tinta); }
 .bancada-svg .b-t-claro { fill: #ffffff; }
 .bancada-svg .b-t-fundo { fill: var(--capa-fundo); }
-.bancada-svg .b-mini { font-size: 8.5px; }
+/* Refino de 08/12: tiques de lida, estrela da IA, envio, bolinha que corre no fio, ícones e testes com nome. */
+.bancada-svg .b-aparelho { filter: drop-shadow(0 8px 18px rgba(23, 24, 28, .08)); }
+.bancada-svg .b-lido { fill: none; stroke: var(--capa-suave); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round;
+  transition: stroke 300ms; }
+.bancada-svg .b-lido-azul { stroke: #3b9ae1; }
+.bancada-svg .b-estrela { fill: var(--capa-on-sol); }
+.bancada-svg .b-seta-envio { fill: none; stroke: #ffffff; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.bancada-svg .b-icone { fill: none; stroke: var(--capa-tinta); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+.bancada-svg .b-ok { fill: var(--b-whats); }
+.bancada-svg .b-check-claro { fill: none; stroke: #ffffff; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.bancada-svg .b-viajante { fill: var(--capa-sol); stroke: var(--capa-fundo); stroke-width: 1.5; opacity: 0;
+  offset-distance: 0%; offset-rotate: 0deg; }
+.bancada-svg .b-viajante[data-on] { animation: b-viaja 900ms var(--mov-ease, ease) both; }
+.bancada-svg .b-viajante-longo[data-on] { animation-duration: 1600ms; animation-iteration-count: 1; }
+@keyframes b-viaja { 0% { offset-distance: 0%; opacity: 0; } 12% { opacity: 1; } 88% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
+/* O cursor chega de baixo antes do clique, e o botão afunda um pouco no toque. */
+.bancada-svg .b-toque { opacity: 0; transform: translate(18px, 26px); transition: opacity 300ms, transform 520ms var(--mov-ease, ease); }
+.bancada-svg .b-toque[data-on] { opacity: 1; transform: none; }
+.bancada-svg .b-mini { font-size: 9.5px; }
 .bancada-svg .b-grande { font-size: 15px; }
 .bancada-svg .b-forte { font-weight: 700; }
 .bancada-svg .b-suave { fill: var(--capa-suave); }
@@ -1252,10 +1270,14 @@ body:has(.home) .flutuante { display: none; }
 .bancada-svg .b-cresce { transition: y 500ms var(--mov-ease, ease), height 500ms var(--mov-ease, ease); }
 .bancada-svg .b-enche { transition: width 700ms var(--mov-ease, ease); }
 .bancada-svg .b-digitando .b-ponto { animation: b-pula 900ms ease-in-out infinite; transform-box: fill-box; }
-.bancada-svg .b-toque[data-on] .b-anel { animation: b-anel 700ms ease-out both; transform-box: fill-box; transform-origin: center; }
+.bancada-svg .b-toque[data-on] .b-anel { animation: b-anel 700ms ease-out 450ms both; transform-box: fill-box; transform-origin: center; }
 @keyframes b-pula { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(-3px); } }
 @keyframes b-anel { from { transform: scale(.4); opacity: 1; } to { transform: scale(1.4); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
   .bancada-svg .b-surge, .bancada-svg .b-fio, .bancada-svg .b-cresce, .bancada-svg .b-enche { transition: none; }
-  .bancada-svg .b-digitando .b-ponto, .bancada-svg .b-toque .b-anel { animation: none; }
+  .bancada-svg .b-digitando .b-ponto, .bancada-svg .b-toque .b-anel, .bancada-svg .b-viajante { animation: none; }
+  .bancada-svg .b-toque { transition: none; }
 }
+/* No celular a animação usa a largura inteira (o desenho já tem margem própria): no recuo de 20 px da seção a letra
+   pequena caía para 7 px numa tela de 390 px. */
+@media (max-width: 899px) { .abertura .bancada { margin-inline: -16px; } .bancada-svg { max-width: none; } }
