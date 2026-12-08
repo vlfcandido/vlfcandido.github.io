@@ -174,8 +174,10 @@ export const CATEGORIAS: readonly Categoria[] = [
   {
     id: 'site', nome: 'Site e página', href: '/trabalhos/site/',
     resolve: 'Rápido no celular, com o assunto na primeira tela e o contato a dois toques.',
-    descricao: 'Sites e páginas feitos por Vinicius Candido: site de psicóloga e de escritório de advocacia, feitos para clientes, e exemplos de página de nutricionista, site institucional e portal para abrir e testar.',
-    miniaturas: ['ana-penteado', 'rocha-fernandes', 'site-contabilidade-exemplo'],
+    descricao: 'Sites feitos por Vinicius Candido para clientes: residência de estudantes e empresa de instalações na Itália, psicóloga e advocacia. E exemplos de página e plataforma para abrir e testar.',
+    // 07/12/2026: a porta mostra os dois sites novos de cliente, os de imagem mais forte. Antes: ana-penteado,
+    // rocha-fernandes e site-contabilidade-exemplo.
+    miniaturas: ['viveras-life-site', 'stylehome-impianti', 'ana-penteado'],
     // Nenhuma das avaliações da home fala de site: o lugar fica vazio (docs/categorias.md).
     avaliacoes: [],
     trabalhos: [
@@ -191,12 +193,34 @@ export const CATEGORIAS: readonly Categoria[] = [
         linha: 'Site de escritório de advocacia com as áreas de atuação e a chamada no WhatsApp na primeira tela.',
         alt: 'Site do Grupo Rocha Fernandes, com as áreas de atuação e o botão do WhatsApp',
       },
+      // Dono, 07/12/2026: Viveras Life e Style Home entram pela prévia, antes de ir para o domínio da cliente
+      // (Silvana C.). O print sai sem a faixa de prévia e sem o aviso de cookies. O vídeo do Viveras segue em UI/UX.
+      {
+        slug: 'viveras-life-site', nome: 'Viveras Life', origem: 'cliente', ramo: 'Residência de estudantes, Itália',
+        href: 'https://viveras-previa.vlfcandido.workers.dev/', botao: 'Ver o site',
+        linha: 'Residência para estudantes perto da universidade: o aluno escolhe o quarto na planta e pede a vaga, em italiano ou inglês.',
+        alt: 'Site do Viveras Life, residência universitária em Dalmine, com o botão de pedir uma vaga',
+      },
+      {
+        slug: 'stylehome-impianti', nome: 'Stylehome Impianti', origem: 'cliente', ramo: 'Instalações e reforma, Itália',
+        href: 'https://stylehome-previa.vlfcandido.workers.dev/', botao: 'Ver o site',
+        linha: 'Empresa de instalações e reforma: energia solar, domótica e hidráulica com um responsável só e o orçamento a um clique.',
+        alt: 'Site da Stylehome Impianti, com a casa de energia solar e o botão de pedir orçamento',
+      },
       // Exemplo de 07/12/2026 com profissional inventada: mora no domínio dos protótipos, por isso abre em nova aba.
       {
         slug: 'landing-nutricionista-exemplo', nome: 'Helena Prado', origem: 'exemplo', ramo: 'Nutricionista',
         href: 'https://prototipos.vlfcandido.workers.dev/nutricionista/', botao: 'Abrir e testar',
         linha: 'Página de nutricionista que apresenta quem atende, explica a consulta e leva a paciente a agendar no WhatsApp.',
         alt: 'Página da nutricionista de exemplo Helena Prado, com o botão de agendar pelo WhatsApp',
+      },
+      // Exemplo de 07/12/2026 sem marca (a página diz "[nome da sua plataforma]"): psicólogos e pacientes são
+      // inventados. Fica depois da Ana Penteado, que é cliente real do mesmo ramo, e abre em nova aba.
+      {
+        slug: 'plataforma-psicologia-exemplo', nome: 'Plataforma de terapia online', origem: 'exemplo', ramo: 'Psicologia',
+        href: 'https://prototipos.vlfcandido.workers.dev/psicologia/', botao: 'Abrir e testar',
+        linha: 'Plataforma em que o paciente acha psicólogo com CRP conferido, marca, paga e faz a sessão por vídeo no WhatsApp.',
+        alt: 'Plataforma de terapia online de exemplo, com a busca por tema e horário na primeira tela',
       },
       exemplo('site-contabilidade-exemplo', 'Escritório de contabilidade'),
       exemplo('liga-varzea', 'Portal de futebol'),
@@ -218,7 +242,7 @@ export const CATEGORIAS: readonly Categoria[] = [
         linha: 'Imobiliárias e corretores da cidade num app só: quem procura acha o imóvel autorizado e escolhe quem atende.',
         alt: 'Tela inicial do aplicativo IMOB GLOBAL, com a busca de imóveis',
       },
-      // O site do Viveras Life ainda não está no ar: por enquanto entra o vídeo dele, que já é público.
+      // O vídeo do Viveras Life fica aqui; o site (prévia) entrou em Site e página em 07/12/2026 (viveras-life-site).
       video('viveras-life', {
         nome: 'Viveras Life', origem: 'cliente', ramo: 'Imóveis para estudantes', botao: 'Ver o vídeo de 28 s',
         linha: 'Quem procura quarto na Itália vê o apartamento em 3D, simula o preço com as datas e pede a reserva.',

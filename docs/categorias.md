@@ -49,8 +49,43 @@ painel passa de seis. O endereço é curto e fixo, para a proposta mandar direto
 | | 7 | Friagem | exemplo | o exemplo | **Novo**, em "Ver todos". Página em `/trabalhos/sistema-gestao-exemplo/`. |
 | Site e página | 1 | Ana Penteado (psicóloga) | cliente | o site, em nova aba | **Novo.** Site público da própria profissional; o print não mostra paciente, e-mail nem endereço. |
 | | 2 | Grupo Rocha Fernandes (advocacia) | cliente | o site, em nova aba | **Novo.** Print com desfoque no telefone do topo e na faixa de endereço. |
+| | 3 | Viveras Life (residência de estudantes, Itália) | cliente | a prévia do site, em nova aba | **Novo** (07/12, dono: "entram pela prévia"). Slug `viveras-life-site`; o vídeo segue em UI/UX. Print sem a faixa de prévia e sem o aviso de cookies. |
+| | 4 | Stylehome Impianti (instalações e reforma, Itália) | cliente | a prévia do site, em nova aba | **Novo** (07/12). Mesma cliente do Viveras. Print do topo, sem telefone nem endereço à vista. |
+| | 5 | Helena Prado (nutricionista) | exemplo | a página, em nova aba | **Novo** (07/12). Landing de profissional inventada, no domínio dos protótipos; o print sai sem a faixa do protótipo, a marca d'água e o botão flutuante. |
+| | 6 | Plataforma de terapia online (psicologia) | exemplo | a plataforma, em nova aba | **Novo** (07/12). Plataforma inventada, sem marca, no domínio dos protótipos; não confundir com a Ana Penteado, que é cliente. O print sai sem a faixa, a barra "Ver como", a marca d'água e o botão flutuante. |
+| | 7 | Doze Avos Contabilidade | exemplo | o exemplo | Em "Ver todos". |
+| | 8 | Liga Várzea FC | exemplo | o exemplo | Em "Ver todos". Portal de dados com painel. Alternativa: Sistema e painel. |
+| | 9 | Céu Interior | exemplo | o exemplo | Em "Ver todos". Parecer de produto e UX: é o que menos se encaixa em qualquer porta. |
+| Vídeo e arte | `/trabalhos/criativo/` | Anúncio, reel e vídeo do seu produto, do roteiro ao arquivo final. | 14 vídeos, 6 de cliente |
+
+Regra da página de categoria (dono, 02/12): **até 6 cartões à vista**, os de cliente na frente. O que passar de
+seis abre em "Ver todos", na mesma página, sem navegar (`MAXIMO_VISIVEL` em `categorias.ts`). Hoje só Sistema e
+painel passa de seis. O endereço é curto e fixo, para a proposta mandar direto à categoria do pedido.
+
+## O que cada página mostra, na ordem
+
+| Categoria | # | Trabalho | Origem | O cartão abre | Observação |
+|---|---|---|---|---|---|
+| Atendimento com IA | 1 | Seu Buscador | cliente | vídeo de 30 s | É leitura de lista do WhatsApp, não atendimento. Alternativa: Sistema e painel. |
+| | 2 | Pelo Solto | exemplo | o exemplo | |
+| | 3 | Pelo Solto em 30 segundos | exemplo | vídeo de 30 s | O vídeo do mesmo exemplo: prova rápida para quem não vai clicar. |
+| | 4 | Tem Agente | produto próprio | vídeo de 21 s | Nem cliente nem exemplo: o cartão diz "Produto próprio". |
+| Loja e catálogo | 1 | Limey Atacado | cliente | a loja, no ar | **Novo.** Print da vitrine, sem comprador nem pedido na tela. |
+| | 2 | Trama Atacado | exemplo | o exemplo | |
+| | 3 | Novelo | exemplo | o exemplo | |
+| | 4 | Pátio Aberto | exemplo | o exemplo | Catálogo de carros com estoque. Alternativa: Site e página. |
+| Sistema e painel | 1 | Match5 | cliente | vídeo de 30 s | O cliente passou a chamar o produto de Puzzle5. O cartão segue Match5 porque o vídeo e a página da peça dizem Match5. |
+| | 2 | Acervo | cliente | vídeo de 30 s | Miniatura com tarja nos nomes dos familiares. |
+| | 3 | IMOB GLOBAL | cliente | o protótipo, em nova aba | **Novo.** Print da primeira tela do protótipo. |
+| | 4 | Atlética Maré Alta | exemplo | o exemplo | |
+| | 5 | Consultório Exemplo | exemplo | o exemplo | |
+| | 6 | Atelier Linha | exemplo | o exemplo | |
+| | 7 | Friagem | exemplo | o exemplo | **Novo**, em "Ver todos". Página em `/trabalhos/sistema-gestao-exemplo/`. |
+| Site e página | 1 | Ana Penteado (psicóloga) | cliente | o site, em nova aba | **Novo.** Site público da própria profissional; o print não mostra paciente, e-mail nem endereço. |
+| | 2 | Grupo Rocha Fernandes (advocacia) | cliente | o site, em nova aba | **Novo.** Print com desfoque no telefone do topo e na faixa de endereço. |
 | | 3 | Viveras Life | cliente | vídeo de 28 s | Por enquanto é o vídeo. O site entra quando estiver no ar (ver abaixo). |
 | | 4 | Helena Prado (nutricionista) | exemplo | a página, em nova aba | **Novo** (07/12). Landing de profissional inventada, no domínio dos protótipos; o print sai sem a faixa do protótipo, a marca d'água e o botão flutuante. |
+| | 4 | Plataforma de terapia online (psicologia) | exemplo | a plataforma, em nova aba | **Novo** (07/12). Plataforma inventada, sem marca, no domínio dos protótipos; não confundir com a Ana Penteado, que é cliente. O print sai sem a faixa, a barra "Ver como", a marca d'água e o botão flutuante. |
 | | 4 | Doze Avos Contabilidade | exemplo | o exemplo | |
 | | 5 | Liga Várzea FC | exemplo | o exemplo | Portal de dados com painel. Alternativa: Sistema e painel. |
 | | 6 | Céu Interior | exemplo | o exemplo | Parecer de produto e UX: é o que menos se encaixa em qualquer porta. |
@@ -63,8 +98,6 @@ cinco novos: Limey Atacado, IMOB GLOBAL, Ana Penteado, Grupo Rocha Fernandes e F
 
 | Trabalho | Categoria | Por que ficou fora | O que falta para entrar |
 |---|---|---|---|
-| Site Viveras Life | Site e página | Ainda não está no ar: só existe a prévia, que não é indexada e tem prazo. | Entrar no ar. Aí o cartão do Viveras troca o vídeo pelo site, com print. |
-| Site Stylehome Impianti | Site e página | Mesmo caso: só prévia. | Entrar no ar e ter print. Com ele a página passa de seis e abre "Ver todos". |
 | Puzzle5 (nome novo do Match5) | Sistema e painel | O vídeo e a página da peça ainda dizem Match5. | Trocar o nome no vídeo e na peça; depois, no cartão (`categorias.ts`). Sem converter vídeo agora. |
 | Tutoriais de tela de cliente | na categoria do sistema que mostram | Não estão no repositório. | A lista e o poster de cada um. Sem converter vídeo. |
 | Peça de colagem em movimento | Vídeo e arte | Saiu da página de criativo por decisão do dono. | Fica fora. |

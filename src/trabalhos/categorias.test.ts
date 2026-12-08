@@ -59,10 +59,11 @@ describe('mapa das categorias', () => {
       else expect(t.href, t.slug).toMatch(/^https:\/\//)
     }
   })
-  it('a peça que a cliente não aprovou e os sites que ainda não estão no ar ficam de fora', () => {
+  // Dono, 07/12/2026: Viveras Life e Style Home entram pela prévia. Antes o teste barrava também
+  // /viveras-previa|stylehome/; a peça que a cliente não aprovou continua fora.
+  it('a peça que a cliente não aprovou fica de fora', () => {
     const tudo = JSON.stringify(CATEGORIAS) + montarPaginas().map((p) => p.html).join('')
     expect(tudo).not.toMatch(/tatiane|Colagem em movimento/i)
-    expect(tudo).not.toMatch(/viveras-previa|stylehome/i)
   })
   it('a avaliação de cada categoria existe nos depoimentos da home', () => {
     for (const c of CATEGORIAS) {
