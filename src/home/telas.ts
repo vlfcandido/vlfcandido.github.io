@@ -25,20 +25,11 @@ export interface TrabalhoDaLoja extends TelaDaLoja {
 /**
  * Monta o que a abertura e a faixa mostram.
  *
- * @returns a tela da abertura e os três trabalhos da faixa, na ordem de exibição.
+ * @returns os três trabalhos da faixa, na ordem de exibição. A abertura virou desenho (Bancada.tsx, 08/12/2026).
  */
-export function telasDaLoja(): { capa: TelaDaLoja; faixa: readonly TrabalhoDaLoja[] } {
+export function telasDaLoja(): { faixa: readonly TrabalhoDaLoja[] } {
   const produtosALavenda = casoDe('limey-atacado')?.regua[0]?.valor ?? '1.033'
   return {
-    capa: {
-      // 03/12/2026, pedido do dono: "imob global pode ir pra primeira tela tá lindo o projeto". A abertura passa a
-      // provar com o protótipo de imobiliária, que abre fora do site.
-      imagem: 'trabalhos/img/capa/imob-global-celular.jpg',
-      alt: 'IMOB GLOBAL: a tela de busca de imóvel da rede de imobiliárias, com a foto da casa e o corretor autorizado a atender',
-      href: 'https://imob-global-prototipo.pages.dev/',
-      legenda: 'Exemplo que você abre e testa. Quem busca vê o imóvel e fala só com o corretor autorizado a atender.',
-      externo: true,
-    },
     faixa: [
       {
         // 03/12/2026: o cartão do Match5 vira o case do Puzzle5, com a história que veio da conversa da cliente.

@@ -15,9 +15,10 @@ describe('Abertura', () => {
     expect(html).toContain(ABERTURA.subtitulo)
   })
 
-  it('a tela entra depois do botão e antes da prova', () => {
+  it('a animação desenhada entra depois do botão e antes da prova, sem foto', () => {
     const botao = html.indexOf('abertura-acao')
-    const tela = html.indexOf('tela-moldura')
+    const tela = html.indexOf('bancada-svg')
+    expect(html).not.toContain('tela-moldura')
     const prova = html.indexOf('prova-linha')
     expect(botao).toBeGreaterThan(-1)
     expect(tela).toBeGreaterThan(botao)

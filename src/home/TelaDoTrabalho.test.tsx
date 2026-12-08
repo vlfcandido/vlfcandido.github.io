@@ -6,7 +6,8 @@ import { describe, expect, it } from 'vitest'
 import { TelaDoTrabalho } from './TelaDoTrabalho'
 import { telasDaLoja } from './telas'
 
-const capa = telasDaLoja().capa
+// Desde 08/12/2026 a abertura é desenho; a moldura segue na faixa (o cartão da Limey abre fora do site).
+const capa = telasDaLoja().faixa[1]
 const html = renderToStaticMarkup(createElement(TelaDoTrabalho, { tela: capa, prioridade: true }))
 
 describe('moldura da tela', () => {
@@ -18,7 +19,7 @@ describe('moldura da tela', () => {
     expect(html).toContain('tela-barra')
     expect(html).toContain(capa.legenda)
   })
-  it('a imagem da abertura carrega sem esperar a rolagem', () => {
+  it('com prioridade, a imagem carrega sem esperar a rolagem', () => {
     expect(html).toContain('loading="eager"')
   })
   it('a moldura nasce marcada para o pan', () => {

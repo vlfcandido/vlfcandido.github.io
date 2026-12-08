@@ -2,15 +2,15 @@
 // O h1 é a dor do cliente, o subtítulo lista o que eu faço, um botão só e a prova de credencial. Ao lado, a tela
 // real do Pelo Solto, em moldura de navegador, clicável: a primeira dobra prova trabalho em vez de prometer.
 // Os quatro cartões que giram saíram em 03/12; as categorias logo abaixo fazem o papel de porta.
+// 08/12/2026, pedido do dono: a foto do IMOB GLOBAL sai e entra a animação desenhada do que a gente constrói.
 import { empresasDiretas } from '../clientes'
 import { logoClara } from '../components/Logo'
 import { caminhoPublico } from '../lib/assets'
 import { AcaoPrincipal } from './AcaoPrincipal'
-import { TelaDoTrabalho } from './TelaDoTrabalho'
+import { Bancada } from './Bancada'
 import { ABERTURA, MARCAS_TOPO, PROVA_99, numerosDeProva } from './conteudo'
-import { telasDaLoja } from './telas'
 
-/** Abertura: a dor, um botão só, a tela do Pelo Solto e a prova de credencial. */
+/** Abertura: o resultado, um botão só, a animação do que a gente constrói e a prova de credencial. */
 export function Abertura() {
   const numeros = numerosDeProva()
   const base = import.meta.env.BASE_URL
@@ -33,7 +33,7 @@ export function Abertura() {
         </div>
       </div>
       <div className="abertura-tela">
-        <TelaDoTrabalho tela={telasDaLoja().capa} prioridade />
+        <Bancada />
       </div>
       <p className="prova-linha">
         <span className="prova-marcas">
