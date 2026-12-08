@@ -50,6 +50,7 @@ painel passa de seis. O endereço é curto e fixo, para a proposta mandar direto
 | Site e página | 1 | Ana Penteado (psicóloga) | cliente | o site, em nova aba | **Novo.** Site público da própria profissional; o print não mostra paciente, e-mail nem endereço. |
 | | 2 | Grupo Rocha Fernandes (advocacia) | cliente | o site, em nova aba | **Novo.** Print com desfoque no telefone do topo e na faixa de endereço. |
 | | 3 | Viveras Life | cliente | vídeo de 28 s | Por enquanto é o vídeo. O site entra quando estiver no ar (ver abaixo). |
+| | 4 | Helena Prado (nutricionista) | exemplo | a página, em nova aba | **Novo** (07/12). Landing de profissional inventada, no domínio dos protótipos; o print sai sem a faixa do protótipo, a marca d'água e o botão flutuante. |
 | | 4 | Doze Avos Contabilidade | exemplo | o exemplo | |
 | | 5 | Liga Várzea FC | exemplo | o exemplo | Portal de dados com painel. Alternativa: Sistema e painel. |
 | | 6 | Céu Interior | exemplo | o exemplo | Parecer de produto e UX: é o que menos se encaixa em qualquer porta. |

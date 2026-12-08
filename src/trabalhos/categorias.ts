@@ -174,7 +174,7 @@ export const CATEGORIAS: readonly Categoria[] = [
   {
     id: 'site', nome: 'Site e página', href: '/trabalhos/site/',
     resolve: 'Rápido no celular, com o assunto na primeira tela e o contato a dois toques.',
-    descricao: 'Sites e páginas feitos por Vinicius Candido: site de psicóloga, de escritório de advocacia e de imóveis para estudantes, feitos para clientes, e exemplos de site institucional e portal para abrir e testar.',
+    descricao: 'Sites e páginas feitos por Vinicius Candido: site de psicóloga e de escritório de advocacia, feitos para clientes, e exemplos de página de nutricionista, site institucional e portal para abrir e testar.',
     miniaturas: ['ana-penteado', 'rocha-fernandes', 'site-contabilidade-exemplo'],
     // Nenhuma das avaliações da home fala de site: o lugar fica vazio (docs/categorias.md).
     avaliacoes: [],
@@ -190,6 +190,13 @@ export const CATEGORIAS: readonly Categoria[] = [
         href: 'https://gruporochafernandes.adv.br/', botao: 'Abrir o site',
         linha: 'Site de escritório de advocacia com as áreas de atuação e a chamada no WhatsApp na primeira tela.',
         alt: 'Site do Grupo Rocha Fernandes, com as áreas de atuação e o botão do WhatsApp',
+      },
+      // Exemplo de 07/12/2026 com profissional inventada: mora no domínio dos protótipos, por isso abre em nova aba.
+      {
+        slug: 'landing-nutricionista-exemplo', nome: 'Helena Prado', origem: 'exemplo', ramo: 'Nutricionista',
+        href: 'https://prototipos.vlfcandido.workers.dev/nutricionista/', botao: 'Abrir e testar',
+        linha: 'Página de nutricionista que apresenta quem atende, explica a consulta e leva a paciente a agendar no WhatsApp.',
+        alt: 'Página da nutricionista de exemplo Helena Prado, com o botão de agendar pelo WhatsApp',
       },
       exemplo('site-contabilidade-exemplo', 'Escritório de contabilidade'),
       exemplo('liga-varzea', 'Portal de futebol'),
