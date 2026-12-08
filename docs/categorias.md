@@ -156,6 +156,8 @@ Duas coisas ficaram de fora de propósito:
   O script esconde faixa de protótipo e de prévia, marca d'água, botão flutuante, aviso de cookies e todo texto com
   telefone, e-mail ou endereço. Antes elas eram a capa de 1000 × 625 reduzida por `scripts/gerar-miniaturas.sh`, que
   agora pula os slugs do script novo.
+- Cada slug sai também em `<slug>-alto.webp` (112 × 260 em 2x): no celular o cartão usa essa versão (`<picture>` em
+  `src/trabalhos/paginas.ts`), com o aparelho na largura da coluna, sem o vão em cima quando o texto é longo.
 - As capas de 1000 × 625 não mudaram: a home e a galeria usam elas dentro de uma moldura de navegador própria.
 - Print de site de cliente entra sem dado pessoal de terceiro na tela (comprador, paciente, CPF, e-mail ou
   endereço), com corte ou tarja. As tarjas do Acervo e do Grupo Rocha Fernandes foram feitas à mão, na capa. A

@@ -167,9 +167,10 @@ img{display:block;max-width:100%}
    (scripts/compor-miniaturas.py), então o recorte é pelo centro. Antes: object-position:top left. */
 .cartao-img img{width:100%;height:100%;object-fit:cover;object-position:center top}
 .cartao-img .foco-centro{object-position:center top}
-/* No celular a coluna da imagem tem 112 px e o cartão cresce com o texto: o recorte pelo centro cortava os lados
-   do aparelho. Aqui a imagem tem largura fixa (o aparelho cabe na coluna) e encosta no pé do cartão. */
-@media(max-width:899px){.cartao-img{display:flex;align-items:flex-end;justify-content:center;overflow:hidden}.cartao-img img{flex:none;width:272px;max-width:none;height:auto}}
+/* No celular a coluna da imagem tem 112 px e o cartão cresce com o texto. A imagem é a versão alta (o aparelho na
+   largura da coluna, preso no topo e sangrando pelo pé), então ela cobre a coluna inteira sem sobrar espaço em cima.
+   Antes, no mesmo dia: a de 480 x 300 com largura fixa, encostada no pé, que deixava um vão em cima. */
+.cartao-img picture{display:block;width:100%;height:100%}
 .cartao-corpo{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:14px 14px 14px 16px;min-width:0}
 .origem{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font:500 .78rem/1.2 Inter,system-ui,sans-serif;color:var(--suave)}
 .selo{display:inline-flex;align-items:center;min-height:22px;padding:0 9px;border-radius:999px;font-weight:600;white-space:nowrap}
@@ -241,8 +242,3 @@ img{display:block;max-width:100%}
 @media(min-width:768px){.fala-fixa{display:none}.com-barra{padding-bottom:0}}
 
 @media(prefers-reduced-motion:reduce){.porta,.porta-nome span,.porta-pilha img,.cartao,.btn,.fala-fixa{transition:none}.porta:hover,.cartao:hover{transform:none}}
-/* 08/12/2026, revisão do portfólio: a miniatura 16:10 numa coluna estreita cortava o título da tela ("Psicotera",
-   "ADVOGAD"). Agora ela vai inteira em cima do texto, na proporção da captura, no celular e no PC. */
-.cartao,.cartao:not(.cartao-fala){grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;min-height:0}
-.cartao-img{aspect-ratio:16/10;border-right:0;border-bottom:1px solid var(--linha)}
-@media(min-width:720px){.cartao,.cartao:not(.cartao-fala){grid-template-columns:minmax(0,1fr);min-height:0}}

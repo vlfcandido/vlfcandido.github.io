@@ -15,6 +15,10 @@ cartão recorta pelo centro (112 px de largura no celular, 216 px no PC).
 As capas de 1000 x 625 (`public/trabalhos/img/<slug>.jpg`) não mudam: a home e a galeria usam elas dentro de uma
 moldura de navegador própria.
 
+Cada slug sai em dois formatos: `<slug>.webp` (480 x 300, porta e cartão no PC) e `<slug>-alto.webp` (112 x 260 em
+2x, cartão no celular, onde a coluna da imagem é estreita e alta; o aparelho ocupa a coluna inteira e sangra pelo pé,
+sem sobrar espaço em cima quando o texto do cartão é longo).
+
 Uso (precisa do Playwright e do Pillow do pwenv, e do cwebp):
     ~/.local/share/patrimonio/pwenv/bin/python -I scripts/compor-miniaturas.py [slug ...]
 Sem slug, refaz todas. Trabalho novo: uma linha em ALVOS e o comando com o slug dele.
@@ -156,6 +160,40 @@ body{position:relative;width:480px;height:300px;overflow:hidden;font-family:Inte
 </style><body>{corpo}</body>"""
 
 
+# Quadro alto do cartão no celular: 112 x 260, o aparelho na largura da coluna, preso no topo e sangrando pelo pé.
+MOLDE_ALTO = """<!doctype html><meta charset="utf-8"><style>
+html,body{margin:0;background:transparent}
+body{position:relative;width:112px;height:260px;overflow:hidden;font-family:Inter,system-ui,sans-serif}
+.sol{position:absolute;left:0;top:44px;width:56px;bottom:0;background:#f6b90a}
+.aparelho{position:absolute;left:9px;top:10px;width:96px;height:320px;box-sizing:border-box;padding:4px;border-radius:18px;
+  background:#17150f;box-shadow:inset 0 0 0 1px #3a362d,0 0 0 1px rgba(247,244,238,.10),0 10px 18px -8px rgba(0,0,0,.55)}
+.tela{position:relative;width:100%;height:100%;overflow:hidden;border-radius:14px;background:var(--topo)}
+.tela img{display:block;width:100%}
+.status{position:relative;display:flex;align-items:center;justify-content:space-between;height:12px;padding:0 8px 0 10px;
+  background:var(--topo);color:var(--letra);font-weight:600;font-size:4.5px}
+.ilha{position:absolute;left:50%;top:3px;width:26px;height:7px;margin-left:-13px;border-radius:99px;background:#000}
+.deitado{margin-top:26px}
+.play{position:absolute;left:50%;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:#f6b90a;
+  box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.play::after{content:"";position:absolute;left:7.5px;top:5.5px;border-style:solid;border-width:4.5px 0 4.5px 7px;
+  border-color:transparent transparent transparent #17150f}
+</style><body>{corpo}</body>"""
+
+
+def _corpo_alto(alvo: Alvo, png: bytes) -> str:
+    """HTML do quadro alto: o aparelho na largura da coluna do cartão no celular, sobre o bloco de sol."""
+    topo, letra = ("#000", "#f7f4ee") if alvo.video else _cor_do_topo(png)
+    deitado = alvo.formato == "player"
+    imagem = f'<img src="{_data_uri(png)}" alt=""{' class="deitado"' if deitado else ""}>'
+    # O play fica no meio do vídeo: no poster deitado, logo abaixo da barra; no em pé, na altura que aparece.
+    play = f'<span class="play" style="top:{12 + 26 + 25 if deitado else 120}px"></span>' if alvo.video else ""
+    status = '<div class="status"><span>9:41</span><span class="ilha"></span><span></span></div>'
+    return (
+        f'<div class="sol"></div><div class="aparelho" style="--topo:{topo};--letra:{letra}">'
+        f'<div class="tela">{status}{imagem}{play}</div></div>'
+    )
+
+
 def _data_uri(png: bytes) -> str:
     """Imagem embutida no HTML do molde."""
     return "data:image/png;base64," + base64.b64encode(png).decode()
@@ -226,6 +264,7 @@ def compor(alvos: list[Alvo]) -> None:
     with sync_playwright() as p, tempfile.TemporaryDirectory() as tmp:
         navegador = p.chromium.launch()
         quadro = navegador.new_page(viewport={"width": 480, "height": 300}, device_scale_factor=2)
+        quadro_alto = navegador.new_page(viewport={"width": 112, "height": 260}, device_scale_factor=2)
         for alvo in alvos:
             try:
                 if alvo.fonte.startswith("http"):
@@ -244,7 +283,15 @@ def compor(alvos: list[Alvo]) -> None:
                 ["cwebp", "-quiet", "-resize", "480", "300", "-q", "80", "-alpha_q", "90", str(bruto), "-o", str(destino)],
                 check=True,
             )
-            print(f"{alvo.slug}.webp ({destino.stat().st_size // 1024} KB)")
+            quadro_alto.set_content(MOLDE_ALTO.replace("{corpo}", _corpo_alto(alvo, png)))
+            quadro_alto.wait_for_timeout(150)
+            bruto_alto = Path(tmp) / f"{alvo.slug}-alto.png"
+            quadro_alto.screenshot(path=str(bruto_alto), omit_background=True)
+            destino_alto = DESTINO / f"{alvo.slug}-alto.webp"
+            subprocess.run(
+                ["cwebp", "-quiet", "-q", "80", "-alpha_q", "90", str(bruto_alto), "-o", str(destino_alto)], check=True
+            )
+            print(f"{alvo.slug}.webp ({destino.stat().st_size // 1024} KB) e -alto ({destino_alto.stat().st_size // 1024} KB)")
         navegador.close()
 
 
