@@ -147,11 +147,19 @@ Duas coisas ficaram de fora de propósito:
 
 ## Imagens
 
-- As portas e os cartões usam miniaturas de 480 × 300 em WebP (`public/trabalhos/img/mini/`, de 4 a 17 KB cada),
-  geradas por `scripts/gerar-miniaturas.sh` a partir das capas de 1000 × 625.
+- As portas e os cartões usam miniaturas de 480 × 300 em WebP (`public/trabalhos/img/mini/`, de 4 a 11 KB cada).
+  Desde 07/12/2026 (dono: "tem como melhorar todas as prévias do site") elas saem de `scripts/compor-miniaturas.py`:
+  site, loja, sistema e protótipo entram como print do topo em 390 px dentro de um celular desenhado; vídeo entra
+  como o poster num player (16:9) ou num celular (9:16), com o play. Fundo transparente (o `--raso` do cartão pinta,
+  nos dois temas), bloco de sol atrás, aparelho no meio, porque o cartão recorta pelo centro. Trabalho novo: uma
+  linha em `ALVOS` e `~/.local/share/patrimonio/pwenv/bin/python -I scripts/compor-miniaturas.py <slug>`.
+  O script esconde faixa de protótipo e de prévia, marca d'água, botão flutuante, aviso de cookies e todo texto com
+  telefone, e-mail ou endereço. Antes elas eram a capa de 1000 × 625 reduzida por `scripts/gerar-miniaturas.sh`, que
+  agora pula os slugs do script novo.
+- As capas de 1000 × 625 não mudaram: a home e a galeria usam elas dentro de uma moldura de navegador própria.
 - Print de site de cliente entra sem dado pessoal de terceiro na tela (comprador, paciente, CPF, e-mail ou
-  endereço), com corte ou tarja. As tarjas do Acervo e do Grupo Rocha Fernandes foram feitas à mão, na capa, antes
-  de gerar a miniatura.
+  endereço), com corte ou tarja. As tarjas do Acervo e do Grupo Rocha Fernandes foram feitas à mão, na capa. A
+  miniatura do Acervo sai dessa capa com tarja; a do Rocha Fernandes sai do site sem a faixa de endereço e telefone.
 - A capa grande e o vídeo do Acervo publicados continuam mostrando os nomes dos familiares: fica para o dono
   decidir se também levam tarja.
 - Nenhum vídeo foi gerado nem convertido nesta frente.
