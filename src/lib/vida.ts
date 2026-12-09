@@ -14,7 +14,8 @@ export const RAIO_MAGNETICO = 90
 const FORCA_MAGNETICA = 0.3
 
 /** Botões que puxam até o cursor. */
-const MAGNETICOS = '.cta, .link-secundario, [data-magnetico]'
+// 08/12/2026, dono: "tira o movimento do botão". O .cta e o .link-secundario saíram dos magnéticos; ficam só as peças com [data-magnetico].
+const MAGNETICOS = '[data-magnetico]'
 
 /** Peças que reagem com luz e paralaxe. */
 const VIVOS = '.cartao, [data-vivo]'

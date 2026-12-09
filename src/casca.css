@@ -105,7 +105,7 @@
   /* Vida com o mouse no site inteiro (22/10/2026, lib/vida.ts escreve as variáveis). Botões magnéticos andam até o
      cursor; cartões e peças vivas ganham uma luz que segue o mouse e a imagem anda um pouco ao contrário, com
      profundidade. `translate` é separado de `transform`, então não briga com o hover nem com a entrada ao rolar. */
-  .cta, .link-secundario { translate: var(--mx, 0px) var(--my, 0px); }
+  /* 08/12/2026: o .cta e o .link-secundario não andam mais até o cursor (dono: "tira o movimento do botão"). */
   .cartao, [data-vivo] { position: relative; }
   .cartao::after, [data-vivo]::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; pointer-events: none;
     opacity: 0; transition: opacity 300ms ease;

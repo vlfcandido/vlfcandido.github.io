@@ -358,7 +358,7 @@
     /* 22/10/2026: `translate` entra na transição para o puxão magnético (lib/vida.ts) andar com mola. */
     .cta, .link-secundario { transition: transform var(--mov-padrao) var(--mola-volta), box-shadow var(--mov-padrao) var(--mola),
       translate 260ms cubic-bezier(.34,1.56,.64,1); }
-    .cta:hover { transform: translateY(-2px); box-shadow: var(--sombra-1); }
+    /* 08/12/2026: o botão não sobe mais no hover (dono). */
     .link-secundario:hover { transform: translateY(-2px); border-color: var(--fundo-suave); }
     .cta:hover .seta, .link-secundario:hover .seta { transform: translateX(4px); }
     .cartao { transition: transform var(--mov-padrao) var(--mola), box-shadow var(--mov-padrao) var(--mola); }
@@ -1050,7 +1050,8 @@
 .acao-linha { min-height: 44px; padding: 8px 18px; font-size: 0.9375rem; background: transparent;
   color: inherit; border: 1px solid color-mix(in srgb, currentColor 25%, transparent); }
 @media (hover: hover) {
-  .home .cta:hover, .acao-principal:hover { background: #ffc61a; }
+  /* 08/12/2026: o hover era amarelo fixo; agora é o turquesa um tom mais forte (claro no escuro, escuro no claro). */
+  .home .cta:hover, .acao-principal:hover { background: color-mix(in srgb, var(--capa-sol, #13b5a8) 80%, var(--capa-tinta, #17181c)); }
   .acao-linha:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
 }
 .home .cta:active, .acao-principal:active, .acao-linha:active { transform: scale(.98); }
