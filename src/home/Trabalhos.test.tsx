@@ -17,9 +17,9 @@ describe('faixa de trabalhos', () => {
       expect(posicao, nome).toBeGreaterThan(anterior)
       anterior = posicao
     }
-    expect(html.match(/O problema/g)).toHaveLength(3)
-    expect(html.match(/O que fiz/g)).toHaveLength(3)
-    expect(html.match(/O resultado/g)).toHaveLength(3)
+    expect(html.match(/O problema/g)).toHaveLength(6)
+    expect(html.match(/O que fiz/g)).toHaveLength(6)
+    expect(html.match(/O resultado/g)).toHaveLength(6)
   })
 
   it('cada cartão leva ao seu destino', () => {

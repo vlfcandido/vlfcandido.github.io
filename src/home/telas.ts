@@ -31,6 +31,36 @@ export function telasDaLoja(): { faixa: readonly TrabalhoDaLoja[] } {
   const produtosALavenda = casoDe('limey-atacado')?.regua[0]?.valor ?? '1.033'
   return {
     faixa: [
+      // 08/12/2026, dono: "viveras e style home não estão na tela inicial em trabalhos, podiam estar". Entram na
+      // frente, com a Ana Penteado no fim; a faixa passa de três para seis (3 x 2 no PC).
+      {
+        id: 'viveras-life',
+        nome: 'Viveras Life',
+        ramo: 'Residência de estudantes, Itália',
+        origem: 'cliente',
+        imagem: 'trabalhos/img/viveras-life-site.jpg',
+        alt: 'Site do Viveras Life, residência universitária em Dalmine, com o botão de pedir uma vaga',
+        href: 'https://viveras-previa.vlfcandido.workers.dev/',
+        externo: true,
+        problema: 'Residência nova, ainda em obra, com 22 vagas para preencher antes de abrir.',
+        feito: 'Site em italiano e inglês com a planta real. O aluno toca no quarto, vê o posto livre e pede a vaga.',
+        resultado: 'Prévia no ar, com a reserva paga online. Abre em julho de 2027.',
+        legenda: 'A planta dos quartos, em italiano e inglês.',
+      },
+      {
+        id: 'stylehome',
+        nome: 'Stylehome Impianti',
+        ramo: 'Instalações e reforma, Itália',
+        origem: 'cliente',
+        imagem: 'trabalhos/img/stylehome-impianti.jpg',
+        alt: 'Site da Stylehome Impianti, com a casa de energia solar e o botão de pedir orçamento',
+        href: 'https://stylehome-previa.vlfcandido.workers.dev/',
+        externo: true,
+        problema: 'Muitos serviços de obra difíceis de explicar num lugar só.',
+        feito: 'Site com energia solar, domótica e hidráulica sob um responsável só e o orçamento a um clique.',
+        resultado: 'Prévia no ar, a caminho do domínio da empresa.',
+        legenda: 'Instalações e reforma, com o orçamento a um clique.',
+      },
       {
         // 03/12/2026: o cartão do Match5 vira o case do Puzzle5, com a história que veio da conversa da cliente.
         id: 'puzzle5',
@@ -73,6 +103,20 @@ export function telasDaLoja(): { faixa: readonly TrabalhoDaLoja[] } {
         feito: 'Capítulos do livro com a conversa transcrita, o áudio no lugar e o documento junto.',
         resultado: 'Tudo em um livro só, com a Didi no meio.',
         legenda: 'Tutorial de tela em 30 segundos.',
+      },
+      {
+        id: 'ana-penteado',
+        nome: 'Ana Penteado',
+        ramo: 'Psicóloga',
+        origem: 'cliente',
+        imagem: 'trabalhos/img/ana-penteado.jpg',
+        alt: 'Site da psicóloga Ana Penteado, com o agendamento no WhatsApp',
+        href: 'https://anapenteado.com.br/',
+        externo: true,
+        problema: 'Quem procurava terapia não entendia como cada atendimento funciona.',
+        feito: 'Site com cada atendimento explicado e o agendamento no WhatsApp a um toque.',
+        resultado: 'No ar em anapenteado.com.br.',
+        legenda: 'Psicoterapia explicada, com o agendamento a um toque.',
       },
     ],
   }
