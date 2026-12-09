@@ -1018,7 +1018,7 @@
   --capa-tinta: #17181c;
   --capa-suave: #5b606b;
   --capa-linha: #e4e6ea;
-  --capa-sol: #f5b800;
+  --capa-sol: #13b5a8;
   --capa-on-sol: #17181c;
   display: block;
   background: var(--capa-fundo);
@@ -1044,7 +1044,7 @@
 .home .cta, .acao-principal, .acao-linha {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px;
   padding: 14px 28px; border-radius: 2px; font-weight: 700; font-size: 1.0625rem; line-height: 1.2;
-  background: var(--capa-sol, #f5b800); color: var(--capa-on-sol, #17181c); text-decoration: none;
+  background: var(--capa-sol, #13b5a8); color: var(--capa-on-sol, #17181c); text-decoration: none;
   transition: background-color 150ms ease, transform 150ms ease;
 }
 .acao-linha { min-height: 44px; padding: 8px 18px; font-size: 0.9375rem; background: transparent;
@@ -1292,12 +1292,12 @@ body:has(.home) .flutuante { display: none; }
    ------------------------------------------------------------------------------------------------------------ */
 :root[data-tema="escuro"] .home, :root:not([data-tema="claro"]) .home {
   --capa-fundo: #10162a; --capa-faixa: #151d36; --capa-cartao: #19233f; --capa-tinta: #f5f2ea; --capa-suave: #c3c9db;
-  --capa-linha: #2b3658; --capa-sol: #ffc83d; --capa-on-sol: #10162a;
-  --chip-sol: #ffc83d; --chip-mata: #74c39a; --chip-mar: #8fb4ff; --chip-coral: #ff8a63; --chip-lilas: #c3a6ff;
+  --capa-linha: #2b3658; --capa-sol: #34d6c9; --capa-on-sol: #10162a;
+  --chip-sol: #f5b544; --chip-mata: #74c39a; --chip-mar: #8fb4ff; --chip-coral: #ff8a63; --chip-lilas: #c3a6ff;
 }
 :root[data-tema="claro"] .home {
   --capa-fundo: #f7f4ee; --capa-faixa: #efe9dc; --capa-cartao: #fffdf9; --capa-tinta: #15140f; --capa-suave: #4a463e;
-  --capa-linha: #ddd5c6; --capa-sol: #f6b90a; --capa-on-sol: #15140f;
+  --capa-linha: #ddd5c6; --capa-sol: #13b5a8; --capa-on-sol: #15140f;
   --chip-sol: #c98a00; --chip-mata: #2e6a4e; --chip-mar: #1f3a6b; --chip-coral: #c2461f; --chip-lilas: #6b4bb0;
 }
 :root[data-tema="escuro"] body:has(.home), :root:not([data-tema="claro"]) body:has(.home),

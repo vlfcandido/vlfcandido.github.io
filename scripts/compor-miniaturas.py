@@ -137,7 +137,7 @@ ALVOS: tuple[Alvo, ...] = (
 MOLDE = """<!doctype html><meta charset="utf-8"><style>
 html,body{margin:0;background:transparent}
 body{position:relative;width:480px;height:300px;overflow:hidden;font-family:Inter,system-ui,sans-serif}
-.sol{position:absolute;background:#f6b90a}
+.sol{position:absolute;background:#13b5a8}
 .aparelho{position:absolute;box-sizing:border-box;background:#17150f;
   box-shadow:inset 0 0 0 1px #3a362d,0 0 0 1px rgba(247,244,238,.10),0 18px 30px -12px rgba(0,0,0,.55)}
 .tela{position:relative;width:100%;height:100%;overflow:hidden}
@@ -154,7 +154,7 @@ body{position:relative;width:480px;height:300px;overflow:hidden;font-family:Inte
 .player .tela{border-radius:8px;background:#000}
 .player .tela img{height:100%;object-fit:cover}
 .play{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;
-  background:#f6b90a;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+  background:#13b5a8;box-shadow:0 4px 12px rgba(0,0,0,.35)}
 .play::after{content:"";position:absolute;left:13px;top:10px;border-style:solid;border-width:7px 0 7px 11px;
   border-color:transparent transparent transparent #17150f}
 </style><body>{corpo}</body>"""
@@ -164,7 +164,7 @@ body{position:relative;width:480px;height:300px;overflow:hidden;font-family:Inte
 MOLDE_ALTO = """<!doctype html><meta charset="utf-8"><style>
 html,body{margin:0;background:transparent}
 body{position:relative;width:112px;height:260px;overflow:hidden;font-family:Inter,system-ui,sans-serif}
-.sol{position:absolute;left:0;top:44px;width:56px;bottom:0;background:#f6b90a}
+.sol{position:absolute;left:0;top:44px;width:56px;bottom:0;background:#13b5a8}
 .aparelho{position:absolute;left:9px;top:10px;width:96px;height:320px;box-sizing:border-box;padding:4px;border-radius:18px;
   background:#17150f;box-shadow:inset 0 0 0 1px #3a362d,0 0 0 1px rgba(247,244,238,.10),0 10px 18px -8px rgba(0,0,0,.55)}
 .tela{position:relative;width:100%;height:100%;overflow:hidden;border-radius:14px;background:var(--topo)}
@@ -173,7 +173,7 @@ body{position:relative;width:112px;height:260px;overflow:hidden;font-family:Inte
   background:var(--topo);color:var(--letra);font-weight:600;font-size:4.5px}
 .ilha{position:absolute;left:50%;top:3px;width:26px;height:7px;margin-left:-13px;border-radius:99px;background:#000}
 .deitado{margin-top:26px}
-.play{position:absolute;left:50%;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:#f6b90a;
+.play{position:absolute;left:50%;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:#13b5a8;
   box-shadow:0 2px 6px rgba(0,0,0,.35)}
 .play::after{content:"";position:absolute;left:7.5px;top:5.5px;border-style:solid;border-width:4.5px 0 4.5px 7px;
   border-color:transparent transparent transparent #17150f}

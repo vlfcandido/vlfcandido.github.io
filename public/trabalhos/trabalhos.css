@@ -4,9 +4,9 @@
    que deixava a tela vazia de quem rolava rápido. Aqui nada depende de animação para aparecer. */
 
 /* Paleta e letra do site (os mesmos valores de src/identidade.css, com os nomes desta página). */
-:root{--papel:#f7f4ee;--alto:#fffdf8;--raso:#ece7db;--linha:#d9d3c3;--tinta:#17150f;--suave:#5b564a;--sol:#f6b90a;--sol-forte:#e0a800;--on-sol:#17150f;--sombra:0 1px 2px rgba(23,21,15,.08),0 14px 30px -18px rgba(23,21,15,.35);color-scheme:light}
-@media(prefers-color-scheme:dark){:root:not([data-tema="claro"]){--papel:#10162a;--alto:#19233f;--raso:#151d36;--linha:#2b3658;--tinta:#f5f2ea;--suave:#c3c9db;--sol:#ffc83d;--sol-forte:#ffd466;--on-sol:#10162a;--sombra:0 1px 2px rgba(0,0,0,.4),0 14px 30px -18px rgba(0,0,0,.7);color-scheme:dark}}
-:root[data-tema="escuro"]{--papel:#10162a;--alto:#19233f;--raso:#151d36;--linha:#2b3658;--tinta:#f5f2ea;--suave:#c3c9db;--sol:#ffc83d;--sol-forte:#ffd466;--on-sol:#10162a;--sombra:0 1px 2px rgba(0,0,0,.4),0 14px 30px -18px rgba(0,0,0,.7);color-scheme:dark}
+:root{--papel:#f7f4ee;--alto:#fffdf8;--raso:#ece7db;--linha:#d9d3c3;--tinta:#17150f;--suave:#5b564a;--sol:#13b5a8;--sol-forte:#0e978c;--on-sol:#17150f;--sombra:0 1px 2px rgba(23,21,15,.08),0 14px 30px -18px rgba(23,21,15,.35);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-tema="claro"]){--papel:#10162a;--alto:#19233f;--raso:#151d36;--linha:#2b3658;--tinta:#f5f2ea;--suave:#c3c9db;--sol:#34d6c9;--sol-forte:#6fe5db;--on-sol:#10162a;--sombra:0 1px 2px rgba(0,0,0,.4),0 14px 30px -18px rgba(0,0,0,.7);color-scheme:dark}}
+:root[data-tema="escuro"]{--papel:#10162a;--alto:#19233f;--raso:#151d36;--linha:#2b3658;--tinta:#f5f2ea;--suave:#c3c9db;--sol:#34d6c9;--sol-forte:#6fe5db;--on-sol:#10162a;--sombra:0 1px 2px rgba(0,0,0,.4),0 14px 30px -18px rgba(0,0,0,.7);color-scheme:dark}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--papel);color:var(--tinta);font:400 1.0625rem/1.6 Inter,ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased}

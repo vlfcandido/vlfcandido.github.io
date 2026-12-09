@@ -12,12 +12,12 @@ export type Tema = Record<
 export const PALETA: { claro: Tema; escuro: Tema } = {
   claro: {
     papel: '#f7f4ee', 'papel-alto': '#fffdf9', fundo: '#17150f', 'fundo-suave': '#4a463e', linha: '#ddd5c6',
-    mar: '#1f3a6b', 'mar-forte': '#142a52', 'on-mar': '#ffffff', sol: '#f6b90a', 'on-sol': '#17150f',
+    mar: '#1f3a6b', 'mar-forte': '#142a52', 'on-mar': '#ffffff', sol: '#13b5a8', 'on-sol': '#17150f',
     coral: '#d9542a', 'coral-texto': '#a8401c', raso: '#efe9dc', areia: '#e8dfcc', mata: '#2e6a4e',
   },
   escuro: {
     papel: '#10162a', 'papel-alto': '#19233f', fundo: '#f5f2ea', 'fundo-suave': '#c3c9db', linha: '#2b3658',
-    mar: '#a9c6ff', 'mar-forte': '#cfe0ff', 'on-mar': '#0f1522', sol: '#ffc83d', 'on-sol': '#10162a',
+    mar: '#a9c6ff', 'mar-forte': '#cfe0ff', 'on-mar': '#0f1522', sol: '#34d6c9', 'on-sol': '#10162a',
     coral: '#ff7d52', 'coral-texto': '#ff9c78', raso: '#151d36', areia: '#1d2849', mata: '#74c39a',
   },
 }

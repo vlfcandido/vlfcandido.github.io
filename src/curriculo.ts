@@ -72,7 +72,7 @@ export function montarCurriculoHtml(): string {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Inter:wght@400..700&display=swap" />
 <style>
-  :root { --papel:#f7f4ee; --folha:#fffdf9; --tinta:#17150f; --grafite:#4a463e; --linha:#ddd5c6; --sol:#f6b90a; }
+  :root { --papel:#f7f4ee; --folha:#fffdf9; --tinta:#17150f; --grafite:#4a463e; --linha:#ddd5c6; --sol:#13b5a8; }
   * { box-sizing: border-box; margin: 0; }
   body { background: var(--papel); color: var(--tinta); font: 400 15px/1.55 'Inter', Arial, sans-serif; padding: 32px 16px; }
   main { max-width: 720px; margin: 0 auto; background: var(--folha); padding: 48px 56px; border: 1px solid var(--linha); }

@@ -9,7 +9,7 @@
 /** Cores fixas do miolo dos desenhos (os tokens do tema claro do site). */
 const C = {
   papel: '#f7f4ee', alto: '#fffdf9', tinta: '#17150f', suave: '#4a463e', linha: '#ddd5c6',
-  sol: '#f6b90a', coral: '#d9542a', mar: '#1f3a6b', mata: '#2e6a4e', raso: '#efe9dc', areia: '#e8dfcc',
+  sol: '#13b5a8', coral: '#d9542a', mar: '#1f3a6b', mata: '#2e6a4e', raso: '#efe9dc', areia: '#e8dfcc',
 } as const
 
 /** Contorno do que encosta no fundo do cartão: tinta em fundo claro, papel em fundo escuro (definido no CSS). */
