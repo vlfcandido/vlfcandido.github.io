@@ -50,7 +50,7 @@ export function Abertura() {
           </li>
           <li>
             <strong>{numeros.anos}</strong>
-            <span>anos de software</span>
+            <span>anos de programação</span>
           </li>
         </ul>
         <p className="prova-marcas">

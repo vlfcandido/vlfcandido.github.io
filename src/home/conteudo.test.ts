@@ -37,7 +37,8 @@ describe('conteúdo da home', () => {
   it('números de prova vêm da fonte, sem inflar', () => {
     const n = numerosDeProva()
     // 26/11/2026: 14 anos (dono, 26/10/2026: "nunca 13"), lidos da fonte única. Antes: toBe(13).
-    expect(n.anos).toBe(14)
+    // 07/12/2026: 13 anos de programação (dono, 02/12/2026, revoga o 14 de 26/10), lidos da fonte única. Antes: toBe(14).
+    expect(n.anos).toBe(13)
     expect(n.anos).toBe(ANOS_DE_SOFTWARE)
     expect(n.projetos).toBe(listarProjetos().length + PECAS.length)
     expect(n.empresas).toBe(SLUGS_EMPRESAS.length)
@@ -212,11 +213,11 @@ describe('home por demanda', () => {
     expect(c.promessa.titulo).not.toMatch(/\d/)
     expect(c.promessa.credencial).toMatch(/^Sou engenheiro de IA sênior no Sicoob, onde lidero o time de IA e investimentos\./)
   })
-  it('a faixa de prova é a do 99Freelas e os anos de software, sem número solto', () => {
-    expect(c.promessa.prova.map((x) => x.valor)).toEqual(['5,0', 'Talent', '14'])
-    expect(c.promessa.prova[0].rotulo).toBe('em 11 avaliações no 99Freelas')
-    expect(c.promessa.prova[1].rotulo).toBe('selo do 99Freelas, com 13 projetos concluídos')
-    expect(c.promessa.prova[2].rotulo).toBe('anos de software')
+  it('a faixa de prova é a do 99Freelas e os anos de programação, sem número solto', () => {
+    expect(c.promessa.prova.map((x) => x.valor)).toEqual(['5,0', 'Talent', '13'])
+    expect(c.promessa.prova[0].rotulo).toBe('em 12 avaliações no 99Freelas')
+    expect(c.promessa.prova[1].rotulo).toBe('selo do 99Freelas, com 14 projetos concluídos')
+    expect(c.promessa.prova[2].rotulo).toBe('anos de programação')
     // Os dois itens do 99 levam ao perfil público; os anos não têm link.
     expect(c.promessa.prova.map((x) => x.href)).toEqual([PERFIL_99, PERFIL_99, undefined])
   })
@@ -224,7 +225,7 @@ describe('home por demanda', () => {
     expect(PERFIL_99).toBe(links.find((l) => l.rotulo === '99Freelas')?.url)
     expect(PROVA_99.perfil).toBe(PERFIL_99)
   })
-  it('são 14 anos de software em todo texto publicado, nunca 13', () => {
+  it('são 13 anos de programação em todo texto publicado, nunca 14', () => {
     const publicado: Record<string, string> = {
       'home (conteudo.ts)': tudo,
       'currículo gerado': montarCurriculoHtml(),
@@ -234,9 +235,9 @@ describe('home por demanda', () => {
       'index.html': readFileSync('index.html', 'utf8'),
     }
     // Só o nome do arquivo na mensagem: o texto inteiro afogava o relatório do teste.
-    for (const [onde, texto] of Object.entries(publicado)) expect(/\b13 anos\b/.test(texto), onde).toBe(false)
-    expect(c.quemSou.texto[0]).toContain('há 14 anos')
-    expect(montarCurriculoHtml()).toContain('14 anos de software')
+    for (const [onde, texto] of Object.entries(publicado)) expect(/\b14 anos\b/.test(texto), onde).toBe(false)
+    expect(c.quemSou.texto[0]).toContain('há 13 anos')
+    expect(montarCurriculoHtml()).toContain('13 anos de programação')
   })
   it('são dez peças, e a home e /trabalhos/ dizem dez', () => {
     expect(PECAS).toHaveLength(10)
@@ -276,7 +277,7 @@ describe('home por demanda', () => {
       expect(d.quando, d.projeto).toMatch(/^(jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)\/20\d\d$/)
     }
     expect(new Set(DEPOIMENTOS.map((d) => d.projeto)).size).toBe(DEPOIMENTOS.length)
-    expect(c.depoimentos.nota).toBe('5,0 em 11 avaliações')
+    expect(c.depoimentos.nota).toBe('5,0 em 12 avaliações')
     expect(c.depoimentos.titulo).toContain('99Freelas')
   })
 })

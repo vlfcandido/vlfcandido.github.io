@@ -138,7 +138,8 @@ export const PERFIL_99 = 'https://www.99freelas.com.br/user/vinicius-candido-ia'
  * Mudou no perfil, muda aqui; o hero e o bloco de depoimentos leem deste lugar só.
  */
 // 02/12/2026: perfil público do 99 diz 5,0 em 11 avaliações e 13 concluídos (antes 12).
-export const PROVA_99 = { nota: '5,0', avaliacoes: 11, concluidos: 13, selo: 'Talent', perfil: PERFIL_99 } as const
+// 07/12/2026: perfil público com "5.0 - 12 avaliações" e "Projetos concluídos: 14". Antes: 11 e 13.
+export const PROVA_99 = { nota: '5,0', avaliacoes: 12, concluidos: 14, selo: 'Talent', perfil: PERFIL_99 } as const
 
 /**
  * Abertura da capa nova (02/12/2026, decisão do dono: "o problema primeiro").
@@ -281,7 +282,7 @@ export function conteudoHome() {
       prova: [
         { valor: PROVA_99.nota, rotulo: `em ${PROVA_99.avaliacoes} avaliações no 99Freelas`, href: PROVA_99.perfil },
         { valor: PROVA_99.selo, rotulo: `selo do 99Freelas, com ${PROVA_99.concluidos} projetos concluídos`, href: PROVA_99.perfil },
-        { valor: String(n.anos), rotulo: 'anos de software' },
+        { valor: String(n.anos), rotulo: 'anos de programação' },
       ] as { valor: string; rotulo: string; href?: string }[],
     },
     // 26/11/2026: depoimentos do 99Freelas ao lado do "Quem vai fazer o seu sistema" (as frases moram em

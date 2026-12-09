@@ -183,7 +183,7 @@ export const CATEGORIAS: readonly Categoria[] = [
     trabalhos: [
       {
         slug: 'ana-penteado', nome: 'Ana Penteado', origem: 'cliente', ramo: 'Psicóloga',
-        href: 'https://anapenteado-site.vlfcandido.workers.dev/', botao: 'Abrir o site',
+        href: 'https://anapenteado.com.br/', botao: 'Abrir o site',
         linha: 'Site de psicoterapia com cada atendimento explicado e o agendamento no WhatsApp a um toque.',
         alt: 'Site da psicóloga Ana Penteado, com a chamada para falar no WhatsApp',
       },

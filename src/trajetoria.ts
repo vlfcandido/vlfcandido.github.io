@@ -8,7 +8,8 @@
  * 26/11/2026: são 14 (dono, 26/10/2026: "o tempo de tecnologia é 14 anos; nunca 13"). Antes o número vivia escrito
  * em quatro lugares (home/conteudo.ts, conteudo.ts e duas vezes em curriculo.ts), todos com 13.
  */
-export const ANOS_DE_SOFTWARE = 14
+// 08/12/2026: volta a 13, "anos de programação" (dono, 02/12/2026: "13 anos de programação e 5 de IA"; veio da branch psi-e-abertura de 07/12, que não chegou à main).
+export const ANOS_DE_SOFTWARE = 13
 
 /** Um emprego na linha do tempo. */
 export interface Emprego {
