@@ -17,7 +17,7 @@ const ICONES: Record<string, { cor: string; desenho: string }> = {
 /** Categorias da capa: um cartão por porta, na ordem de `CATEGORIAS`, a mesma fonte da página /trabalhos/. */
 export function Categorias() {
   return (
-    <section id="categorias" data-numero="03" data-secao="categorias" className="secao categorias" aria-labelledby="categorias-titulo">
+    <section id="categorias" data-numero="04" data-secao="categorias" className="secao categorias" aria-labelledby="categorias-titulo">
       <h2 id="categorias-titulo" className="categorias-titulo">{CATEGORIAS_TITULO}</h2>
       <ul className="categorias-lista">
         {CATEGORIAS.map((c) => {

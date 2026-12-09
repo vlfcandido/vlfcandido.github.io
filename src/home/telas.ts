@@ -31,23 +31,9 @@ export function telasDaLoja(): { faixa: readonly TrabalhoDaLoja[] } {
   const produtosALavenda = casoDe('limey-atacado')?.regua[0]?.valor ?? '1.033'
   return {
     faixa: [
-      // 08/12/2026, dono: "viveras e style home não estão na tela inicial em trabalhos, podiam estar". Entram na
-      // frente, com a Ana Penteado no fim; a faixa passa de três para seis (3 x 2 no PC).
-      {
-        id: 'viveras-life',
-        nome: 'Viveras Life',
-        ramo: 'Residência de estudantes, Itália',
-        origem: 'cliente',
-        imagem: 'trabalhos/img/viveras-life-site.jpg',
-        alt: 'Site do Viveras Life, residência universitária em Dalmine, com o botão de pedir uma vaga',
-        // 08/12/2026: abre o case com a planta interativa; a prévia fica no botão do rodapé do case.
-        href: '#/projetos/viveras-life',
-        externo: false,
-        problema: 'Residência nova, ainda em obra, com 22 vagas para preencher antes de abrir.',
-        feito: 'Site em italiano e inglês com a planta real. O aluno toca no quarto, vê o posto livre e pede a vaga.',
-        resultado: 'Prévia no ar, com a reserva paga online. Abre em julho de 2027.',
-        legenda: 'A planta dos quartos, em italiano e inglês.',
-      },
+      // 08/12/2026, dono: "viveras e style home não estão na tela inicial em trabalhos, podiam estar". A faixa passa
+      // a seis (3 x 2 no PC). Mais tarde, no mesmo dia, o Viveras virou a seção de destaque logo acima
+      // (CaseEmDestaque.tsx) e saiu daqui; o Grupo Rocha Fernandes entrou no fim para fechar os seis.
       {
         id: 'stylehome',
         nome: 'Stylehome Impianti',
@@ -118,6 +104,20 @@ export function telasDaLoja(): { faixa: readonly TrabalhoDaLoja[] } {
         feito: 'Site com cada atendimento explicado e o agendamento no WhatsApp a um toque.',
         resultado: 'No ar em anapenteado.com.br.',
         legenda: 'Psicoterapia explicada, com o agendamento a um toque.',
+      },
+      {
+        id: 'rocha-fernandes',
+        nome: 'Grupo Rocha Fernandes',
+        ramo: 'Advocacia',
+        origem: 'cliente',
+        imagem: 'trabalhos/img/rocha-fernandes.jpg',
+        alt: 'Site do escritório Grupo Rocha Fernandes, com as áreas de atuação e a chamada no WhatsApp',
+        href: 'https://gruporochafernandes.adv.br/',
+        externo: true,
+        problema: 'O escritório não tinha onde mostrar as áreas em que atua.',
+        feito: 'Site com as áreas de atuação e a chamada no WhatsApp na primeira tela.',
+        resultado: 'No ar em gruporochafernandes.adv.br.',
+        legenda: 'As áreas de atuação e o contato na primeira tela.',
       },
     ],
   }

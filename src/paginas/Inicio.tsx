@@ -4,6 +4,7 @@
 // Saíram da capa o mural, "Experimente ao vivo", a vitrine, as empresas, o grifo e a coluna do "quem vai fazer":
 // esses caminhos continuam em /trabalhos/, em #/projetos e nos cases.
 import { Abertura } from '../home/Abertura'
+import { CaseEmDestaque } from '../home/CaseEmDestaque'
 import { Categorias } from '../home/Categorias'
 import { Depoimentos } from '../home/Depoimentos'
 import { QuemSou } from '../home/QuemSou'
@@ -14,6 +15,7 @@ export function PaginaInicio() {
   return (
     <div className="home">
       <Abertura />
+      <CaseEmDestaque />
       <Trabalhos />
       <Categorias />
       <Depoimentos />

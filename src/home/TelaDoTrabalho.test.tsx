@@ -7,13 +7,14 @@ import { TelaDoTrabalho } from './TelaDoTrabalho'
 import { telasDaLoja } from './telas'
 
 // Desde 08/12/2026 a abertura é desenho; a moldura segue na faixa (o cartão da Limey abre fora do site).
-const capa = telasDaLoja().faixa[1]
+const capa = telasDaLoja().faixa.find((t) => t.id === 'puzzle5')!
 const html = renderToStaticMarkup(createElement(TelaDoTrabalho, { tela: capa, prioridade: true }))
 
 describe('moldura da tela', () => {
   it('a moldura é um link com a imagem, a legenda e a barra de navegador', () => {
-    // Externo abre como veio; os internos ganham a barra do site na frente.
-    expect(html).toContain(capa.externo ? `href="${capa.href}"` : `href="/${capa.href}"`)
+    // Externo e rota com # abrem como vieram; os caminhos internos ganham a barra do site na frente.
+    const comoVeio = capa.externo || capa.href.startsWith('#')
+    expect(html).toContain(comoVeio ? `href="${capa.href}"` : `href="/${capa.href}"`)
     expect(html).toContain(`alt="${capa.alt}"`)
     expect(html).toContain('tela-moldura')
     expect(html).toContain('tela-barra')

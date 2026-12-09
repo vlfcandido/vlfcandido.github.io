@@ -26,7 +26,7 @@ describe('faixa de trabalhos', () => {
     for (const t of telasDaLoja().faixa) expect(html).toContain(t.href)
   })
 
-  it('a seção é a número 02 da capa', () => {
-    expect(html).toContain('data-numero="02"')
+  it('a seção é a número 03 da capa', () => {
+    expect(html).toContain('data-numero="03"')
   })
 })
