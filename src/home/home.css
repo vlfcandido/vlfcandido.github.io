@@ -1459,3 +1459,13 @@ body:has(.home) .flutuante { display: none; }
 .palco .destaque-peca { background: #fbfcfb; border-color: #d3e3df; }
 .palco .destaque-dica::before { background: #3e9e90; }
 .palco .destaque-dentro .case-dentro h2 { font-family: var(--fonte-titulo); }
+/* 09/12/2026: no celular o palco tinha três caixas uma dentro da outra (palco, painel da peça e o quadro da planta),
+   e cada uma comia margem da largura. Abaixo de 720 px o painel da peça perde a moldura e o palco aperta o recuo,
+   para a planta ganhar a largura da tela. */
+@media (max-width: 719px) {
+  .palco { border-radius: 16px; }
+  .palco-corpo { padding: 22px 14px 26px; gap: 26px; }
+  .palco .destaque-peca { padding: 0; border: 0; background: transparent; }
+  .palco-logo { width: 190px; }
+  .destaque-tempos dd { font-size: 0.9375rem; }
+}
