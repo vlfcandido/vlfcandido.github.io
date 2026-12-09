@@ -73,6 +73,11 @@ export interface ItemProjeto {
   repositorio?: string
   /** Matéria ou material público que conta a história. */
   fonte?: Fonte
+  /**
+   * Endereço público do trabalho (08/12/2026): vira o botão do rodapé do case. É da prévia ou do site no ar,
+   * nunca de painel ou de ambiente com acesso.
+   */
+  site?: { texto: string; url: string }
 }
 
 const caso = (slug: string): Case => {
@@ -403,6 +408,45 @@ export function listarProjetos(): ItemProjeto[] {
         '28 peças na festa de Halloween, primeiro uso real',
         '430 pessoas simultâneas no teste de carga em vídeo',
       ],
+    },
+    {
+      // 08/12/2026, pedido do dono: o Viveras Life entra na galeria com case próprio, mostrando o que o site faz
+      // por dentro. Tudo aqui está público na prévia (quartos, preços, passos da reserva); nada de valor de
+      // contrato, acesso ou nome de pessoa. `mvp` porque o site está pronto na prévia e ainda não foi para o
+      // domínio da cliente (o status não aparece no site). Sem `frontend` nos tipos: esse filtro segue só com
+      // os projetos próprios, como na Limey. A miniatura é o print da prévia que já serve a página /trabalhos/.
+      slug: 'viveras-life',
+      origem: 'cliente',
+      nome: 'Viveras Life',
+      resultado: 'Residência universitária na Itália com planta interativa e reserva por posto de cama.',
+      tipos: ['sistemas', 'integracoes'],
+      status: 'mvp',
+      etiquetas: ['WordPress', 'tema próprio', 'plugin de reservas', 'Stripe'],
+      stack: [
+        'WordPress',
+        'PHP',
+        'tema próprio viveras',
+        'plugin de reservas viveras-core',
+        'Stripe',
+        'Instagram',
+        'Cloudflare Workers na prévia',
+        'JavaScript',
+      ],
+      problema:
+        'Residência universitária que abre em julho de 2027, com o prédio ainda em obra. O estudante escolhe o posto de cama de longe.',
+      feito:
+        'Site em italiano e inglês com a planta dos dois andares, a vista 3D de cada quarto, o preço por posto, a reserva paga no Stripe e a obra acompanhada pelo Instagram.',
+      numeros: [
+        '15 quartos e 22 postos de cama em dois andares',
+        'Singola a €595 por mês e doppia a €435 por posto',
+        'Bloqueio de 72 h do posto a cada pedido de reserva',
+        '7 min de bicicleta até a Engenharia da UniBg',
+      ],
+      print: {
+        arquivo: 'trabalhos/img/viveras-life-site.jpg',
+        alt: 'Site do Viveras Life, residência universitária em Dalmine, com o botão de pedir uma vaga',
+      },
+      site: { texto: 'Ver o site na prévia', url: 'https://viveras-previa.vlfcandido.workers.dev/' },
     },
     {
       slug: 'sicoob',

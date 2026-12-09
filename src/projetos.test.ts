@@ -98,9 +98,28 @@ describe('galeria de projetos', () => {
     expect(l.tipos).not.toContain('frontend')
     expect(l.resultado.length).toBeLessThanOrEqual(90)
   })
+  // 08/12/2026, pedido do dono: quarto trabalho para cliente, com miniatura (o print da prévia) e o botão de ver
+  // o site. Sem link de código, sem logo inventada e fora do filtro de frontend, como a Limey.
+  it('Viveras Life entra como trabalho para cliente, com miniatura que existe e link para a prévia', () => {
+    const v = porSlug('viveras-life')!
+    expect(v.origem).toBe('cliente')
+    expect(v.print?.arquivo).toBe('trabalhos/img/viveras-life-site.jpg')
+    expect(existsSync(join(PUBLICO, v.print!.arquivo))).toBe(true)
+    expect(v.print!.alt.length).toBeGreaterThan(20)
+    expect(v.print!.ficticio).toBeUndefined()
+    expect(v.site?.url).toBe('https://viveras-previa.vlfcandido.workers.dev/')
+    expect(v.repositorio).toBeUndefined()
+    expect(v.empresa).toBeUndefined()
+    expect(v.tipos).not.toContain('frontend')
+    expect(v.status).not.toBe('producao')
+    expect(JSON.stringify(v)).not.toMatch(/[—–]|R\$/)
+  })
+  it('endereço público de trabalho é sempre https', () =>
+    itens.filter((i) => i.site).forEach((i) => expect(i.site!.url, i.slug).toMatch(/^https:\/\//)))
   it('a galeria tem a seção de clientes, separada dos próprios e das empresas', () => {
     const s = separarGaleria(itens)
-    expect(s.clientes.map((i) => i.slug)).toEqual(['loja-virtual', 'limey-atacado', 'puzzle5'])
+    // 08/12/2026: o Viveras Life entra por último, depois do Puzzle5.
+    expect(s.clientes.map((i) => i.slug)).toEqual(['loja-virtual', 'limey-atacado', 'puzzle5', 'viveras-life'])
     expect(s.proprios.map((i) => i.slug)).not.toContain('loja-virtual')
   })
   it('app de score: prova de conceito, sem link de código e sem citar país do cliente', () => {

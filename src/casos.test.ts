@@ -44,7 +44,7 @@ describe('página de case', () => {
   it('peça com dado de exemplo leva rótulo', () => {
     const ilustrativas: IdPeca[] = [
       'terminal-cota', 'balcao-extrato', 'envelope-injecao', 'diff-com-nota', 'modal-aprovacao', 'ficha-lead',
-      'conversa-whatsapp', 'arvore-conversa', 'funil-qualificacao', 'relogio-lead', 'barras-status',
+      'conversa-whatsapp', 'arvore-conversa', 'funil-qualificacao', 'relogio-lead', 'barras-status', 'planta-reserva',
     ]
     casos.filter((c) => ilustrativas.includes(c.peca)).forEach((c) => expect(c.ficticio?.trim(), c.slug).toBeTruthy())
   })
@@ -103,6 +103,57 @@ describe('página de case', () => {
     const t = JSON.stringify(caso('contabilizei'))
     expect(t).not.toMatch(/\d[\d.]*\s*(contatos|leads|conversas|por dia|\/dia)/i)
     expect(caso('contabilizei').regua).toEqual([])
+  })
+})
+
+// 08/12/2026, pedido do dono: o Viveras Life é a amostra do case que mostra o projeto por dentro.
+describe('case do Viveras Life (08/12/2026)', () => {
+  const v = caso('viveras-life')
+  const textos = [
+    v.tituloPeca, v.legendaPeca, v.ficticio ?? '', v.status.texto, v.papel.meu, v.papel.resto ?? '',
+    ...v.regua.flatMap((n) => [n.valor, n.rotulo, n.origem]),
+    ...v.historia.flatMap((t) => [t.titulo, t.texto]),
+    ...(v.falta ?? []),
+    ...(v.funcionalidades ?? []).flatMap((f) => [f.titulo, f.linha]),
+  ]
+
+  it('usa a planta com reserva, com rótulo de dado fictício e situação em tom de atenção', () => {
+    expect(v.peca).toBe('planta-reserva')
+    expect(v.ficticio?.trim()).toBeTruthy()
+    expect(v.status.tom).toBe('atencao')
+    expect(v.status.texto).toMatch(/Prévia no ar/)
+    expect(v.status.texto).toMatch(/julho de 2027/)
+  })
+
+  it('a régua tem números com origem datada', () => {
+    expect(v.regua.map((n) => n.valor)).toEqual(['22', '72 h', '2'])
+    v.regua.forEach((n) => expect(n.origem, n.valor).toMatch(/, 08\/12\/2026$/))
+  })
+
+  it('separa o que foi feito do que é da cliente, e diz o que falta', () => {
+    for (const t of ['tema próprio', 'plugin de reservas', 'planta interativa', 'italiano e inglês']) expect(v.papel.meu, t).toContain(t)
+    expect(v.papel.resto).toMatch(/obra/)
+    expect(v.papel.resto).toMatch(/fotos/)
+    expect(v.papel.resto).toMatch(/operação/)
+    expect(v.falta?.join(' ')).toMatch(/domínio da cliente/)
+    expect(v.falta?.join(' ')).toMatch(/conta Stripe da cliente/)
+  })
+
+  it('lista as oito funções em "O que tem dentro"', () => expect(v.funcionalidades?.length).toBe(8))
+
+  // Regra de escrita do site (humanizer): frase curta, sem travessão e sem dois-pontos no meio da frase.
+  it('o texto não usa travessão, dois-pontos nem ponto e vírgula', () =>
+    textos.forEach((t) => expect(t, t).not.toMatch(/[:;—–]/)))
+
+  it('nenhuma frase passa de 30 palavras', () =>
+    textos
+      .flatMap((t) => t.split(/(?<=[.!?])\s+/))
+      .forEach((frase) => expect(frase.split(/\s+/).length, frase).toBeLessThanOrEqual(30)))
+
+  it('não traz contato, credencial, valor de contrato nem dado de outro cliente', () => {
+    const tudo = JSON.stringify(v)
+    expect(encontrarTermosProibidos(tudo)).toEqual([])
+    expect(tudo).not.toMatch(/@|R\$|limey|puzzle5|aerobic5|silvana/i)
   })
 })
 

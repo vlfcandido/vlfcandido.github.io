@@ -752,3 +752,237 @@
 .tabuleiro-regra { padding: 14px 16px; border: 1px solid var(--linha); border-radius: 2px; }
 .tabuleiro-regra-titulo { font-weight: 700; }
 .tabuleiro-regra-texto { margin-top: 4px; font-size: 0.9rem; line-height: 1.45; color: var(--fundo-suave); }
+
+/* ---------- Viveras Life: a planta, o quarto e a reserva (08/12/2026, pedido do dono) ---------- */
+/* Material da peça: prancha de arquiteto. Papel pontilhado, parede em traço de 1,8 px, corredor em tom raso e o
+   quarto escolhido na cor de destaque. Só tokens de identidade.css, então o claro e o escuro vêm sozinhos.
+   As transições usam --mov-toque e --mov-padrao, que valem 0 ms com prefers-reduced-motion. */
+.planta { display: grid; gap: 1.25rem; }
+.planta-topo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; }
+.planta-abas {
+  display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--linha); border-radius: 999px;
+  background: var(--papel-alto);
+}
+.planta-aba {
+  min-height: 44px; padding: 0.35rem 1.05rem; border-radius: 999px; font-size: 0.98rem; font-weight: 600;
+  color: var(--fundo-suave); transition: background-color var(--mov-toque), color var(--mov-toque);
+}
+.planta-aba { white-space: nowrap; cursor: pointer; }
+@media (hover: hover) {
+  .planta-aba:not([aria-selected='true']):hover { color: var(--fundo); }
+  .planta-chip:hover, .planta-posto:not(:disabled):hover { border-color: var(--fundo); }
+}
+.planta-aba small { margin-left: 0.45rem; font-size: 0.82rem; font-weight: 500; opacity: 0.8; }
+/* Em tela estreita as duas abas com a contagem não cabem numa linha; a contagem volta a partir de 480 px. */
+@media (max-width: 479.98px) { .planta-aba small { display: none; } }
+.planta-aba[aria-selected='true'] { background: var(--fundo); color: var(--papel); }
+.planta-filtro { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+.planta-chip {
+  min-height: 40px; padding: 0.3rem 0.85rem; border: 1px solid var(--linha); border-radius: 999px;
+  font-size: 0.9rem; font-weight: 500; color: var(--fundo); cursor: pointer;
+  transition: background-color var(--mov-toque), border-color var(--mov-toque);
+}
+@media (max-width: 479.98px) { .planta-chip-explica { display: none; } }
+.planta-chip[aria-pressed='true'] { border-color: var(--fundo); background: color-mix(in srgb, var(--sol) 26%, transparent); }
+.planta-conta { margin-left: 0.35rem; font-size: 0.9rem; color: var(--fundo-suave); font-variant-numeric: tabular-nums; }
+
+.planta-corpo { display: grid; gap: 1.25rem; }
+@media (min-width: 1024px) { .planta-corpo { grid-template-columns: minmax(0, 1fr) 21.5rem; align-items: start; } }
+
+.planta-folha {
+  padding: clamp(0.6rem, 2vw, 1.25rem); border: 1px solid var(--linha); border-radius: 0.75rem;
+  background-color: var(--papel);
+  background-image: radial-gradient(color-mix(in srgb, var(--linha) 80%, transparent) 1px, transparent 1.2px);
+  background-size: 16px 16px;
+}
+/* A proporção vem do andar (style do componente): cada um mostra só a sua faixa do desenho. */
+.planta-quadro { position: relative; container-type: inline-size; }
+.planta-desenho { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+
+/* O desenho. Parede e contorno guardam a espessura em qualquer tamanho de tela. */
+.planta-area { fill: var(--raso); }
+.planta-servico { stroke: var(--fundo); stroke-width: 1.8; vector-effect: non-scaling-stroke; }
+.planta-hachura { stroke: var(--fundo-suave); stroke-width: 1; opacity: 0.4; }
+.planta-movel { fill: none; stroke: var(--fundo-suave); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; opacity: 0.75; }
+.planta-forma {
+  fill: var(--papel-alto); stroke: var(--fundo); stroke-width: 1.8; vector-effect: non-scaling-stroke;
+  transition: fill var(--mov-padrao) var(--mov-ease);
+}
+.planta-parede { fill: none; stroke: var(--fundo); stroke-width: 1.8; vector-effect: non-scaling-stroke; }
+.planta-contorno { fill: none; stroke: var(--fundo); stroke-width: 3; stroke-linejoin: miter; vector-effect: non-scaling-stroke; }
+.planta-banho { fill: none; stroke: var(--fundo-suave); stroke-width: 1.1; }
+.planta-cama rect { fill: var(--papel-alto); stroke: var(--fundo); stroke-width: 1.3; }
+.planta-cama path { fill: none; stroke: var(--fundo); stroke-width: 1.3; stroke-linecap: round; }
+.planta-cama[data-estado='reservado'] rect { fill: color-mix(in srgb, var(--fundo-suave) 55%, var(--papel-alto)); }
+.planta-vao {
+  fill: none; stroke: var(--papel-alto); stroke-width: 3; vector-effect: non-scaling-stroke;
+  transition: stroke var(--mov-padrao) var(--mov-ease);
+}
+.planta-porta { fill: none; stroke: var(--fundo); stroke-width: 1.1; stroke-linecap: round; }
+.planta-g { transition: opacity var(--mov-padrao); }
+.planta-g[data-fora] { opacity: 0.3; }
+.planta-g[data-escolhido] .planta-forma { fill: var(--sol); }
+.planta-g[data-escolhido] .planta-vao { stroke: var(--sol); }
+.planta-g[data-escolhido] .planta-cama rect { fill: color-mix(in srgb, var(--papel-alto) 24%, var(--sol)); }
+.planta-g[data-escolhido] .planta-cama[data-estado='reservado'] rect { fill: color-mix(in srgb, var(--on-sol) 42%, var(--sol)); }
+.planta-g[data-escolhido] .planta-banho,
+.planta-g[data-escolhido] .planta-porta,
+.planta-g[data-escolhido] .planta-cama rect,
+.planta-g[data-escolhido] .planta-cama path { stroke: var(--on-sol); }
+
+/* O botão de cada quarto fica por cima do desenho, com o número em Fraunces. */
+.planta-quarto {
+  position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  color: var(--fundo); cursor: pointer; transition: background-color var(--mov-toque), opacity var(--mov-padrao);
+}
+.planta-quarto[data-fora] { opacity: 0.35; }
+.planta-quarto[aria-pressed='true'] { color: var(--on-sol); }
+.planta-numero { font-family: var(--fonte-titulo); font-size: clamp(0.95rem, 4.4cqw, 1.8rem); font-weight: 600; line-height: 1; }
+.planta-postos {
+  margin-top: 0.3em; font-size: clamp(0.6rem, 1.8cqw, 0.8rem); font-weight: 600; letter-spacing: 0.06em;
+  line-height: 1; opacity: 0.72;
+}
+@container (max-width: 460px) { .planta-postos { display: none; } }
+@media (hover: hover) {
+  .planta-quarto:not([aria-pressed='true']):hover { background: color-mix(in srgb, var(--sol) 24%, transparent); }
+}
+.planta-quarto:focus-visible { outline: 2.5px solid var(--fundo); outline-offset: -6px; border-radius: 3px; }
+.planta-quarto[aria-pressed='true']:focus-visible { outline-color: var(--on-sol); }
+.planta-rotulo {
+  position: absolute; display: flex; align-items: center; justify-content: center; white-space: nowrap;
+  font-size: clamp(0.62rem, 2.1cqw, 0.85rem); font-style: italic; color: var(--fundo-suave); pointer-events: none;
+}
+
+.planta-legenda {
+  display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem; margin: 0.9rem 0 0; padding: 0; list-style: none;
+  font-size: 0.86rem; color: var(--fundo-suave);
+}
+.planta-legenda li { display: inline-flex; align-items: center; gap: 0.45rem; }
+.planta-legenda-cama { flex: none; overflow: visible; }
+
+/* Painel do quarto escolhido. */
+.planta-painel {
+  display: grid; gap: 1rem; padding: 1rem 1.1rem 1.2rem; border: 1px solid var(--linha); border-radius: 0.75rem;
+  background: var(--papel-alto);
+}
+@media (min-width: 600px) and (max-width: 1023.98px) {
+  .planta-painel { grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); align-items: center; gap: 1.5rem; padding: 1.25rem 1.5rem; }
+}
+.planta-vista {
+  position: relative; display: flex; align-items: center; justify-content: center; padding: 0.5rem 0.25rem 0.25rem;
+  border-radius: 0.5rem; background: var(--papel);
+}
+.planta-selo {
+  position: absolute; top: 0.5rem; left: 0.5rem; padding: 0.2rem 0.55rem; border: 1px solid var(--linha);
+  border-radius: 999px; background: var(--papel-alto); font-size: 0.74rem; font-weight: 600; line-height: 1.2;
+  color: var(--fundo-suave);
+}
+.iso { display: block; width: 100%; max-width: 17rem; height: auto; }
+.iso polygon, .iso polyline { stroke: var(--fundo); stroke-width: 1.3; stroke-linejoin: round; stroke-linecap: round; }
+.iso-chao { fill: var(--areia); }
+.iso-janela { fill: color-mix(in srgb, var(--sol) 18%, var(--papel-alto)); }
+.iso-topo { fill: var(--papel-alto); }
+.iso-dir { fill: var(--raso); }
+.iso-esq { fill: var(--linha); }
+.iso-parede .iso-topo { fill: var(--raso); }
+.iso-parede .iso-dir, .iso-parede .iso-esq { fill: var(--papel-alto); }
+.iso-travesseiro .iso-dir, .iso-travesseiro .iso-esq { fill: var(--papel-alto); }
+.iso-escolhida polygon { transition: fill var(--mov-padrao) var(--mov-ease); }
+.iso-escolhida .iso-topo { fill: var(--sol); }
+.iso-escolhida .iso-dir { fill: color-mix(in srgb, var(--sol) 76%, var(--fundo)); }
+.iso-escolhida .iso-esq { fill: color-mix(in srgb, var(--sol) 58%, var(--fundo)); }
+
+.planta-ficha-tipo { font-size: 0.9rem; color: var(--fundo-suave); }
+.planta-ficha-titulo { margin-top: 0.1rem; font-family: var(--fonte-titulo); font-size: 1.7rem; font-weight: 600; line-height: 1.15; }
+.planta-ficha-postos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; margin-top: 0.85rem; }
+.planta-posto {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 0.15rem; min-height: 56px;
+  padding: 0.5rem 0.7rem; border: 1.5px solid var(--linha); border-radius: 0.5rem; text-align: left; cursor: pointer;
+  transition: border-color var(--mov-toque), background-color var(--mov-toque);
+}
+.planta-posto-placa { font-family: var(--fonte-titulo); font-size: 1.15rem; font-weight: 600; line-height: 1; }
+.planta-posto-estado { font-size: 0.84rem; line-height: 1.2; color: var(--fundo-suave); }
+.planta-posto[aria-pressed='true'] { border-color: var(--fundo); background: color-mix(in srgb, var(--sol) 22%, transparent); }
+.planta-posto[aria-pressed='true'] .planta-posto-estado { color: var(--fundo); }
+.planta-posto:disabled {
+  cursor: not-allowed; border-style: dashed;
+  background: repeating-linear-gradient(135deg, transparent 0 6px, color-mix(in srgb, var(--linha) 70%, transparent) 6px 7px);
+}
+.planta-posto:disabled .planta-posto-placa { color: var(--fundo-suave); text-decoration: line-through; text-decoration-thickness: 1.5px; }
+.planta-ficha-nota { margin-top: 0.45rem; font-size: 0.86rem; line-height: 1.45; color: var(--fundo-suave); }
+.planta-preco { margin-top: 0.9rem; padding-top: 0.8rem; border-top: 1px dashed var(--linha); font-size: 0.98rem; }
+.planta-preco strong { margin-right: 0.2rem; font-family: var(--fonte-titulo); font-size: 1.9rem; font-weight: 600; line-height: 1; }
+
+.reserva-botao {
+  width: 100%; min-height: 48px; margin-top: 0.95rem; padding: 0.6rem 1.2rem; border: 1.5px solid var(--fundo);
+  border-radius: 999px; background: var(--fundo); color: var(--papel); font-weight: 600; cursor: pointer;
+  transition: background-color var(--mov-toque), color var(--mov-toque);
+}
+@media (hover: hover) {
+  .reserva-botao:not(:disabled):hover { background: var(--sol); color: var(--on-sol); }
+}
+.reserva-botao:disabled { cursor: not-allowed; border-color: var(--linha); background: transparent; color: var(--fundo-suave); }
+.reserva-aviso { margin-top: 0.55rem; min-height: 2.5em; font-size: 0.86rem; line-height: 1.45; color: var(--fundo-suave); }
+
+/* Faixa dos passos: de pé no celular, deitada a partir de 720 px. O fio entre dois marcos escurece quando o passo fecha. */
+.reserva-passos { --marco: 2rem; --vao: 1.1rem; display: grid; gap: var(--vao); margin: 0.25rem 0 0; padding: 0; list-style: none; }
+.reserva-passo { position: relative; display: grid; grid-template-columns: var(--marco) minmax(0, 1fr); column-gap: 0.8rem; align-content: start; }
+.reserva-passo:not(:last-child)::before {
+  content: ''; position: absolute; top: var(--marco); bottom: calc(-1 * var(--vao)); left: calc(var(--marco) / 2 - 1px);
+  width: 2px; background: var(--linha); transition: background-color var(--mov-padrao);
+}
+.reserva-passo[data-estado='feito']::before { background: var(--fundo); }
+.reserva-marco {
+  position: relative; grid-row: span 2; display: grid; place-items: center; width: var(--marco); height: var(--marco);
+  border: 1.8px solid var(--linha); border-radius: 999px; background: var(--papel); font-size: 0.9rem; font-weight: 700;
+  color: var(--fundo-suave); font-variant-numeric: tabular-nums;
+  transition: background-color var(--mov-padrao), border-color var(--mov-padrao), color var(--mov-padrao);
+}
+.reserva-passo[data-estado='ativo'] .reserva-marco { border-color: var(--fundo); background: var(--sol); color: var(--on-sol); }
+.reserva-passo[data-estado='feito'] .reserva-marco { border-color: var(--fundo); background: var(--fundo); color: var(--papel); }
+.reserva-passo-titulo { align-self: center; font-weight: 600; line-height: 1.3; color: var(--fundo-suave); transition: color var(--mov-padrao); }
+.reserva-passo[data-estado='ativo'] .reserva-passo-titulo,
+.reserva-passo[data-estado='feito'] .reserva-passo-titulo { color: var(--fundo); }
+.reserva-passo-linha { grid-column: 2; margin-top: 0.1rem; font-size: 0.9rem; line-height: 1.45; color: var(--fundo-suave); }
+@media (min-width: 720px) {
+  .reserva-passos { --vao: 1.5rem; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .reserva-passo { grid-template-columns: minmax(0, 1fr); row-gap: 0.15rem; }
+  .reserva-passo:not(:last-child)::before {
+    top: calc(var(--marco) / 2 - 1px); bottom: auto; left: var(--marco); right: calc(-1 * var(--vao)); width: auto; height: 2px;
+  }
+  .reserva-marco { grid-row: auto; margin-bottom: 0.45rem; }
+  .reserva-passo-titulo { align-self: start; }
+  .reserva-passo-linha { grid-column: 1; }
+}
+
+/* ---------- "O que tem dentro": as funções do projeto, uma por célula (08/12/2026, pedido do dono) ---------- */
+/* Legenda de prancha: células separadas por fio, sem sombra e sem cartão solto. O desenho de cada função usa
+   traço de 1,8 px em currentColor e um detalhe na cor de destaque. O fio é o próprio fundo da grade aparecendo
+   no vão de 1 px entre as células, então a borda de fora e as de dentro têm sempre a mesma espessura. */
+.dentro-grade {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; padding: 1px; list-style: none;
+  overflow: hidden; border-radius: 0.75rem; background: var(--linha);
+}
+.dentro-grade[data-impar]::after { content: ''; background: var(--papel); }
+@media (min-width: 720px) { .dentro-grade[data-colunas='3'] { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .dentro-grade[data-colunas='4'] { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.dentro-cartao { padding: 1.1rem 1rem 1.25rem; background: var(--papel); }
+@media (min-width: 640px) { .dentro-cartao { padding: 1.4rem 1.4rem 1.6rem; } }
+.dentro-desenho {
+  --df-fundo: var(--papel); display: block; width: 64px; height: 64px; overflow: visible; color: var(--fundo);
+  fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+.dentro-desenho .df-cor { fill: var(--sol); }
+.dentro-desenho .df-so-cor { fill: var(--sol); stroke: none; }
+.dentro-desenho .df-tampa { fill: var(--df-fundo); }
+.dentro-desenho .df-cheio { fill: currentColor; stroke: none; }
+.dentro-desenho .df-fino { stroke-width: 1.2; }
+.dentro-desenho text { stroke: none; fill: currentColor; font-family: var(--fonte-texto); font-size: 11.5px; font-weight: 700; letter-spacing: 0.02em; }
+.dentro-desenho text.df-sobre-cor { fill: var(--on-sol); }
+.dentro-titulo { margin-top: 0.8rem; font-family: var(--fonte-titulo); font-size: 1.14rem; font-weight: 600; line-height: 1.25; }
+.dentro-linha { margin-top: 0.3rem; font-size: 0.95rem; line-height: 1.45; color: var(--fundo-suave); }
+
+@media (prefers-reduced-motion: reduce) {
+  .planta-aba, .planta-chip, .planta-forma, .planta-vao, .planta-g, .planta-quarto, .planta-posto, .iso-escolhida polygon,
+  .reserva-botao, .reserva-passo::before, .reserva-marco, .reserva-passo-titulo { transition: none; }
+}

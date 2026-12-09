@@ -27,6 +27,7 @@ export type IdPeca =
   | 'mesa-diagnostico'
   | 'diario-de-obra'
   | 'tabuleiro-puzzle'
+  | 'planta-reserva'
 
 /** Número da régua: sem origem não existe (a origem é obrigatória no tipo e conferida no teste). */
 export interface NumeroCase {
@@ -44,6 +45,27 @@ export type TomStatus = 'vivo' | 'atencao' | 'neutro'
 export interface TrechoCase {
   titulo: string
   texto: string
+}
+
+/**
+ * Desenho de uma função do projeto, na seção "O que tem dentro". Cada id tem um SVG feito à mão em
+ * `components/case/OQueTemDentro.tsx`; o `Record` de lá obriga a desenhar todo id novo.
+ */
+export type IdDesenhoFuncao =
+  | 'planta'
+  | 'vista-3d'
+  | 'preco-posto'
+  | 'reserva-cartao'
+  | 'area-cliente'
+  | 'obra-instagram'
+  | 'contagem'
+  | 'duas-linguas'
+
+/** Uma função que o projeto tem por dentro: o desenho, o nome e uma linha curta em português simples. */
+export interface Funcionalidade {
+  desenho: IdDesenhoFuncao
+  titulo: string
+  linha: string
 }
 
 /** Tudo o que a página de case precisa além do que a galeria já tem em `projetos.ts`. */
@@ -66,6 +88,11 @@ export interface CaseDetalhe {
   historia: TrechoCase[]
   /** "O que deu errado" ou "o que falta": obrigatório em projeto próprio que não está no ar. */
   falta?: string[]
+  /**
+   * "O que tem dentro" (08/12/2026, pedido do dono: os cases mostravam pouco do que o projeto faz). De 6 a 8
+   * funções, cada uma com um desenho. A grade aparece logo depois da peça principal.
+   */
+  funcionalidades?: Funcionalidade[]
   /** Mostra o diagrama "Como as peças conversam" no fim, quando ele acrescenta algo à peça. */
   comDiagrama?: boolean
   /** Mostra os prints reais em bloco próprio (ampliáveis), quando a peça não os usa. */
@@ -74,6 +101,7 @@ export interface CaseDetalhe {
 
 const VERTIGO_BLIP = 'https://www.blip.ai/partners/en/experts/vertigo-tecnologia/'
 const MATERIA_WIV = 'https://www.mobiletime.com.br/noticias/12/06/2026/wiv-5-milhoes/'
+const PREVIA_VIVERAS = 'https://viveras-previa.vlfcandido.workers.dev/'
 
 /**
  * Detalhe de todos os cases, na mesma ordem da galeria. É função para nada rodar ao importar o módulo.
@@ -242,6 +270,82 @@ export function listarCasos(): CaseDetalhe[] {
           texto:
             'Juiz não podia cair no quadro dos ginastas, adulto do board não podia parear com atleta, e as duas modalidades não se cruzavam no ginásio. Cada quadro passou a ter regra própria, e o coringa virou botão no painel para a organizadora resolver sozinha, sem esperar por mim.',
         },
+      ],
+    },
+    {
+      // 08/12/2026, pedido do dono: "o projeto do viveras tem 3d, locação de quartos… tudo isso precisa de alguma
+      // forma limpa com svg… estar no site, se não fica muito raso e não mostra nossa expertise". É a amostra do
+      // case que mostra o projeto por dentro: a peça é a planta com a reserva, e a grade "O que tem dentro" lista
+      // as funções. Tudo aqui foi lido na prévia pública em 08/12/2026: quartos, postos, preços, passos da reserva
+      // e os tempos até a faculdade. O bloqueio de 72 h vem do plugin. O estado de cada posto na peça é de exemplo.
+      // Regra de escrita do case: frase curta, sem travessão e sem dois-pontos no meio da frase (o teste confere).
+      slug: 'viveras-life',
+      peca: 'planta-reserva',
+      tituloPeca: 'A planta que vira reserva',
+      legendaPeca: 'Cada quarto abre os postos de cama com o preço, e o pedido segue os quatro passos da reserva.',
+      ficticio:
+        'O estado de cada posto é de exemplo, e o desenho é um esquema. A planta real e a vista 3D de cada quarto estão na prévia do site.',
+      status: { texto: 'Prévia no ar, ainda fora do domínio da cliente. A residência abre em julho de 2027.', tom: 'atencao' },
+      regua: [
+        {
+          valor: '22',
+          rotulo: 'postos de cama em 15 quartos, cada um reservado sozinho',
+          origem: 'prévia do site, 08/12/2026',
+          url: PREVIA_VIVERAS,
+        },
+        { valor: '72 h', rotulo: 'de bloqueio do posto a cada pedido de reserva', origem: 'plugin de reservas, 08/12/2026' },
+        { valor: '2', rotulo: 'línguas no site, italiano e inglês', origem: 'prévia do site, 08/12/2026', url: PREVIA_VIVERAS },
+      ],
+      papel: {
+        meu: 'Site, tema próprio, plugin de reservas, planta interativa, tabela de preços e o conteúdo em italiano e inglês.',
+        resto: 'A obra e as fotos são da cliente. A operação da residência também é dela.',
+      },
+      funcionalidades: [
+        { desenho: 'planta', titulo: 'Planta interativa', linha: 'Toque um quarto e veja as camas e os móveis.' },
+        { desenho: 'vista-3d', titulo: 'Vista 3D do quarto', linha: 'Cada quarto tem a sua vista de cima, já mobiliada.' },
+        { desenho: 'preco-posto', titulo: 'Preço por posto', linha: 'Valor por cama, com o desconto da bolsa DSU ao lado.' },
+        { desenho: 'reserva-cartao', titulo: 'Reserva com cartão', linha: 'O pagamento acontece na página segura do Stripe.' },
+        { desenho: 'area-cliente', titulo: 'Área do cliente', linha: 'Pedidos e recibos ficam guardados para o estudante.' },
+        { desenho: 'obra-instagram', titulo: 'Obra no Instagram', linha: 'A grade puxa sozinha os posts da residência.' },
+        { desenho: 'contagem', titulo: 'Contagem até a abertura', linha: 'Os meses que faltam até julho de 2027, na capa.' },
+        { desenho: 'duas-linguas', titulo: 'Italiano e inglês', linha: 'O site inteiro troca de língua num toque.' },
+      ],
+      historia: [
+        {
+          titulo: 'O problema',
+          texto:
+            'A residência fica em Dalmine, perto da Engenharia da UniBg, e abre em julho de 2027. O prédio ainda está em obra, e parte dos estudantes chega de outro país. O site precisava mostrar cada quarto e deixar reservar a cama certa de longe.',
+        },
+        {
+          titulo: 'A planta de verdade',
+          texto:
+            'A planta do site é a do prédio, com os dois andares. A pessoa toca um quarto e vê os postos de cama e a disposição dos móveis numa vista 3D. Um filtro separa os quartos de uma cama dos quartos de duas.',
+        },
+        {
+          titulo: 'Preço por posto',
+          texto:
+            'O aluguel é por posto de cama, com as contas incluídas e banheiro próprio em cada quarto. A singola sai por €595 por mês e a doppia por €435 por posto. Na doppia cada posto se reserva sozinho, então 15A e 15B são dois pedidos. Quem tem bolsa DSU paga €525 na singola e €383,83 por posto na doppia.',
+        },
+        {
+          titulo: 'A reserva',
+          texto:
+            'A pessoa escolhe o posto pela planta ou pela lista e vê na hora quais estão livres. Paga a reserva com cartão na página segura do Stripe. A equipe verifica o pedido e a confirmação chega por e-mail. Pedidos e recibos ficam na área do cliente.',
+        },
+        {
+          titulo: 'A obra à vista',
+          texto:
+            'A capa conta os meses até a abertura. Uma grade mostra os posts do Instagram da residência, e a linha do tempo acompanha a fachada, o telhado, os 75 kW de fotovoltaico e os interiores. Outra página mostra o caminho até a Engenharia, com 7 minutos de bicicleta ou 23 a pé.',
+        },
+        {
+          titulo: 'Por dentro',
+          texto:
+            'É WordPress com um tema próprio e um plugin feito para a residência. O plugin guarda os quartos com os seus postos e os períodos de aluguel. A disponibilidade sai por posto, e cada pedido de reserva bloqueia o posto por 72 horas.',
+        },
+      ],
+      falta: [
+        'O site está na prévia e falta apontar o domínio da cliente.',
+        'O pagamento de verdade espera a conta Stripe da cliente.',
+        'A grade do Instagram passa a se atualizar sozinha quando o site for publicado.',
       ],
     },
     {

@@ -5,6 +5,7 @@ import { hashDoProjeto } from '../../lib/rota'
 import type { ItemProjeto } from '../../projetos'
 import { DiagramaMare } from '../DiagramaMare'
 import { CabecalhoCase, FaixaStatus, MeuPapel, ReguaNumeros, RodapeFonte, RotuloFicticio } from './Moldura'
+import { OQueTemDentro } from './OQueTemDentro'
 import { PECAS } from './pecas'
 import { PrintAmpliavel } from './PrintAmpliavel'
 
@@ -30,8 +31,8 @@ function Voltar({ aoVoltar }: { aoVoltar: () => void }) {
 
 /**
  * Página de case de um projeto, em tela cheia (`#/projetos/<slug>`). A moldura é a mesma em todos:
- * cabeçalho, situação, peça principal, números, história, papel, o que falta e a fonte. A peça principal
- * é a de cada projeto e não se repete.
+ * cabeçalho, situação, peça principal, "o que tem dentro" (quando o case lista as funções), números, história,
+ * papel, o que falta e a fonte. A peça principal é a de cada projeto e não se repete.
  */
 export function PaginaCase({ item, itens, aoVoltar }: Props) {
   const caso = casoDe(item.slug)
@@ -72,6 +73,9 @@ export function PaginaCase({ item, itens, aoVoltar }: Props) {
           {caso.ficticio && <RotuloFicticio>{caso.ficticio}</RotuloFicticio>}
         </div>
       </section>
+
+      {/* 08/12/2026, pedido do dono: as funções do projeto, desenhadas, logo depois da peça principal. */}
+      <OQueTemDentro funcionalidades={caso.funcionalidades} />
 
       <ReguaNumeros numeros={caso.regua} />
 

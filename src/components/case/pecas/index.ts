@@ -14,6 +14,7 @@ import { FolhaEspecime } from './FolhaEspecime'
 import { FunilQualificacao } from './FunilQualificacao'
 import { MesaDiagnostico } from './MesaDiagnostico'
 import { ModalAprovacao } from './ModalAprovacao'
+import { PlantaReserva } from './PlantaReserva'
 import { RaioX } from './RaioX'
 import { RecorteImprensa } from './RecorteImprensa'
 import { RelogioLead } from './RelogioLead'
@@ -47,4 +48,5 @@ export const PECAS: Record<IdPeca, ComponentType<PecaProps>> = {
   'barras-status': BarrasStatus,
   'mesa-diagnostico': MesaDiagnostico,
   'diario-de-obra': DiarioDeObra,
+  'planta-reserva': PlantaReserva,
 }

@@ -163,7 +163,8 @@ export function RotuloFicticio({ children }: { children: ReactNode }) {
 }
 
 /**
- * Rodapé do case: com o que foi feito, o código (só os repositórios do banco) e a fonte pública.
+ * Rodapé do case: com o que foi feito, o site público (quando há), o código (só os repositórios do banco) e a
+ * fonte pública.
  *
  * @param props.item projeto da galeria.
  * @param props.fonte matéria ou material público, quando há.
@@ -175,8 +176,17 @@ export function RodapeFonte({ item, fonte }: { item: ItemProjeto; fonte?: Fonte 
         <h2 className="text-[1.1rem] font-semibold">Feito com</h2>
         <p className="mt-2 text-[1rem] leading-relaxed text-grafite">{item.stack.join(', ')}.</p>
       </div>
-      {(item.repositorio || fonte) && (
+      {(item.site || item.repositorio || fonte) && (
         <div className="flex flex-col items-start gap-3">
+          {/* 08/12/2026: trabalho com endereço público (prévia ou site no ar) ganha o botão de ver o site. */}
+          {item.site && (
+            <LinkExterno
+              href={item.site.url}
+              className="botao-acao inline-flex rounded-full border border-tinta px-5 py-2.5 font-semibold hover:bg-tinta hover:text-folha"
+            >
+              {item.site.texto}
+            </LinkExterno>
+          )}
           {item.repositorio && (
             <LinkExterno
               href={item.repositorio}
