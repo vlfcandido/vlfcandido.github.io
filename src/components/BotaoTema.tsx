@@ -6,11 +6,10 @@ type Tema = 'claro' | 'escuro'
 /** Cor da barra do navegador em cada tema (a mesma do papel; ver index.html). */
 const COR_DA_BARRA: Record<Tema, string> = { claro: '#f7f4ee', escuro: '#161512' }
 
-/** Tema em uso agora: o escolhido pela pessoa ou, sem escolha, o do sistema. */
+/** Tema em uso agora: o escolhido pela pessoa ou, sem escolha, o escuro (decisão do dono, 08/12/2026). */
 function temaAtual(): Tema {
   const salvo = document.documentElement.dataset.tema
-  if (salvo === 'claro' || salvo === 'escuro') return salvo
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro'
+  return salvo === 'claro' ? 'claro' : 'escuro'
 }
 
 /** A barra do navegador acompanha o tema escolhido (as metas do index.html só seguem o tema do sistema). */
@@ -30,7 +29,7 @@ function pintarBarra(tema: Tema) {
 export function BotaoTema() {
   const [lido, setTema] = useState<Tema | null>(null)
   useLayoutEffect(() => setTema(temaAtual()), [])
-  const tema: Tema = lido ?? 'claro'
+  const tema: Tema = lido ?? 'escuro'
 
   function alternar() {
     const novo: Tema = tema === 'escuro' ? 'claro' : 'escuro'

@@ -23,7 +23,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script>
 // Tema salvo aplicado antes da pintura, igual ao index.html do site (mesma chave "tema").
-try{var t=localStorage.getItem('tema');if(t==='claro'||t==='escuro'){document.documentElement.dataset.tema=t;document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.content=t==='escuro'?'#161512':'#f7f4ee'})}}catch(e){}
+try{var t=localStorage.getItem('tema');if(t!=='claro')t='escuro';{document.documentElement.dataset.tema=t;document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.content=t==='escuro'?'#161512':'#f7f4ee'})}}catch(e){}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -140,7 +140,7 @@ try{var t=localStorage.getItem('tema');if(t==='claro'||t==='escuro'){document.do
   var t=document.querySelector('.cab-tema'),r=document.documentElement;
   var LUA='<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="currentColor"/>';
   var SOL='<g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g>';
-  function atual(){var d=r.dataset.tema;if(d==='claro'||d==='escuro')return d;return matchMedia('(prefers-color-scheme: dark)').matches?'escuro':'claro'}
+  function atual(){var d=r.dataset.tema;if(d==='claro'||d==='escuro')return d;return 'escuro'}
   function pintar(){var e=atual()==='escuro';t.querySelector('svg').innerHTML=e?SOL:LUA;var l=e?'Usar tema claro':'Usar tema escuro';t.setAttribute('aria-label',l);t.title=l}
   t.addEventListener('click',function(){var novo=atual()==='escuro'?'claro':'escuro';r.dataset.tema=novo;document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.content=novo==='escuro'?'#161512':'#f7f4ee'});try{localStorage.setItem('tema',novo)}catch(e){}pintar()});
   pintar();

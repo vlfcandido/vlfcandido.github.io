@@ -32,9 +32,9 @@ function esc(texto: string): string {
 const ICONE_WHATSAPP = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.4 4.8 5-1.3A9.8 9.8 0 1 0 12 2.2zm0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.8 2c0 1.2.9 2.3 1 2.5.1.2 1.7 2.6 4.2 3.6 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3z"/></svg>`
 const SETA_EXTERNA = `<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M6 3.5h6.5V10M12.5 3.5 4 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`
 
-/** Script do tema, antes da pintura (o mesmo do index.html do site, com a chave "tema"). */
+/** Script do tema, antes da pintura (o mesmo do index.html do site, com a chave "tema"); sem escolha, escuro (08/12/2026). */
 const SCRIPT_TEMA = `// Tema salvo aplicado antes da pintura, igual ao index.html do site (mesma chave "tema").
-try{var t=localStorage.getItem('tema');if(t==='claro'||t==='escuro'){document.documentElement.dataset.tema=t;document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.content=t==='escuro'?'#161512':'#f7f4ee'})}}catch(e){}
+try{var t=localStorage.getItem('tema');if(t!=='claro')t='escuro';{document.documentElement.dataset.tema=t;document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.content=t==='escuro'?'#161512':'#f7f4ee'})}}catch(e){}
 `
 
 /** Menu recolhível do celular e botão de tema. */
@@ -47,7 +47,7 @@ const SCRIPT_MENU = `// Menu recolhível do celular e botão de tema, iguais aos
   var t=document.querySelector('.cab-tema'),r=document.documentElement;
   var LUA='<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="currentColor"/>';
   var SOL='<g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g>';
-  function atual(){var d=r.dataset.tema;if(d==='claro'||d==='escuro')return d;return matchMedia('(prefers-color-scheme: dark)').matches?'escuro':'claro'}
+  function atual(){var d=r.dataset.tema;if(d==='claro'||d==='escuro')return d;return 'escuro'}
   function pintar(){var e=atual()==='escuro';t.querySelector('svg').innerHTML=e?SOL:LUA;var l=e?'Usar tema claro':'Usar tema escuro';t.setAttribute('aria-label',l);t.title=l}
   t.addEventListener('click',function(){var novo=atual()==='escuro'?'claro':'escuro';r.dataset.tema=novo;document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.content=novo==='escuro'?'#161512':'#f7f4ee'});try{localStorage.setItem('tema',novo)}catch(e){}pintar()});
   pintar();
