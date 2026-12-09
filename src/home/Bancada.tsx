@@ -8,9 +8,12 @@ import { useEffect, useRef, useState } from 'react'
 /** Em que milissegundo da volta cada passo acende (o índice + 1 é o número do passo). */
 export const PASSOS_DA_BANCADA = [300, 1100, 2200, 3000, 3800, 4700, 5200, 5900, 6400, 6900, 7600, 8400, 9300] as const
 
-/** Quanto o quadro final fica parado antes de a volta recomeçar, e a pausa com a tela limpa. */
-const FIM_DA_VOLTA = 12600
+/** Quanto o quadro final fica parado antes de a volta recomeçar, e a pausa com a tela limpa. 08/12/2026, revisão:
+ *  o quadro cheio ficava só 3 s na tela; agora fica 7 s. */
+const FIM_DA_VOLTA = 16300
 const PAUSA = 700
+/** Quem sai e volta à abertura reencontra o quadro final, que fica este tempo antes de a volta recomeçar. */
+const ESPERA_AO_VOLTAR = 6000
 
 /**
  * Roda a volta enquanto a animação está na tela; parada, mostra o quadro final.
@@ -35,9 +38,16 @@ function useVoltaDaBancada() {
       PASSOS_DA_BANCADA.forEach((ms, i) => relogios.push(window.setTimeout(() => setPasso(i + 1), PAUSA + ms)))
       relogios.push(window.setTimeout(volta, PAUSA + FIM_DA_VOLTA))
     }
+    let jaRodou = false
     const olho = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) volta()
-      else {
+      if (e.isIntersecting) {
+        // A primeira vez a volta começa na hora; depois, quem rolou e voltou vê o quadro final antes de ela
+        // recomeçar (08/12/2026, revisão: antes a pessoa voltava ao topo e achava os quadros vazios).
+        limpar()
+        if (jaRodou) relogios.push(window.setTimeout(volta, ESPERA_AO_VOLTAR))
+        else volta()
+        jaRodou = true
+      } else {
         limpar()
         setPasso(PASSOS_DA_BANCADA.length)
       }

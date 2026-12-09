@@ -75,6 +75,9 @@ function emParada(): boolean {
   return paradas.some((p) => Math.abs(p - window.scrollY) <= 4)
 }
 
+/** Quanto tempo sem rolar conta como "parou para ler". */
+const PARADO_MS = 220
+
 /** Quanto dura o anel de sucesso depois do toque (igual a --mov-lento). */
 const ANEL_MS = 400
 
@@ -94,24 +97,30 @@ export function ContatoFixo({ pagina }: { pagina: string }) {
   const botao = useRef<HTMLAnchorElement>(null)
   const visivel = semOutroLink && !sobreTexto
 
-  // Numa parada da home, sobre uma linha de texto, o botão sai do caminho (só no celular, onde aparece). 15/10/2026,
-  // revisor, rodada 2: na parada de "Como funciona" ele cobria "…escala de" do bloco seguinte.
+  // Parado sobre uma linha de texto, o botão sai do caminho (só no celular, onde aparece). 15/10/2026, revisor,
+  // rodada 2: na parada de "Como funciona" ele cobria "…escala de". 08/12/2026, revisão do portfólio: valia só nas
+  // paradas da home, e no case e na galeria de projetos o botão tampava o fim das linhas de quem lia. Agora vale em
+  // toda página: enquanto a pessoa rola, o botão fica à mão; quando ela para para ler, ele sai de cima do texto.
   useEffect(() => {
     let quadro = 0
-    const medir = () => {
+    let espera = 0
+    const medir = (parado: boolean) => {
       quadro = 0
       const b = botao.current
       if (!b || getComputedStyle(b).display === 'none') return setSobreTexto(false)
-      setSobreTexto(emParada() && cobreTexto(b))
+      setSobreTexto((parado || emParada()) && cobreTexto(b))
     }
     const agendar = () => {
-      if (!quadro) quadro = requestAnimationFrame(medir)
+      if (!quadro) quadro = requestAnimationFrame(() => medir(false))
+      window.clearTimeout(espera)
+      espera = window.setTimeout(() => medir(true), PARADO_MS)
     }
     agendar()
     window.addEventListener('scroll', agendar, { passive: true })
     window.addEventListener('resize', agendar)
     return () => {
       cancelAnimationFrame(quadro)
+      window.clearTimeout(espera)
       window.removeEventListener('scroll', agendar)
       window.removeEventListener('resize', agendar)
     }

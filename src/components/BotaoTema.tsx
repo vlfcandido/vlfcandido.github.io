@@ -4,7 +4,7 @@ import { comTransicao, temViewTransition, poucoMovimento } from '../lib/transica
 type Tema = 'claro' | 'escuro'
 
 /** Cor da barra do navegador em cada tema (a mesma do papel; ver index.html). */
-const COR_DA_BARRA: Record<Tema, string> = { claro: '#f7f4ee', escuro: '#161512' }
+const COR_DA_BARRA: Record<Tema, string> = { claro: '#f7f4ee', escuro: '#10162a' }
 
 /** Tema em uso agora: o escolhido pela pessoa ou, sem escolha, o escuro (decisão do dono, 08/12/2026). */
 function temaAtual(): Tema {

@@ -34,7 +34,7 @@ const SETA_EXTERNA = `<svg viewBox="0 0 16 16" width="14" height="14" aria-hidde
 
 /** Script do tema, antes da pintura (o mesmo do index.html do site, com a chave "tema"); sem escolha, escuro (08/12/2026). */
 const SCRIPT_TEMA = `// Tema salvo aplicado antes da pintura, igual ao index.html do site (mesma chave "tema").
-try{var t=localStorage.getItem('tema');if(t!=='claro')t='escuro';{document.documentElement.dataset.tema=t;document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.content=t==='escuro'?'#161512':'#f7f4ee'})}}catch(e){}
+try{var t=localStorage.getItem('tema');if(t!=='claro')t='escuro';{document.documentElement.dataset.tema=t;document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.content=t==='escuro'?'#10162a':'#f7f4ee'})}}catch(e){}
 `
 
 /** Menu recolhível do celular e botão de tema. */
@@ -49,7 +49,7 @@ const SCRIPT_MENU = `// Menu recolhível do celular e botão de tema, iguais aos
   var SOL='<g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g>';
   function atual(){var d=r.dataset.tema;if(d==='claro'||d==='escuro')return d;return 'escuro'}
   function pintar(){var e=atual()==='escuro';t.querySelector('svg').innerHTML=e?SOL:LUA;var l=e?'Usar tema claro':'Usar tema escuro';t.setAttribute('aria-label',l);t.title=l}
-  t.addEventListener('click',function(){var novo=atual()==='escuro'?'claro':'escuro';r.dataset.tema=novo;document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.content=novo==='escuro'?'#161512':'#f7f4ee'});try{localStorage.setItem('tema',novo)}catch(e){}pintar()});
+  t.addEventListener('click',function(){var novo=atual()==='escuro'?'claro':'escuro';r.dataset.tema=novo;document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.content=novo==='escuro'?'#10162a':'#f7f4ee'});try{localStorage.setItem('tema',novo)}catch(e){}pintar()});
   pintar();
 })();
 `
@@ -98,7 +98,7 @@ function cabeca(c: Cabeca): string {
 <meta property="og:image:alt" content="${esc(c.altDaImagem)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#161512" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#10162a" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script>
