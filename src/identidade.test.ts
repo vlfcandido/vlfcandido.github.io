@@ -44,3 +44,21 @@ describe('identidade.css espelha PALETA e as durações', () => {
     }
   })
 })
+
+// 08/12/2026: um comentário aberto dentro de outro (`/*` sem fechar antes do próximo `/*`) engoliu a regra `:root`
+// do tema claro e as fontes, e o site publicado perdeu a Fraunces. Este teste prende a forma dos comentários.
+describe('folhas de estilo sem comentário aninhado', () => {
+  for (const arquivo of ['src/identidade.css', 'src/home/home.css', 'src/casca.css', 'public/trabalhos/trabalhos.css']) {
+    it(`${arquivo} fecha cada comentário antes de abrir outro`, () => {
+      const css = readFileSync(resolve(process.cwd(), arquivo), 'utf8')
+      const semComentarios = css.replace(/\/\*[\s\S]*?\*\//g, '')
+      expect(semComentarios.includes('*/'), 'fechamento sobrando').toBe(false)
+      expect(semComentarios.includes('/*'), 'abertura sem fechar').toBe(false)
+      for (const bloco of css.match(/\/\*[\s\S]*?\*\//g) ?? []) expect(bloco.slice(2).includes('/*'), bloco.slice(0, 80)).toBe(false)
+    })
+  }
+  it('a regra :root do tema claro define a fonte dos títulos', () => {
+    const css = readFileSync(resolve(process.cwd(), 'src/identidade.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
+    expect(css.trimStart().startsWith(':root {')).toBe(true)
+  })
+})
