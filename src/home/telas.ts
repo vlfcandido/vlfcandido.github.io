@@ -40,8 +40,9 @@ export function telasDaLoja(): { faixa: readonly TrabalhoDaLoja[] } {
         origem: 'cliente',
         imagem: 'trabalhos/img/viveras-life-site.jpg',
         alt: 'Site do Viveras Life, residência universitária em Dalmine, com o botão de pedir uma vaga',
-        href: 'https://viveras-previa.vlfcandido.workers.dev/',
-        externo: true,
+        // 08/12/2026: abre o case com a planta interativa; a prévia fica no botão do rodapé do case.
+        href: '#/projetos/viveras-life',
+        externo: false,
         problema: 'Residência nova, ainda em obra, com 22 vagas para preencher antes de abrir.',
         feito: 'Site em italiano e inglês com a planta real. O aluno toca no quarto, vê o posto livre e pede a vaga.',
         resultado: 'Prévia no ar, com a reserva paga online. Abre em julho de 2027.',
