@@ -1469,3 +1469,21 @@ body:has(.home) .flutuante { display: none; }
   .palco-logo { width: 190px; }
   .destaque-tempos dd { font-size: 0.9375rem; }
 }
+
+/* Protótipos recentes (09/12/2026): os seis mais novos, em cartões com a miniatura do aparelho desenhado. */
+.home :is(.recentes-titulo) { font-size: clamp(1.75rem, 4.2vw, 2.5rem); line-height: 1.1; margin: 0 0 10px; }
+.recentes-sub { margin: 0 0 28px; max-width: 60ch; color: var(--capa-suave); line-height: 1.5; }
+.recentes-lista { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 720px) { .recentes-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } }
+@media (min-width: 1100px) { .recentes-lista { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; } }
+.recente { display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 14px 14px 20px; text-decoration: none;
+  color: inherit; border: 1px solid var(--capa-linha); border-radius: 18px; background: var(--capa-cartao);
+  transition: border-color var(--mov-toque, 150ms); }
+@media (hover: hover) { .recente:hover { border-color: var(--capa-sol); } }
+.recente-img { display: block; margin-bottom: 8px; border-radius: 12px; overflow: hidden; aspect-ratio: 16 / 10;
+  background: var(--raso, color-mix(in srgb, var(--capa-tinta) 6%, transparent)); }
+.recente-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.recente-ramo { padding-inline: 6px; font-size: 0.8125rem; color: var(--capa-suave); }
+.recente-nome { padding-inline: 6px; font-size: 1.125rem; font-weight: 700; }
+.recente-linha { padding-inline: 6px; font-size: 0.9375rem; line-height: 1.45; color: var(--capa-suave); }
+.recente-abrir { margin: auto 6px 0; padding-top: 8px; font-weight: 700; color: var(--capa-sol); }

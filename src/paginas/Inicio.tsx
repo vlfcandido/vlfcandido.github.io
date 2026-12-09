@@ -8,6 +8,7 @@ import { CaseEmDestaque } from '../home/CaseEmDestaque'
 import { Categorias } from '../home/Categorias'
 import { Depoimentos } from '../home/Depoimentos'
 import { QuemSou } from '../home/QuemSou'
+import { Recentes } from '../home/Recentes'
 import { Trabalhos } from '../home/Trabalhos'
 
 /** Página principal: a dor, as cinco portas, duas avaliações e quem sou, na ordem de leitura do celular. */
@@ -17,6 +18,7 @@ export function PaginaInicio() {
       <Abertura />
       <CaseEmDestaque />
       <Trabalhos />
+      <Recentes />
       <Categorias />
       <Depoimentos />
       <QuemSou />

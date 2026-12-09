@@ -28,6 +28,11 @@ export interface Trabalho {
   alt: string
   /** Ponto do print que fica à vista quando a miniatura é cortada (padrão: o canto de cima, à esquerda). */
   foco?: 'centro'
+  /**
+   * Quando o protótipo foi feito (`AAAA-MM-DDTHH:MM`, horário de Brasília). Só os exemplos que vieram de protótipo
+   * têm: é o que ordena a faixa "Protótipos recentes" da home (`prototiposRecentes`).
+   */
+  feito?: string
 }
 
 /** Uma avaliação do 99Freelas ligada a uma categoria: o depoimento da home e a nota daquela avaliação. */
@@ -144,6 +149,7 @@ export const CATEGORIAS: readonly Categoria[] = [
         href: '/trabalhos/loja-cosmeticos-exemplo/', botao: 'Abrir e testar',
         linha: 'Loja de cosméticos com vitrine, catálogo com filtro, página de produto, sacola e o padrão de foto e letra para cadastrar.',
         alt: 'Loja de cosméticos de exemplo Orvalho, com o sérum em destaque e o botão de ver a loja',
+        feito: '2026-12-08T20:23',
       },
       exemplo('loja-woocommerce-exemplo', 'Atacado de moda'),
       exemplo('catalogo-whatsapp-exemplo', 'Loja de novelos'),
@@ -153,6 +159,7 @@ export const CATEGORIAS: readonly Categoria[] = [
         href: '/trabalhos/portal-veiculos-exemplo/', botao: 'Abrir e testar',
         linha: 'Portal de carros, motos e caminhões com busca por marca, ano, preço e cidade, página do veículo e painel de quem anuncia.',
         alt: 'Portal de veículos de exemplo Pista Livre, com a busca por tipo, marca, ano e preço na primeira tela',
+        feito: '2026-12-08T20:03',
       },
     ],
   },
@@ -180,30 +187,35 @@ export const CATEGORIAS: readonly Categoria[] = [
         href: '/trabalhos/app-condominio-exemplo/', botao: 'Abrir e testar',
         linha: 'Boleto, negociação, debates com votação, assembleia e relatos anônimos do prédio, com a visão da síndica, do contador e do morador.',
         alt: 'Sistema de condomínio de exemplo Prédio em Dia, com o prédio desenhado e a entrada do morador',
+        feito: '2026-12-08T19:42',
       },
       {
         slug: 'crm-imobiliaria-exemplo', nome: 'Vila Ipê', origem: 'exemplo', ramo: 'Imobiliária',
         href: '/trabalhos/crm-imobiliaria-exemplo/', botao: 'Abrir e testar',
         linha: 'CRM com o WhatsApp oficial: funil de vendas, cinco follow-ups que param quando o comprador responde e reativação.',
         alt: 'CRM de imobiliária de exemplo Vila Ipê, com os compradores que responderam e o funil do mês',
+        feito: '2026-12-08T19:00',
       },
       {
         slug: 'app-motorista-exemplo', nome: 'Rodagem', origem: 'exemplo', ramo: 'Motoristas de aplicativo',
         href: '/trabalhos/app-motorista-exemplo/', botao: 'Abrir e testar',
         linha: 'App instalável para o motorista lançar ganhos e gastos, com 7 dias grátis, assinatura por Pix ou cartão e o painel do dono.',
         alt: 'App de exemplo Rodagem, com o lucro do dia do motorista na tela do celular',
+        feito: '2026-12-08T19:05',
       },
       {
         slug: 'app-arquivos-exemplo', nome: 'Gaveta', origem: 'exemplo', ramo: 'Empresa de reforma',
         href: '/trabalhos/app-arquivos-exemplo/', botao: 'Abrir e testar',
         linha: 'App para anexar arquivos e fotos de obra, pôr etiquetas e achar qualquer documento com filtros.',
         alt: 'App de arquivos de exemplo Gaveta, com notas fiscais, plantas e fotos de obra filtradas por pasta',
+        feito: '2026-12-08T20:21',
       },
       {
         slug: 'app-videos-ia-exemplo', nome: 'Mímica', origem: 'exemplo', ramo: 'Produtora de conteúdo',
         href: '/trabalhos/app-videos-ia-exemplo/', botao: 'Abrir e testar',
         linha: 'App da equipe para gerar vídeos curtos com IA a partir de uma foto e de um vídeo de referência, com fila e histórico.',
         alt: 'App de exemplo Mímica, com os vídeos de personagem gerados por IA e a tela de entrada da equipe',
+        feito: '2026-12-08T19:31',
       },
       // Os exemplos seguem a ordem de PECAS (as mais bonitas na frente). O Friagem é o mais novo e abre em "Ver todos".
       exemplo('atletica-associados-exemplo', 'Associação atlética'),
@@ -260,6 +272,7 @@ export const CATEGORIAS: readonly Categoria[] = [
         href: '/trabalhos/landing-advocacia-exemplo/', botao: 'Abrir e testar',
         linha: 'Página de escritório de advocacia com as áreas de atuação, a equipe com OAB, como é o atendimento e o WhatsApp de cada área.',
         alt: 'Página de exemplo do escritório Brandão & Seixas, com a balança da justiça e o botão de falar pelo WhatsApp',
+        feito: '2026-12-08T19:56',
       },
       // Exemplo de 07/12/2026 com profissional inventada: mora no domínio dos protótipos, por isso abre em nova aba.
       {
@@ -267,6 +280,7 @@ export const CATEGORIAS: readonly Categoria[] = [
         href: 'https://prototipos.vlfcandido.workers.dev/nutricionista/', botao: 'Abrir e testar',
         linha: 'Página de nutricionista que apresenta quem atende, explica a consulta e leva a paciente a agendar no WhatsApp.',
         alt: 'Página da nutricionista de exemplo Helena Prado, com o botão de agendar pelo WhatsApp',
+        feito: '2026-12-07T21:09',
       },
       // Exemplo de 07/12/2026 sem marca (a página diz "[nome da sua plataforma]"): psicólogos e pacientes são
       // inventados. Fica depois da Ana Penteado, que é cliente real do mesmo ramo, e abre em nova aba.
@@ -405,4 +419,22 @@ export function avaliacoesDaCategoria(categoria: Categoria): (Depoimento & { not
     if (!depoimento) throw new Error(`categorias: não há depoimento de "${a.projeto}" em DEPOIMENTOS`)
     return { ...depoimento, nota: a.nota }
   })
+}
+
+/** Quantos protótipos a faixa "Protótipos recentes" da home mostra (pedido do dono, 09/12/2026: "os 6 últimos"). */
+export const RECENTES_NA_HOME = 6
+
+/**
+ * Os protótipos mais novos do portfólio, do mais recente para o mais antigo.
+ *
+ * Fonte única: os trabalhos de `CATEGORIAS` com `feito`. Protótipo novo que entra numa categoria com data entra na
+ * frente da faixa da home, e o mais antigo sai, sem mexer em outro lugar.
+ *
+ * @param quantos tamanho da faixa (padrão `RECENTES_NA_HOME`).
+ * @returns os trabalhos com a categoria de cada um.
+ */
+export function prototiposRecentes(quantos = RECENTES_NA_HOME): { trabalho: Trabalho; categoria: Categoria }[] {
+  return CATEGORIAS.flatMap((categoria) => categoria.trabalhos.filter((t) => t.feito).map((trabalho) => ({ trabalho, categoria })))
+    .sort((a, b) => (b.trabalho.feito ?? '').localeCompare(a.trabalho.feito ?? ''))
+    .slice(0, quantos)
 }
