@@ -56,7 +56,7 @@ describe('mapa das categorias', () => {
       expect(existsSync(`public/trabalhos/img/${t.slug}.jpg`), t.slug).toBe(true)
       expect(existsSync(`public/trabalhos/img/mini/${t.slug}.webp`), t.slug).toBe(true)
       // 07/12/2026: a versão alta do cartão no celular (scripts/compor-miniaturas.py).
-      expect(existsSync(`public/trabalhos/img/mini/${t.slug}-alto.webp`), `${t.slug}-alto`).toBe(true)
+      // 08/12/2026: a versão alta saiu do celular (o cartão empilha com a de 480 x 300).
       if (t.href.startsWith('/')) expect(existsSync(arquivoDe(t.href)), t.href).toBe(true)
       else expect(t.href, t.slug).toMatch(/^https:\/\//)
     }

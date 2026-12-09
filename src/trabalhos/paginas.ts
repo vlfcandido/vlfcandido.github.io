@@ -253,15 +253,16 @@ ${medicao('trabalhos')}
 
 /**
  * Um cartão baixo: miniatura, selo de origem, nome, a linha do problema e o botão que abre o cartão inteiro.
- * 07/12/2026: no celular a miniatura é a versão alta (`<slug>-alto.webp`, scripts/compor-miniaturas.py), para o
- * aparelho ocupar a coluna estreita sem sobrar espaço em cima. Antes: só `<img>` com a de 480 x 300.
+ * 08/12/2026, dono: no celular a versão alta numa coluna de 112 px deixava o aparelho "comprido". Agora o cartão
+ * empilha e a miniatura de 480 x 300 vai inteira em cima do texto, igual no PC. Antes (07/12): `<source>` com a
+ * versão alta (`<slug>-alto.webp`) até 899 px.
  */
 function cartao(t: Trabalho): string {
   const externo = !t.href.startsWith('/')
   const alvo = externo ? ' target="_blank" rel="noopener"' : ''
   const foco = t.foco === 'centro' ? ' class="foco-centro"' : ''
   return `      <li><article class="cartao" id="${t.slug}">
-        <div class="cartao-img"><picture><source media="(max-width: 899px)" srcset="/trabalhos/img/mini/${t.slug}-alto.webp" width="224" height="520"><img src="/trabalhos/img/mini/${t.slug}.webp" width="480" height="300" alt="${esc(t.alt)}" decoding="async"${foco}></picture></div>
+        <div class="cartao-img"><picture><img src="/trabalhos/img/mini/${t.slug}.webp" width="480" height="300" alt="${esc(t.alt)}" decoding="async"${foco}></picture></div>
         <div class="cartao-corpo">
           <p class="origem"><span class="selo selo-${t.origem}">${ROTULO_DA_ORIGEM[t.origem]}</span> ${esc(t.ramo)}</p>
           <h2>${esc(t.nome)}</h2>

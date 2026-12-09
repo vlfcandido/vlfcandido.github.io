@@ -242,3 +242,11 @@ img{display:block;max-width:100%}
 @media(min-width:768px){.fala-fixa{display:none}.com-barra{padding-bottom:0}}
 
 @media(prefers-reduced-motion:reduce){.porta,.porta-nome span,.porta-pilha img,.cartao,.btn,.fala-fixa{transition:none}.porta:hover,.cartao:hover{transform:none}}
+/* 08/12/2026, dono no celular: "os celulares parecem compridos". Até 899 px o cartão empilha: a miniatura de
+   480 x 300 vai inteira em cima, com o aparelho do tamanho certo, e o texto embaixo. */
+@media(max-width:899px){
+  .cartao{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;min-height:0}
+  .cartao-img{aspect-ratio:16/10;border-right:0;border-bottom:1px solid var(--linha)}
+  .cartao-img img{object-fit:cover;object-position:center}
+  .cartao-corpo{padding:16px 18px 18px}
+}
