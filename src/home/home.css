@@ -1430,3 +1430,32 @@ body:has(.home) .flutuante { display: none; }
 .destaque-dentro .case-dentro { margin-top: 0; }
 .destaque-dentro .case-dentro h2 { font-size: 1.25rem; font-weight: 700; }
 .destaque-acoes { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* 09/12/2026, dono: "ficou parecendo nosso site ao invés de case, se misturou". O case entra num palco com a
+   identidade do Viveras, tirada de ds-tokens.css da prévia: creme #f7f4ee, tinta #12302e, petróleo #015962, acqua
+   #3e9e90 e a letra Outfit. Os tokens do site são trocados só dentro do palco, então a planta e os desenhos (que só
+   usam tokens) mudam de cor sozinhos, no tema claro e no escuro do nosso site. */
+.destaque-nosso { display: grid; gap: 10px; }
+.home .destaque-chamada { margin: 0; font-size: clamp(1.75rem, 4.2vw, 2.5rem); line-height: 1.1; }
+.destaque-nosso .destaque-sub { margin: 0; max-width: 46ch; font-size: 1.0625rem; }
+.palco {
+  --papel:#f7f4ee; --papel-alto:#fbfcfb; --fundo:#12302e; --fundo-suave:#4a6562; --linha:#d3e3df;
+  --raso:#f1e8d7; --areia:#f1e8d7; --sol:#3e9e90; --on-sol:#ffffff;
+  --capa-faixa:#fbfcfb; --capa-linha:#d3e3df; --capa-suave:#4a6562; --capa-sol:#015962; --capa-tinta:#12302e;
+  --fonte-titulo:"Outfit", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --fonte-texto:"Nunito Sans", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  overflow: hidden; border-radius: 22px; background: #f7f4ee; color: #12302e; font-family: var(--fonte-texto);
+  box-shadow: 0 0 0 1px rgba(1,89,98,.35), 0 30px 60px -30px rgba(0,0,0,.55);
+}
+.palco-barra { display: flex; align-items: center; gap: 7px; padding: 12px 18px; background: #015962; }
+.palco-barra i { width: 10px; height: 10px; border-radius: 50%; background: rgba(230,242,239,.35); }
+.palco-endereco { margin-left: 14px; padding: 4px 14px; border-radius: 99px; font-size: 0.8125rem; color: #e6f2ef;
+  background: rgba(13,31,30,.35); }
+.palco-corpo { display: grid; gap: 32px; padding: 28px 20px 32px; }
+@media (min-width: 720px) { .palco-corpo { padding: 40px 40px 44px; gap: 40px; } }
+.palco-logo { display: block; width: 220px; max-width: 70%; height: auto; }
+.palco .destaque-ramo { margin: 14px 0 0; color: #4a6562; }
+.palco .destaque-tempos dt { color: #015962; }
+.palco .destaque-peca { background: #fbfcfb; border-color: #d3e3df; }
+.palco .destaque-dica::before { background: #3e9e90; }
+.palco .destaque-dentro .case-dentro h2 { font-family: var(--fonte-titulo); }

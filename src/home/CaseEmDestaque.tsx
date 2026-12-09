@@ -34,29 +34,45 @@ export function CaseEmDestaque() {
   return (
     <section id="destaque" data-numero="02" data-secao="case em destaque" className="secao destaque"
       aria-labelledby="destaque-titulo">
-      <div className="destaque-cabeca">
-        <div>
-          <p className="destaque-ramo">Residência de estudantes em Dalmine, na Itália</p>
-          <h2 id="destaque-titulo" className="destaque-titulo">Viveras Life</h2>
-          <p className="destaque-sub">Um site que mostra a residência por dentro e vende a vaga cama por cama.</p>
+      {/* 09/12/2026, dono: "ficou parecendo nosso site ao invés de case, se misturou". A abertura da seção fica na
+          nossa voz, e o case entra num palco com a identidade do Viveras (logo, petróleo, creme e a letra do site
+          deles), dentro de uma moldura de navegador. Quem olha vê que ali é o trabalho de um cliente. */}
+      <div className="destaque-nosso">
+        <h2 id="destaque-titulo" className="destaque-chamada">Case em destaque</h2>
+        <p className="destaque-sub">Um site que mostra a residência por dentro e vende a vaga cama por cama.</p>
+      </div>
+
+      <div className="palco" data-marca="viveras">
+        <div className="palco-barra" aria-hidden="true">
+          <i></i><i></i><i></i>
+          <span className="palco-endereco">viveras.it</span>
         </div>
-        <dl className="destaque-tempos">
-          {TEMPOS.map((t) => (
-            <div key={t.rotulo}>
-              <dt>{t.rotulo}</dt>
-              <dd>{t.texto}</dd>
+        <div className="palco-corpo">
+          <div className="destaque-cabeca">
+            <div>
+              <img className="palco-logo" src="trabalhos/img/marca/viveras-life-logo.svg" width="220" height="68"
+                alt="Viveras Life, Residenza Universitaria" loading="lazy" decoding="async" />
+              <p className="destaque-ramo">Residência de estudantes em Dalmine, na Itália</p>
             </div>
-          ))}
-        </dl>
-      </div>
+            <dl className="destaque-tempos">
+              {TEMPOS.map((t) => (
+                <div key={t.rotulo}>
+                  <dt>{t.rotulo}</dt>
+                  <dd>{t.texto}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
 
-      <div className="destaque-peca">
-        <p className="destaque-dica">Toque um quarto da planta. Esta é a peça do site, feita para você testar aqui.</p>
-        <PlantaReserva item={item} caso={caso} />
-      </div>
+          <div className="destaque-peca">
+            <p className="destaque-dica">Toque um quarto da planta. Esta é a peça do site, feita para você testar aqui.</p>
+            <PlantaReserva item={item} caso={caso} />
+          </div>
 
-      <div className="destaque-dentro">
-        <OQueTemDentro funcionalidades={funcoes} />
+          <div className="destaque-dentro">
+            <OQueTemDentro funcionalidades={funcoes} />
+          </div>
+        </div>
       </div>
 
       <div className="destaque-acoes">
