@@ -127,7 +127,7 @@ export const CATEGORIAS: readonly Categoria[] = [
   {
     id: 'loja', nome: 'Loja e catálogo', href: '/trabalhos/loja/',
     resolve: 'O cliente escolhe sozinho e o pedido chega pronto, com o estoque certo.',
-    descricao: 'Lojas virtuais e catálogos feitos por Vinicius Candido: uma loja de atacado de cliente, no ar, e exemplos de loja, catálogo com pedido no WhatsApp e site de veículos para abrir e testar.',
+    descricao: 'Lojas virtuais e catálogos feitos por Vinicius Candido: uma loja de atacado de cliente, no ar, e exemplos de loja de cosméticos, catálogo com pedido no WhatsApp e portal de veículos para abrir e testar.',
     miniaturas: ['limey-atacado', 'loja-woocommerce-exemplo', 'catalogo-whatsapp-exemplo'],
     avaliacoes: [{ projeto: 'Correção de loja WooCommerce', nota: '5,0' }],
     trabalhos: [
@@ -137,15 +137,29 @@ export const CATEGORIAS: readonly Categoria[] = [
         linha: 'Atacado de moda no ar: o pedido mínimo avisado no topo, a busca por peça e a vitrine das que mais saem.',
         alt: 'Loja Limey Atacado com o aviso de pedido mínimo e a vitrine das peças que mais saem',
       },
+      // 09/12/2026: protótipo de 08/12 que entrou no portfólio (nenhum dos clientes respondeu). Nomes e dados inventados;
+      // a marca que o cliente deu ao produto saiu da cópia.
+      {
+        slug: 'loja-cosmeticos-exemplo', nome: 'Orvalho Cosméticos', origem: 'exemplo', ramo: 'Cosméticos',
+        href: '/trabalhos/loja-cosmeticos-exemplo/', botao: 'Abrir e testar',
+        linha: 'Loja de cosméticos com vitrine, catálogo com filtro, página de produto, sacola e o padrão de foto e letra para cadastrar.',
+        alt: 'Loja de cosméticos de exemplo Orvalho, com o sérum em destaque e o botão de ver a loja',
+      },
       exemplo('loja-woocommerce-exemplo', 'Atacado de moda'),
       exemplo('catalogo-whatsapp-exemplo', 'Loja de novelos'),
       exemplo('consignacao-veiculos-exemplo', 'Carros usados'),
+      {
+        slug: 'portal-veiculos-exemplo', nome: 'Pista Livre Veículos', origem: 'exemplo', ramo: 'Portal de veículos',
+        href: '/trabalhos/portal-veiculos-exemplo/', botao: 'Abrir e testar',
+        linha: 'Portal de carros, motos e caminhões com busca por marca, ano, preço e cidade, página do veículo e painel de quem anuncia.',
+        alt: 'Portal de veículos de exemplo Pista Livre, com a busca por tipo, marca, ano e preço na primeira tela',
+      },
     ],
   },
   {
     id: 'sistema', nome: 'Sistema e painel', href: '/trabalhos/sistema/',
     resolve: 'O controle que hoje vive na planilha e no caderno, numa tela só.',
-    descricao: 'Sistemas e painéis feitos por Vinicius Candido: três trabalhos de cliente e exemplos de gestão, agendamento e carteirinha digital para abrir e testar, com avaliações de clientes no 99Freelas.',
+    descricao: 'Sistemas e painéis feitos por Vinicius Candido: três trabalhos de cliente e exemplos de condomínio, CRM com WhatsApp, gestão e agendamento para abrir e testar, com avaliações de clientes no 99Freelas.',
     miniaturas: ['match5', 'escritorio-arquitetura-exemplo', 'sistema-gestao-exemplo'],
     // Nota 5,0 nas duas, lida do perfil público (freelas-99/conhecimento/perfil/avaliacoes-99.md, 17/11/2026).
     avaliacoes: [
@@ -159,6 +173,38 @@ export const CATEGORIAS: readonly Categoria[] = [
         linha: 'O campeonato de ginástica num lugar só: app do atleta, app do público e o painel de quem organiza.',
         alt: 'Match5: os aplicativos do atleta e do público e o painel do organizador',
       }),
+      // 09/12/2026: protótipo de 08/12 que entrou no portfólio (nenhum dos clientes respondeu). Nomes e dados inventados;
+      // a marca que o cliente deu ao produto saiu da cópia.
+      {
+        slug: 'app-condominio-exemplo', nome: 'Prédio em Dia', origem: 'exemplo', ramo: 'Condomínio',
+        href: '/trabalhos/app-condominio-exemplo/', botao: 'Abrir e testar',
+        linha: 'Boleto, negociação, debates com votação, assembleia e relatos anônimos do prédio, com a visão da síndica, do contador e do morador.',
+        alt: 'Sistema de condomínio de exemplo Prédio em Dia, com o prédio desenhado e a entrada do morador',
+      },
+      {
+        slug: 'crm-imobiliaria-exemplo', nome: 'Vila Ipê', origem: 'exemplo', ramo: 'Imobiliária',
+        href: '/trabalhos/crm-imobiliaria-exemplo/', botao: 'Abrir e testar',
+        linha: 'CRM com o WhatsApp oficial: funil de vendas, cinco follow-ups que param quando o comprador responde e reativação.',
+        alt: 'CRM de imobiliária de exemplo Vila Ipê, com os compradores que responderam e o funil do mês',
+      },
+      {
+        slug: 'app-motorista-exemplo', nome: 'Rodagem', origem: 'exemplo', ramo: 'Motoristas de aplicativo',
+        href: '/trabalhos/app-motorista-exemplo/', botao: 'Abrir e testar',
+        linha: 'App instalável para o motorista lançar ganhos e gastos, com 7 dias grátis, assinatura por Pix ou cartão e o painel do dono.',
+        alt: 'App de exemplo Rodagem, com o lucro do dia do motorista na tela do celular',
+      },
+      {
+        slug: 'app-arquivos-exemplo', nome: 'Gaveta', origem: 'exemplo', ramo: 'Empresa de reforma',
+        href: '/trabalhos/app-arquivos-exemplo/', botao: 'Abrir e testar',
+        linha: 'App para anexar arquivos e fotos de obra, pôr etiquetas e achar qualquer documento com filtros.',
+        alt: 'App de arquivos de exemplo Gaveta, com notas fiscais, plantas e fotos de obra filtradas por pasta',
+      },
+      {
+        slug: 'app-videos-ia-exemplo', nome: 'Mímica', origem: 'exemplo', ramo: 'Produtora de conteúdo',
+        href: '/trabalhos/app-videos-ia-exemplo/', botao: 'Abrir e testar',
+        linha: 'App da equipe para gerar vídeos curtos com IA a partir de uma foto e de um vídeo de referência, com fila e histórico.',
+        alt: 'App de exemplo Mímica, com os vídeos de personagem gerados por IA e a tela de entrada da equipe',
+      },
       // Os exemplos seguem a ordem de PECAS (as mais bonitas na frente). O Friagem é o mais novo e abre em "Ver todos".
       exemplo('atletica-associados-exemplo', 'Associação atlética'),
       exemplo('consultorio-exemplo', 'Terapia online'),
@@ -206,6 +252,14 @@ export const CATEGORIAS: readonly Categoria[] = [
         href: 'https://stylehome-previa.vlfcandido.workers.dev/', botao: 'Ver o site',
         linha: 'Empresa de instalações e reforma: energia solar, domótica e hidráulica com um responsável só e o orçamento a um clique.',
         alt: 'Site da Stylehome Impianti, com a casa de energia solar e o botão de pedir orçamento',
+      },
+      // 09/12/2026: protótipo de 08/12 que entrou no portfólio (nenhum dos clientes respondeu). Nomes e dados inventados;
+      // a marca que o cliente deu ao produto saiu da cópia.
+      {
+        slug: 'landing-advocacia-exemplo', nome: 'Brandão e Seixas', origem: 'exemplo', ramo: 'Advocacia',
+        href: '/trabalhos/landing-advocacia-exemplo/', botao: 'Abrir e testar',
+        linha: 'Página de escritório de advocacia com as áreas de atuação, a equipe com OAB, como é o atendimento e o WhatsApp de cada área.',
+        alt: 'Página de exemplo do escritório Brandão & Seixas, com a balança da justiça e o botão de falar pelo WhatsApp',
       },
       // Exemplo de 07/12/2026 com profissional inventada: mora no domínio dos protótipos, por isso abre em nova aba.
       {

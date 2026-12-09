@@ -26,6 +26,7 @@ Sem slug, refaz todas. Trabalho novo: uma linha em ALVOS e o comando com o slug 
 from __future__ import annotations
 
 import base64
+import os
 import subprocess
 import sys
 import tempfile
@@ -35,7 +36,8 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 DESTINO = RAIZ / "public/trabalhos/img/mini"
-SITE = "https://vlfcandido.github.io"
+# PORTFOLIO_SITE troca a origem quando a página ainda não foi publicada (ex.: http://127.0.0.1:5288 servindo public/).
+SITE = os.environ.get("PORTFOLIO_SITE", "https://vlfcandido.github.io")
 
 # Tudo o que é do portfólio e não do trabalho: faixa de protótipo e de prévia, marca d'água, barra "Ver como",
 # botão flutuante do WhatsApp e aviso de cookies.
@@ -119,6 +121,15 @@ ALVOS: tuple[Alvo, ...] = (
     Alvo("site-contabilidade-exemplo", _pagina("/trabalhos/site-contabilidade-exemplo/")),
     Alvo("liga-varzea", _pagina("/trabalhos/liga-varzea/")),
     Alvo("plataforma-astrologia-exemplo", _pagina("/trabalhos/plataforma-astrologia-exemplo/")),
+    # 09/12/2026: protótipos de 08/12 que entraram no portfólio, já sem a marca dada pelo cliente.
+    Alvo("crm-imobiliaria-exemplo", _pagina("/trabalhos/crm-imobiliaria-exemplo/")),
+    Alvo("app-motorista-exemplo", _pagina("/trabalhos/app-motorista-exemplo/")),
+    Alvo("app-condominio-exemplo", _pagina("/trabalhos/app-condominio-exemplo/")),
+    Alvo("app-videos-ia-exemplo", _pagina("/trabalhos/app-videos-ia-exemplo/")),
+    Alvo("portal-veiculos-exemplo", _pagina("/trabalhos/portal-veiculos-exemplo/")),
+    Alvo("landing-advocacia-exemplo", _pagina("/trabalhos/landing-advocacia-exemplo/")),
+    Alvo("app-arquivos-exemplo", _pagina("/trabalhos/app-arquivos-exemplo/")),
+    Alvo("loja-cosmeticos-exemplo", _pagina("/trabalhos/loja-cosmeticos-exemplo/")),
     # UI/UX. O Acervo sai da capa, que já tem a tarja nos nomes dos familiares (docs/categorias.md).
     Alvo("imob-global", "https://imob-global-prototipo.pages.dev/"),
     Alvo("viveras-life", _poster("viveras-life"), "player", video=True),

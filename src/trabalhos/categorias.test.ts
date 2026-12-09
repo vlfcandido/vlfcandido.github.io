@@ -78,7 +78,7 @@ describe('mapa das categorias', () => {
   it('a linha de abertura diz do que a categoria é feita', () => {
     const de = (id: string) => composicaoDaCategoria(CATEGORIAS.find((c) => c.id === id)!)
     expect(de('ia')).toBe('Um trabalho de cliente, dois exemplos e um produto próprio para abrir e ver.')
-    expect(de('sistema')).toBe('Um trabalho de cliente e quatro exemplos para abrir e ver.')
+    expect(de('sistema')).toBe('Um trabalho de cliente e nove exemplos para abrir e ver.')
     expect(de('ux')).toBe('Três trabalhos de cliente para abrir e ver.')
   })
 })

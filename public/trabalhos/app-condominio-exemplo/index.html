@@ -1,0 +1,1505 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- KIT:head -->
+<title>Prédio em Dia · protótipo</title>
+<meta name="description" content="Sistema de gestão transparente para condomínio: boleto, 2ª via e negociação pública, debates com votação aberta, próxima assembleia, relatos anônimos, decisões da síndica, documentos, prestação de contas e manual de cada perfil. Dados de exemplo.">
+<link rel="canonical" href="https://vlfcandido.github.io/trabalhos/app-condominio-exemplo/">
+<meta name="theme-color" content="#1D2430">
+<meta property="og:title" content="Prédio em Dia · protótipo">
+<meta property="og:description" content="Sistema de gestão transparente para condomínio: boleto, 2ª via e negociação pública, debates com votação aberta, próxima assembleia, relatos anônimos, decisões da síndica, documentos, prestação de contas e manual de cada perfil. Dados de exemplo.">
+<meta property="og:image" content="https://vlfcandido.github.io/trabalhos/og.png">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="https://vlfcandido.github.io/trabalhos/app-condominio-exemplo/favicon.svg">
+<link rel="apple-touch-icon" href="https://vlfcandido.github.io/trabalhos/app-condominio-exemplo/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,400;0,600;0,700;1,400&family=Familjen+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","yvd0mxjdrs");clarity("set","prototipo","mirante-acacias");try{if(/[?&]_i=1(&|$)/.test(location.search)||localStorage.getItem("_i")==="1")clarity("set","interno","1")}catch(e){}</script>
+<!-- /KIT:head -->
+<style>
+/* KIT:tokens ===== papel de ata, tijolo do prédio, ardósia e mostarda das acácias ===== */
+:root{
+  --bg:#F3F0E8;--surface:#FFFFFF;--surface2:#ECE7DC;--ink:#1D2430;--muted:#59606C;--line:#DCD5C6;
+  --brand:#A63D24;--brand-ink:#FFFFFF;--brand-soft:#F6E2DA;--accent:#E0A526;
+  --slate:#2F5D62;--slate-soft:#DBE8E7;
+  --ok:#2E7D4F;--ok-soft:#DDF0E3;--warn:#A65E00;--warn-soft:#FBEBD3;--bad:#B42318;--bad-soft:#FCE4E1;
+  --c0:var(--brand);--c1:var(--slate);--c2:var(--accent);--c3:#8A8F98;
+  --bar-bg:#1D2430;--bar-ink:#FFFFFF;
+  --f-d:"Familjen Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;   /* títulos */
+  --f-t:"Libre Franklin",system-ui,-apple-system,"Segoe UI",sans-serif; /* texto: tom de jornal de bairro, legível em qualquer idade */
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:40px;--s7:72px;
+  --r-s:4px;--r-m:6px;--r-l:18px;--r-p:999px;
+  --shadow:0 1px 0 rgba(29,36,48,.05);
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --head:58px;
+  --barra:62px;
+  color-scheme:light;
+}
+/* /KIT:tokens */
+/* KIT:tema ===== claro/escuro: escuro automático, com botão que força (data-theme) ===== */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#14171D;--surface:#1C2028;--surface2:#262B35;--ink:#EDEAE3;--muted:#A9AEB8;--line:#323845;
+  --brand:#F0896B;--brand-ink:#1D1410;--brand-soft:#3A231C;--accent:#E5B23A;
+  --slate:#83BCC1;--slate-soft:#1D3336;
+  --ok:#62CB8C;--ok-soft:#163222;--warn:#F2A54A;--warn-soft:#38270F;--bad:#FF8A7E;--bad-soft:#3D1A17;
+  --c3:#6E7480;
+  --bar-bg:#0D0F13;--shadow:0 1px 0 rgba(0,0,0,.4);color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#14171D;--surface:#1C2028;--surface2:#262B35;--ink:#EDEAE3;--muted:#A9AEB8;--line:#323845;
+  --brand:#F0896B;--brand-ink:#1D1410;--brand-soft:#3A231C;--accent:#E5B23A;
+  --slate:#83BCC1;--slate-soft:#1D3336;
+  --ok:#62CB8C;--ok-soft:#163222;--warn:#F2A54A;--warn-soft:#38270F;--bad:#FF8A7E;--bad-soft:#3D1A17;
+  --c3:#6E7480;
+  --bar-bg:#0D0F13;--shadow:0 1px 0 rgba(0,0,0,.4);color-scheme:dark}
+/* /KIT:tema */
+/* KIT:base ===== reset e tipografia ===== */
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scrollbar-gutter:stable}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.55 var(--f-t);overflow-x:hidden;padding-bottom:84px}
+h1,h2,h3{font-family:var(--f-d);margin:0;line-height:1.12;letter-spacing:-.02em;font-weight:700}
+h1{font-size:clamp(28px,4.2vw,42px)}h2{font-size:clamp(21px,2.6vw,26px)}h3{font-size:18px;line-height:1.25}
+p{margin:0}a{color:inherit}img,svg{display:block;max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+[tabindex="-1"]:focus{outline:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+@media(min-width:760px){.wrap{padding:0 32px}}
+.muted{color:var(--muted)}.small{font-size:14px}.mt{margin-top:var(--s4)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);padding:var(--s5);box-shadow:var(--shadow)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:var(--r-m);border:1px solid transparent;font-weight:700;text-decoration:none;background:var(--brand);color:var(--brand-ink);transition:transform .15s var(--ease)}
+.btn:active{transform:scale(.97)}
+.btn.g{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* /KIT:base */
+/* KIT:faixa ===== faixa do autor, cabeçalho enxuto, marca d'água ===== */
+.byline{background:var(--accent);color:#fff;font-size:13px;text-align:center;padding:6px 16px;line-height:1.3}
+.byline a{color:inherit;font-weight:700;text-underline-offset:3px}
+.top{position:sticky;top:0;z-index:50;height:var(--head);background:var(--bar-bg);color:var(--bar-ink)}
+.top .wrap{display:flex;align-items:center;gap:12px;height:100%}
+.top .logo{font:800 18px/1 var(--f-d);text-decoration:none;margin-right:auto}
+.nav{display:none;gap:4px}
+.nav a{text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:600;font-size:15px;opacity:.8}
+.nav a[aria-current="page"]{opacity:1;background:rgba(255,255,255,.14)}
+@media(min-width:900px){.nav{display:flex}}
+.tbtn{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:transparent;color:inherit;display:grid;place-items:center}
+.wm{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:45;overflow:hidden}
+.wm span{font-family:var(--f-d);font-weight:800;font-size:clamp(34px,8.5vw,120px);letter-spacing:-.03em;white-space:nowrap;color:var(--ink);opacity:.06;transform:rotate(-26deg);user-select:none}
+/* /KIT:faixa */
+/* KIT:snap ===== folga do cabeçalho na rolagem por âncora ===== */
+html{scroll-padding-top:calc(var(--head) + 8px)}
+/* /KIT:snap */
+/* KIT:router ===== telas e troca travada ===== */
+.tela{display:none}.tela.on{display:block}
+html.trocando,html.trocando body,html.folha,html.folha body{overflow:hidden;overscroll-behavior:none}
+html.trocando body{touch-action:none;pointer-events:none}
+#view{transition:opacity .14s ease-in}
+#view.sai{opacity:0}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}
+/* /KIT:router */
+/* KIT:barra ===== barra inferior mobile no polegar, com área segura ===== */
+.bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:55;background:var(--surface);border-top:1px solid var(--line);padding:4px 2px env(safe-area-inset-bottom);box-shadow:0 -8px 24px -16px rgba(0,0,0,.4)}
+.bar button{flex:1;min-height:calc(var(--barra) - 8px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:none;border:0;border-radius:var(--r-s);font-size:12px;font-weight:600;color:var(--muted)}
+.bar button[aria-current="page"]{color:var(--brand)}
+body{padding-bottom:calc(var(--barra) + env(safe-area-inset-bottom) + 8px)}
+@media(min-width:900px){.bar{display:none}body{padding-bottom:84px}}
+/* /KIT:barra */
+/* KIT:assinatura ===== assinatura do desenvolvedor: elemento visual + motivo próprio do projeto ===== */
+.sig{display:inline-flex;align-items:center;gap:14px;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-p);padding:8px 22px 8px 8px}
+.sig-m{width:46px;height:46px;border-radius:50%;background:var(--bar-bg);display:grid;place-items:center;flex:none;color:var(--bar-ink)}
+.sig-m span{font:800 17px/1 var(--f-d);letter-spacing:-.04em}
+.sig small{display:block;font-size:12px;color:var(--muted);line-height:1.2}
+.sig b{display:block;font:700 18px/1.2 var(--f-d)}
+.sig em{font-style:normal;font-size:13px;color:var(--brand);font-weight:700}
+/* /KIT:assinatura */
+/* KIT:whatsapp ===== botão flutuante (número fica só no href; nunca escrito em texto) ===== */
+.dev{position:fixed;isolation:isolate;right:16px;bottom:16px;z-index:60;display:flex;align-items:center;gap:10px;text-decoration:none;background:var(--ink);color:var(--bg);border-radius:var(--r-p);padding:7px 18px 7px 7px;box-shadow:0 12px 30px -10px rgba(0,0,0,.45)}
+.dev .wa-c{width:40px;height:40px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;flex:none}
+.dev .wa-c svg{width:24px;height:24px}
+.dev b{display:block;font:700 15px/1.15 var(--f-d)}
+.dev small{display:block;font-size:11.5px;opacity:.7;line-height:1.2}
+@media(max-width:899px){.dev{right:12px;bottom:calc(var(--barra) + 12px + env(safe-area-inset-bottom));padding:5px}.dev span:last-child{display:none}}
+/* /KIT:whatsapp */
+/* KIT:rodape */
+footer{padding:var(--s6) 0 var(--s6);border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
+.aviso-med{flex-basis:100%;margin:0;font-size:12px;opacity:.85}
+/* /KIT:rodape */
+/* KIT:sheet ===== bottom sheet genérico (no desktop vira modal centralizado) ===== */
+.sh-bg{position:fixed;inset:0;background:rgba(10,10,14,.5);z-index:79;opacity:0;pointer-events:none;transition:opacity .22s}
+.sh-bg.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:80;background:var(--surface);border-radius:var(--r-l) var(--r-l) 0 0;padding:12px 16px calc(20px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .28s var(--ease);max-height:86vh;overflow:auto;visibility:hidden}
+.sheet.on{transform:none;visibility:visible}
+.sheet .grip{width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 12px}
+@media(min-width:900px){.sheet{left:50%;right:auto;bottom:auto;top:50%;width:min(560px,92vw);border-radius:var(--r-l);transform:translate(-50%,-46%);opacity:0;padding:24px 28px}.sheet.on{transform:translate(-50%,-50%);opacity:1}.sheet .grip{display:none}}
+/* /KIT:sheet */
+/* KIT:anim ===== utilitários de animação (só quando html.anim; reduced-motion desliga tudo) ===== */
+html.anim .rv{opacity:0;transform:translateY(14px);transition:opacity .5s var(--ease),transform .5s var(--ease);transition-delay:calc(var(--i,0)*70ms)}
+html.anim .rv.in{opacity:1;transform:none}
+.barra-g{height:10px;border-radius:5px;background:var(--surface2);overflow:hidden}
+.barra-g i{display:block;height:100%;width:var(--w,50%);background:var(--brand);border-radius:5px}
+html.anim .barra-g i{width:0;transition:width .9s var(--ease) .1s}
+html.anim .rv.in .barra-g i,html.anim .barra-g.in i{width:var(--w,50%)}
+.sucesso{width:72px;height:72px;border-radius:50%;background:var(--ok-soft);color:var(--ok);display:grid;place-items:center}
+.sucesso svg{width:38px;height:38px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+html.anim .sucesso{animation:pop .45s var(--ease)}
+html.anim .sucesso path{stroke-dasharray:30;stroke-dashoffset:30;animation:draw .45s var(--ease) .25s forwards}
+@keyframes pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+@keyframes draw{to{stroke-dashoffset:0}}
+.toast{position:fixed;left:50%;bottom:calc(var(--barra) + 76px);transform:translate(-50%,40px);opacity:0;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:var(--r-m);z-index:100;transition:.25s;font-size:15px;pointer-events:none;width:max-content;max-width:calc(100vw - 32px)}
+.toast.on{transform:translate(-50%,0);opacity:1}
+/* /KIT:anim */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* PROJETO: estilos próprios abaixo desta linha */
+
+/* faixa do autor sobre a mostarda: texto escuro para dar contraste */
+.byline{color:#1D2430}
+body{font-variant-numeric:tabular-nums}
+
+/* cabeçalho: tinta escura, com a marca do sistema e o prédio */
+.top .logo{display:flex;align-items:center;gap:10px;font:700 19px/1 var(--f-d);letter-spacing:-.02em}
+.top .logo svg{width:32px;height:32px;flex:none}
+.top .logo small{display:block;font:400 12.5px/1.2 var(--f-t);opacity:.7;margin-top:4px;letter-spacing:0}
+.ex{display:none;font-size:12.5px;font-weight:700;border:1.5px solid rgba(255,255,255,.35);border-radius:4px;padding:3px 8px;white-space:nowrap}
+@media(min-width:560px){.ex{display:inline-block}}
+
+/* papéis como abas de pasta, coladas no papel da página */
+.papeis{background:var(--bar-bg);color:var(--bar-ink)}
+.papeis .wrap{display:flex;align-items:flex-end;gap:4px;padding-top:4px;overflow-x:auto;scrollbar-width:none}
+.papeis .wrap::-webkit-scrollbar{display:none}
+.papeis .lb{display:none;font-size:13.5px;opacity:.6;margin-right:10px;padding-bottom:12px;white-space:nowrap}
+.papel{flex:none;display:flex;align-items:center;gap:7px;min-height:44px;padding:0 13px;border:0;border-radius:8px 8px 0 0;background:rgba(255,255,255,.08);color:inherit;font-weight:700;font-size:14.5px}
+.papel[aria-pressed="true"]{background:var(--bg);color:var(--ink);box-shadow:inset 0 3px 0 var(--accent)}
+.papel .ico{width:18px;height:18px;display:none}
+@media(min-width:560px){.papel .ico{display:block}.papeis .lb{display:block}}
+body[data-perfil="x"] .papeis,body[data-perfil="x"] .bar,body[data-perfil="x"] .lado{display:none!important}
+
+/* moldura do app: menu lateral no computador */
+.app{padding-top:22px;padding-bottom:48px}
+.lado{display:none}
+@media(min-width:900px){
+  .app{display:grid;grid-template-columns:232px minmax(0,1fr);gap:40px;align-items:start}
+  .lado{display:block;position:sticky;top:calc(var(--head) + 22px)}
+  body[data-perfil="x"] .app{display:block}
+}
+.lado a,.lado .sep{display:none}
+.lado a{align-items:center;gap:11px;padding:9px 12px;border-radius:var(--r-m);text-decoration:none;font-weight:700;font-size:15px;color:var(--muted)}
+.lado a:hover{background:var(--surface2);color:var(--ink)}
+.lado a[aria-current="page"]{background:var(--surface);color:var(--ink);box-shadow:inset 3px 0 0 var(--brand),0 0 0 1px var(--line)}
+.lado .sep{font-size:13px;color:var(--muted);margin:18px 12px 6px}
+.bar button{display:none}
+body[data-perfil="m"] :is(.lado,.bar) [data-p~="m"],body[data-perfil="s"] :is(.lado,.bar) [data-p~="s"],
+body[data-perfil="c"] :is(.lado,.bar) [data-p~="c"],body[data-perfil="k"] :is(.lado,.bar) [data-p~="k"]{display:flex}
+
+/* cabeça de cada tela */
+.cab{margin-bottom:22px;max-width:760px}
+.cab>p:last-child{color:var(--muted);margin-top:8px}
+.tipo{font-size:14px;color:var(--muted);font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.volta{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 10px 0 4px;margin:-6px 0 10px -4px;border:0;background:none;font-weight:700;color:var(--brand)}
+.bloco{margin-top:30px}
+.bloco>h2{margin-bottom:12px;display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.bloco>h2 small{font:400 14.5px var(--f-t);color:var(--muted);letter-spacing:0}
+.bx{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);padding:18px}
+.bx+.bx{margin-top:12px}
+:is(.gente,.negs,.rels,.debs,.quem)>.bx+.bx{margin-top:0}
+.gente>*,.negs>*,.rels>*{min-width:0}
+.pessoa small{overflow-wrap:anywhere}
+.acoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.btn.peq{min-height:40px;padding:0 14px;font-size:14.5px}
+.btn.sl{background:var(--slate);color:#fff}
+:root[data-theme="dark"] .btn.sl{color:#0D1A1B}
+.btn .ico{width:18px;height:18px}
+.nota{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:var(--muted);margin-top:12px}
+.nota .ico{margin-top:2px;color:var(--slate)}
+
+/* carimbos de situação */
+.st{display:inline-flex;align-items:center;gap:5px;border:1.5px solid currentColor;border-radius:4px;padding:0 7px;font-size:12.5px;font-weight:700;line-height:1.6;white-space:nowrap}
+.st.br{color:var(--brand)}.st.ok{color:var(--ok)}.st.wa{color:var(--warn)}.st.sl{color:var(--slate)}.st.mu{color:var(--muted)}.st.bad{color:var(--bad)}
+
+/* resumo do topo: o boleto em tijolo, o resto em papel */
+.res{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(min-width:1000px){.res{grid-template-columns:1.4fr 1fr 1fr 1fr}}
+.res>*{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:2px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);padding:14px 16px;min-height:104px}
+.res>*:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.res small{font-size:13.5px;color:var(--muted);font-weight:700}
+.res strong{font:700 28px/1.15 var(--f-d);letter-spacing:-.02em;margin-top:auto}
+.res span{font-size:13.5px;color:var(--muted)}
+.res .forte{grid-column:1/-1;background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.res .forte small,.res .forte span{color:inherit;opacity:.85}
+.res .forte strong{font-size:34px}
+@media(min-width:1000px){.res .forte{grid-column:auto}}
+@media(max-width:999px){.res>:nth-child(4){grid-column:1/-1;min-height:0}}
+.res .alerta strong{color:var(--bad)}
+
+/* linha do tempo das entradas novas */
+.feed{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m)}
+.feed li+li{border-top:1px solid var(--line)}
+.feed button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:40px minmax(0,1fr) 18px;gap:12px;align-items:center;width:100%;padding:14px 14px 14px 16px}
+.feed button:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.feed button:hover b{text-decoration:underline;text-underline-offset:3px}
+.feed b{display:block;font-weight:700;line-height:1.35}
+.feed small{display:block;color:var(--muted);font-size:13.5px;margin-top:3px}
+.feed .chev{color:var(--muted);width:18px;height:18px}
+.ic{width:40px;height:40px;border-radius:var(--r-m);display:grid;place-items:center;background:var(--surface2);color:var(--ink)}
+.ic.br{background:var(--brand-soft);color:var(--brand)}.ic.sl{background:var(--slate-soft);color:var(--slate)}.ic.wa{background:var(--warn-soft);color:var(--warn)}.ic.ok{background:var(--ok-soft);color:var(--ok)}
+
+/* agenda do prédio: datas em coluna */
+.agenda{list-style:none;margin:0;padding:0}
+.agenda li{display:grid;grid-template-columns:64px 1fr;gap:14px;padding:11px 0;border-bottom:1px solid var(--line)}
+.agenda time{font:700 17px/1.2 var(--f-d);color:var(--brand)}
+.agenda time small{display:block;font:400 12.5px var(--f-t);color:var(--muted)}
+
+/* filtros dos debates */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;margin:0 -2px 12px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:var(--r-m);background:var(--surface);font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:7px}
+.chip i{font-style:normal;background:var(--surface2);border-radius:4px;padding:0 6px;font-size:12.5px;min-width:22px;text-align:center}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip[aria-pressed="true"] i{background:color-mix(in srgb,var(--bg) 22%,transparent)}
+
+/* cartão de debate: protocolo com fita lateral quando não lido */
+.debs{display:grid;gap:10px}
+@media(min-width:1180px){.debs{grid-template-columns:1fr 1fr}}
+.deb{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);padding:15px 16px 14px 18px;position:relative}
+.deb:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.deb.nao::before{content:"";position:absolute;left:-1px;top:14px;bottom:14px;width:4px;border-radius:0 3px 3px 0;background:var(--brand)}
+.deb .l1{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:8px}
+.deb .l1 .tp{font-size:13px;color:var(--muted);font-weight:700}
+.deb .dt{font:700 18px/1.28 var(--f-d);letter-spacing:-.01em}
+.deb.nao .dt{color:var(--ink)}
+.deb .meta{font-size:13.5px;color:var(--muted);margin-top:10px;display:flex;gap:4px 14px;flex-wrap:wrap}
+.pilha{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--surface2);margin-top:12px;gap:2px}
+.pilha span{display:block;min-width:0}
+.deb .mini small{display:block;font-size:13px;color:var(--muted);margin-top:5px}
+
+/* detalhe de debate */
+.det{display:grid;gap:18px}
+@media(min-width:1100px){.det{grid-template-columns:minmax(0,1fr) 360px;align-items:start}.det-l{position:sticky;top:calc(var(--head) + 22px)}}
+.texto p{font-size:17px;line-height:1.6}
+.ops{display:grid;gap:8px;margin-top:12px}
+.op{display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 14px;border:1.5px solid var(--line);border-radius:var(--r-m);background:var(--surface);text-align:left;width:100%}
+.op .rd{width:20px;height:20px;border-radius:50%;border:2px solid var(--line);flex:none}
+.op b{display:block;line-height:1.3}.op small{display:block;color:var(--muted);font-size:13.5px}
+.op[aria-pressed="true"]{border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand)}
+.op[aria-pressed="true"] .rd{border-color:var(--brand);background:radial-gradient(circle,var(--brand) 0 42%,transparent 46%)}
+.op:disabled{cursor:default}
+.tl{display:grid;gap:12px;margin-top:12px}
+.tr{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:4px 8px;align-items:center;font-size:15px}
+.tr .bol{width:10px;height:10px;border-radius:3px}
+.tr b{font:700 17px var(--f-d)}
+.tr .barra-g{grid-column:1/-1;height:8px}
+.voto-meu{display:flex;gap:12px;align-items:center;background:var(--ok-soft);border-radius:var(--r-m);padding:14px 16px;margin-top:12px}
+.voto-meu .ico{color:var(--ok)}
+.resultado{background:var(--slate-soft);border-radius:var(--r-m);padding:16px;margin-top:12px}
+.resultado b{display:block;font:700 18px/1.3 var(--f-d)}
+
+/* a fachada: voto de cada unidade, andar por andar */
+.fach{display:grid;gap:4px;margin-top:12px}
+.andar{display:grid;grid-template-columns:34px repeat(4,minmax(0,1fr));gap:4px;align-items:center}
+.andar>span:first-child{font-size:12.5px;color:var(--muted);font-weight:700}
+.un{font-size:12.5px;border:1px solid var(--line);border-radius:3px;padding:3px 5px;display:flex;justify-content:space-between;gap:4px;background:var(--bg)}
+.un i{font-style:normal;font-weight:700}
+.un.eu{border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand)}
+.un.nv i{color:var(--muted);font-weight:400}
+details.voto summary{cursor:pointer;font-weight:700;color:var(--brand);min-height:44px;display:flex;align-items:center}
+
+/* opiniões */
+.coms{display:grid;gap:14px;margin-top:12px}
+.com{display:grid;grid-template-columns:38px minmax(0,1fr);gap:10px}
+.av{width:38px;height:38px;border-radius:var(--r-m);background:var(--surface2);display:grid;place-items:center;font:700 12px/1 var(--f-d);color:var(--ink)}
+.av.br{background:var(--brand-soft);color:var(--brand)}
+.com b{font-size:15px}.com small{color:var(--muted);font-size:13px;margin-left:6px}
+.com p{margin-top:2px}
+
+/* formulários */
+.campo{display:block;margin-top:14px}
+.campo>span{display:block;font-weight:700;font-size:14.5px;margin-bottom:6px}
+.campo input:not([type=checkbox]):not([type=radio]),.campo select,.campo textarea,.ta{width:100%;min-height:46px;border:1px solid var(--line);border-radius:var(--r-m);background:var(--bg);padding:10px 12px}
+.campo textarea,.ta{min-height:96px;resize:vertical}
+.duas{display:grid;gap:0 12px}
+@media(min-width:600px){.duas{grid-template-columns:1fr 1fr}}
+.erro{color:var(--bad);font-size:14.5px;margin-top:10px;font-weight:700}
+.erro:empty{display:none}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:15px}
+.chk input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--brand)}
+.anexar{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:var(--r-m);background:var(--surface);font-weight:700;font-size:14.5px}
+.anexar.ok{border-color:var(--ok);color:var(--ok);background:var(--ok-soft)}
+.esc{display:grid;gap:8px}
+@media(min-width:600px){.esc{grid-template-columns:1fr 1fr}}
+.esc label{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:var(--r-m);padding:12px;cursor:pointer;background:var(--surface)}
+.esc label:has(input:checked){border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand)}
+.esc input{accent-color:var(--brand);width:18px;height:18px;margin-top:3px;flex:none}
+.esc b{display:block}.esc small{display:block;color:var(--muted);font-size:13.5px}
+.laudo{border-left:3px solid var(--warn);background:var(--warn-soft);border-radius:0 var(--r-m) var(--r-m) 0;padding:12px 14px;margin-top:14px}
+.laudo[hidden]{display:none}
+
+/* boleto */
+.bol-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:8px 12px}
+.bol-top small{display:block;font-weight:700;color:var(--muted);font-size:14px}
+.bol-top strong{display:block;font:700 36px/1.1 var(--f-d);letter-spacing:-.02em;margin-top:2px;white-space:nowrap}
+.comp{margin:14px 0 0;display:grid;gap:0}
+.comp div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.comp dt{color:var(--muted)}.comp dd{margin:0;font-weight:700}
+.linha{font-family:ui-monospace,Menlo,monospace;font-size:13.5px;background:var(--surface2);border-radius:var(--r-s);padding:10px 12px;margin-top:14px;word-break:break-all;letter-spacing:.02em}
+.bol.atraso{border-color:color-mix(in srgb,var(--bad) 45%,var(--line))}
+.pedido{display:flex;gap:10px;align-items:center;margin-top:14px;padding:10px 12px;border-radius:var(--r-m);background:var(--warn-soft);font-size:15px}
+.pedido.ok{background:var(--ok-soft)}
+.hist{list-style:none;margin:0;padding:0}
+.hist li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.hist small{display:block;color:var(--muted);font-size:13.5px}
+
+/* negociação pública */
+.negs{display:grid;gap:12px}
+@media(min-width:1180px){.negs{grid-template-columns:1fr 1fr}}
+.neg .un-g{font:700 22px/1 var(--f-d)}
+.neg .prop{font-size:16.5px;margin-top:10px;line-height:1.5}
+.neg .mot{font-size:14.5px;color:var(--muted);margin-top:8px;font-style:italic}
+.neg.minha{border-color:var(--brand)}
+.placar{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px;text-align:center}
+.placar div{background:var(--surface2);border-radius:var(--r-s);padding:8px 4px}
+.placar b{display:block;font:700 22px/1.1 var(--f-d)}
+.placar small{font-size:12.5px;color:var(--muted)}
+.placar .f b{color:var(--ok)}.placar .c b{color:var(--bad)}
+
+/* documentos */
+.abas{display:flex;gap:2px;border-bottom:1px solid var(--line);overflow-x:auto;margin-bottom:16px;scrollbar-width:none}
+.abas::-webkit-scrollbar{display:none}
+.abas button{flex:none;background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;padding:10px 12px;font-weight:700;color:var(--muted);min-height:46px}
+.abas button[aria-selected="true"]{color:var(--ink);border-color:var(--brand)}
+.docs{list-style:none;padding:0;margin:0;border:1px solid var(--line);border-radius:var(--r-m);background:var(--surface)}
+.docs li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:12px;align-items:center;padding:13px 14px}
+.docs li+li{border-top:1px solid var(--line)}
+.docs .fl{width:30px;height:38px;color:var(--slate);fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.docs b{display:block;font-weight:700;font-size:15.5px;line-height:1.3}
+.docs small{display:block;color:var(--muted);font-size:13.5px;margin-top:2px}
+.docs .btn{min-height:40px;padding:0 12px;font-size:14px}
+@media(max-width:520px){.docs .btn span{display:none}.docs .btn{width:44px;padding:0}}
+
+/* prestação de contas */
+.saldo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(min-width:900px){.saldo{grid-template-columns:repeat(4,1fr)}}
+.saldo div{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);padding:12px 14px}
+.saldo small{display:block;font-size:13px;color:var(--muted);font-weight:700}
+.saldo b{display:block;font:700 21px/1.25 var(--f-d);margin-top:4px}
+.saldo .pos b{color:var(--ok)}
+.desp{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:var(--r-m);background:var(--surface)}
+.desp li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:12px 14px;align-items:center}
+.desp li+li{border-top:1px solid var(--line)}
+.desp b{font-weight:700}
+.desp .v{font:700 16px var(--f-d);text-align:right}
+.desp small{color:var(--muted);font-size:13.5px}
+.desp .nf{grid-column:1/-1;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.qa{display:grid;gap:12px}
+.qa .bx p+p{margin-top:8px}
+.qa .r{border-left:3px solid var(--slate);padding-left:12px;color:var(--ink)}
+.qa small{color:var(--muted);font-size:13.5px}
+
+/* pessoas e contratos */
+.tab{width:100%;border-collapse:collapse;font-size:15px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);overflow:hidden}
+.tab th,.tab td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.tab th{font-size:13px;color:var(--muted);font-weight:700;background:var(--surface2)}
+.tab tr:last-child td{border-bottom:0}
+.tab td small{display:block;color:var(--muted);font-size:13px}
+.tab .n{text-align:right;white-space:nowrap}
+.gente{display:grid;gap:10px}
+@media(min-width:760px){.gente{grid-template-columns:repeat(3,1fr)}}
+.pessoa{display:flex;gap:12px;align-items:center}
+.pessoa .av{width:46px;height:46px;border-radius:50%;font-size:14px}
+.pessoa b{display:block;line-height:1.25}.pessoa small{display:block;color:var(--muted);font-size:13.5px}
+.forn .lin{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.forn .lin span:first-child{color:var(--muted)}
+.forn .lin span:last-child{text-align:right;font-weight:700}
+.datas{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.datas span{font-size:13px;border-radius:4px;padding:2px 8px;background:var(--surface2)}
+.datas .prox{background:var(--accent);color:#1D2430;font-weight:700}
+
+/* manual */
+details.man{border:1px solid var(--line);border-radius:var(--r-m);background:var(--surface)}
+details.man+details.man{margin-top:8px}
+details.man summary{list-style:none;display:flex;gap:12px;align-items:center;padding:12px 16px;font-weight:700;cursor:pointer;min-height:56px}
+details.man summary::-webkit-details-marker{display:none}
+details.man summary .num{font:700 17px var(--f-d);color:var(--brand);min-width:30px}
+details.man summary .ico{margin-left:auto;transition:transform .2s;color:var(--muted)}
+details.man[open] summary .ico{transform:rotate(90deg)}
+details.man summary small{display:block;font-weight:400;color:var(--muted);font-size:13.5px}
+.man .corpo{padding:0 16px 16px 58px}
+.man .corpo ul{margin:0;padding-left:18px}.man .corpo li+li{margin-top:6px}
+.man .corpo .ex-m{margin-top:12px;font-size:15px;background:var(--surface2);border-radius:var(--r-s);padding:10px 12px}
+@media(max-width:520px){.man .corpo{padding-left:16px}}
+
+/* assembleia */
+.ass{display:flex;gap:16px;align-items:center}
+.cal{width:78px;flex:none;border-radius:var(--r-m);overflow:hidden;border:1px solid var(--line);text-align:center;background:var(--surface)}
+.cal span{display:block;background:var(--brand);color:var(--brand-ink);font-size:12.5px;font-weight:700;padding:3px}
+.cal b{display:block;font:700 32px/1.15 var(--f-d);padding:4px 0 0}
+.cal small{display:block;font-size:12px;color:var(--muted);padding-bottom:6px}
+.pauta{list-style:none;margin:0;padding:0}
+.pauta li{counter-increment:p;display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;padding:13px 0;border-top:1px solid var(--line)}
+.pauta li::before{content:counter(p);font:700 18px/1.3 var(--f-d);color:var(--brand)}
+.pauta b{display:block;line-height:1.35}
+.pauta small{display:block;color:var(--muted);font-size:13.5px;margin-top:3px}
+.grupo{margin-top:22px}
+.grupo h3{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.grupo h3 .ico{color:var(--slate)}
+.pauta-w{counter-reset:p}
+
+/* relatos e comitê */
+.quem{display:grid;gap:10px}
+@media(min-width:760px){.quem{grid-template-columns:1fr 1fr}}
+.quem>div{display:flex;gap:12px;align-items:flex-start}
+.quem .ico{width:24px;height:24px;color:var(--slate);margin-top:2px}
+.rels{display:grid;gap:10px}
+@media(min-width:1180px){.rels{grid-template-columns:1fr 1fr}}
+.rel{position:relative}
+.rel .l1{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:13.5px;color:var(--muted)}
+.rel .l1 b{color:var(--ink);font-family:var(--f-d)}
+.rel p.t{margin-top:10px;font-size:16.5px;line-height:1.55}
+.rel .eu{margin-top:12px;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:var(--r-m);background:var(--bg);font-weight:700;font-size:14px}
+.rel .eu[aria-pressed="true"]{border-color:var(--slate);color:var(--slate);background:var(--slate-soft)}
+.lacre{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;border-radius:var(--r-m);border:1px solid var(--line);background:var(--surface2);font-weight:700;font-size:14px}
+.lacre.aberto{background:var(--warn-soft);border-color:var(--warn);color:var(--warn)}
+.dos .tr{grid-template-columns:minmax(0,1fr) auto}
+.lei{border-left:3px solid var(--slate);padding:4px 0 4px 12px;font-size:15px;color:var(--muted);margin-top:14px}
+
+/* mais */
+.mais-l{display:grid;gap:8px}
+@media(min-width:760px){.mais-l{grid-template-columns:1fr 1fr}}
+.mais-l button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:40px minmax(0,1fr) 18px;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);padding:12px 14px}
+.mais-l button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.mais-l b{display:block}.mais-l small{display:block;color:var(--muted);font-size:13.5px}
+
+/* painéis de síndica, contador e comitê */
+.fila{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:var(--r-m);background:var(--surface)}
+.fila>li{padding:14px 16px}
+.fila>li+li{border-top:1px solid var(--line)}
+.fila .l1{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.fila b{font-weight:700}
+.fila small{color:var(--muted);font-size:13.5px}
+.fila .q{margin-top:6px}
+.fila .vazio{color:var(--muted);font-size:15px}
+.duas-col{display:grid;gap:0 28px}
+@media(min-width:1100px){.duas-col{grid-template-columns:1fr 1fr}}
+
+/* entrada: a fachada do prédio */
+.entrar{display:grid;gap:22px;padding:8px 0 24px}
+@media(min-width:900px){.entrar{grid-template-columns:1fr 1fr;gap:56px;align-items:center;min-height:calc(100vh - 200px)}}
+.entrar h1{font-size:clamp(30px,4.4vw,50px);max-width:17ch;text-wrap:balance}
+.entrar .lead{font-size:18px;color:var(--muted);margin-top:14px;max-width:48ch}
+.login{margin-top:22px;max-width:440px;padding:20px}
+.atalhos{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.predio{width:100%;max-width:400px;margin:0 auto}
+@media(max-width:899px){.predio{max-width:250px}}
+.predio .pa{fill:var(--surface);stroke:var(--ink);stroke-width:2}
+.predio .jn{fill:var(--surface2);stroke:var(--line);stroke-width:1}
+.predio .ac{fill:var(--accent)}
+.predio .eu{fill:var(--brand)}
+.predio .tk{fill:var(--ink)}
+.predio .ar{fill:var(--accent);opacity:.9}
+.predio .ar2{fill:var(--accent);opacity:.6}
+.predio .ch{stroke:var(--ink);stroke-width:2}
+.predio .bb{fill:var(--brand)}
+.predio .bt{fill:var(--brand-ink);font:700 15px var(--f-d)}
+html.anim .predio .eu{animation:acende 2.4s ease-in-out infinite alternate}
+@keyframes acende{from{opacity:.55}to{opacity:1}}
+
+/* rodapé do projeto */
+.rod-p{display:flex;gap:12px;align-items:center;max-width:48ch}
+.rod-p svg{width:34px;height:34px;flex:none}
+.sig-m svg{width:26px;height:26px}
+
+/* documento de resultado dentro da folha */
+.docv{background:var(--bg);border:1px solid var(--line);border-radius:var(--r-s);padding:14px;font-size:14.5px;max-height:46vh;overflow:auto}
+.docv h2{font-size:20px}
+.docv p{margin-top:6px}
+.docv table{width:100%;border-collapse:collapse;margin-top:10px}
+.docv td,.docv th{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left}
+.sheet h3{font-size:22px;margin-bottom:6px}
+.sheet .sucesso{margin-bottom:12px}
+</style>
+</head>
+<body data-perfil="x">
+<!-- ícones do sistema, usados com <use href="#i-nome"> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-casa" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></symbol>
+  <symbol id="i-boleto" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></symbol>
+  <symbol id="i-debate" viewBox="0 0 24 24"><path d="M3.5 5h11v8H8l-4.5 3.5z"/><path d="M14.5 9h6v8.5L17 15h-6v-2"/></symbol>
+  <symbol id="i-assembleia" viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="8" r="3"/><path d="M2.5 20a5.5 5.5 0 0 1 11 0M11 20a5.5 5.5 0 0 1 11 0"/></symbol>
+  <symbol id="i-mais" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2"/></symbol>
+  <symbol id="i-painel" viewBox="0 0 24 24"><path d="M4 20V11M10 20V4M16 20v-7M21 20H3"/></symbol>
+  <symbol id="i-multa" viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M13 10v4.5M13 17.5v.2"/><path d="M4 7v14h3"/></symbol>
+  <symbol id="i-decisao" viewBox="0 0 24 24"><path d="M4 6h16M4 12h9M4 18h6"/><path d="M14.5 17.5l2.2 2.2 4.3-4.6"/></symbol>
+  <symbol id="i-contas" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v6c0 1.6 3.1 2.8 7 2.8s7-1.2 7-2.8V6M5 12v6c0 1.6 3.1 2.8 7 2.8s7-1.2 7-2.8v-6"/></symbol>
+  <symbol id="i-pasta" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-relato" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.2 7.5 9.5 4.3-1.3 7.5-4.9 7.5-9.5V6z"/><path d="M9 11.5h6M9 14.5h4"/></symbol>
+  <symbol id="i-caixa" viewBox="0 0 24 24"><path d="M3 13.5 6 5h12l3 8.5V19H3z"/><path d="M3 13.5h5l1.2 2.2h5.6l1.2-2.2h5"/></symbol>
+  <symbol id="i-troca" viewBox="0 0 24 24"><path d="M4 8.5h14l-3.5-3.5M20 15.5H6l3.5 3.5"/></symbol>
+  <symbol id="i-gente" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M15.5 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></symbol>
+  <symbol id="i-livro" viewBox="0 0 24 24"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19M9 7h6M9 10.5h4"/></symbol>
+  <symbol id="i-cadeado" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></symbol>
+  <symbol id="i-olho" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-baixar" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-seta" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-volta" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="i-clipe" viewBox="0 0 24 24"><path d="M20 11.5l-8.2 8.2a5 5 0 0 1-7.1-7.1l8.5-8.5a3.4 3.4 0 0 1 4.8 4.8l-8.4 8.4a1.8 1.8 0 0 1-2.6-2.6l7.6-7.6"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-copia" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2"/><path d="M15.5 8.5V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v9.5a1 1 0 0 0 1 1h3.5"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 30 38"><path d="M3 2h16l8 8v26H3z" fill="currentColor" fill-opacity=".12"/><path d="M3 2h16l8 8v26H3zM19 2v8h8M8 18h14M8 23h14M8 28h9"/></symbol>
+  <symbol id="i-mais1" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-lei" viewBox="0 0 24 24"><path d="M12 3v18M5 21h14M4 7h16M7 7l-3 7a3 3 0 0 0 6 0zM17 7l-3 7a3 3 0 0 0 6 0z"/></symbol>
+  <symbol id="i-predio" viewBox="0 0 24 24"><path d="M5 21V4h10v17M15 9h4v12M3 21h18M8 7.5h1M11 7.5h1M8 11h1M11 11h1M8 14.5h1M11 14.5h1"/></symbol>
+</svg>
+
+<!-- KIT:faixa-html -->
+<div class="byline">Protótipo de Vinicius Candido · <a href="https://vlfcandido.github.io" target="_blank" rel="noopener">ver portfólio</a></div>
+<div class="wm" aria-hidden="true"><span>PROTÓTIPO · Vinicius Candido</span></div>
+<!-- /KIT:faixa-html -->
+<!-- KIT:whatsapp-html -->
+<a class="dev" href="https://wa.me/5545936180413?text=Oi%2C%20Vinicius%21%20Vi%20o%20prot%C3%B3tipo%20do%20sistema%20de%20gest%C3%A3o%20transparente%20para%20condom%C3%ADnio%20e%20quero%20conversar." target="_blank" rel="noopener" aria-label="Falar com o Vinicius, desenvolvedor do protótipo, pelo WhatsApp"><span class="wa-c"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.4 4.8 5-1.3A9.8 9.8 0 1 0 12 2.2zm0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.8 2c0 1.2.9 2.3 1 2.5.1.2 1.7 2.6 4.2 3.6 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3z"/></svg></span><span><b>Falar com o Vinicius</b><small>quem fez este protótipo</small></span></a>
+<!-- /KIT:whatsapp-html -->
+<!-- KIT:cabecalho -->
+<header class="top" role="banner"><div class="wrap">
+  <a class="logo" href="#entrar" data-tela="entrar"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#F3F0E8"/><rect x="14" y="14" width="24" height="38" rx="2" fill="#1D2430"/><g fill="#F3F0E8"><rect x="18" y="19" width="6" height="5"/><rect x="28" y="19" width="6" height="5"/><rect x="18" y="28" width="6" height="5"/><rect x="18" y="37" width="6" height="5"/><rect x="28" y="37" width="6" height="5"/></g><rect x="28" y="28" width="6" height="5" fill="#C24B2E"/><path d="M36 10h16a4 4 0 0 1 4 4v9a4 4 0 0 1-4 4h-7l-6 5v-5h-3a4 4 0 0 1-4-4v-9a4 4 0 0 1 4-4z" fill="#E0A526"/><rect x="40" y="16" width="12" height="2.6" rx="1.3" fill="#1D2430"/><rect x="40" y="20.5" width="8" height="2.6" rx="1.3" fill="#1D2430"/></svg><span>Prédio em Dia<small>Ed. Mirante das Acácias</small></span></a>
+  <span class="ex">Dados de exemplo</span>
+  <button class="tbtn" id="tema" type="button" aria-label="Alternar tema claro e escuro"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+</div></header>
+<!-- /KIT:cabecalho -->
+
+<!-- papéis: cada um vê o sistema pelo seu lado -->
+<div class="papeis" role="group" aria-label="Ver o sistema como"><div class="wrap">
+  <span class="lb">Ver como</span>
+  <button class="papel" type="button" data-p="m" data-tela="inicio" aria-pressed="false"><svg class="ico"><use href="#i-casa"/></svg>Apto 801</button>
+  <button class="papel" type="button" data-p="s" data-tela="s-painel" aria-pressed="false"><svg class="ico"><use href="#i-painel"/></svg>Síndica</button>
+  <button class="papel" type="button" data-p="c" data-tela="c-painel" aria-pressed="false"><svg class="ico"><use href="#i-contas"/></svg>Contador</button>
+  <button class="papel" type="button" data-p="k" data-tela="k-painel" aria-pressed="false"><svg class="ico"><use href="#i-relato"/></svg>Comitê</button>
+</div></div>
+
+<div class="wrap app">
+<nav class="lado" aria-label="Menu do sistema">
+  <a href="#inicio" data-tela="inicio" data-p="m"><svg class="ico"><use href="#i-casa"/></svg>Início</a>
+  <a href="#boleto" data-tela="boleto" data-p="m"><svg class="ico"><use href="#i-boleto"/></svg>Boleto</a>
+  <a href="#s-painel" data-tela="s-painel" data-p="s"><svg class="ico"><use href="#i-painel"/></svg>Painel da síndica</a>
+  <a href="#s-multa" data-tela="s-multa" data-p="s"><svg class="ico"><use href="#i-multa"/></svg>Aplicar multa</a>
+  <a href="#c-painel" data-tela="c-painel" data-p="c"><svg class="ico"><use href="#i-painel"/></svg>Painel do contador</a>
+  <a href="#k-painel" data-tela="k-painel" data-p="k"><svg class="ico"><use href="#i-caixa"/></svg>Relatos recebidos</a>
+  <span class="sep" data-p="m s c k">Do prédio</span>
+  <a href="#debates" data-tela="debates" data-p="m s c k"><svg class="ico"><use href="#i-debate"/></svg>Debates</a>
+  <a href="#negociacao" data-tela="negociacao" data-p="m s c k"><svg class="ico"><use href="#i-troca"/></svg>Negociação</a>
+  <a href="#assembleia" data-tela="assembleia" data-p="m s c k"><svg class="ico"><use href="#i-assembleia"/></svg>Próxima assembleia</a>
+  <a href="#relatos" data-tela="relatos" data-p="m s c k"><svg class="ico"><use href="#i-relato"/></svg>Relatos</a>
+  <a href="#decisoes" data-tela="decisoes" data-p="m s c k"><svg class="ico"><use href="#i-decisao"/></svg>Decisões da síndica</a>
+  <a href="#docs" data-tela="docs" data-p="m s c k"><svg class="ico"><use href="#i-pasta"/></svg>Documentos</a>
+  <a href="#contas" data-tela="contas" data-p="m s c k"><svg class="ico"><use href="#i-contas"/></svg>Prestação de contas</a>
+  <a href="#pessoas" data-tela="pessoas" data-p="m s c k"><svg class="ico"><use href="#i-gente"/></svg>Pessoas e contratos</a>
+  <a href="#manual" data-tela="manual" data-p="m s c k"><svg class="ico"><use href="#i-livro"/></svg>Manual do usuário</a>
+</nav>
+
+<main id="view">
+
+<!-- ===== ENTRAR ===== -->
+<div class="tela on" data-tela="entrar" data-titulo="Entrar" data-perfil="x">
+  <div class="entrar">
+    <svg class="predio" viewBox="0 0 360 410" role="img" aria-label="Fachada do Edifício Mirante das Acácias, com a janela do apartamento 801 acesa e um balão de fala">
+      <defs><pattern id="jan" x="70" y="72" width="55" height="24" patternUnits="userSpaceOnUse"><rect class="jn" x="11" y="5" width="33" height="13" rx="1.5"/></pattern></defs>
+      <rect class="tk" x="150" y="20" width="60" height="22" rx="2"/>
+      <rect class="pa" x="70" y="40" width="220" height="350"/>
+      <rect class="tk" x="62" y="38" width="236" height="10" rx="2"/>
+      <rect x="70" y="72" width="220" height="288" fill="url(#jan)"/>
+      <rect class="ac" x="191" y="77" width="33" height="13" rx="1.5"/>
+      <rect class="ac" x="81" y="125" width="33" height="13" rx="1.5"/>
+      <rect class="ac" x="246" y="197" width="33" height="13" rx="1.5"/>
+      <rect class="ac" x="136" y="245" width="33" height="13" rx="1.5"/>
+      <rect class="ac" x="246" y="293" width="33" height="13" rx="1.5"/>
+      <rect class="eu" x="81" y="173" width="33" height="13" rx="1.5"/>
+      <rect class="tk" x="160" y="364" width="40" height="26" rx="2"/>
+      <path class="ch" d="M118 168 L150 150"/>
+      <path class="bb" d="M150 128h70a8 8 0 0 1 8 8v20a8 8 0 0 1-8 8h-52l-14 10v-10h-4a8 8 0 0 1-8-8v-20a8 8 0 0 1 8-8z"/>
+      <text class="bt" x="185" y="151" text-anchor="middle">apto 801</text>
+      <rect class="tk" x="36" y="340" width="6" height="50"/>
+      <circle class="ar" cx="39" cy="328" r="30"/><circle class="ar2" cx="22" cy="343" r="16"/>
+      <rect class="tk" x="322" y="352" width="6" height="38"/>
+      <circle class="ar" cx="325" cy="342" r="24"/><circle class="ar2" cx="340" cy="356" r="13"/>
+      <rect class="tk" x="0" y="390" width="360" height="4" rx="2"/>
+    </svg>
+    <div>
+      <p class="tipo">Edifício Mirante das Acácias · 48 unidades</p>
+      <h1>O que acontece no prédio, registrado e à vista de todos os proprietários.</h1>
+      <p class="lead">Boleto, debates com votação aberta, decisões da síndica, relatos anônimos e prestação de contas num lugar só, no celular.</p>
+      <form class="bx login" id="f-login">
+        <label class="campo" style="margin-top:0"><span>Unidade</span><input value="Apto 801 · Paulo Teixeira" readonly></label>
+        <label class="campo"><span>Senha</span><input type="password" value="mirante801" autocomplete="off"></label>
+        <button class="btn" type="submit" style="width:100%;margin-top:16px">Entrar como apto 801</button>
+      </form>
+      <p class="small muted mt">Ou veja o sistema pelo lado de quem administra</p>
+      <div class="atalhos">
+        <button class="btn g peq" type="button" data-tela="s-painel">Síndica</button>
+        <button class="btn g peq" type="button" data-tela="c-painel">Contador</button>
+        <button class="btn g peq" type="button" data-tela="k-painel">Comitê Prédio em Dia</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== INÍCIO DO PROPRIETÁRIO ===== -->
+<div class="tela" data-tela="inicio" data-titulo="Início" data-perfil="m">
+  <div class="cab"><p class="tipo">Apto 801 · proprietário</p><h1>Olá, Paulo</h1><p>Desde o seu último acesso, em 05/12, entraram 7 registros novos no sistema.</p></div>
+  <div class="res">
+    <button class="forte" type="button" data-tela="boleto"><small>Boleto de dezembro</small><strong>R$ 812,40</strong><span>vence em 10/12, daqui a 2 dias</span></button>
+    <button type="button" data-tela="debates" data-filtro="falta"><small>Esperando seu voto</small><strong id="n-votos">2</strong><span>votações abertas</span></button>
+    <button class="alerta" type="button" data-tela="boleto"><small>Em atraso</small><strong>1 boleto</strong><span>outubro · R$ 830,12</span></button>
+    <button type="button" data-tela="assembleia"><small>Próxima assembleia</small><strong>27/01</strong><span id="n-pauta">9 itens na pauta</span></button>
+  </div>
+  <div class="bloco"><h2>Entradas novas <small>desde 05/12</small></h2>
+    <ul class="feed">
+      <li><button type="button" data-deb="cameras"><span class="ic br"><svg class="ico"><use href="#i-debate"/></svg></span><span><b>Debate novo: quem tem acesso às gravações das câmeras do hall?</b><small>Dúvida · apto 602 · hoje, 09:12</small></span><svg class="ico chev"><use href="#i-seta"/></svg></button></li>
+      <li><button type="button" data-tela="decisoes"><span class="ic wa"><svg class="ico"><use href="#i-multa"/></svg></span><span><b>A síndica aplicou multa ao apto 304, com laudo de engenheiro e ART anexos</b><small>Decisão da síndica · prazo de defesa até 18/12 · ontem, 18:20</small></span><svg class="ico chev"><use href="#i-seta"/></svg></button></li>
+      <li><button type="button" data-deb="vazamento"><span class="ic br"><svg class="ico"><use href="#i-debate"/></svg></span><span><b>Ocorrência: vazamento na garagem G2, ao lado da vaga 31</b><small>Reclamação · apto 204 · ontem, 19:40</small></span><svg class="ico chev"><use href="#i-seta"/></svg></button></li>
+      <li><button type="button" data-tela="docs" data-aba="balancetes"><span class="ic sl"><svg class="ico"><use href="#i-contas"/></svg></span><span><b>Balancete de novembro postado pelo contador</b><small>Documentos · Escritório Contábil Aurora · 06/12</small></span><svg class="ico chev"><use href="#i-seta"/></svg></button></li>
+      <li><button type="button" data-tela="relatos"><span class="ic"><svg class="ico"><use href="#i-relato"/></svg></span><span><b>Relato anônimo publicado: multa cobrada sem notificação escrita</b><small>Relatos · protocolo R-0031 · 06/12</small></span><svg class="ico chev"><use href="#i-seta"/></svg></button></li>
+      <li><button type="button" data-tela="negociacao"><span class="ic ok"><svg class="ico"><use href="#i-troca"/></svg></span><span><b>O apto 503 propõe pagar a dívida em 10 parcelas. A votação vai até 15/12</b><small>Negociação pública · 05/12</small></span><svg class="ico chev"><use href="#i-seta"/></svg></button></li>
+      <li><button type="button" data-tela="docs" data-aba="atas"><span class="ic sl"><svg class="ico"><use href="#i-pasta"/></svg></span><span><b>Ata da assembleia extraordinária de 28/11 postada</b><small>Documentos · presidente da assembleia, apto 704 · 05/12</small></span><svg class="ico chev"><use href="#i-seta"/></svg></button></li>
+    </ul>
+  </div>
+  <div class="bloco"><h2>Agenda do prédio</h2>
+    <ul class="agenda">
+      <li><time>10/12<small>quinta</small></time><span><b>Dedetização das garagens e lixeiras</b><br><span class="muted small">Praga Zero, das 8h às 12h. Carros fora da G1 até as 8h.</span></span></li>
+      <li><time>12/12<small>sábado</small></time><span><b>Fecha a votação da pintura da fachada</b><br><span class="muted small">às 23h59 · falta o seu voto</span></span></li>
+      <li><time>14/12<small>segunda</small></time><span><b>Fecha a votação do portão da garagem</b><br><span class="muted small">às 23h59 · falta o seu voto</span></span></li>
+      <li><time>15/12<small>terça</small></time><span><b>Relatório de novembro do conselho fiscal</b><br><span class="muted small">prazo de entrega no sistema</span></span></li>
+      <li><time>27/01<small>quarta</small></time><span><b>Assembleia geral, no salão de festas</b><br><span class="muted small">1ª chamada às 19h30, 2ª às 20h</span></span></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===== BOLETO ===== -->
+<div class="tela" data-tela="boleto" data-titulo="Boleto" data-perfil="m">
+  <div class="cab"><p class="tipo">Apto 801 · Paulo Teixeira</p><h1>Boleto</h1><p>A 2ª via é emitida pelo contador aqui no sistema. A negociação de dívida fica pública e vai à votação de todos.</p></div>
+  <div class="duas-col">
+    <div>
+      <div class="bx bol">
+        <div class="bol-top"><div><small>Dezembro de 2026</small><strong>R$ 812,40</strong></div><span class="st wa">vence 10/12</span></div>
+        <dl class="comp"><div><dt>Taxa ordinária</dt><dd>R$ 690,00</dd></div><div><dt>Fundo de reserva (10%)</dt><dd>R$ 69,00</dd></div><div><dt>Rateio de água</dt><dd>R$ 53,40</dd></div></dl>
+        <p class="linha">23793.38128 60082.940237 41000.063305 1 13280000081240</p>
+        <div class="acoes"><button class="btn" type="button" data-copia="23793381286008294023741000063305113280000081240"><svg class="ico"><use href="#i-copia"/></svg>Copiar linha digitável</button><button class="btn g" type="button" data-acao="segvia" data-mes="Dezembro de 2026">Pedir 2ª via</button></div>
+        <div id="st-dez"></div>
+      </div>
+      <div class="bx bol atraso">
+        <div class="bol-top"><div><small>Outubro de 2026</small><strong>R$ 830,12</strong></div><span class="st bad">em atraso desde 10/10</span></div>
+        <dl class="comp"><div><dt>Taxa de outubro</dt><dd>R$ 798,20</dd></div><div><dt>Multa de 2%</dt><dd>R$ 15,96</dd></div><div><dt>Juros de 1% ao mês</dt><dd>R$ 15,96</dd></div></dl>
+        <div class="acoes"><button class="btn" type="button" data-acao="negociar"><svg class="ico"><use href="#i-troca"/></svg>Propor negociação</button><button class="btn g" type="button" data-acao="segvia" data-mes="Outubro de 2026">Pedir 2ª via</button></div>
+        <div id="st-out"></div>
+        <p class="nota"><svg class="ico"><use href="#i-olho"/></svg>A proposta de negociação aparece na aba Negociação para todos os proprietários, que votam se aceitam.</p>
+      </div>
+    </div>
+    <div>
+      <div class="bloco" style="margin-top:12px"><h2>Pagamentos anteriores</h2>
+        <ul class="hist">
+          <li><span><b>Novembro de 2026</b><small>pago em 09/11</small></span><span><b>R$ 812,40</b> <span class="st ok">pago</span></span></li>
+          <li><span><b>Setembro de 2026</b><small>pago em 10/09</small></span><span><b>R$ 798,20</b> <span class="st ok">pago</span></span></li>
+          <li><span><b>Agosto de 2026</b><small>pago em 08/08</small></span><span><b>R$ 798,20</b> <span class="st ok">pago</span></span></li>
+          <li><span><b>Julho de 2026</b><small>pago em 09/07</small></span><span><b>R$ 798,20</b> <span class="st ok">pago</span></span></li>
+        </ul>
+      </div>
+      <div class="bloco"><h2>Negociações no prédio</h2>
+        <button class="btn g" type="button" data-tela="negociacao" style="width:100%;justify-content:space-between">Ver a aba Negociação <span id="n-neg" class="st sl">1 aberta</span></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== NEGOCIAÇÃO ===== -->
+<div class="tela" data-tela="negociacao" data-titulo="Negociação" data-perfil="m s c k">
+  <div class="cab"><p class="tipo">Aba pública</p><h1>Negociação</h1><p>Todo pedido de negociação de dívida fica aberto aqui. Cada unidade vota se aceita a proposta, e o resultado vai para a próxima assembleia.</p></div>
+  <div class="acoes" style="margin:-6px 0 18px"><button class="btn" type="button" data-acao="negociar"><svg class="ico"><use href="#i-mais1"/></svg>Propor negociação</button></div>
+  <div class="negs" id="neg-l"></div>
+</div>
+
+<!-- ===== DEBATES ===== -->
+<div class="tela" data-tela="debates" data-titulo="Debates" data-perfil="m s c k">
+  <div class="cab"><h1>Debates</h1><p>Dúvidas e ocorrências do prédio. A ocorrência de reclamação vai à votação para todos decidirem a solução, e o voto é aberto, com a unidade.</p></div>
+  <div class="acoes" style="margin:-6px 0 18px"><button class="btn" type="button" data-acao="debate"><svg class="ico"><use href="#i-mais1"/></svg>Abrir debate</button></div>
+  <div class="chips" id="chips" role="group" aria-label="Filtrar debates"></div>
+  <div class="debs" id="debs"></div>
+</div>
+
+<!-- ===== UM DEBATE ===== -->
+<div class="tela" data-tela="debate" data-titulo="Debate" data-perfil="m s c k">
+  <div id="debate-c"><h1>Debate</h1></div>
+</div>
+
+<!-- ===== PRÓXIMA ASSEMBLEIA ===== -->
+<div class="tela" data-tela="assembleia" data-titulo="Próxima assembleia" data-perfil="m s c k">
+  <div class="cab"><h1>Próxima assembleia</h1><p>O sistema monta a pauta sozinho com o que sai das outras abas: negociações, resultados de votação, pedidos de esclarecimento e dúvidas.</p></div>
+  <div class="bx ass">
+    <div class="cal"><span>JAN 2027</span><b>27</b><small>quarta</small></div>
+    <div><b style="font:700 19px/1.3 var(--f-d)">Assembleia geral ordinária e extraordinária</b><p class="muted small" style="margin-top:4px">Salão de festas · 1ª chamada às 19h30, 2ª às 20h. O edital sai em 12/01 com esta pauta. Itens ordinários: prestação de contas de 2026 e orçamento de 2027.</p></div>
+  </div>
+  <div class="acoes"><button class="btn" type="button" data-acao="esclarecer"><svg class="ico"><use href="#i-mais1"/></svg>Pedir esclarecimento</button></div>
+  <div class="pauta-w" id="pauta"></div>
+</div>
+
+<!-- ===== RELATOS ===== -->
+<div class="tela" data-tela="relatos" data-titulo="Relatos" data-perfil="m s c k">
+  <div class="cab"><p class="tipo"><svg class="ico" style="width:18px;height:18px"><use href="#i-cadeado"/></svg>Área anônima</p><h1>Relatos de reclamações</h1><p>O relato fica registrado com uma pessoa do Comitê Prédio em Dia e aparece aqui para todos os proprietários, sem nome e sem unidade.</p></div>
+  <div class="bx quem">
+    <div><svg class="ico"><use href="#i-olho"/></svg><span><b>Todos os proprietários veem</b><br><span class="muted small">o texto, a data, a categoria e quantos passaram pelo mesmo.</span></span></div>
+    <div><svg class="ico"><use href="#i-cadeado"/></svg><span><b>Só a responsável do Comitê vê a unidade</b><br><span class="muted small">guardada como prova. A síndica, o contador e os funcionários nunca veem a autoria.</span></span></div>
+  </div>
+  <div class="acoes"><button class="btn" type="button" data-acao="relatar"><svg class="ico"><use href="#i-relato"/></svg>Fazer um relato</button></div>
+  <div class="bloco"><h2>Publicados <small id="n-rel">31 relatos em 2026</small></h2><div class="rels" id="rel-l"></div></div>
+</div>
+
+<!-- ===== DECISÕES DA SÍNDICA ===== -->
+<div class="tela" data-tela="decisoes" data-titulo="Decisões da síndica" data-perfil="m s c k">
+  <div class="cab"><h1>Decisões da síndica</h1><p>Tudo o que a síndica, o subsíndico e o síndico profissional decidem aparece aqui, com motivo e documentos. Todos leem e comentam.</p></div>
+  <div class="negs" id="dec-l"></div>
+</div>
+
+<!-- ===== DOCUMENTOS ===== -->
+<div class="tela" data-tela="docs" data-titulo="Documentos" data-perfil="m s c k">
+  <div class="cab"><p class="tipo">Legislação e documentos</p><h1>Documentos</h1><p>Cada documento mostra quem postou. As atas são do presidente da assembleia, as notificações e ofícios da síndica e os balancetes do contador.</p></div>
+  <div class="abas" role="tablist" aria-label="Tipos de documento">
+    <button type="button" role="tab" data-aba="base" aria-selected="true">Convenção e regimento</button>
+    <button type="button" role="tab" data-aba="atas" aria-selected="false">Atas</button>
+    <button type="button" role="tab" data-aba="notif" aria-selected="false">Notificações e ofícios</button>
+    <button type="button" role="tab" data-aba="balancetes" aria-selected="false">Balancetes</button>
+  </div>
+  <div data-painel="base">
+    <ul class="docs">
+      <li><svg class="fl"><use href="#i-doc"/></svg><span><b>Convenção do condomínio</b><small>registrada no 2º Cartório de Registro de Imóveis em 14/05/2009 · 42 páginas</small></span><button class="btn g" type="button" data-arq="convencao-mirante-das-acacias.pdf"><svg class="ico"><use href="#i-baixar"/></svg><span>Baixar</span></button></li>
+      <li><svg class="fl"><use href="#i-doc"/></svg><span><b>Regimento interno</b><small>revisão aprovada na assembleia de 22/03/2022 · 18 páginas</small></span><button class="btn g" type="button" data-arq="regimento-interno-2022.pdf"><svg class="ico"><use href="#i-baixar"/></svg><span>Baixar</span></button></li>
+      <li><svg class="fl"><use href="#i-lei"/></svg><span><b>Código Civil, artigos 1.331 a 1.358</b><small>condomínio edilício: direitos, deveres, síndico e assembleia</small></span><a class="btn g" href="https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm" target="_blank" rel="noopener"><svg class="ico"><use href="#i-seta"/></svg><span>Abrir</span></a></li>
+    </ul>
+  </div>
+  <div data-painel="atas" hidden>
+    <ul class="docs">
+      <li><svg class="fl"><use href="#i-doc"/></svg><span><b>Ata da assembleia extraordinária de 28/11/2026</b><small>postada por Jorge Takeda, presidente da assembleia, em 05/12</small></span><button class="btn g" type="button" data-arq="ata-age-2026-11-28.pdf"><svg class="ico"><use href="#i-baixar"/></svg><span>Baixar</span></button></li>
+      <li><svg class="fl"><use href="#i-doc"/></svg><span><b>Ata da assembleia ordinária de 28/04/2026</b><small>postada por Célia Nunes, presidente da assembleia, em 06/05</small></span><button class="btn g" type="button" data-arq="ata-ago-2026-04-28.pdf"><svg class="ico"><use href="#i-baixar"/></svg><span>Baixar</span></button></li>
+      <li><svg class="fl"><use href="#i-doc"/></svg><span><b>Ata da assembleia extraordinária de 15/02/2026</b><small>postada por Ana Beatriz Moura, presidente da assembleia, em 20/02</small></span><button class="btn g" type="button" data-arq="ata-age-2026-02-15.pdf"><svg class="ico"><use href="#i-baixar"/></svg><span>Baixar</span></button></li>
+    </ul>
+  </div>
+  <div data-painel="notif" hidden>
+    <ul class="docs" id="notif-l">
+      <li><svg class="fl"><use href="#i-doc"/></svg><span><b>Notificação 014/2026 ao apto 304</b><small>infiltração no apto 204 · postada pela síndica em 07/12</small></span><button class="btn g" type="button" data-arq="notificacao-014-2026.pdf"><svg class="ico"><use href="#i-baixar"/></svg><span>Baixar</span></button></li>
+      <li><svg class="fl"><use href="#i-doc"/></svg><span><b>Comunicado: dedetização em 10/12</b><small>postado pela síndica em 01/12</small></span><button class="btn g" type="button" data-arq="comunicado-dedetizacao.pdf"><svg class="ico"><use href="#i-baixar"/></svg><span>Baixar</span></button></li>
+      <li><svg class="fl"><use href="#i-doc"/></svg><span><b>Ofício 009/2026 à prefeitura: poda da tipuana</b><small>postado pela síndica em 25/11</small></span><button class="btn g" type="button" data-arq="oficio-009-2026.pdf"><svg class="ico"><use href="#i-baixar"/></svg><span>Baixar</span></button></li>
+      <li><svg class="fl"><use href="#i-doc"/></svg><span><b>Notificação 013/2026 ao apto 1203</b><small>vaga de visitante · postada pelo subsíndico em 20/11</small></span><button class="btn g" type="button" data-arq="notificacao-013-2026.pdf"><svg class="ico"><use href="#i-baixar"/></svg><span>Baixar</span></button></li>
+    </ul>
+  </div>
+  <div data-painel="balancetes" hidden>
+    <ul class="docs">
+      <li><svg class="fl"><use href="#i-doc"/></svg><span><b>Balancete de novembro de 2026</b><small>postado pelo Escritório Contábil Aurora em 06/12</small></span><button class="btn g" type="button" data-balancete="nov"><svg class="ico"><use href="#i-olho"/></svg><span>Abrir</span></button></li>
+      <li><svg class="fl"><use href="#i-doc"/></svg><span><b>Balancete de outubro de 2026</b><small>postado pelo Escritório Contábil Aurora em 07/11</small></span><button class="btn g" type="button" data-balancete="out"><svg class="ico"><use href="#i-olho"/></svg><span>Abrir</span></button></li>
+      <li><svg class="fl"><use href="#i-doc"/></svg><span><b>Balancete de setembro de 2026</b><small>postado pelo Escritório Contábil Aurora em 06/10</small></span><button class="btn g" type="button" data-arq="balancete-2026-09.pdf"><svg class="ico"><use href="#i-baixar"/></svg><span>Baixar</span></button></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===== PRESTAÇÃO DE CONTAS ===== -->
+<div class="tela" data-tela="contas" data-titulo="Prestação de contas" data-perfil="m s c k">
+  <div class="cab"><h1>Prestação de contas</h1><p>O contador organiza as notas fiscais de cada mês e deixa tudo aqui. Cada despesa mostra o fornecedor e a nota.</p></div>
+  <div class="chips" id="meses" role="group" aria-label="Mês"><button class="chip" type="button" data-mes="nov" aria-pressed="true">Novembro de 2026</button><button class="chip" type="button" data-mes="out" aria-pressed="false">Outubro de 2026</button></div>
+  <div class="saldo" id="saldo"></div>
+  <div class="duas-col">
+    <div class="bloco"><h2>Despesas <small id="n-nf"></small></h2><ul class="desp" id="desp"></ul></div>
+    <div class="bloco"><h2>Receitas</h2><ul class="desp" id="rec"></ul>
+      <div class="bloco"><h2>Perguntas ao contador</h2><div class="qa" id="qa-c"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PESSOAS E CONTRATOS ===== -->
+<div class="tela" data-tela="pessoas" data-titulo="Pessoas e contratos" data-perfil="m s c k">
+  <div class="cab"><h1>Pessoas e contratos</h1><p>Quem faz o quê no prédio, por quanto tempo e quanto custa.</p></div>
+  <div class="bloco" style="margin-top:0"><h2>Gestão</h2>
+    <div class="gente">
+      <div class="bx pessoa"><span class="av br">MV</span><span><b>Márcia Valente</b><small>síndica, apto 601 · mandato até 27/04/2027 · isenta da taxa</small></span></div>
+      <div class="bx pessoa"><span class="av">OL</span><span><b>Otávio Lins</b><small>subsíndico, apto 903 · substitui a síndica nas ausências</small></span></div>
+      <div class="bx pessoa"><span class="av">SP</span><span><b>Síndico profissional</b><small>aprovado na consulta de 02/12 para março de 2027 · contrato vai à assembleia</small></span></div>
+    </div>
+    <div class="bx" style="margin-top:12px"><b>Síndico profissional: o que o contrato vai exigir</b>
+      <ul class="small" style="margin:8px 0 0;padding-left:18px"><li>publicar contrato, honorários e funções nesta aba</li><li>responder perguntas e dúvidas dentro do sistema em até 3 dias úteis</li><li>registrar toda decisão e notificação no painel de decisões</li><li>prestação de contas mensal com o contador</li></ul>
+    </div>
+  </div>
+  <div class="bloco"><h2>Conselho fiscal <small>mandato de 28/04/2026 a 27/04/2028</small></h2>
+    <table class="tab"><thead><tr><th>Nome</th><th>Função</th></tr></thead><tbody>
+      <tr><td>Ana Beatriz Moura<small>apto 302</small></td><td>presidente</td></tr>
+      <tr><td>Jorge Takeda<small>apto 704</small></td><td>conselheiro</td></tr>
+      <tr><td>Célia Nunes<small>apto 1101</small></td><td>conselheira</td></tr>
+      <tr><td>Ricardo Alves<small>apto 403</small></td><td>suplente</td></tr>
+    </tbody></table>
+    <ul class="hist" style="margin-top:6px">
+      <li><span><b>Relatório de outubro</b><small>fiscalização das decisões e do balancete · prazo 15/11</small></span><span class="st ok">entregue 13/11</span></li>
+      <li><span><b>Relatório de novembro</b><small>prazo 15/12</small></span><span class="st wa">em análise</span></li>
+    </ul>
+  </div>
+  <div class="bloco"><h2>Comitê Prédio em Dia</h2>
+    <div class="gente">
+      <div class="bx pessoa"><span class="av br">TM</span><span><b>Tânia Moraes</b><small>apto 401 · responsável pelos relatos<br>tania@predio.exemplo</small></span></div>
+      <div class="bx pessoa"><span class="av">FR</span><span><b>Fernanda Rios</b><small>apto 802<br>fernanda@predio.exemplo</small></span></div>
+      <div class="bx pessoa"><span class="av">GS</span><span><b>Gilberto Saldanha</b><small>apto 1003<br>gilberto@predio.exemplo</small></span></div>
+    </div>
+  </div>
+  <div class="bloco"><h2>Funcionários</h2>
+    <table class="tab"><thead><tr><th>Nome</th><th class="n">Salário</th><th class="n">Admissão</th></tr></thead><tbody>
+      <tr><td>Josué Ferreira<small>porteiro diurno</small></td><td class="n">R$ 2.180,00</td><td class="n">04/03/2019</td></tr>
+      <tr><td>Edson Paiva<small>porteiro noturno</small></td><td class="n">R$ 2.398,00</td><td class="n">15/08/2021</td></tr>
+      <tr><td>Rosângela Dias<small>zeladora</small></td><td class="n">R$ 2.050,00</td><td class="n">02/02/2017</td></tr>
+      <tr><td>Cleiton Rocha<small>auxiliar de limpeza</small></td><td class="n">R$ 1.760,00</td><td class="n">10/06/2024</td></tr>
+    </tbody></table>
+    <h3 style="margin-top:18px">Requisições dos funcionários</h3>
+    <ul class="fila" id="req-pub" style="margin-top:10px"></ul>
+  </div>
+  <div class="bloco"><h2>Prestadores de serviço</h2>
+    <div class="negs">
+      <div class="bx forn"><div class="bol-top"><div><b style="font:700 18px var(--f-d)">Praga Zero Controle Ambiental</b><br><small class="muted">dedetizadora · contrato de 01/2026 a 12/2026</small></div><span class="st sl">ativo</span></div>
+        <div class="lin" style="margin-top:12px"><span>Valor</span><span>R$ 680,00 por aplicação</span></div>
+        <div class="lin"><span>Serviço</span><span>desinsetização e desratização: garagens, lixeiras e caixas de gordura</span></div>
+        <div class="lin"><span>Feitos</span><span>12/03 · 11/06 · 10/09</span></div>
+        <div class="datas"><span>NF 4471</span><span>NF 4719</span><span>NF 5032</span><span class="prox">próximo: 10/12, das 8h às 12h</span><span>depois: 10/03/2027</span></div>
+        <div class="acoes"><button class="btn g peq" type="button" data-arq="contrato-praga-zero-2026.pdf"><svg class="ico"><use href="#i-baixar"/></svg>Contrato</button></div>
+      </div>
+      <div class="bx forn"><div class="bol-top"><div><b style="font:700 18px var(--f-d)">Altimax Elevadores</b><br><small class="muted">manutenção dos 2 elevadores · contrato até 06/2027</small></div><span class="st sl">ativo</span></div>
+        <div class="lin" style="margin-top:12px"><span>Valor</span><span>R$ 1.240,00 por mês (reajuste de 9% em 10/2026)</span></div>
+        <div class="lin"><span>Serviço</span><span>visita mensal, chamados em até 4 horas</span></div>
+        <div class="lin"><span>Feitos</span><span>21/10 · 18/11</span></div>
+        <div class="datas"><span>NF 7781</span><span>NF de novembro pendente</span><span class="prox">próximo: 16/12</span></div>
+        <div class="acoes"><button class="btn g peq" type="button" data-arq="contrato-altimax.pdf"><svg class="ico"><use href="#i-baixar"/></svg>Contrato</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="bloco"><h2>Advogada do condomínio</h2>
+    <div class="bx pessoa"><span class="av br">LC</span><span><b>Dra. Lívia Coutinho</b><small>atende todos os proprietários · R$ 1.800,00 por mês, pagos pela taxa de todos</small></span></div>
+    <form class="bx" id="f-adv" style="margin-top:12px"><label class="campo" style="margin-top:0"><span>Pergunte à advogada</span><textarea name="q" required placeholder="Ex.: a síndica pode proibir mudança no sábado?"></textarea></label><div class="acoes"><button class="btn" type="submit">Enviar pergunta</button></div></form>
+    <div class="qa" id="qa-adv" style="margin-top:12px"></div>
+  </div>
+</div>
+
+<!-- ===== MANUAL ===== -->
+<div class="tela" data-tela="manual" data-titulo="Manual do usuário" data-perfil="m s c k">
+  <div class="cab"><h1>Manual do usuário</h1><p>O que cada pessoa tem a obrigação de preencher e fazer no sistema para a gestão andar bem.</p></div>
+  <details class="man" open><summary><span class="num">1</span><span>Proprietário<small>vota, debate, pede e acompanha</small></span><svg class="ico"><use href="#i-seta"/></svg></summary><div class="corpo"><ul>
+    <li>Para abrir um debate, escolha se é uma <b>dúvida</b> ou uma <b>ocorrência de reclamação</b>. A reclamação vai à votação, com a participação de todos, para decidir a solução.</li>
+    <li>Vote nos debates com votação até o prazo. O voto é aberto: a sua unidade aparece no resultado.</li>
+    <li>Peça a 2ª via do boleto ao contador e, se precisar, proponha a negociação da dívida. A proposta fica pública e vai à votação.</li>
+    <li>Leia e comente as decisões da síndica. Para relatar um problema sem se expor, use a aba Relatos.</li></ul>
+    <p class="ex-m">Exemplo: o vazamento na G2 voltou. Abra um debate do tipo ocorrência, descreva o problema, anexe a foto e proponha duas soluções para todos votarem.</p></div></details>
+  <details class="man"><summary><span class="num">2</span><span>Síndico<small>decide e registra tudo com documento</small></span><svg class="ico"><use href="#i-seta"/></svg></summary><div class="corpo"><ul>
+    <li>Toda decisão vai ao painel de decisões, com motivo e documentos. Todos leem e comentam.</li>
+    <li>Para aplicar multa: motivo, notificação anexa e prazo de defesa.</li>
+    <li>Em infiltração e reparo estrutural, anexe o laudo do engenheiro com ART comprovando que a responsabilidade é da unidade. Sem o laudo, o sistema não publica a multa.</li>
+    <li>Poste notificações e ofícios na aba Documentos e responda as perguntas dentro do sistema.</li></ul></div></details>
+  <details class="man"><summary><span class="num">2.1</span><span>Subsíndico<small>substitui o síndico com as mesmas regras</small></span><svg class="ico"><use href="#i-seta"/></svg></summary><div class="corpo"><ul>
+    <li>Nas ausências do síndico, segue as mesmas obrigações de registro. Cada decisão sai com o nome de quem decidiu.</li></ul></div></details>
+  <details class="man"><summary><span class="num">3</span><span>Contador<small>2ª via, balancete, notas e respostas</small></span><svg class="ico"><use href="#i-seta"/></svg></summary><div class="corpo"><ul>
+    <li>Emite a 2ª via do boleto a pedido do proprietário, aqui no sistema.</li>
+    <li>Anexa o balancete do mês e organiza as notas fiscais dos prestadores na aba Prestação de contas.</li>
+    <li>Responde as dúvidas de todos dentro do próprio sistema.</li></ul></div></details>
+  <details class="man"><summary><span class="num">4</span><span>Prestadores de serviço<small>contrato, datas e notas</small></span><svg class="ico"><use href="#i-seta"/></svg></summary><div class="corpo"><ul>
+    <li>Deixam o contrato com valores e tipos de serviço, as datas dos serviços feitos e dos próximos, e a nota fiscal de cada um.</li></ul>
+    <p class="ex-m">Exemplo: a dedetizadora registra a aplicação de 10/12, anexa a nota no mesmo dia e já marca a de março.</p></div></details>
+  <details class="man"><summary><span class="num">5</span><span>Funcionários<small>cadastro e requisições</small></span><svg class="ico"><use href="#i-seta"/></svg></summary><div class="corpo"><ul>
+    <li>Cadastro com nome, salário e data de admissão.</li>
+    <li>Requisições pelo sistema: pedido de folga, adiantamento, troca de plantão com outro funcionário. A síndica aprova ou recusa, e fica registrado.</li></ul></div></details>
+  <details class="man"><summary><span class="num">6</span><span>Conselho fiscal<small>fiscaliza todo mês</small></span><svg class="ico"><use href="#i-seta"/></svg></summary><div class="corpo"><ul>
+    <li>Nome de todos, período no cargo e função de cada um.</li>
+    <li>Relatório mensal até o dia 15 sobre as decisões do síndico e do subsíndico e sobre o balancete.</li></ul></div></details>
+  <details class="man"><summary><span class="num">7</span><span>Comitê Prédio em Dia<small>guarda os relatos</small></span><svg class="ico"><use href="#i-seta"/></svg></summary><div class="corpo"><ul>
+    <li>Nomes e e-mails publicados na aba Pessoas.</li>
+    <li>Uma pessoa do comitê recebe cada relato com a autoria guardada e publica sem nome e sem unidade.</li>
+    <li>Reúne os relatos como prova quando for preciso levar o caso à assembleia.</li></ul></div></details>
+  <details class="man"><summary><span class="num">8</span><span>Síndico profissional<small>funções, contrato e respostas</small></span><svg class="ico"><use href="#i-seta"/></svg></summary><div class="corpo"><ul>
+    <li>Funções e contrato publicados. Responde perguntas e dúvidas e deixa notificações no sistema.</li>
+    <li>Todas as decisões vão ao painel, onde todos leem o que está sendo feito.</li></ul></div></details>
+  <details class="man"><summary><span class="num">9</span><span>Advogado do condomínio<small>atende todos os proprietários</small></span><svg class="ico"><use href="#i-seta"/></svg></summary><div class="corpo"><ul>
+    <li>Dá assistência a todos os proprietários nas dúvidas sobre a legislação e sobre as decisões do síndico, do subsíndico, do síndico profissional e do contador.</li>
+    <li>É pago com a taxa de todos e responde dentro do sistema, à vista de todos.</li></ul></div></details>
+</div>
+
+<!-- ===== MAIS ===== -->
+<div class="tela" data-tela="mais" data-titulo="Mais" data-perfil="m s c k">
+  <div class="cab"><h1>Tudo do prédio</h1><p>Todas as abas do sistema.</p></div>
+  <div class="mais-l">
+    <button type="button" data-tela="negociacao"><span class="ic ok"><svg class="ico"><use href="#i-troca"/></svg></span><span><b>Negociação</b><small>pedidos de negociação de dívida, com votação</small></span><svg class="ico chev"><use href="#i-seta"/></svg></button>
+    <button type="button" data-tela="debates"><span class="ic br"><svg class="ico"><use href="#i-debate"/></svg></span><span><b>Debates</b><small>dúvidas, ocorrências e votações</small></span><svg class="ico chev"><use href="#i-seta"/></svg></button>
+    <button type="button" data-tela="assembleia"><span class="ic br"><svg class="ico"><use href="#i-assembleia"/></svg></span><span><b>Próxima assembleia</b><small>pauta montada pelo sistema</small></span><svg class="ico chev"><use href="#i-seta"/></svg></button>
+    <button type="button" data-tela="relatos"><span class="ic"><svg class="ico"><use href="#i-relato"/></svg></span><span><b>Relatos</b><small>reclamações anônimas</small></span><svg class="ico chev"><use href="#i-seta"/></svg></button>
+    <button type="button" data-tela="decisoes"><span class="ic wa"><svg class="ico"><use href="#i-decisao"/></svg></span><span><b>Decisões da síndica</b><small>multas, compras, advertências e ofícios</small></span><svg class="ico chev"><use href="#i-seta"/></svg></button>
+    <button type="button" data-tela="docs"><span class="ic sl"><svg class="ico"><use href="#i-pasta"/></svg></span><span><b>Documentos</b><small>convenção, regimento, atas, notificações e balancetes</small></span><svg class="ico chev"><use href="#i-seta"/></svg></button>
+    <button type="button" data-tela="contas"><span class="ic sl"><svg class="ico"><use href="#i-contas"/></svg></span><span><b>Prestação de contas</b><small>despesas do mês com nota fiscal</small></span><svg class="ico chev"><use href="#i-seta"/></svg></button>
+    <button type="button" data-tela="pessoas"><span class="ic"><svg class="ico"><use href="#i-gente"/></svg></span><span><b>Pessoas e contratos</b><small>conselho, comitê, funcionários, prestadores e advogada</small></span><svg class="ico chev"><use href="#i-seta"/></svg></button>
+    <button type="button" data-tela="manual"><span class="ic"><svg class="ico"><use href="#i-livro"/></svg></span><span><b>Manual do usuário</b><small>a obrigação de cada um no sistema</small></span><svg class="ico chev"><use href="#i-seta"/></svg></button>
+  </div>
+</div>
+
+<!-- ===== SÍNDICA: PAINEL ===== -->
+<div class="tela" data-tela="s-painel" data-titulo="Painel da síndica" data-perfil="s">
+  <div class="cab"><p class="tipo">Márcia Valente · síndica · mandato até 27/04/2027</p><h1>Painel da síndica</h1><p>Tudo o que você publica aqui aparece para os 48 proprietários e pode ser comentado.</p></div>
+  <div class="res">
+    <button class="forte" type="button" data-rola="s-perg"><small>Perguntas para você</small><strong id="s-n-perg">2</strong><span>sem resposta</span></button>
+    <button type="button" data-rola="s-req"><small>Requisições</small><strong id="s-n-req">3</strong><span>dos funcionários</span></button>
+    <button type="button" data-tela="decisoes"><small>Em prazo de defesa</small><strong>1</strong><span>apto 304, até 18/12</span></button>
+    <button type="button" data-tela="debates" data-filtro="falta"><small>Votações abertas</small><strong>2</strong><span>portão e fachada</span></button>
+  </div>
+  <div class="acoes"><button class="btn" type="button" data-tela="s-multa"><svg class="ico"><use href="#i-multa"/></svg>Aplicar multa</button><button class="btn g" type="button" data-acao="notif"><svg class="ico"><use href="#i-pasta"/></svg>Postar notificação ou ofício</button></div>
+  <div class="duas-col">
+    <div class="bloco" id="s-perg"><h2>Perguntas para você</h2><ul class="fila" id="s-perg-l"></ul></div>
+    <div class="bloco" id="s-req"><h2>Requisições dos funcionários</h2><ul class="fila" id="s-req-l"></ul></div>
+  </div>
+</div>
+
+<!-- ===== SÍNDICA: MULTA ===== -->
+<div class="tela" data-tela="s-multa" data-titulo="Aplicar multa" data-perfil="s">
+  <div class="cab"><p class="tipo">Márcia Valente · síndica</p><h1>Aplicar multa</h1><p>A multa só é publicada com motivo, notificação e prazo de defesa. Em infiltração e reparo estrutural, o laudo do engenheiro com ART é obrigatório.</p></div>
+  <form class="bx" id="f-multa" novalidate style="max-width:760px">
+    <div class="duas">
+      <label class="campo"><span>Unidade</span><select name="un" id="m-un"></select></label>
+      <label class="campo"><span>Motivo</span><select name="mot" id="m-mot">
+        <option value="infiltracao">Infiltração ou dano estrutural</option>
+        <option value="barulho">Barulho fora do horário</option>
+        <option value="garagem">Uso indevido da garagem</option>
+        <option value="obra">Obra sem comunicação</option>
+      </select></label>
+    </div>
+    <label class="campo"><span>O que aconteceu</span><textarea name="desc" id="m-desc">Infiltração no teto do banheiro do apto 704, com origem no apto 804. O 804 foi avisado em 25/11 e não fez o reparo.</textarea></label>
+    <div class="duas">
+      <label class="campo"><span>Valor</span><input name="valor" value="R$ 812,40"></label>
+      <label class="campo"><span>Prazo de defesa</span><input name="prazo" type="date" value="2026-12-18"></label>
+    </div>
+    <div class="campo"><span>Notificação ao morador</span><button class="anexar" type="button" data-anexa="notificacao-015-2026.pdf"><svg class="ico"><use href="#i-clipe"/></svg>Anexar notificação</button></div>
+    <div class="laudo" id="m-laudo">
+      <b>Laudo do engenheiro com ART</b>
+      <p class="small" style="margin-top:4px">Obrigatório para infiltração e reparo estrutural: o laudo precisa comprovar que a ocorrência é de responsabilidade da unidade.</p>
+      <div class="duas">
+        <label class="campo"><span>Engenheiro responsável</span><input name="eng" value="Eng. civil Tadeu Ramalho"></label>
+        <label class="campo"><span>Número da ART</span><input name="art" placeholder="Ex.: 2620261190275"></label>
+      </div>
+      <div class="campo"><button class="anexar" type="button" data-anexa="laudo-infiltracao-804.pdf" id="m-laudo-arq"><svg class="ico"><use href="#i-clipe"/></svg>Anexar laudo</button></div>
+    </div>
+    <p class="erro" id="m-erro" role="alert"></p>
+    <div class="acoes"><button class="btn" type="submit">Publicar no painel de decisões</button></div>
+    <p class="nota"><svg class="ico"><use href="#i-olho"/></svg>Ao publicar, os 48 proprietários são avisados e a unidade multada recebe a notificação com o prazo de defesa.</p>
+  </form>
+</div>
+
+<!-- ===== CONTADOR ===== -->
+<div class="tela" data-tela="c-painel" data-titulo="Painel do contador" data-perfil="c">
+  <div class="cab"><p class="tipo">Rubens Pacheco · Escritório Contábil Aurora</p><h1>Painel do contador</h1><p>Pedidos de 2ª via, dúvidas dos proprietários e as notas do mês. Toda resposta fica pública.</p></div>
+  <div class="res">
+    <button class="forte" type="button" data-rola="c-seg"><small>Pedidos de 2ª via</small><strong id="c-n-seg">2</strong><span>para emitir</span></button>
+    <button type="button" data-rola="c-duv"><small>Dúvidas</small><strong id="c-n-duv">2</strong><span>esperando resposta</span></button>
+    <button type="button" data-rola="c-nf"><small>Notas de novembro</small><strong id="c-n-nf">9 de 10</strong><span>anexadas</span></button>
+    <button type="button" data-tela="docs" data-aba="balancetes"><small>Balancete de novembro</small><strong>postado</strong><span>em 06/12</span></button>
+  </div>
+  <div class="duas-col">
+    <div class="bloco" id="c-seg"><h2>Pedidos de 2ª via</h2><ul class="fila" id="c-seg-l"></ul></div>
+    <div class="bloco" id="c-duv"><h2>Dúvidas para responder</h2><ul class="fila" id="c-duv-l"></ul></div>
+  </div>
+  <div class="bloco" id="c-nf"><h2>Notas fiscais de novembro <small>vão para a Prestação de contas</small></h2><ul class="fila" id="c-nf-l"></ul></div>
+</div>
+
+<!-- ===== COMITÊ ===== -->
+<div class="tela" data-tela="k-painel" data-titulo="Relatos recebidos" data-perfil="k">
+  <div class="cab"><p class="tipo">Tânia Moraes · Comitê Prédio em Dia · responsável pelos relatos</p><h1>Relatos recebidos</h1><p>Você é a única pessoa que vê a unidade de quem relatou. O relato sai para todos sem nome e sem unidade.</p></div>
+  <div class="res">
+    <button class="forte" type="button" data-rola="k-in"><small>Aguardando publicação</small><strong id="k-n-ag">1</strong><span id="k-n-ag-l">relato novo</span></button>
+    <button type="button" data-tela="relatos"><small>Publicados em 2026</small><strong id="k-n-pub">31</strong><span>na aba Relatos</span></button>
+    <button type="button" data-rola="k-dos"><small>Mais repetido</small><strong>9</strong><span>cobrança sem notificação</span></button>
+    <button type="button" data-tela="assembleia"><small>Na pauta de 27/01</small><strong>1</strong><span>resumo dos relatos</span></button>
+  </div>
+  <div class="bloco" id="k-in"><h2>Caixa de entrada</h2><ul class="fila" id="k-in-l"></ul></div>
+  <div class="bloco" id="k-dos"><h2>Dossiê de 2026 <small>relatos reunidos por categoria</small></h2>
+    <div class="bx dos"><div class="tl" id="dos-l"></div>
+      <p class="lei">Código Civil, art. 1.349: a assembleia especialmente convocada pode destituir o síndico que praticar irregularidades, não prestar contas ou não administrar convenientemente o condomínio, pelo voto da maioria absoluta de seus membros.</p>
+      <div class="acoes"><button class="btn sl" type="button" data-acao="dossie"><svg class="ico"><use href="#i-baixar"/></svg>Baixar dossiê</button></div>
+    </div>
+  </div>
+</div>
+
+</main>
+</div>
+
+<!-- KIT:bottomsheet-html ===== abrir com abrirSheet('<h3>..</h3>...'); fechar com [data-fecha] ===== -->
+<div class="sh-bg" id="sh-bg" data-fecha></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t" hidden><div class="grip"></div><div id="sh-c"></div></div>
+<!-- /KIT:bottomsheet-html -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- KIT:barra-html ===== cada perfil vê os seus 5 destinos ===== -->
+<nav class="bar" aria-label="Navegação inferior">
+  <button type="button" data-tela="inicio" data-p="m"><svg class="ico"><use href="#i-casa"/></svg>Início</button>
+  <button type="button" data-tela="boleto" data-p="m"><svg class="ico"><use href="#i-boleto"/></svg>Boleto</button>
+  <button type="button" data-tela="s-painel" data-p="s"><svg class="ico"><use href="#i-painel"/></svg>Painel</button>
+  <button type="button" data-tela="s-multa" data-p="s"><svg class="ico"><use href="#i-multa"/></svg>Multa</button>
+  <button type="button" data-tela="c-painel" data-p="c"><svg class="ico"><use href="#i-painel"/></svg>Painel</button>
+  <button type="button" data-tela="k-painel" data-p="k"><svg class="ico"><use href="#i-caixa"/></svg>Recebidos</button>
+  <button type="button" data-tela="decisoes" data-p="s"><svg class="ico"><use href="#i-decisao"/></svg>Decisões</button>
+  <button type="button" data-tela="contas" data-p="c"><svg class="ico"><use href="#i-contas"/></svg>Contas</button>
+  <button type="button" data-tela="docs" data-p="c"><svg class="ico"><use href="#i-pasta"/></svg>Documentos</button>
+  <button type="button" data-tela="relatos" data-p="k"><svg class="ico"><use href="#i-relato"/></svg>Relatos</button>
+  <button type="button" data-tela="debates" data-p="m s k"><svg class="ico"><use href="#i-debate"/></svg>Debates</button>
+  <button type="button" data-tela="assembleia" data-p="m c k"><svg class="ico"><use href="#i-assembleia"/></svg>Assembleia</button>
+  <button type="button" data-tela="mais" data-p="m s c k"><svg class="ico"><use href="#i-mais"/></svg>Mais</button>
+</nav>
+<!-- /KIT:barra-html -->
+
+<!-- KIT:rodape-html -->
+<footer><div class="wrap">
+  <span class="rod-p"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1D2430"/><rect x="14" y="14" width="24" height="38" rx="2" fill="#F3F0E8"/><rect x="28" y="28" width="6" height="5" fill="#C24B2E"/><path d="M36 10h16a4 4 0 0 1 4 4v9a4 4 0 0 1-4 4h-7l-6 5v-5h-3a4 4 0 0 1-4-4v-9a4 4 0 0 1 4-4z" fill="#E0A526"/></svg><span><b style="color:var(--ink)">Prédio em Dia</b><br>Protótipo navegável. Prédio, nomes, unidades e valores são de exemplo.</span></span>
+  <a class="sig" href="https://vlfcandido.github.io" target="_blank" rel="noopener" aria-label="Protótipo feito por Vinicius Candido, vlfcandido.github.io"><span class="sig-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V4h9v17M3 21h18"/><path d="M9 8h1M12 8h1M9 12h1M9 16h1M12 16h1"/><rect x="11.5" y="11.3" width="2" height="1.6" fill="#E0A526" stroke="#E0A526"/><path d="M15 6.5h5.5v4h-2.3l-1.7 1.6V10.5H15"/></svg></span><span><small>Protótipo feito por</small><b>Vinicius Candido</b><em>vlfcandido.github.io</em></span></a>
+  <p class="aviso-med">Visitas medidas de forma anônima, sem gravar o que é digitado.</p>
+</div></footer>
+<!-- /KIT:rodape-html -->
+
+<script>
+/* PROJETO: Prédio em Dia. Dados de exemplo e comportamento das telas.
+   Nada roda no carregamento além de declarar os dados e ligar ouvintes; cada tela se desenha quando é mostrada. */
+(function(){
+"use strict";
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ico=n=>`<svg class="ico" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const sig=(t)=>t.split(/\s+/).filter(Boolean).map(p=>p[0]).join('').slice(0,2).toUpperCase();
+
+/* as 48 unidades, de cima para baixo, como a fachada */
+const UNID=[];for(let a=12;a>=1;a--)for(let c=1;c<=4;c++)UNID.push(String(a*100+c));
+const TOTAL=UNID.length;
+
+/* sorteio fixo: o mesmo voto para a mesma unidade em toda visita */
+function rnd(seed){let s=seed>>>0;return()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296}}
+/** Distribui votos nominais pelas unidades conforme a contagem pedida; `fixos` crava o voto de unidades específicas. */
+function nominal(seed,cont,fixos){
+  const r=rnd(seed),livres=UNID.filter(u=>!(u in fixos)).map(u=>[u,r()]).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);
+  const out=Object.assign({},fixos);let i=0;
+  cont.forEach(([k,n])=>{const ja=Object.values(fixos).filter(v=>v===k).length;for(let j=0;j<n-ja;j++)out[livres[i++]]=k});
+  while(i<livres.length)out[livres[i++]]=null;
+  return out;
+}
+/** Conta os votos de um debate com votação. */
+function apurar(d){const t={};d.opcoes.forEach(o=>t[o.k]=0);let nv=0;Object.values(d.votos).forEach(v=>{if(v==null)nv++;else t[v]++});return{t,nv,votaram:TOTAL-nv}}
+
+const SN=[{k:'S',l:'Sim'},{k:'N',l:'Não'},{k:'A',l:'Abstenção'}];
+const DEB=[
+ {id:'cameras',tipo:'duvida',st:'naolido',t:'Quem tem acesso às gravações das câmeras do hall?',autor:'Apto 602',quando:'hoje, 09:12',
+  txt:'Na semana passada uma imagem minha entrando com compras circulou num grupo de moradores. Quero saber quem tem a senha do gravador, por quanto tempo as imagens ficam guardadas e se existe registro de quem acessou.',
+  coms:[['Apto 1003','hoje, 10:02','Também quero saber. Pela convenção, imagem só sai com pedido formal ou ordem da polícia.'],['Contador · Aurora','hoje, 11:30','O contrato da empresa de câmeras prevê guarda de 30 dias. A lista de quem tem a senha precisa vir da síndica.']]},
+ {id:'vazamento',tipo:'ocorrencia',st:'naolido',t:'Vazamento na garagem G2, ao lado da vaga 31',autor:'Apto 204',quando:'ontem, 19:40',
+  txt:'Pinga água do teto há 12 dias e já manchou dois carros. Abri chamado na portaria em 26/11 e não tive retorno. Se o conserto passar de R$ 2.000, peço que a solução vá à votação.',
+  coms:[['Apto 1202','ontem, 21:15','Minha vaga é a 30. O carro amanheceu com manchas brancas no capô.']]},
+ {id:'salao',tipo:'ocorrencia',st:'opiniao',t:'Salão de festas aos domingos até as 22h',autor:'Apto 1201',quando:'04/12',
+  txt:'Hoje o regimento fecha o salão às 18h aos domingos. Proponho ampliar até as 22h, com taxa extra de limpeza de R$ 80. Antes de levar à votação, quero ouvir quem mora nos andares de baixo.',
+  coms:[['Apto 101','04/12','Moro em cima do salão. Até as 22h com som baixo eu aceito.'],['Apto 302','05/12','Concordo, desde que a portaria registre a hora em que a festa acabou.']]},
+ {id:'portao',tipo:'votacao',st:'falta',t:'Troca do portão da garagem: três orçamentos',autor:'Síndica Márcia Valente',quando:'01/12',prazo:'14/12 às 23h59',
+  txt:'O motor do portão queimou duas vezes em 2026. Seguem três orçamentos completos, com motor, instalação e garantia. O valor sai do fundo de reserva.',
+  opcoes:[{k:'A',l:'Portões Sentinela',d:'R$ 18.900 · garantia de 2 anos'},{k:'B',l:'GaragemTec',d:'R$ 22.400 · garantia de 3 anos'},{k:'C',l:'Automatiza Sul',d:'R$ 15.700 · garantia de 1 ano'},{k:'N',l:'Nenhum, pedir novos orçamentos',d:'a votação volta em janeiro'}],
+  cont:[['A',11],['B',4],['C',9],['N',2]],fix:{'801':null},seed:7,
+  coms:[['Apto 704','02/12','A Automatiza Sul fez o portão do prédio vizinho. Lá quebrou em oito meses.'],['Apto 503','03/12','Vou de Sentinela. Dois anos de garantia pelo preço do meio.']]},
+ {id:'fachada',tipo:'votacao',st:'falta',t:'Usar o fundo de reserva na pintura da fachada?',autor:'Conselho fiscal',quando:'28/11',prazo:'12/12 às 23h59',
+  txt:'A pintura custa R$ 38.600, no orçamento da Cores Vivas, o menor de três. O fundo tem R$ 48.230. Se for aprovado, o fundo fica com R$ 9.630 e a taxa de reserva continua em 10%.',
+  opcoes:SN,cont:[['S',14],['N',10],['A',1]],fix:{'801':null},seed:11,
+  coms:[['Apto 1104','29/11','Prefiro esperar o fundo passar de R$ 60 mil. Se o portão também sair do fundo, ficamos sem reserva.']]},
+ {id:'patinete',tipo:'votacao',st:'votado',t:'Proibir carregar patinete elétrico na garagem',autor:'Apto 903',quando:'20/11',prazo:'10/12 às 23h59',
+  txt:'Três patinetes ficam carregando toda noite na tomada da garagem. A energia é da área comum e bateria de lítio tem risco de incêndio.',
+  opcoes:SN,cont:[['S',20],['N',8],['A',2]],fix:{'801':'S'},seed:3,coms:[['Apto 205','21/11','Tenho patinete e concordo. Dá para carregar em casa.']]},
+ {id:'sindprof',tipo:'votacao',st:'encerrada',t:'Contratar síndico profissional a partir de março de 2027',autor:'Comitê Prédio em Dia',quando:'10/11',prazo:'encerrada em 02/12',
+  txt:'Consulta para levar à assembleia: contratar síndico profissional, com contrato de 12 meses e prestação de contas mensal neste sistema.',
+  opcoes:SN,cont:[['S',26],['N',13],['A',3]],fix:{'801':'S'},seed:5,res:'Aprovada para a assembleia: 26 a favor, 13 contra e 3 abstenções',
+  coms:[['Apto 601','12/11','Como síndica, apoio a transição e passo o arquivo completo.']]},
+ {id:'piscina',tipo:'votacao',st:'encerrada',t:'Piscina aberta até as 22h no verão',autor:'Apto 502',quando:'03/11',prazo:'encerrada em 24/11',
+  txt:'De dezembro a março, a piscina fecharia às 22h, e não às 20h. A iluminação já existe e o custo extra de energia é de cerca de R$ 90 por mês.',
+  opcoes:SN,cont:[['S',31],['N',9],['A',2]],fix:{'801':'N'},seed:9,res:'Aprovada: 31 a favor, 9 contra e 2 abstenções',coms:[]}
+];
+DEB.forEach(d=>{if(d.opcoes)d.votos=nominal(d.seed,d.cont,d.fix)});
+const ROT={naolido:['Não lido','br'],opiniao:['Falta sua opinião','wa'],lido:['Você já opinou','mu'],falta:['Falta seu voto','br'],votado:['Você já votou','ok'],encerrada:['Votação encerrada','sl']};
+const TIPO={duvida:'Dúvida',ocorrencia:'Ocorrência de reclamação',votacao:'Debate com votação'};
+const FILTROS=[['todos','Todos'],['naolido','Não lidos'],['opiniao','Falta sua opinião'],['falta','Falta seu voto'],['votado','Já votados'],['encerrada','Encerradas']];
+
+const NEG=[
+ {un:'503',quando:'05/12',divida:4860,prop:'Pagar os R$ 4.860,00 de seis meses em 10 parcelas de R$ 486,00, junto com a taxa, sem a multa de 2% e mantendo os juros de 1% ao mês.',mot:'Perdi o emprego em junho e voltei a trabalhar em novembro.',prazo:'15/12',fav:18,con:7,meu:null,st:'aberta'},
+ {un:'1002',quando:'18/11',divida:1650,prop:'Desconto de 50% na multa de julho, de R$ 812,40 para R$ 406,20.',mot:'A multa foi por barulho numa festa e diz que não recebeu notificação.',prazo:'01/12',fav:12,con:21,meu:'con',st:'encerrada',res:'Recusada: 12 a favor e 21 contra. Vai à assembleia de 27/01.'}
+];
+let PED={}; /* pedidos de 2ª via do apto 801, por mês */
+const SEGVIA=[{un:'503',mes:'Novembro de 2026',quando:'07/12, 18:40',mot:'Não recebi o boleto'},{un:'1104',mes:'Dezembro de 2026',quando:'hoje, 07:55',mot:'Mudança de titular'}];
+const DUV=[{un:'1201',quando:'07/12',q:'Por que a conta de água subiu 18% em outubro?'},{un:'404',quando:'05/12',q:'O reajuste de 9% do elevador entrou em qual mês do balancete?'}];
+const QAC=[{un:'703',q:'Onde está a nota da pintura do hall?',r:'Está em outubro, na linha Pintura do hall: NF 1187 da Cores Vivas.',quando:'08/11'}];
+const PERG=[{un:'602',quando:'hoje',q:'Quem tem a senha do gravador das câmeras? Quero a lista.'},{un:'204',quando:'ontem',q:'Quando o vazamento da garagem G2 vai ser consertado?'}];
+const REQ=[{nome:'Josué Ferreira',cargo:'porteiro diurno',tipo:'Folga',det:'24/12, compensando o sábado 19/12',st:null},{nome:'Edson Paiva',cargo:'porteiro noturno',tipo:'Troca de plantão',det:'31/12 com Josué Ferreira, que já aceitou',st:null},{nome:'Rosângela Dias',cargo:'zeladora',tipo:'Adiantamento',det:'40% do salário, R$ 820,00, no dia 15/12',st:null}];
+const ADV=[{un:'205',quando:'07/12',q:'A síndica pode me multar sem notificação escrita?',r:'O Código Civil permite a multa (art. 1.336, § 2º), mas a convenção do Mirante, no capítulo 9, exige notificação escrita e 10 dias para defesa antes da cobrança. Sem isso, a multa pode ser contestada. Posso ajudar a redigir o pedido de cancelamento.'},{un:'703',quando:'01/12',q:'Tenho direito de ver os extratos bancários do condomínio?',r:'Sim. A síndica deve prestar contas quando exigidas (art. 1.348, VIII). Já pedi que os extratos entrem todo mês na aba Prestação de contas.'}];
+const ESC=[{para:'Contador',de:'Apto 1201',q:'Por que a conta de água subiu 18% em outubro?'},{para:'Síndica',de:'Apto 404',q:'O contrato do elevador foi reajustado em 9% sem orçamento novo. Por quê?'},{para:'Síndica',de:'Apto 602',q:'Quem tem a senha do gravador das câmeras?'}];
+const DEC=[
+ {tipo:'Multa',st:['Em prazo de defesa','wa'],t:'Multa ao apto 304 por infiltração no teto do apto 204',quem:'Márcia Valente, síndica',quando:'07/12, 18:20',
+  campos:[['Motivo','Vazamento no box do banheiro do 304 causou infiltração no teto do 204. O 304 foi avisado em 12/11 e não fez o reparo.'],['Valor','R$ 812,40, uma taxa (art. 1.336, § 2º, do Código Civil e capítulo 9 da convenção)'],['Prazo de defesa','até 18/12/2026'],['Laudo','Eng. civil Tadeu Ramalho, ART 2620261189043: a origem é o ralo do box do 304']],
+  anexos:['notificacao-014-2026.pdf','laudo-infiltracao-204.pdf','art-2620261189043.pdf'],
+  coms:[['Apto 204','07/12','Obrigado por anexar o laudo. Meu teto está manchado há um mês.'],['Apto 304','08/12','Vou apresentar defesa. O encanador veio em 20/11 e trocou o ralo.'],['Conselho fiscal','08/12','Pedimos que a nota do encanador do 304 seja anexada à defesa.']]},
+ {tipo:'Compra emergencial',st:['Concluída','ok'],t:'Compra de bomba d’água nova para a cisterna',quem:'Márcia Valente, síndica',quando:'18/11',
+  campos:[['Motivo','A bomba principal queimou na madrugada de 17/11 e os andares altos ficaram sem água.'],['Valor','R$ 3.900,00, o menor de três orçamentos (R$ 3.900, R$ 4.350 e R$ 4.720)'],['Pago com','caixa do mês; a nota está na prestação de contas de novembro']],
+  anexos:['orcamentos-bomba.pdf','nf-hidroforte-2211.pdf'],coms:[['Apto 1102','19/11','Rápido e com os três orçamentos. Assim que tem que ser.']]},
+ {tipo:'Advertência',st:['Sem multa','sl'],t:'Advertência ao apto 1203: carro na vaga de visitante por cinco dias',quem:'Otávio Lins, subsíndico',quando:'20/11',
+  campos:[['Motivo','Regimento interno, art. 22: a vaga de visitante é rotativa, de até 24 horas.'],['Notificação','013/2026, entregue em mãos em 20/11']],anexos:['notificacao-013-2026.pdf'],coms:[]},
+ {tipo:'Ofício',st:['Aguardando a prefeitura','mu'],t:'Ofício à prefeitura pedindo a poda da tipuana da calçada',quem:'Márcia Valente, síndica',quando:'25/11',
+  campos:[['Por quê','Os galhos encostam na fiação e na janela do 201.'],['Protocolo','prefeitura, 2026/118.442']],anexos:['oficio-009-2026.pdf'],coms:[['Apto 201','26/11','Obrigada!']]}
+];
+const REL=[
+ {p:'R-0032',quando:'hoje, 08:40',cat:'Tratamento',txt:'Na reunião de ontem com a administração, fui chamada de “encrenqueira” na frente de dois funcionários depois de pedir o contrato das câmeras.',un:'1102',pub:false,eu:0},
+ {p:'R-0031',quando:'06/12',cat:'Cobrança sem notificação',txt:'Recebi multa por barulho direto no boleto. Não houve notificação escrita nem prazo para defesa.',un:'205',pub:true,eu:4},
+ {p:'R-0029',quando:'29/11',cat:'Acesso a documentos',txt:'Pedi por e-mail os extratos bancários de setembro e outubro há 30 dias. Não tive resposta.',un:'703',pub:true,eu:7},
+ {p:'R-0027',quando:'21/11',cat:'Tratamento',txt:'Fui interrompida e constrangida na assembleia de novembro quando perguntei sobre o reajuste do elevador.',un:'404',pub:true,eu:3},
+ {p:'R-0024',quando:'12/11',cat:'Ordens a funcionários',txt:'O porteiro disse ter recebido ordem de não liberar meu pedreiro, sem nenhuma explicação por escrito.',un:'902',pub:true,eu:2},
+ {p:'R-0019',quando:'30/10',cat:'Obras sem aprovação',txt:'A pintura do hall começou sem aprovação em assembleia e sem os três orçamentos.',un:'1001',pub:true,eu:9}
+];
+const DOS=[['Cobrança sem notificação',9],['Acesso a documentos',7],['Tratamento',6],['Obras sem aprovação',5],['Ordens a funcionários',4]];
+const CONTAS={
+ nov:{nome:'novembro de 2026',fundo:48230,
+  rec:[['Taxas recebidas','44 de 48 unidades',35745.60],['Multas e juros','4 unidades',412.30],['Aluguel do salão','3 eventos',450]],
+  desp:[['Folha e encargos','4 funcionários, INSS e FGTS','guias pagas',14880,true],['Água e esgoto','concessionária de saneamento','fatura 11/2026',6112.45,true],['Energia das áreas comuns','distribuidora de energia','fatura 11/2026',2384.10,true],['Manutenção dos elevadores','Altimax Elevadores','NF 7904',1240,false],['Limpeza da caixa d’água','HidroLimp','NF 3390',950,true],['Bomba d’água da cisterna','Hidroforte Bombas','NF 2211',3900,true],['Contabilidade','Escritório Contábil Aurora','NF 0871',1150,true],['Seguro predial, parcela 8 de 12','seguradora','apólice',890,true],['Material de limpeza','Casa da Limpeza','NF 15520',612.80,true],['Jardinagem','Verde Vivo Jardins','NF 0412',540,true]]},
+ out:{nome:'outubro de 2026',fundo:47540,
+  rec:[['Taxas recebidas','45 de 48 unidades',35120.40],['Multas e juros','3 unidades',286.10]],
+  desp:[['Folha e encargos','4 funcionários, INSS e FGTS','guias pagas',14880,true],['Água e esgoto','concessionária de saneamento','fatura 10/2026',7240.90,true],['Energia das áreas comuns','distribuidora de energia','fatura 10/2026',2298.60,true],['Manutenção dos elevadores','Altimax Elevadores','NF 7781',1240,true],['Pintura do hall','Cores Vivas','NF 1187',4600,true],['Contabilidade','Escritório Contábil Aurora','NF 0858',1150,true],['Seguro predial, parcela 7 de 12','seguradora','apólice',890,true],['Material de limpeza','Casa da Limpeza','NF 15377',588.20,true],['Jardinagem','Verde Vivo Jardins','NF 0398',540,true]]}
+};
+let filtro='todos',atual='portao',escolha=null,mesC='nov',abaDoc='base',protoRel=33;
+
+/* ---------- debates ---------- */
+function cartaoDebate(d){
+  const [rl,rc]=ROT[d.st];let mini='';
+  if(d.opcoes){const a=apurar(d);mini=`<span class="mini"><span class="pilha" aria-hidden="true">${d.opcoes.map((o,i)=>`<span style="flex:${a.t[o.k]};background:var(--c${i})"></span>`).join('')}<span style="flex:${a.nv}"></span></span><small>${a.votaram} de ${TOTAL} unidades votaram</small></span>`}
+  const n=d.coms.length;
+  return `<button type="button" class="deb${d.st==='naolido'?' nao':''}" data-deb="${d.id}"><span class="l1"><span class="tp">${TIPO[d.tipo]}</span><span class="st ${rc}">${rl}</span></span><span class="dt">${esc(d.t)}</span>${mini}<span class="meta"><span>${esc(d.autor)} · ${d.quando}</span><span>${n} ${n===1?'opinião':'opiniões'}</span>${d.prazo&&d.st!=='encerrada'?`<span>vota até ${d.prazo}</span>`:''}</span></button>`;
+}
+function desenhaDebates(){
+  $('#chips').innerHTML=FILTROS.map(([k,l])=>{const n=k==='todos'?DEB.length:DEB.filter(d=>d.st===k).length;return `<button class="chip" type="button" data-filtro-chip="${k}" aria-pressed="${k===filtro}">${l}<i>${n}</i></button>`}).join('');
+  const lista=DEB.filter(d=>filtro==='todos'||d.st===filtro);
+  $('#debs').innerHTML=lista.length?lista.map(cartaoDebate).join(''):`<p class="muted">Nada aqui agora. Quando entrar algo novo, aparece nesta lista.</p>`;
+}
+function abrirDebate(id){
+  const d=DEB.find(x=>x.id===id);if(!d)return;
+  atual=id;escolha=null;if(d.st==='naolido')d.st=d.opcoes?'falta':'opiniao';
+  if(location.hash==='#debate')desenhaDebate();else ir('debate');
+}
+function blocoApuracao(d){
+  const a=apurar(d),max=Math.max(...Object.values(a.t));
+  const linhas=d.opcoes.map((o,i)=>{const n=a.t[o.k],p=a.votaram?Math.round(n/a.votaram*100):0;return `<div class="tr"><span class="bol" style="background:var(--c${i})"></span><span>${esc(o.l)}</span><b>${n}</b><div class="barra-g in"><i style="--w:${p}%;background:var(--c${i})"></i></div></div>`}).join('');
+  const fach=[];for(let a2=12;a2>=1;a2--){fach.push(`<div class="andar"><span>${a2}º</span>${[1,2,3,4].map(c=>{const u=String(a2*100+c),v=d.votos[u],o=d.opcoes.find(x=>x.k===v);return `<span class="un${u==='801'?' eu':''}${o?'':' nv'}" title="${u}: ${o?esc(o.l):'não votou'}">${u}<i>${o?o.k:'–'}</i></span>`}).join('')}</div>`)}
+  return `<div class="bx"><h2>Apuração</h2><p class="muted small" style="margin-top:4px">${a.votaram} de ${TOTAL} unidades votaram${d.st==='encerrada'?'':' até agora'} · ${a.nv} não votaram</p><div class="tl">${linhas}</div>
+  <details class="voto"><summary>Voto de cada unidade</summary><p class="small muted">Voto aberto. Letra da opção: ${d.opcoes.map(o=>`${o.k} = ${esc(o.l)}`).join(' · ')}.</p><div class="fach">${fach.join('')}</div></details></div>`;
+}
+function blocoVoto(d){
+  if(d.st==='falta'||(d.opcoes&&d.st!=='votado'&&d.st!=='encerrada')){
+    return `<div class="bloco"><h2>Seu voto <small>até ${d.prazo}</small></h2><div class="ops" role="group" aria-label="Opções de voto">${d.opcoes.map(o=>`<button type="button" class="op" data-op="${o.k}" aria-pressed="${escolha===o.k}"><span class="rd"></span><span><b>${esc(o.l)}</b>${o.d?`<small>${esc(o.d)}</small>`:''}</span></button>`).join('')}</div>
+    <div class="acoes"><button class="btn" type="button" id="votar"${escolha?'':' disabled style="opacity:.5"'}>Confirmar voto do apto 801</button></div>
+    <p class="nota">${ico('olho')}O voto não é secreto: a unidade 801 aparece com o voto na apuração.</p></div>`;
+  }
+  const meu=d.opcoes.find(o=>o.k===d.votos['801']);
+  if(d.st==='votado')return `<div class="voto-meu">${ico('ok')}<span><b>Você votou: ${meu?esc(meu.l):'—'}</b><br><span class="small">A votação fecha em ${d.prazo}. O resultado vai para a próxima assembleia.</span></span></div>`;
+  return `<div class="resultado"><b>${esc(d.res)}</b><p class="small" style="margin-top:4px">O apto 801 votou: ${meu?esc(meu.l):'não votou'}. O documento com o voto de cada unidade já está na pauta da próxima assembleia.</p>
+    <div class="acoes"><button class="btn sl" type="button" data-doc="${d.id}">${ico('olho')}Ver documento</button><button class="btn g" type="button" data-baixar="${d.id}">${ico('baixar')}Baixar</button><button class="btn g" type="button" data-tela="assembleia">Ver na pauta</button></div></div>`;
+}
+function blocoComs(d,form){
+  const lista=d.coms.map(([a,q,t])=>`<div class="com"><span class="av${a.includes('801')?' br':''}">${esc(a.replace('Apto ','').slice(0,4))}</span><div><b>${esc(a)}</b><small>${esc(q)}</small><p>${esc(t)}</p></div></div>`).join('')||'<p class="muted">Ninguém opinou ainda.</p>';
+  return `<div class="bloco"><h2>Opiniões <small>${d.coms.length}</small></h2><div class="coms">${lista}</div>
+  ${form?`<form class="bx" data-f="com-deb" style="margin-top:14px"><label class="campo" style="margin-top:0"><span>Sua opinião</span><textarea name="t" required placeholder="Escreva o que você pensa. Sai com o número da sua unidade."></textarea></label><div class="acoes"><button class="btn" type="submit">Publicar opinião</button></div></form>`:''}</div>`;
+}
+function desenhaDebate(){
+  const d=DEB.find(x=>x.id===atual)||DEB[0];const [rl,rc]=ROT[d.st];
+  let h=`<button class="volta" type="button" data-tela="debates">${ico('volta')}Debates</button>
+  <div class="cab"><p class="tipo">${TIPO[d.tipo]} <span class="st ${rc}">${rl}</span></p><h1>${esc(d.t)}</h1><p>Aberto por ${esc(d.autor)} · ${d.quando}</p></div>
+  <div class="det"><div><div class="bx texto"><p>${esc(d.txt)}</p></div>${d.opcoes?blocoVoto(d):''}${blocoComs(d,d.st!=='encerrada')}</div>${d.opcoes?`<aside class="det-l">${blocoApuracao(d)}</aside>`:''}</div>`;
+  $('#debate-c').innerHTML=h;
+}
+/** Monta o documento de resultado: totais e voto de cada unidade. */
+function docResultado(d){
+  const a=apurar(d);
+  const tot=d.opcoes.map(o=>`<tr><td>${esc(o.l)}</td><td>${a.t[o.k]}</td></tr>`).join('')+`<tr><td>Não votaram</td><td>${a.nv}</td></tr>`;
+  const linhas=UNID.slice().reverse().map(u=>{const o=d.opcoes.find(x=>x.k===d.votos[u]);return `<tr><td>${u}</td><td>${o?esc(o.l):'não votou'}</td></tr>`}).join('');
+  return `<h2>Resultado de votação</h2><p>Edifício Mirante das Acácias · Prédio em Dia</p><p><b>${esc(d.t)}</b></p><p>Aberta em ${d.quando} por ${esc(d.autor)}; ${d.prazo}. Voto aberto, com a unidade identificada.</p><p><b>${esc(d.res||'')}</b></p><table><thead><tr><th>Opção</th><th>Votos</th></tr></thead><tbody>${tot}</tbody></table><table><thead><tr><th>Unidade</th><th>Voto</th></tr></thead><tbody>${linhas}</tbody></table><p>Encaminhado à pauta da assembleia de 27/01/2027.</p>`;
+}
+function baixar(nome,corpo){
+  const b=new Blob([`<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>${nome}</title><style>body{font:15px/1.5 system-ui,sans-serif;max-width:720px;margin:32px auto;padding:0 16px;color:#1D2430}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #ccc;padding:6px 8px;text-align:left}</style></head><body>${corpo}</body></html>`],{type:'text/html'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nome+'.html';document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800);toast('Baixado: '+nome+'.html');
+}
+
+/* ---------- início, boleto, negociação ---------- */
+function desenhaInicio(){
+  $('#n-votos').textContent=DEB.filter(d=>d.st==='falta').length;
+  $('#n-pauta').textContent=(6+ESC.length)+' itens na pauta';
+}
+function statusPedido(mes){
+  const p=PED[mes];if(!p)return '';
+  return p==='emitida'?`<p class="pedido ok">${ico('ok')}2ª via de ${mes.toLowerCase()} emitida pelo contador, com novo vencimento em 15/12.</p><div class="acoes" style="margin-top:10px"><button class="btn peq g" type="button" data-copia="23793381286008294023741000064105913280000083012">${ico('copia')}Copiar linha da 2ª via</button></div>`
+    :`<p class="pedido">${ico('relogio')}2ª via de ${mes.toLowerCase()} pedida agora. O contador emite em até 1 dia útil.</p>`;
+}
+function desenhaBoleto(){
+  $('#st-dez').innerHTML=statusPedido('Dezembro de 2026');$('#st-out').innerHTML=statusPedido('Outubro de 2026');
+  $('#n-neg').textContent=NEG.filter(n=>n.st==='aberta').length+' aberta'+(NEG.filter(n=>n.st==='aberta').length>1?'s':'');
+}
+function desenhaNeg(){
+  $('#neg-l').innerHTML=NEG.map((n,i)=>{
+    /* quem propõe não vota na própria proposta: votam 47 das 48 unidades */
+    const nv=TOTAL-1-n.fav-n.con;
+    const voto=n.st==='aberta'?(n.meu?`<p class="voto-meu">${ico('ok')}<span>Você votou <b>${n.meu==='fav'?'a favor':'contra'}</b>. A votação vai até ${n.prazo}.</span></p>`:(n.un==='801'?`<p class="nota">${ico('relogio')}Sua proposta está em votação até ${n.prazo}. Você não vota na própria proposta.</p>`:`<div class="acoes"><button class="btn sl" type="button" data-neg="${i}" data-v="fav">A favor</button><button class="btn g" type="button" data-neg="${i}" data-v="con">Contra</button></div>`))
+      :`<div class="resultado"><b>${esc(n.res)}</b></div>`;
+    return `<div class="bx neg${n.un==='801'?' minha':''}"><div class="bol-top"><div><small class="muted" style="font-weight:700;font-size:14px">${n.un==='801'?'Sua proposta':'Proposta do'}</small><div class="un-g">Apto ${n.un}</div></div><span class="st ${n.st==='aberta'?'br':'sl'}">${n.st==='aberta'?'votação até '+n.prazo:'encerrada'}</span></div>
+    <p class="small muted" style="margin-top:6px">Dívida de ${brl(n.divida)} · publicada em ${n.quando}</p><p class="prop">${esc(n.prop)}</p>${n.mot?`<p class="mot">“${esc(n.mot)}”</p>`:''}
+    <div class="placar"><div class="f"><b>${n.fav}</b><small>a favor</small></div><div class="c"><b>${n.con}</b><small>contra</small></div><div><b>${nv}</b><small>não votaram</small></div></div>${voto}</div>`;
+  }).join('');
+}
+
+/* ---------- assembleia ---------- */
+function desenhaAssembleia(){
+  const g=(titulo,icone,itens)=>`<div class="grupo"><h3>${ico(icone)}${titulo}</h3><ol class="pauta">${itens.map(([b,s])=>`<li><span><b>${b}</b><small>${s}</small></span></li>`).join('')}</ol></div>`;
+  $('#pauta').innerHTML=
+    g('Resultados de votação','debate',[['Contratar síndico profissional a partir de março de 2027','veio de Debates · encerrada em 02/12 · 26 a favor, 13 contra, 3 abstenções · documento anexo'],['Piscina aberta até as 22h no verão','veio de Debates · encerrada em 24/11 · 31 a favor, 9 contra · documento anexo']])+
+    g('Negociações','troca',[['Apto 1002: desconto de 50% na multa de julho','veio de Negociação · recusada por 21 a 12 · cabe à assembleia ratificar'],['Apto 503: dívida em 10 parcelas','veio de Negociação · votação até 15/12 · entra com o resultado']])+
+    g('Pedidos de esclarecimento','assembleia',ESC.map(e=>[esc(e.q),`pedido por ${esc(e.de)} · para ${esc(e.para)}`]))+
+    g('Dúvidas diversas','livro',[['Pode instalar ar-condicionado na fachada sem padrão definido?','veio de Debates · dúvida do apto 1103 · a advogada responde na assembleia']])+
+    g('Relatos','relato',[['Resumo dos 31 relatos anônimos de 2026','veio de Relatos · o Comitê Prédio em Dia apresenta, sem identificar ninguém']]);
+}
+
+/* ---------- relatos e comitê ---------- */
+function desenhaRelatos(){
+  const pubs=REL.filter(r=>r.pub);
+  $('#n-rel').textContent=(26+pubs.length)+' relatos em 2026';
+  $('#rel-l').innerHTML=pubs.map(r=>`<div class="bx rel"><div class="l1"><span><b>${r.p}</b> · ${esc(r.cat)}</span><span>${r.quando}</span></div><p class="t">${esc(r.txt)}</p><button class="eu" type="button" data-eu="${r.p}" aria-pressed="${!!r.euMeu}">${ico('gente')}Isso também aconteceu comigo · ${r.eu}</button></div>`).join('');
+}
+function desenhaComite(){
+  const ag=REL.filter(r=>!r.pub);
+  $('#k-n-ag').textContent=ag.length;$('#k-n-ag-l').textContent=ag.length===1?'relato novo':'relatos novos';$('#k-n-pub').textContent=26+REL.filter(r=>r.pub).length;
+  $('#k-in-l').innerHTML=REL.slice(0,5).map(r=>`<li><div class="l1"><span><b>${r.p}</b> <small>· ${esc(r.cat)} · ${r.quando}</small></span>${r.pub?'<span class="st ok">publicado sem nome</span>':'<span class="st br">aguardando publicação</span>'}</div><p class="q">${esc(r.txt)}</p>
+   <div class="acoes" style="margin-top:10px"><button class="lacre${r.aberto?' aberto':''}" type="button" data-lacre="${r.p}">${ico(r.aberto?'olho':'cadeado')}${r.aberto?'Registro: apto '+r.un+' · só você vê':'Unidade lacrada · ver registro'}</button>${r.pub?'':`<button class="btn peq" type="button" data-publica="${r.p}">Publicar sem nome</button>`}</div></li>`).join('');
+  const max=Math.max(...DOS.map(x=>x[1])),tot=DOS.reduce((s,x)=>s+x[1],0);
+  $('#dos-l').innerHTML=DOS.map(([c,n])=>`<div class="tr"><span>${c}</span><b>${n}</b><div class="barra-g in"><i style="--w:${Math.round(n/max*100)}%;background:var(--slate)"></i></div></div>`).join('')+`<p class="small muted">${tot} relatos de janeiro a dezembro de 2026, com data, categoria e unidade guardada.</p>`;
+}
+
+/* ---------- decisões ---------- */
+function desenhaDecisoes(){
+  $('#dec-l').innerHTML=DEC.map((d,i)=>`<div class="bx"><div class="l1" style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><span class="tipo" style="margin:0">${esc(d.tipo)}</span><span class="st ${d.st[1]}">${esc(d.st[0])}</span></div>
+   <h3 style="margin-top:8px;font-size:19px">${esc(d.t)}</h3><p class="small muted" style="margin-top:4px">${esc(d.quem)} · ${d.quando}</p>
+   <dl class="comp">${d.campos.map(([k,v])=>`<div style="display:block"><dt class="small">${esc(k)}</dt><dd style="font-weight:400">${esc(v)}</dd></div>`).join('')}</dl>
+   <div class="datas" style="margin-top:12px">${d.anexos.map(a=>`<button class="anexar" type="button" data-arq="${esc(a)}" style="min-height:38px;font-size:13.5px">${ico('clipe')}${esc(a)}</button>`).join('')}</div>
+   <details class="voto" style="margin-top:6px"${d.aberto?' open':''} data-dec-det="${i}"><summary>${d.coms.length} ${d.coms.length===1?'comentário':'comentários'}</summary><div class="coms">${d.coms.map(([a,q,t])=>`<div class="com"><span class="av${a.includes('801')?' br':''}">${esc(sig(a.replace('Apto ','A ')))}</span><div><b>${esc(a)}</b><small>${esc(q)}</small><p>${esc(t)}</p></div></div>`).join('')}</div>
+   <form data-f="com-dec" data-i="${i}" style="margin-top:12px"><textarea class="ta" name="t" required aria-label="Seu comentário" placeholder="Comente esta decisão. Sai com a sua unidade."></textarea><div class="acoes" style="margin-top:8px"><button class="btn peq" type="submit">Comentar</button></div></form></details></div>`).join('');
+}
+
+/* ---------- documentos e contas ---------- */
+function desenhaDocs(){
+  $$('[data-tela="docs"] .abas [data-aba]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.aba===abaDoc)));
+  $$('[data-tela="docs"] [data-painel]').forEach(p=>p.hidden=p.dataset.painel!==abaDoc);
+}
+function totais(m){const c=CONTAS[m],r=c.rec.reduce((s,x)=>s+x[2],0),d=c.desp.reduce((s,x)=>s+x[3],0);return{r,d,s:r-d}}
+function desenhaContas(){
+  const c=CONTAS[mesC],t=totais(mesC);
+  $$('#meses .chip').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mes===mesC)));
+  $('#saldo').innerHTML=`<div><small>Receitas</small><b>${brl(t.r)}</b></div><div><small>Despesas</small><b>${brl(t.d)}</b></div><div class="${t.s>=0?'pos':''}"><small>Saldo do mês</small><b>${t.s>=0?'+ ':''}${brl(t.s)}</b></div><div><small>Fundo de reserva</small><b>${brl(c.fundo)}</b></div>`;
+  const ok=c.desp.filter(x=>x[4]).length;
+  $('#n-nf').textContent=`${ok} de ${c.desp.length} notas anexadas`;
+  $('#desp').innerHTML=c.desp.map(([d,f,nf,v,o])=>`<li><span><b>${esc(d)}</b><br><small>${esc(f)}</small></span><span class="v">${brl(v)}</span><span class="nf">${o?`<button class="anexar" type="button" data-arq="${esc(nf.toLowerCase().replace(/\W+/g,'-'))}.pdf" style="min-height:34px;font-size:13px">${ico('clipe')}${esc(nf)}</button>`:`<span class="st wa">nota pendente com o fornecedor</span>`}</span></li>`).join('');
+  $('#rec').innerHTML=c.rec.map(([d,f,v])=>`<li><span><b>${esc(d)}</b><br><small>${esc(f)}</small></span><span class="v">${brl(v)}</span></li>`).join('');
+  $('#qa-c').innerHTML=QAC.map(q=>`<div class="bx"><p><b>Apto ${q.un}</b> <small>· ${q.quando}</small></p><p>${esc(q.q)}</p><p class="r">${esc(q.r)}<br><small>Escritório Contábil Aurora</small></p></div>`).join('');
+}
+function balanceteHtml(m){
+  const c=CONTAS[m],t=totais(m);
+  return `<h2>Balancete de ${c.nome}</h2><p>Edifício Mirante das Acácias · Escritório Contábil Aurora</p><table><thead><tr><th>Receitas</th><th>Valor</th></tr></thead><tbody>${c.rec.map(x=>`<tr><td>${esc(x[0])}</td><td>${brl(x[2])}</td></tr>`).join('')}<tr><td><b>Total</b></td><td><b>${brl(t.r)}</b></td></tr></tbody></table><table><thead><tr><th>Despesas</th><th>Valor</th></tr></thead><tbody>${c.desp.map(x=>`<tr><td>${esc(x[0])}</td><td>${brl(x[3])}</td></tr>`).join('')}<tr><td><b>Total</b></td><td><b>${brl(t.d)}</b></td></tr></tbody></table><p><b>Saldo do mês: ${brl(t.s)}</b> · fundo de reserva: ${brl(c.fundo)}</p>`;
+}
+
+/* ---------- pessoas ---------- */
+function desenhaPessoas(){
+  $('#req-pub').innerHTML=REQ.map(r=>`<li><div class="l1"><span><b>${esc(r.nome)}</b> <small>· ${esc(r.cargo)}</small></span><span class="st ${r.st==='ok'?'ok':r.st==='no'?'bad':'wa'}">${r.st==='ok'?'aprovada':r.st==='no'?'recusada':'aguardando a síndica'}</span></div><p class="q">${esc(r.tipo)}: ${esc(r.det)}</p></li>`).join('');
+  $('#qa-adv').innerHTML=ADV.map(q=>`<div class="bx"><p><b>Apto ${q.un}</b> <small>· ${q.quando}</small></p><p>${esc(q.q)}</p>${q.r?`<p class="r">${esc(q.r)}<br><small>Dra. Lívia Coutinho</small></p>`:`<p class="small muted">${ico('relogio')}A advogada responde em até 3 dias úteis, aqui, para todos verem.</p>`}</div>`).join('');
+}
+
+/* ---------- síndica e contador ---------- */
+function desenhaSindica(){
+  $('#s-n-perg').textContent=PERG.length;$('#s-n-req').textContent=REQ.filter(r=>!r.st).length;
+  $('#s-perg-l').innerHTML=PERG.length?PERG.map((p,i)=>`<li><div class="l1"><b>Apto ${p.un}</b><small>${p.quando}</small></div><p class="q">${esc(p.q)}</p><form data-f="resp-s" data-i="${i}" style="margin-top:10px"><textarea class="ta" name="t" required aria-label="Sua resposta" placeholder="Sua resposta fica pública para os 48 proprietários."></textarea><div class="acoes" style="margin-top:8px"><button class="btn peq" type="submit">Responder para todos</button></div></form></li>`).join(''):`<li class="vazio">Todas as perguntas respondidas.</li>`;
+  $('#s-req-l').innerHTML=REQ.map((r,i)=>`<li><div class="l1"><span><b>${esc(r.nome)}</b> <small>· ${esc(r.cargo)}</small></span>${r.st?`<span class="st ${r.st==='ok'?'ok':'bad'}">${r.st==='ok'?'aprovada':'recusada'}</span>`:''}</div><p class="q">${esc(r.tipo)}: ${esc(r.det)}</p>${r.st?'':`<div class="acoes" style="margin-top:10px"><button class="btn peq sl" type="button" data-req="${i}" data-v="ok">Aprovar</button><button class="btn peq g" type="button" data-req="${i}" data-v="no">Recusar</button></div>`}</li>`).join('');
+}
+function preencheUnidades(){const s=$('#m-un');if(s.options.length)return;s.innerHTML=UNID.slice().reverse().map(u=>`<option${u==='804'?' selected':''}>${u}</option>`).join('')}
+function desenhaContador(){
+  $('#c-n-seg').textContent=SEGVIA.length;$('#c-n-duv').textContent=DUV.length;
+  const nv=CONTAS.nov.desp;$('#c-n-nf').textContent=`${nv.filter(x=>x[4]).length} de ${nv.length}`;
+  $('#c-seg-l').innerHTML=SEGVIA.length?SEGVIA.map((s,i)=>`<li><div class="l1"><span><b>Apto ${s.un}</b> <small>· ${esc(s.mes)}</small></span><small>${esc(s.quando)}</small></div><p class="q small muted">${esc(s.mot)}</p><div class="acoes" style="margin-top:10px"><button class="btn peq" type="button" data-emite="${i}">Emitir 2ª via</button></div></li>`).join(''):`<li class="vazio">Nenhum pedido aberto.</li>`;
+  $('#c-duv-l').innerHTML=DUV.length?DUV.map((d,i)=>`<li><div class="l1"><b>Apto ${d.un}</b><small>${d.quando}</small></div><p class="q">${esc(d.q)}</p><form data-f="resp-c" data-i="${i}" style="margin-top:10px"><textarea class="ta" name="t" required aria-label="Sua resposta" placeholder="A resposta fica pública em Prestação de contas."></textarea><div class="acoes" style="margin-top:8px"><button class="btn peq" type="submit">Responder para todos</button></div></form></li>`).join(''):`<li class="vazio">Nenhuma dúvida esperando.</li>`;
+  $('#c-nf-l').innerHTML=nv.map((x,i)=>`<li><div class="l1"><span><b>${esc(x[0])}</b> <small>· ${esc(x[1])} · ${brl(x[3])}</small></span>${x[4]?`<span class="st ok">${esc(x[2])}</span>`:`<button class="btn peq" type="button" data-nf="${i}">${ico('clipe')}Anexar nota</button>`}</div></li>`).join('');
+}
+
+/* ---------- folhas (formulários em bottom sheet) ---------- */
+const F={
+ segvia:(mes)=>`<h3>Pedir 2ª via</h3><p class="muted small">O pedido vai para o contador, que emite a 2ª via aqui no sistema.</p><form data-f="segvia"><label class="campo"><span>Qual boleto</span><select name="mes"><option${mes==='Dezembro de 2026'?' selected':''}>Dezembro de 2026</option><option${mes==='Outubro de 2026'?' selected':''}>Outubro de 2026</option></select></label><label class="campo"><span>Motivo</span><select name="mot"><option>Boleto vencido</option><option>Não recebi o boleto</option><option>Dados errados no boleto</option></select></label><div class="acoes"><button class="btn" type="submit">Enviar ao contador</button><button class="btn g" type="button" data-fecha>Cancelar</button></div></form>`,
+ negociar:()=>`<h3>Propor negociação</h3><p class="muted small">A proposta fica pública na aba Negociação. Todos os proprietários votam em até 14 dias e o resultado vai para a próxima assembleia.</p><form data-f="negociar"><label class="campo"><span>Dívida</span><select name="div"><option value="830.12">Outubro de 2026 · R$ 830,12</option></select></label><label class="campo"><span>Em quantas parcelas</span><select name="n">${[2,3,4,5,6].map(n=>`<option value="${n}"${n===3?' selected':''}>${n} parcelas de ${brl(830.12/n)}</option>`).join('')}</select></label><label class="chk"><input type="checkbox" name="semMulta" checked><span>Pedir para tirar a multa de 2% se eu pagar em dia as parcelas</span></label><label class="campo"><span>Por que você está pedindo</span><textarea name="mot" placeholder="Opcional. Ajuda os vizinhos a decidir."></textarea></label><div class="acoes"><button class="btn" type="submit">Publicar proposta</button><button class="btn g" type="button" data-fecha>Cancelar</button></div></form>`,
+ relatar:()=>`<h3>Fazer um relato</h3><p class="muted small">Sua unidade fica guardada só com a responsável do Comitê. Para todos, o relato aparece sem nome e sem unidade.</p><form data-f="relatar"><label class="campo"><span>Categoria</span><select name="cat">${DOS.map(d=>`<option>${d[0]}</option>`).join('')}<option>Outro</option></select></label><label class="campo"><span>O que aconteceu</span><textarea name="txt" required placeholder="Conte o que aconteceu, quando e onde. Evite citar nomes de vizinhos."></textarea></label><div class="campo"><button class="anexar" type="button" data-anexa="foto-relato.jpg">${ico('clipe')}Anexar foto ou print</button></div><label class="chk"><input type="checkbox" name="ok" required><span>Entendi que o relato será publicado para todos sem meu nome e sem minha unidade</span></label><div class="acoes"><button class="btn" type="submit">Enviar ao Comitê</button><button class="btn g" type="button" data-fecha>Cancelar</button></div></form>`,
+ debate:()=>`<h3>Abrir debate</h3><p class="muted small">Primeiro, diga o que é.</p><form data-f="debate"><div class="esc" style="margin-top:12px"><label><input type="radio" name="tipo" value="duvida" checked><span><b>Dúvida</b><small>uma pergunta que alguém do prédio responde</small></span></label><label><input type="radio" name="tipo" value="ocorrencia"><span><b>Ocorrência de reclamação</b><small>vai à votação, com a participação de todos</small></span></label></div><label class="campo"><span>Título</span><input name="t" required placeholder="Ex.: luz da escada do 9º andar queimada"></label><label class="campo"><span>Descreva</span><textarea name="txt" required placeholder="O que aconteceu, desde quando e o que você já tentou."></textarea></label><div id="sol" hidden><div class="duas"><label class="campo"><span>Solução 1</span><input name="s1" placeholder="Ex.: chamar eletricista esta semana"></label><label class="campo"><span>Solução 2</span><input name="s2" placeholder="Ex.: trocar por sensor de presença"></label></div><label class="campo"><span>Votação aberta por</span><select name="dias"><option>7 dias</option><option selected>10 dias</option><option>14 dias</option></select></label></div><p class="erro" id="deb-erro"></p><div class="acoes"><button class="btn" type="submit">Publicar debate</button><button class="btn g" type="button" data-fecha>Cancelar</button></div></form>`,
+ esclarecer:()=>`<h3>Pedir esclarecimento</h3><p class="muted small">O pedido vai para quem precisa responder e entra sozinho na pauta da assembleia de 27/01.</p><form data-f="esclarecer"><label class="campo"><span>Para quem</span><select name="para"><option>Síndica</option><option>Contador</option><option>Advogada</option><option>Conselho fiscal</option></select></label><label class="campo"><span>Sua pergunta</span><textarea name="q" required placeholder="Ex.: por que o seguro predial subiu este ano?"></textarea></label><div class="acoes"><button class="btn" type="submit">Enviar e incluir na pauta</button><button class="btn g" type="button" data-fecha>Cancelar</button></div></form>`,
+ notif:()=>`<h3>Postar notificação ou ofício</h3><p class="muted small">Sai na aba Documentos e no painel de decisões, com o seu nome.</p><form data-f="notif"><label class="campo"><span>Tipo</span><select name="tipo"><option>Notificação</option><option>Ofício</option><option>Comunicado</option></select></label><label class="campo"><span>Título</span><input name="t" required value="Comunicado: limpeza da caixa d’água em 15/12"></label><label class="campo"><span>Texto</span><textarea name="txt" required>A água será cortada das 8h às 14h para a limpeza semestral das caixas. Encham as vasilhas na noite anterior.</textarea></label><div class="campo"><button class="anexar" type="button" data-anexa="comunicado-caixa-dagua.pdf">${ico('clipe')}Anexar documento</button></div><div class="acoes"><button class="btn" type="submit">Publicar para todos</button><button class="btn g" type="button" data-fecha>Cancelar</button></div></form>`
+};
+const okSheet=(t,p)=>{$('#sh-c').innerHTML=`${sucessoHtml()}<h3 id="sh-t" tabindex="-1">${t}</h3><p class="muted">${p}</p><div class="acoes"><button class="btn" type="button" data-fecha>Fechar</button></div>`;$('#sh-t').focus({preventScroll:true})};
+const telaAtual=()=>($('.tela.on')||{}).dataset?.tela;
+const redesenha=()=>{const t=telaAtual();if(t&&DESENHO[t])DESENHO[t]()};
+const DESENHO={inicio:desenhaInicio,boleto:desenhaBoleto,negociacao:desenhaNeg,debates:desenhaDebates,debate:desenhaDebate,assembleia:desenhaAssembleia,relatos:desenhaRelatos,decisoes:desenhaDecisoes,docs:desenhaDocs,contas:desenhaContas,pessoas:desenhaPessoas,'s-painel':desenhaSindica,'s-multa':preencheUnidades,'c-painel':desenhaContador,'k-painel':desenhaComite};
+/** Chamado pelo roteador do kit sempre que uma tela é mostrada. */
+window.aoMostrar=function(id){if(DESENHO[id])DESENHO[id]()};
+
+/* ---------- cliques ---------- */
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button,a');if(!t)return;
+  const d=t.dataset;
+  if(d.filtro)filtro=d.filtro;
+  if(d.aba&&!t.closest('.abas'))abaDoc=d.aba;
+  if(d.deb){abrirDebate(d.deb);return}
+  if(d.filtroChip){filtro=d.filtroChip;desenhaDebates();return}
+  if(d.op){escolha=d.op;desenhaDebate();const b=$(`[data-op="${d.op}"]`);if(b)b.focus({preventScroll:true});return}
+  if(t.id==='votar'&&escolha){const db=DEB.find(x=>x.id===atual);db.votos['801']=escolha;db.st='votado';escolha=null;desenhaDebate();toast('Voto do apto 801 registrado. Ele já aparece na apuração.');return}
+  if(d.doc){const db=DEB.find(x=>x.id===d.doc);abrirSheet(`<h3>Documento do resultado</h3><div class="docv">${docResultado(db)}</div><div class="acoes"><button class="btn" type="button" data-baixar="${db.id}">${ico('baixar')}Baixar</button><button class="btn g" type="button" data-fecha>Fechar</button></div>`);return}
+  if(d.baixar){const db=DEB.find(x=>x.id===d.baixar);baixar('resultado-'+db.id,docResultado(db));return}
+  if(d.copia){try{navigator.clipboard.writeText(d.copia)}catch(_){}toast('Linha digitável copiada');return}
+  if(d.acao==='segvia'){abrirSheet(F.segvia(d.mes));return}
+  if(d.acao&&F[d.acao]){abrirSheet(F[d.acao]());return}
+  if(d.acao==='dossie'){baixar('dossie-relatos-2026',`<h2>Dossiê de relatos de 2026</h2><p>Edifício Mirante das Acácias · Comitê Prédio em Dia</p><table><thead><tr><th>Categoria</th><th>Relatos</th></tr></thead><tbody>${DOS.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td></tr>`).join('')}</tbody></table><table><thead><tr><th>Protocolo</th><th>Data</th><th>Categoria</th><th>Relato</th></tr></thead><tbody>${REL.map(r=>`<tr><td>${r.p}</td><td>${r.quando}</td><td>${esc(r.cat)}</td><td>${esc(r.txt)}</td></tr>`).join('')}</tbody></table><p>Unidades guardadas com a responsável do Comitê e apresentadas só se a assembleia pedir.</p>`);return}
+  if(d.neg){const n=NEG[+d.neg];n.meu=d.v;n[d.v]++;desenhaNeg();toast('Voto registrado com a unidade 801');return}
+  if(d.eu){const r=REL.find(x=>x.p===d.eu);r.euMeu=!r.euMeu;r.eu+=r.euMeu?1:-1;desenhaRelatos();return}
+  if(d.lacre){const r=REL.find(x=>x.p===d.lacre);r.aberto=!r.aberto;desenhaComite();return}
+  if(d.publica){const r=REL.find(x=>x.p===d.publica);r.pub=true;desenhaComite();toast(r.p+' publicado para todos, sem nome e sem unidade');return}
+  if(d.req){REQ[+d.req].st=d.v;desenhaSindica();toast(d.v==='ok'?'Requisição aprovada. O funcionário foi avisado.':'Requisição recusada. O funcionário foi avisado.');return}
+  if(d.emite){const s=SEGVIA.splice(+d.emite,1)[0];if(s.un==='801')PED[s.mes]='emitida';desenhaContador();toast('2ª via emitida para o apto '+s.un);return}
+  if(d.nf){CONTAS.nov.desp[+d.nf][4]=true;desenhaContador();toast('Nota anexada. Já aparece na Prestação de contas.');return}
+  if(d.mes&&t.closest('#meses')){mesC=d.mes;desenhaContas();return}
+  if(d.balancete){abrirSheet(`<h3>Balancete</h3><div class="docv">${balanceteHtml(d.balancete)}</div><div class="acoes"><button class="btn" type="button" data-baixa-bal="${d.balancete}">${ico('baixar')}Baixar</button><button class="btn g" type="button" data-fecha>Fechar</button></div>`);return}
+  if(d.baixaBal){baixar('balancete-'+d.baixaBal+'-2026',balanceteHtml(d.baixaBal));return}
+  if(d.arq){toast('Abrindo '+d.arq);return}
+  if(d.anexa){t.classList.add('ok');t.innerHTML=ico('ok')+esc(d.anexa);t.dataset.anexado='1';return}
+  if(d.rola){const alvo=document.getElementById(d.rola);if(alvo)alvo.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return}
+  if(t.closest('.abas')&&d.aba){abaDoc=d.aba;desenhaDocs();return}
+});
+document.addEventListener('change',e=>{
+  if(e.target.name==='tipo'&&e.target.closest('[data-f="debate"]'))$('#sol').hidden=e.target.value!=='ocorrencia';
+  if(e.target.id==='m-mot')$('#m-laudo').hidden=e.target.value!=='infiltracao';
+  /* o nome do laudo acompanha a unidade multada */
+  if(e.target.id==='m-un'){const b=$('#m-laudo-arq'),nome='laudo-infiltracao-'+e.target.value+'.pdf';b.dataset.anexa=nome;if(b.dataset.anexado)b.innerHTML=ico('ok')+esc(nome)}
+});
+
+/* ---------- envios ---------- */
+document.addEventListener('submit',e=>{
+  const f=e.target,k=f.dataset.f||f.id;if(!k)return;e.preventDefault();
+  const v=n=>(f.elements[n]?f.elements[n].value:'').trim();
+  if(k==='f-login'){ir('inicio');return}
+  if(k==='segvia'){const mes=v('mes');PED[mes]='pedida';SEGVIA.push({un:'801',mes,quando:'agora',mot:v('mot')});redesenha();okSheet('Pedido enviado ao contador','A 2ª via de '+mes.toLowerCase()+' aparece aqui na aba Boleto, em até 1 dia útil. Para ver o outro lado, abra “Contador” no topo.');return}
+  if(k==='negociar'){const n=+v('n'),sm=f.elements.semMulta.checked;NEG.unshift({un:'801',quando:'agora',divida:830.12,prop:`Pagar outubro em ${n} parcelas de ${brl(830.12/n)}, junto com a taxa${sm?', sem a multa de 2% se as parcelas forem pagas em dia':''}.`,mot:v('mot'),prazo:'22/12',fav:0,con:0,meu:null,st:'aberta'});okSheet('Proposta publicada','Ela já está na aba Negociação, à vista de todos. A votação fica aberta até 22/12.');redesenha();return}
+  if(k==='relatar'){const p='R-00'+(protoRel++);REL.unshift({p,quando:'agora',cat:v('cat'),txt:v('txt'),un:'801',pub:false,eu:0});okSheet('Relato registrado: '+p,'A Tânia, do Comitê, recebe agora e publica sem nome e sem unidade. Para ver o outro lado, abra “Comitê” no topo.');return}
+  if(k==='debate'){const tipo=f.elements.tipo.value,id='novo'+Date.now();
+    if(tipo==='ocorrencia'&&(!v('s1')||!v('s2'))){$('#deb-erro').textContent='Para ir à votação, escreva as duas soluções.';return}
+    const novo={id,tipo,st:tipo==='duvida'?'lido':'falta',t:v('t'),autor:'Apto 801',quando:'agora',txt:v('txt'),coms:[]};
+    if(tipo==='ocorrencia'){novo.opcoes=[{k:'A',l:v('s1')},{k:'B',l:v('s2')},{k:'N',l:'Nenhuma das duas'}];novo.prazo='18/12 às 23h59';novo.votos={};UNID.forEach(u=>novo.votos[u]=null)}
+    DEB.unshift(novo);fecharSheet();filtro='todos';abrirDebate(id);toast('Debate publicado. Os 48 proprietários foram avisados.');return}
+  if(k==='esclarecer'){ESC.push({para:v('para'),de:'Apto 801',q:v('q')});okSheet('Pedido incluído na pauta','A pergunta foi para '+v('para').toLowerCase().replace('síndica','a síndica').replace('contador','o contador').replace('advogada','a advogada').replace('conselho fiscal','o conselho fiscal')+' e entrou na pauta da assembleia de 27/01.');redesenha();return}
+  if(k==='notif'){DEC.unshift({tipo:v('tipo'),st:['Publicado','sl'],t:v('t'),quem:'Márcia Valente, síndica',quando:'agora',campos:[['Texto',v('txt')]],anexos:['comunicado-caixa-dagua.pdf'],coms:[]});okSheet('Publicado para todos','Já está no painel de decisões e na aba Documentos.');return}
+  if(k==='com-deb'){const db=DEB.find(x=>x.id===atual);db.coms.push(['Apto 801 (você)','agora',v('t')]);if(db.st==='opiniao')db.st='lido';desenhaDebate();toast('Opinião publicada');return}
+  if(k==='com-dec'){const d=DEC[+f.dataset.i];d.coms.push(['Apto 801 (você)','agora',v('t')]);d.aberto=true;desenhaDecisoes();toast('Comentário publicado');return}
+  if(k==='resp-s'){PERG.splice(+f.dataset.i,1);desenhaSindica();toast('Resposta publicada para os 48 proprietários');return}
+  if(k==='resp-c'){const d=DUV.splice(+f.dataset.i,1)[0];QAC.unshift({un:d.un,q:d.q,r:v('t'),quando:'agora'});desenhaContador();toast('Resposta publicada em Prestação de contas');return}
+  if(k==='f-adv'){ADV.unshift({un:'801',quando:'agora',q:v('q'),r:''});f.reset();desenhaPessoas();toast('Pergunta enviada à advogada');return}
+  if(k==='f-multa'){
+    const mot=v('mot'),err=$('#m-erro'),notif=f.querySelector('[data-anexa^="notificacao"]'),laudo=f.querySelector('[data-anexa^="laudo"]');
+    if(!notif.dataset.anexado){err.textContent='Anexe a notificação ao morador, com o prazo de defesa.';return}
+    if(mot==='infiltracao'&&(!laudo.dataset.anexado||!v('art'))){err.textContent='Para infiltração e reparo estrutural, o laudo do engenheiro com o número da ART é obrigatório.';return}
+    err.textContent='';
+    const un=v('un'),prazo=v('prazo').split('-').reverse().slice(0,2).join('/');
+    const nomes={infiltracao:'infiltração',barulho:'barulho fora do horário',garagem:'uso indevido da garagem',obra:'obra sem comunicação'};
+    const campos=[['Motivo',v('desc')],['Valor',v('valor')],['Prazo de defesa','até '+prazo]];if(mot==='infiltracao')campos.push(['Laudo',v('eng')+', ART '+v('art')]);
+    DEC.unshift({tipo:'Multa',st:['Em prazo de defesa','wa'],t:`Multa ao apto ${un} por ${nomes[mot]}`,quem:'Márcia Valente, síndica',quando:'agora',campos,anexos:['notificacao-015-2026.pdf'].concat(mot==='infiltracao'?[laudo.dataset.anexa]:[]),coms:[]});
+    abrirSheet(`${sucessoHtml()}<h3>Multa publicada</h3><p class="muted">Os 48 proprietários foram avisados e o apto ${esc(un)} recebeu a notificação, com defesa até ${prazo}.</p><div class="acoes"><button class="btn" type="button" data-tela="decisoes" data-fecha>Ver no painel de decisões</button></div>`);return}
+});
+})();
+</script>
+<script>
+/* KIT:js ===== tema, roteador com troca travada, sheet, animações. Sem trabalho no carregamento além de ligar ouvintes. ===== */
+(function(){
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const html=document.documentElement,view=$('#view');
+const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!REDUCED)html.classList.add('anim');
+
+/* tema */
+const darkAgora=()=>html.dataset.theme?html.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+try{const t=localStorage.getItem('tema');if(t)html.dataset.theme=t}catch(e){}
+$('#tema').addEventListener('click',()=>{const n=darkAgora()?'light':'dark';html.dataset.theme=n;try{localStorage.setItem('tema',n)}catch(e){}});
+
+/* troca travada: trava rolagem e toque até a animação acabar; volta ao topo; foco no título */
+const TROCA={on:false};
+const topo=()=>{html.style.scrollBehavior='auto';scrollTo(0,0);html.style.scrollBehavior=''};
+const focaTitulo=()=>{const t=$('.tela.on h1,.tela.on h2');if(!t)return;t.setAttribute('tabindex','-1');try{t.focus({preventScroll:true})}catch(e){}};
+const travar=()=>{TROCA.on=true;html.classList.add('trocando')},soltar=()=>{TROCA.on=false;html.classList.remove('trocando')};
+['touchmove','wheel'].forEach(ev=>addEventListener(ev,e=>{if(TROCA.on)e.preventDefault()},{passive:false}));
+document.addEventListener('click',e=>{if(TROCA.on){e.preventDefault();e.stopPropagation()}},true);
+function trocar(f){
+  if(TROCA.on)return;
+  if(REDUCED){f();topo();focaTitulo();return}
+  travar();const t=setTimeout(soltar,1200),fim=()=>{clearTimeout(t);soltar()};
+  if(document.startViewTransition){const v=document.startViewTransition(()=>{f();topo()});v.updateCallbackDone.then(focaTitulo,focaTitulo);v.finished.then(fim,fim)}
+  else{view.classList.add('sai');setTimeout(()=>{f();topo();view.classList.remove('sai');focaTitulo();setTimeout(fim,320)},140)}
+}
+
+/* roteador por hash: #id da tela */
+function mostrar(id){
+  const alvo=$(`.tela[data-tela="${id}"]`)||$('.tela');if(!alvo)return;
+  $$('.tela').forEach(t=>t.classList.toggle('on',t===alvo));
+  /* PROJETO: o perfil (proprietário, síndica, contador, comitê) segue a tela; telas comuns mantêm o perfil atual */
+  const ps=(alvo.dataset.perfil||'m').split(' '),pa=document.body.dataset.perfil;
+  document.body.dataset.perfil=ps.includes(pa)?pa:ps[0];
+  $$('.papel').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.p===document.body.dataset.perfil)));
+  if(window.aoMostrar)window.aoMostrar(alvo.dataset.tela);
+  $$('[data-tela]').forEach(b=>{if(!b.classList.contains('tela')){if(b.dataset.tela===alvo.dataset.tela)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}});
+  document.title=(alvo.dataset.titulo?alvo.dataset.titulo+' · ':'')+'Prédio em Dia · protótipo';
+  observa();
+}
+window.ir=function(id){if(location.hash==='#'+id)return;trocar(()=>{history.pushState(null,'','#'+id);mostrar(id)})};
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-tela],a[data-tela]');if(!b)return;e.preventDefault();if(b.hasAttribute('data-fecha')&&window.fecharSheet)fecharSheet();ir(b.dataset.tela)});
+addEventListener('popstate',()=>trocar(()=>mostrar(location.hash.slice(1))));
+
+/* bottom sheet */
+let sheetFoco=null;
+window.abrirSheet=function(conteudoHtml){const s=$('#sheet');/* a folha cobre a tela: o aviso anterior sai para não ficar por cima */$('#toast').classList.remove('on');clearTimeout(toast.h);$('#sh-c').innerHTML=conteudoHtml;sheetFoco=document.activeElement;s.hidden=false;html.classList.add('folha');requestAnimationFrame(()=>{s.classList.add('on');$('#sh-bg').classList.add('on');const h=$('#sh-c h3,#sh-c h2');if(h){h.id='sh-t';h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}})};
+window.fecharSheet=function(){const s=$('#sheet');s.classList.remove('on');$('#sh-bg').classList.remove('on');html.classList.remove('folha');setTimeout(()=>{s.hidden=true},REDUCED?0:280);if(sheetFoco&&sheetFoco.focus&&document.contains(sheetFoco))sheetFoco.focus({preventScroll:true})};
+document.addEventListener('click',e=>{if(e.target.closest('[data-fecha]'))fecharSheet()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#sheet.on'))fecharSheet()});
+
+/* toast */
+window.toast=function(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600)};
+
+/* animações: entrada ao rolar (.rv), números contando ([data-conta]), barras (.barra-g dentro de .rv) */
+function conta(el){const alvo=parseFloat(el.dataset.conta),dec=+(el.dataset.dec||0),pre=el.dataset.pre||'',suf=el.dataset.suf||'';
+  const fmt=v=>pre+v.toLocaleString('pt-BR',{minimumFractionDigits:dec,maximumFractionDigits:dec})+suf;
+  if(REDUCED){el.textContent=fmt(alvo);return}
+  const t0=performance.now(),dur=900;(function passo(t){const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);el.textContent=fmt(alvo*e);if(p<1)requestAnimationFrame(passo)})(t0)}
+let io=null;
+function observa(){
+  const els=$$('.tela.on .rv:not(.in),.tela.on [data-conta]:not([data-ok]),.tela.on .barra-g:not(.in)');
+  if(!('IntersectionObserver' in window)||REDUCED){els.forEach(el=>{el.classList.add('in');if(el.dataset.conta){el.dataset.ok=1;conta(el)}});return}
+  io=io||new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;const el=x.target;el.classList.add('in');if(el.dataset.conta&&!el.dataset.ok){el.dataset.ok=1;conta(el)}io.unobserve(el)}),{threshold:.2});
+  els.forEach(el=>io.observe(el));
+}
+/* microanimação de sucesso: sucessoHtml() devolve o selo para colocar numa tela de confirmação */
+window.sucessoHtml=()=>'<div class="sucesso" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>';
+
+/* partida: só liga o que já existe na página */
+addEventListener('DOMContentLoaded',()=>mostrar(location.hash.slice(1)||$('.tela').dataset.tela));
+if(document.readyState!=='loading')mostrar(location.hash.slice(1)||$('.tela').dataset.tela);
+})();
+/* /KIT:js */
+</script>
+<!-- KIT:beacon ===== telemetria própria (sem IP, sem user-agent); ?_i=1 desliga. Trocar só o nome padrão. ===== -->
+<script>
+(function(){try{/* 15/10/2026: ?_i=1 marca ESTE aparelho como nosso (localStorage, vale para todos os protótipos do domínio); aparelho marcado nunca conta como visita de cliente */if(/[?&]_i=1(&|$)/.test(location.search)){try{localStorage.setItem("_i","1")}catch(e){}return}try{if(localStorage.getItem("_i")==="1")return}catch(e){}/* 15/10/2026: navegador automatizado (Playwright, capturas, revisores) ou arquivo local nunca conta como visita */if(navigator.webdriver||location.protocol==="file:")return;var P=(/[?&]_p=([a-z0-9_-]{1,32})/.exec(location.search)||[0,"mirante-acacias"])[1],t0=Date.now(),T=[],sid;
+try{sid=sessionStorage.getItem("_sid");if(!sid){sid=Math.random().toString(36).slice(2,12);sessionStorage.setItem("_sid",sid)}}catch(e){sid=Math.random().toString(36).slice(2,12)}
+function add(s){s=String(s||"").replace(/\s+/g," ").trim().slice(0,50);if(s&&T[T.length-1]!==s&&T.length<40)T.push(s)}
+function env(ev){if(location.hash)add(location.hash);try{navigator.sendBeacon("/_v",JSON.stringify({proj:P,evento:ev,seg:Math.round((Date.now()-t0)/1000),telas:T,sid:sid}))}catch(e){}}
+add(location.hash||"#inicio");env("abriu");
+addEventListener("hashchange",function(){add(location.hash)});
+document.addEventListener("click",function(e){var x=e.target&&e.target.closest&&e.target.closest("[data-tela],[role=tab],nav a");if(x)add(x.dataset&&x.dataset.tela?"#"+x.dataset.tela:x.textContent)},true);
+addEventListener("pagehide",function(){env("saiu")});
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")env("saiu")});
+}catch(e){}})();
+</script>
+<!-- /KIT:beacon -->
+</body>
+</html>

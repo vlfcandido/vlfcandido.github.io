@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- KIT:head -->
+<title>Brandão &amp; Seixas Advogados · protótipo</title>
+<meta name="description" content="Landing page de escritório de advocacia: apresentação do escritório, áreas de atuação, equipe, como é o atendimento, dúvidas e contato pelo WhatsApp. Dados de exemplo.">
+<link rel="canonical" href="https://vlfcandido.github.io/trabalhos/landing-advocacia-exemplo/">
+<meta name="theme-color" content="#1F4636">
+<meta property="og:title" content="Brandão &amp; Seixas Advogados · protótipo">
+<meta property="og:description" content="Landing page de escritório de advocacia: apresentação do escritório, áreas de atuação, equipe, como é o atendimento, dúvidas e contato pelo WhatsApp. Dados de exemplo.">
+<meta property="og:image" content="https://vlfcandido.github.io/trabalhos/landing-advocacia-exemplo/og.png">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="https://vlfcandido.github.io/trabalhos/landing-advocacia-exemplo/favicon.svg">
+<link rel="apple-touch-icon" href="https://vlfcandido.github.io/trabalhos/landing-advocacia-exemplo/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","yvd0mxjdrs");clarity("set","prototipo","brandao-seixas");try{if(/[?&]_i=1(&|$)/.test(location.search)||localStorage.getItem("_i")==="1")clarity("set","interno","1")}catch(e){}</script>
+<!-- /KIT:head -->
+<!-- SEO básico: dados estruturados do escritório (valores de exemplo; trocam pelos dados reais na publicação) -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LegalService","name":"Brandão & Seixas Advogados","description":"Escritório de advocacia em família e sucessões, contratos, consumidor, imobiliário e empresarial, com atendimento presencial e online.","areaServed":"Sua Cidade","address":{"@type":"PostalAddress","streetAddress":"Rua Exemplo, 000","addressLocality":"Sua Cidade"},"openingHours":"Mo-Fr 09:00-18:00"}</script>
+<style>
+/* KIT:tokens ===== verde-garrafa de biblioteca, latão de placa e papel de petição ===== */
+:root{
+  --bg:#F4EFE5;--surface:#FBF8F2;--surface2:#EAE3D4;--ink:#1A231E;--muted:#59625A;--line:#D8CFBD;
+  --brand:#1F4636;--brand-ink:#F7F2E7;--brand-soft:#DCE6DE;--accent:#B08440;
+  --latao-t:#85601F;--verde2:#173628;--verde-ink:#EFE9DB;--verde-muted:#B7C4B9;--verde-line:#33584A;
+  --ok:#2B8A3E;--ok-soft:#DDF3E2;--warn:#B5540B;--warn-soft:#FFEBD6;--bad:#C92A2A;--bad-soft:#FFE0E0;
+  --bar-bg:#1F4636;--bar-ink:#F7F2E7;
+  --f-d:"EB Garamond",Garamond,Georgia,"Times New Roman",serif; /* títulos */
+  --f-t:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;      /* texto */
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:40px;--s7:72px;
+  --r-s:2px;--r-m:3px;--r-l:4px;--r-p:999px;
+  --shadow:0 1px 0 rgba(26,35,30,.04),0 22px 40px -30px rgba(23,54,40,.45);
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --head:66px;
+  --barra:62px;
+  color-scheme:light;
+}
+/* /KIT:tokens */
+/* KIT:tema ===== claro/escuro: escuro automático, com botão que força (data-theme) ===== */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0F1712;--surface:#151F19;--surface2:#1C2A22;--ink:#ECE6D8;--muted:#A9B3A8;--line:#2B3B32;
+  --brand:#94C4A8;--brand-ink:#0F1712;--brand-soft:#1C3227;--accent:#D3A962;
+  --latao-t:#D9B272;--verde2:#0B140F;--verde-line:#2A4436;
+  --ok:#5FD07A;--ok-soft:#173523;--warn:#FFA45C;--warn-soft:#3A2410;--bad:#FF7A7A;--bad-soft:#3F1A1A;
+  --bar-bg:#0B140F;--shadow:0 1px 0 rgba(0,0,0,.4),0 18px 36px -22px rgba(0,0,0,.8);color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F1712;--surface:#151F19;--surface2:#1C2A22;--ink:#ECE6D8;--muted:#A9B3A8;--line:#2B3B32;
+  --brand:#94C4A8;--brand-ink:#0F1712;--brand-soft:#1C3227;--accent:#D3A962;
+  --latao-t:#D9B272;--verde2:#0B140F;--verde-line:#2A4436;
+  --ok:#5FD07A;--ok-soft:#173523;--warn:#FFA45C;--warn-soft:#3A2410;--bad:#FF7A7A;--bad-soft:#3F1A1A;
+  --bar-bg:#0B140F;--shadow:0 1px 0 rgba(0,0,0,.4),0 18px 36px -22px rgba(0,0,0,.8);color-scheme:dark}
+/* /KIT:tema */
+/* KIT:base ===== reset e tipografia ===== */
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scrollbar-gutter:stable}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--f-t);overflow-x:hidden;padding-bottom:84px}
+h1,h2,h3{font-family:var(--f-d);font-weight:500;margin:0;line-height:1.05;letter-spacing:-.01em}
+h1{font-size:clamp(38px,5.6vw,72px)}h2{font-size:clamp(32px,3.9vw,50px)}h3{font-size:24px}
+p{margin:0}a{color:inherit}img,svg{display:block;max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:2px}
+[tabindex="-1"]:focus{outline:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+@media(min-width:760px){.wrap{padding:0 36px}}
+.muted{color:var(--muted)}.small{font-size:14px}.mt{margin-top:var(--s4)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);padding:var(--s5);box-shadow:var(--shadow)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:var(--r-s);border:1px solid transparent;font-weight:600;letter-spacing:.01em;text-decoration:none;background:var(--brand);color:var(--brand-ink);transition:transform .15s var(--ease),background .2s}
+.btn:active{transform:scale(.97)}
+.btn.g{background:transparent;color:var(--ink);border-color:var(--line)}
+.ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* /KIT:base */
+/* KIT:faixa ===== faixa do autor, cabeçalho enxuto, marca d'água ===== */
+.byline{background:var(--accent);color:#fff;font-size:13px;text-align:center;padding:6px 16px;line-height:1.3}
+.byline a{color:inherit;font-weight:700;text-underline-offset:3px}
+.top{position:sticky;top:0;z-index:50;height:var(--head);background:var(--bar-bg);color:var(--bar-ink)}
+.top .wrap{display:flex;align-items:center;gap:12px;height:100%}
+.top .logo{font:800 18px/1 var(--f-d);text-decoration:none;margin-right:auto}
+.nav{display:none;gap:4px}
+.nav a{text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:600;font-size:15px;opacity:.8}
+.nav a[aria-current="page"]{opacity:1;background:rgba(255,255,255,.14)}
+@media(min-width:900px){.nav{display:flex}}
+.tbtn{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:transparent;color:inherit;display:grid;place-items:center}
+.wm{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:45;overflow:hidden}
+.wm span{font-family:var(--f-d);font-weight:800;font-size:clamp(34px,8.5vw,120px);letter-spacing:-.03em;white-space:nowrap;color:var(--ink);opacity:.06;transform:rotate(-26deg);user-select:none}
+/* /KIT:faixa */
+/* KIT:snap ===== folga do cabeçalho na rolagem por âncora ===== */
+html{scroll-padding-top:calc(var(--head) + 8px)}
+/* /KIT:snap */
+/* KIT:router ===== landing de rolagem única: uma tela só, sempre visível ===== */
+.tela{display:none}.tela.on{display:block}
+html.folha,html.folha body{overflow:hidden;overscroll-behavior:none}
+/* /KIT:router */
+/* KIT:barra ===== barra inferior mobile no polegar, com área segura ===== */
+.bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:55;background:var(--surface);border-top:1px solid var(--line);padding:4px 2px env(safe-area-inset-bottom);box-shadow:0 -8px 24px -16px rgba(0,0,0,.4)}
+.bar button{flex:1;min-height:calc(var(--barra) - 8px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:none;border:0;border-radius:var(--r-s);font-size:12px;font-weight:600;color:var(--muted)}
+.bar button[aria-current="page"]{color:var(--brand)}
+body{padding-bottom:calc(var(--barra) + env(safe-area-inset-bottom) + 8px)}
+@media(min-width:900px){.bar{display:none}body{padding-bottom:84px}}
+/* /KIT:barra */
+/* KIT:assinatura ===== assinatura do desenvolvedor: elemento visual + motivo próprio do projeto ===== */
+.sig{display:inline-flex;align-items:center;gap:14px;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-p);padding:8px 22px 8px 8px}
+.sig-m{width:46px;height:46px;border-radius:50%;background:var(--bar-bg);display:grid;place-items:center;flex:none;color:var(--bar-ink)}
+.sig-m span{font:800 17px/1 var(--f-d);letter-spacing:-.04em}
+.sig small{display:block;font-size:12px;color:var(--muted);line-height:1.2}
+.sig b{display:block;font:700 18px/1.2 var(--f-d)}
+.sig em{font-style:normal;font-size:13px;color:var(--brand);font-weight:700}
+/* /KIT:assinatura */
+/* KIT:whatsapp ===== botão flutuante (número fica só no href; nunca escrito em texto) ===== */
+.dev{position:fixed;isolation:isolate;right:16px;bottom:16px;z-index:60;display:flex;align-items:center;gap:10px;text-decoration:none;background:var(--ink);color:var(--bg);border-radius:var(--r-p);padding:7px 18px 7px 7px;box-shadow:0 12px 30px -10px rgba(0,0,0,.45)}
+.dev .wa-c{width:40px;height:40px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;flex:none}
+.dev .wa-c svg{width:24px;height:24px}
+.dev b{display:block;font:700 15px/1.15 var(--f-d)}
+.dev small{display:block;font-size:11.5px;opacity:.7;line-height:1.2}
+@media(max-width:899px){.dev{right:12px;bottom:calc(var(--barra) + 12px + env(safe-area-inset-bottom));padding:5px}.dev span:last-child{display:none}}
+/* /KIT:whatsapp */
+/* KIT:rodape */
+footer{padding:var(--s6) 0 var(--s6);border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
+.aviso-med{flex-basis:100%;margin:0;font-size:12px;opacity:.85}
+/* /KIT:rodape */
+/* KIT:sheet ===== bottom sheet genérico (no desktop vira modal centralizado) ===== */
+.sh-bg{position:fixed;inset:0;background:rgba(10,10,14,.5);z-index:79;opacity:0;pointer-events:none;transition:opacity .22s}
+.sh-bg.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:80;background:var(--surface);border-radius:var(--r-l) var(--r-l) 0 0;padding:12px 16px calc(20px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .28s var(--ease);max-height:86vh;overflow:auto;visibility:hidden}
+.sheet.on{transform:none;visibility:visible}
+.sheet .grip{width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 12px}
+@media(min-width:900px){.sheet{left:50%;right:auto;bottom:auto;top:50%;width:min(560px,92vw);border-radius:var(--r-l);transform:translate(-50%,-46%);opacity:0}.sheet.on{transform:translate(-50%,-50%);opacity:1}.sheet .grip{display:none}}
+/* /KIT:sheet */
+/* KIT:anim ===== utilitários de animação (só quando html.anim; reduced-motion desliga tudo) ===== */
+html.anim .rv{opacity:0;transform:translateY(14px);transition:opacity .5s var(--ease),transform .5s var(--ease);transition-delay:calc(var(--i,0)*70ms)}
+html.anim .rv.in{opacity:1;transform:none}
+.sucesso{width:72px;height:72px;border-radius:50%;background:var(--ok-soft);color:var(--ok);display:grid;place-items:center}
+.sucesso svg{width:38px;height:38px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.toast{position:fixed;left:50%;bottom:calc(var(--barra) + 76px);transform:translate(-50%,40px);opacity:0;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:var(--r-p);z-index:100;transition:.25s;font-size:15px;pointer-events:none}
+.toast.on{transform:translate(-50%,0);opacity:1}
+/* /KIT:anim */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* PROJETO: estilos próprios abaixo desta linha */
+
+/* faixa do autor sobre o latão: texto escuro para ter contraste */
+.byline{color:#1E1708}
+
+/* cabeçalho em papel, com fio de latão embaixo */
+.top{background:color-mix(in srgb,var(--bg) 90%,transparent);color:var(--ink);border-bottom:1px solid var(--line);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--accent) 20%,var(--accent) 80%,transparent);opacity:.55}
+.top .logo{display:flex;align-items:center;gap:11px;color:var(--ink)}
+.top .logo svg{width:36px;height:40px;flex:none}
+.top .logo b{display:block;font:700 21px/1 var(--f-d);letter-spacing:.005em}
+.top .logo small{display:block;font:500 11.5px/1.2 var(--f-t);color:var(--muted);margin-top:4px;letter-spacing:.06em}
+.nav{gap:0}
+.nav a{font-size:15px;padding:8px 12px;border-radius:0;opacity:1;color:var(--muted);font-weight:500;border-bottom:1.5px solid transparent}
+.nav a:hover{color:var(--ink)}
+.nav a[aria-current="page"]{background:none;color:var(--ink);border-bottom-color:var(--accent)}
+.tbtn{border-color:var(--line)}
+.top .btn{min-height:42px;padding:0 16px;font-size:15px;display:none}
+@media(min-width:1180px){.top .btn{display:inline-flex}}
+
+/* seções */
+.sec{padding:72px 0}
+@media(min-width:900px){.sec{padding:112px 0}}
+.lead{font-size:19px;color:var(--muted);max-width:54ch;margin-top:16px}
+.cab{max-width:700px;margin-bottom:44px}
+.cab h2 em,.heroi h1 em{font-style:italic;font-weight:500;color:var(--latao-t)}
+.fio{display:block;width:56px;height:10px;margin-bottom:20px;color:var(--accent)}
+
+/* ===== INÍCIO: o arco ===== */
+.heroi{position:relative;overflow:hidden;padding:44px 0 0}
+@media(min-width:900px){.heroi{padding:72px 0 0}}
+.heroi .wrap{display:grid;gap:44px;align-items:end}
+@media(min-width:900px){.heroi .wrap{grid-template-columns:1.15fr .85fr;gap:64px}}
+.heroi .onde{font:italic 500 21px/1.2 var(--f-d);color:var(--latao-t);display:flex;align-items:center;gap:12px}
+.heroi .onde::before{content:"";width:28px;height:1px;background:currentColor}
+.heroi h1{margin-top:18px;max-width:14ch;text-wrap:balance}
+.heroi .sub{font-size:19px;line-height:1.6;color:var(--muted);max-width:46ch;margin-top:24px}
+.heroi .sub b{color:var(--ink);font-weight:600}
+.acoes{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:32px;align-items:center}
+.acoes .btn svg{width:21px;height:21px}
+.link-s{display:inline-flex;align-items:center;gap:8px;min-height:48px;font-weight:600;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--accent)}
+.link-s svg{width:18px;height:18px;color:var(--latao-t)}
+.heroi .txt{padding-bottom:56px}
+@media(min-width:900px){.heroi .txt{padding-bottom:96px}}
+
+.arco{position:relative;width:min(100%,440px);margin:0 auto;aspect-ratio:4/5.1;align-self:end}
+.arco .moldura{position:absolute;inset:0 0 0 0;border-radius:999px 999px 0 0;overflow:hidden;background:var(--surface2)}
+.arco .moldura img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:saturate(.75) contrast(1.02)}
+.arco .moldura::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(23,54,40,.35))}
+.arco .contorno{position:absolute;inset:-14px -14px 0 -14px;border:1px solid var(--accent);border-bottom:0;border-radius:999px 999px 0 0;opacity:.7}
+.selo{position:absolute;left:-26px;bottom:34px;width:128px;height:128px;border-radius:50%;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;box-shadow:0 18px 36px -18px rgba(0,0,0,.6)}
+.selo svg.anel{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px)}
+.selo .ano{font:600 30px/1 var(--f-d);text-align:center}
+.selo .ano small{display:block;font:500 11px/1.2 var(--f-t);letter-spacing:.08em;opacity:.8;margin-bottom:2px}
+html.anim .selo svg.anel{animation:gira 40s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+@media(max-width:899px){.heroi .onde{font-size:19px}.arco{width:min(84%,360px)}.selo{width:108px;height:108px;left:-18px;bottom:22px}.selo .ano{font-size:26px}}
+@media(max-width:420px){.selo{left:-10px}}
+
+/* fatos em faixa verde */
+.fatos{background:var(--brand);color:var(--brand-ink)}
+:root[data-theme="dark"] .fatos{background:var(--surface2);color:var(--ink)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .fatos{background:var(--surface2);color:var(--ink)}}
+.fatos ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr}
+.fatos li{padding:24px 16px 24px 0;border-top:1px solid rgba(255,255,255,.14)}
+.fatos li:nth-child(-n+2){border-top:0}
+.fatos li:nth-child(even){padding-left:16px;border-left:1px solid rgba(255,255,255,.14)}
+.fatos b{display:block;font:600 30px/1 var(--f-d);white-space:nowrap}
+.fatos i{font-style:normal}
+.fatos span{display:block;font-size:14.5px;opacity:.8;margin-top:6px;line-height:1.35}
+@media(min-width:900px){.fatos ul{grid-template-columns:repeat(4,1fr)}.fatos li{border-top:0;padding:34px 24px}.fatos li+li{border-left:1px solid rgba(255,255,255,.14)}.fatos li:first-child{padding-left:0}.fatos b{font-size:44px}}
+
+/* ===== O ESCRITÓRIO ===== */
+.escr .wrap{display:grid;gap:44px}
+@media(min-width:900px){.escr .wrap{grid-template-columns:.9fr 1.1fr;gap:80px;align-items:start}}
+.escr figure{margin:0;position:relative}
+.escr figure img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r-m)}
+.escr figcaption{font:italic 500 18px/1.3 var(--f-d);color:var(--muted);margin-top:12px}
+@media(max-width:899px){.escr figure img{aspect-ratio:16/11}}
+.escr .txt p+p{margin-top:16px}
+.escr .txt>p{max-width:58ch}
+.citacao{font:italic 500 clamp(27px,2.8vw,34px)/1.25 var(--f-d);color:var(--brand);margin:36px 0 0;padding:0 0 0 24px;border-left:2px solid var(--accent);max-width:26ch}
+.comp{list-style:none;margin:40px 0 0;padding:0;display:grid;gap:0}
+@media(min-width:620px){.comp{grid-template-columns:1fr 1fr;column-gap:32px}}
+.comp li{display:flex;gap:14px;padding:20px 0;border-top:1px solid var(--line)}
+.comp svg{width:24px;height:24px;color:var(--latao-t);margin-top:2px}
+.comp b{display:block;font-weight:600}
+.comp span{display:block;color:var(--muted);font-size:15.5px;margin-top:2px}
+
+/* ===== ÁREAS: índice em grade de fios ===== */
+.areas{background:var(--surface);border-block:1px solid var(--line)}
+.indice{list-style:none;margin:0;padding:0;display:grid;border-top:1px solid var(--line)}
+@media(min-width:700px){.indice{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.indice{grid-template-columns:repeat(3,1fr)}}
+.indice li{border-bottom:1px solid var(--line)}
+@media(min-width:700px){.indice li:nth-child(odd){border-right:1px solid var(--line)}}
+@media(min-width:1000px){.indice li:nth-child(odd){border-right:0}.indice li:not(:nth-child(3n)){border-right:1px solid var(--line)}}
+.area{width:100%;text-align:left;background:none;border:0;padding:26px 4px 26px 0;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;transition:background .2s}
+@media(min-width:700px){.area{padding:34px 28px}}
+.area:hover{background:var(--bg)}
+.area .pl{width:48px;height:56px;border-radius:999px 999px 2px 2px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center}
+.area .pl svg{width:24px;height:24px}
+.area .nm{display:block;font:500 25px/1.15 var(--f-d);letter-spacing:-.01em}
+.area .ds{display:block;color:var(--muted);font-size:15.5px;margin-top:6px;line-height:1.5}
+.area .ver{display:flex;width:max-content;align-items:center;gap:6px;margin-top:12px;font-size:14.5px;font-weight:600;color:var(--latao-t)}
+.area .ver svg{width:16px;height:16px}
+.areas .rodape-a{margin-top:28px;color:var(--muted);font-size:15.5px}
+.areas .rodape-a a{color:var(--brand);font-weight:600;text-underline-offset:4px}
+
+/* folha da área */
+.fa h3{font-size:32px;margin-top:4px}
+.fa .pl{width:44px;height:52px;border-radius:999px 999px 2px 2px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center}
+.fa .pl svg{width:22px;height:22px}
+.fa>p{color:var(--muted);margin-top:10px}
+.fa h4{font:600 15px/1.3 var(--f-t);margin:22px 0 10px;color:var(--latao-t)}
+.fa ul{margin:0;padding:0;list-style:none;display:grid;gap:9px}
+.fa li{display:flex;gap:10px;align-items:flex-start}
+.fa li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);margin-top:10px;flex:none}
+.fa .quem{display:flex;align-items:center;gap:12px;margin-top:22px;padding:14px;background:var(--bg);border-radius:var(--r-m)}
+.fa .quem img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.fa .quem small{display:block;color:var(--muted);font-size:13px}
+.fa .btn{width:100%;margin-top:20px}
+.fa .fechar{display:block;margin:12px auto 0;background:none;border:0;color:var(--muted);font-weight:600;min-height:44px}
+
+/* ===== EQUIPE ===== */
+.equipe .lista{display:grid;gap:30px}
+@media(min-width:900px){.equipe .lista{grid-template-columns:repeat(3,1fr);gap:40px}}
+.pessoa{margin:0;display:grid;grid-template-columns:112px 1fr;gap:20px;align-items:start}
+@media(min-width:900px){.pessoa{grid-template-columns:1fr;gap:22px}}
+.pessoa .foto{aspect-ratio:4/5;border-radius:999px 999px var(--r-m) var(--r-m);overflow:hidden;background:var(--surface2);position:relative}
+.pessoa .foto img{width:100%;height:100%;object-fit:cover;filter:saturate(.8)}
+.pessoa h3{font-size:28px}
+.pessoa .cargo{display:block;font-weight:600;color:var(--latao-t);font-size:15px;margin-top:6px}
+.pessoa .oab{display:block;color:var(--muted);font-size:14px;margin-top:2px;font-variant-numeric:tabular-nums}
+.pessoa p{color:var(--muted);font-size:15.5px;margin-top:12px;max-width:40ch}
+.pessoa .ar{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.pessoa .ar span{font-size:13px;font-weight:600;padding:3px 10px;border:1px solid var(--line);border-radius:var(--r-p);color:var(--ink)}
+
+/* ===== ATENDIMENTO: verde, com a sala de reunião ===== */
+.atend{background:var(--brand);color:var(--brand-ink)}
+:root[data-theme="dark"] .atend{background:var(--verde2)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .atend{background:var(--verde2)}}
+.atend .cab h2{color:var(--brand-ink)}
+:root[data-theme="dark"] .atend .cab h2,:root[data-theme="dark"] .atend{color:var(--ink)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .atend,:root:not([data-theme="light"]) .atend .cab h2{color:var(--ink)}}
+.atend .cab h2 em{color:#E0BC7C}
+.atend .lead{color:inherit;opacity:.8}
+.atend .wrap.g{display:grid;gap:44px}
+@media(min-width:900px){.atend .wrap.g{grid-template-columns:1fr 1fr;gap:72px;align-items:center}}
+.atend figure{margin:0}
+.atend figure img{width:100%;height:auto;aspect-ratio:5/4;object-fit:cover;border-radius:var(--r-m);filter:saturate(.8)}
+.atend figcaption{font:italic 500 17px/1.3 var(--f-d);opacity:.75;margin-top:10px}
+.passos{list-style:none;margin:0;padding:0;counter-reset:p}
+.passo{position:relative;padding:0 0 30px 70px}
+.passo::before{counter-increment:p;content:counter(p);position:absolute;left:0;top:-6px;font:600 46px/1 var(--f-d);color:#E0BC7C;width:44px;text-align:center}
+.passo::after{content:"";position:absolute;left:21px;top:48px;bottom:6px;width:1px;background:rgba(255,255,255,.22)}
+.passo:last-child{padding-bottom:0}.passo:last-child::after{display:none}
+.passo h3{font-size:26px}
+.passo p{opacity:.82;margin-top:6px;max-width:44ch}
+.passo .quando{display:inline-block;margin-top:10px;font-size:13.5px;font-weight:600;padding:3px 10px;border:1px solid rgba(255,255,255,.3);border-radius:var(--r-p)}
+
+/* ===== DÚVIDAS ===== */
+.duv .wrap{display:grid;gap:36px}
+@media(min-width:900px){.duv .wrap{grid-template-columns:.8fr 1.2fr;gap:80px;align-items:start}.duv .cab{position:sticky;top:calc(var(--head) + 32px)}}
+.duv .cab a{color:var(--brand);font-weight:600;text-underline-offset:4px}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 2px;cursor:pointer;font:600 23px/1.25 var(--f-d)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .mais{width:30px;height:30px;color:var(--latao-t);display:grid;place-items:center;flex:none;transition:transform .25s var(--ease)}
+.faq summary .mais svg{width:18px;height:18px}
+.faq details[open] summary .mais{transform:rotate(45deg)}
+.faq details p{padding:0 44px 24px 2px;color:var(--muted);max-width:62ch}
+
+/* ===== CONTATO ===== */
+.contato{background:var(--surface2)}
+.contato .wrap.g{display:grid;gap:40px}
+@media(min-width:980px){.contato .wrap.g{grid-template-columns:1.05fr .95fr;gap:64px;align-items:start}}
+.msg{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--brand);border-radius:var(--r-m);padding:28px 22px}
+@media(min-width:700px){.msg{padding:36px}}
+.msg h3{font-size:30px}
+.msg>p{color:var(--muted);margin-top:6px;font-size:15.5px}
+.campo{display:grid;gap:6px;margin-top:18px}
+.campo label,.campo legend{font-weight:600;font-size:15px}
+.campo input,.campo select,.campo textarea{width:100%;min-height:48px;border:1px solid var(--line);border-radius:var(--r-s);background:var(--bg);padding:10px 14px;font-size:16px}
+.campo textarea{min-height:88px;resize:vertical}
+.campo input:focus,.campo select:focus,.campo textarea:focus{outline:2px solid var(--brand);outline-offset:0;border-color:var(--brand)}
+fieldset.campo{border:0;padding:0;margin:18px 0 0}
+.opcoes{display:flex;gap:8px;flex-wrap:wrap}
+.opcoes label{flex:1;min-width:130px;display:flex;align-items:center;gap:10px;min-height:48px;padding:0 14px;border:1px solid var(--line);border-radius:var(--r-s);background:var(--bg);font-weight:500;cursor:pointer}
+.opcoes input{accent-color:var(--brand);width:18px;height:18px}
+.opcoes label:has(input:checked){border-color:var(--brand);background:var(--brand-soft)}
+.previa{margin-top:20px;padding:14px 16px;background:#E7F6EC;color:#13361F;border-radius:10px 10px 10px 2px;font-size:15px;line-height:1.5;position:relative}
+.previa small{display:block;font-size:12px;opacity:.7;margin-bottom:4px;font-weight:600}
+:root[data-theme="dark"] .previa{background:#173523;color:#D9F2E1}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .previa{background:#173523;color:#D9F2E1}}
+.msg .btn{width:100%;margin-top:18px;background:#1E7A46;color:#fff;min-height:54px;font-size:17px}
+.msg .btn svg{width:22px;height:22px}
+.info h2 em{font-style:italic;font-weight:500;color:var(--latao-t)}
+.info dl{margin:28px 0 0;display:grid;gap:0}
+.info dl div{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.info dt{color:var(--muted);font-size:15px}
+.info dd{margin:0;font-weight:500}
+.mapa{margin-top:28px;border:1px solid var(--line);border-radius:var(--r-m);overflow:hidden;background:var(--surface);position:relative}
+.mapa svg{width:100%;height:auto}
+.mapa .rot{position:absolute;left:10px;bottom:10px;font-size:12px;background:var(--surface);color:var(--muted);padding:3px 8px;border-radius:var(--r-p);border:1px solid var(--line)}
+.mapa a{position:absolute;right:10px;bottom:10px;font-size:14px;font-weight:600;background:var(--brand);color:var(--brand-ink);padding:8px 14px;border-radius:var(--r-s);text-decoration:none}
+
+/* rodapé do escritório */
+.rod-esc{border-top:1px solid var(--line);padding:44px 0 8px}
+.rod-esc .wrap{display:grid;gap:18px}
+@media(min-width:900px){.rod-esc .wrap{grid-template-columns:1fr 1.4fr;gap:56px}}
+.rod-esc b{font:700 24px/1.1 var(--f-d)}
+.rod-esc p{color:var(--muted);font-size:14.5px;max-width:70ch}
+.rod-esc p+p{margin-top:8px}
+
+/* assinatura com o motivo do arco */
+.sig-m{background:var(--brand)}
+.sig-m svg{width:26px;height:30px}
+</style>
+</head>
+<body>
+<!-- KIT:faixa-html -->
+<div class="byline">Protótipo de Vinicius Candido · <a href="https://vlfcandido.github.io" target="_blank" rel="noopener">ver portfólio</a></div>
+<div class="wm" aria-hidden="true"><span>PROTÓTIPO · Vinicius Candido</span></div>
+<!-- /KIT:faixa-html -->
+<!-- KIT:whatsapp-html -->
+<a class="dev" href="https://wa.me/5545936180413?text=Oi%2C%20Vinicius%21%20Vi%20o%20prot%C3%B3tipo%20de%20landing%20page%20para%20escrit%C3%B3rio%20de%20advocacia%20e%20quero%20conversar." target="_blank" rel="noopener" aria-label="Falar com o Vinicius, desenvolvedor do protótipo, pelo WhatsApp"><span class="wa-c"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.4 4.8 5-1.3A9.8 9.8 0 1 0 12 2.2zm0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.8 2c0 1.2.9 2.3 1 2.5.1.2 1.7 2.6 4.2 3.6 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3z"/></svg></span><span><b>Falar com o Vinicius</b><small>quem fez este protótipo</small></span></a>
+<!-- /KIT:whatsapp-html -->
+<!-- KIT:cabecalho -->
+<header class="top" role="banner"><div class="wrap">
+  <a class="logo" href="#inicio" data-tela="inicio"><svg viewBox="0 0 36 40" aria-hidden="true"><path d="M2 39V18A16 16 0 0 1 34 18v21z" fill="#1F4636"/><path d="M6.5 39V18.5a11.5 11.5 0 0 1 23 0V39" fill="none" stroke="var(--accent)" stroke-width="1.2"/><text x="18" y="32" text-anchor="middle" font-family="EB Garamond,Georgia,serif" font-size="13" font-weight="700" fill="#F7F2E7">B·S</text></svg><span><b>Brandão &amp; Seixas</b><small>ADVOGADOS · DESDE 2009</small></span></a>
+  <nav class="nav" aria-label="Principal"><a href="#escritorio" data-tela="escritorio">O escritório</a><a href="#areas" data-tela="areas">Áreas de atuação</a><a href="#equipe" data-tela="equipe">Equipe</a><a href="#atendimento" data-tela="atendimento">Atendimento</a><a href="#duvidas" data-tela="duvidas">Dúvidas</a><a href="#contato" data-tela="contato">Contato</a></nav>
+  <button class="tbtn" id="tema" type="button" aria-label="Alternar tema claro e escuro"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+  <a class="btn" href="https://wa.me/?text=Ol%C3%A1%21%20Vim%20pelo%20site%20do%20Brand%C3%A3o%20%26%20Seixas%20e%20gostaria%20de%20atendimento." target="_blank" rel="noopener">Falar pelo WhatsApp</a>
+</div></header>
+<!-- /KIT:cabecalho -->
+
+<main id="view">
+<div class="tela on" data-tela="inicio" data-titulo="Início">
+
+<!-- 1. INÍCIO -->
+<section class="heroi" id="inicio" aria-labelledby="t-inicio"><div class="wrap">
+  <div class="txt">
+    <p class="onde">Advocacia em Sua Cidade desde 2009</p>
+    <h1 id="t-inicio">Seu problema jurídico explicado <em>com clareza</em>, e cuidado até o fim.</h1>
+    <p class="sub">O <b>Brandão &amp; Seixas</b> atende pessoas e pequenas empresas em família, contratos, consumo, imóveis e no dia a dia do negócio. Você fala direto com o advogado que vai cuidar do seu caso.</p>
+    <div class="acoes">
+      <a class="btn" href="https://wa.me/?text=Ol%C3%A1%21%20Vim%20pelo%20site%20do%20Brand%C3%A3o%20%26%20Seixas%20e%20gostaria%20de%20atendimento." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.4 4.8 5-1.3A9.8 9.8 0 1 0 12 2.2zm0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.8 2c0 1.2.9 2.3 1 2.5.1.2 1.7 2.6 4.2 3.6 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3z"/></svg>Falar pelo WhatsApp</a>
+      <a class="link-s" href="#areas" data-tela="areas">Ver áreas de atuação<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+  <div class="arco">
+    <span class="contorno" aria-hidden="true"></span>
+    <div class="moldura"><img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=1000&q=70" alt="Estátua da Justiça com a balança, sobre fundo claro" width="880" height="1120" fetchpriority="high"></div>
+    <div class="selo" aria-hidden="true">
+      <svg class="anel" viewBox="0 0 120 120"><defs><path id="circ" d="M60 60m-48 0a48 48 0 1 1 96 0a48 48 0 1 1-96 0"/></defs><text font-family="Figtree,system-ui,sans-serif" font-size="10.4" font-weight="600" letter-spacing="2.6" fill="currentColor" fill-opacity=".85"><textPath href="#circ">BRANDÃO &amp; SEIXAS · ADVOGADOS ·</textPath></text></svg>
+      <span class="ano"><small>desde</small>2009</span>
+    </div>
+  </div>
+</div></section>
+
+<!-- faixa de fatos -->
+<section class="fatos" aria-label="O escritório em números"><div class="wrap">
+  <ul>
+    <li><b><i data-conta="16">16</i> anos</b><span>atendendo em Sua Cidade e região</span></li>
+    <li><b>6 áreas</b><span>do direito de família ao empresarial</span></li>
+    <li><b>1 dia útil</b><span>para responder quem chama no WhatsApp</span></li>
+    <li><b>2 formatos</b><span>presencial no Centro ou por vídeo</span></li>
+  </ul>
+</div></section>
+
+<!-- 2. O ESCRITÓRIO -->
+<section class="sec escr" id="escritorio" aria-labelledby="t-escr"><div class="wrap">
+  <figure class="rv">
+    <img src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?w=1100&q=70" alt="Sala de trabalho clara, com mesa longa, notebook e plantas junto à janela" width="1100" height="1375" loading="lazy">
+    <figcaption>A sala de atendimento, no Centro.</figcaption>
+  </figure>
+  <div class="txt">
+    <svg class="fio" viewBox="0 0 56 10" aria-hidden="true"><path d="M0 5h22M34 5h22" stroke="currentColor" stroke-width="1.2"/><path d="M28 1l4 4-4 4-4-4z" fill="currentColor"/></svg>
+    <h2 id="t-escr">O escritório</h2>
+    <p class="lead">Começamos em 2009, numa sala de 20 metros quadrados, atendendo vizinhos do bairro. Hoje são três advogados e seis áreas, com o mesmo jeito de trabalhar.</p>
+    <p class="mt">Antes de qualquer peça, a gente explica o que está em jogo, quais são os caminhos e quanto tempo cada um costuma levar. Você decide sabendo o que está decidindo.</p>
+    <p>Quando um acordo resolve melhor que um processo, dizemos isso na primeira conversa.</p>
+    <p class="citacao">Ninguém deveria sair de um escritório de advocacia com mais dúvidas do que entrou.</p>
+    <ul class="comp">
+      <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span><b>Resposta em até 1 dia útil</b><span>Toda mensagem recebe retorno de um advogado, não de um robô.</span></span></li>
+      <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h5"/></svg><span><b>Honorários por escrito</b><span>Escopo e valores combinados num contrato antes de começar.</span></span></li>
+      <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v10H8l-4 4z"/><path d="M8 10h8M8 13h5"/></svg><span><b>Andamento sem você pedir</b><span>A cada movimentação do processo, você recebe um resumo simples.</span></span></li>
+      <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="1.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><span><b>Sigilo em tudo</b><span>Documentos guardados com acesso restrito à equipe do caso.</span></span></li>
+    </ul>
+  </div>
+</div></section>
+
+<!-- 3. ÁREAS DE ATUAÇÃO -->
+<section class="sec areas" id="areas" aria-labelledby="t-areas"><div class="wrap">
+  <div class="cab">
+    <svg class="fio" viewBox="0 0 56 10" aria-hidden="true"><path d="M0 5h22M34 5h22" stroke="currentColor" stroke-width="1.2"/><path d="M28 1l4 4-4 4-4-4z" fill="currentColor"/></svg>
+    <h2 id="t-areas">Áreas de <em>atuação</em></h2>
+    <p class="lead">Toque numa área para ver em que situações ela ajuda e quem do escritório cuida dela.</p>
+  </div>
+  <ul class="indice">
+    <li><button class="area" type="button" data-area="familia"><span class="pl"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="7" r="3"/><circle cx="17" cy="9" r="2.3"/><path d="M3 20c0-3.3 2.2-6 5-6s5 2.7 5 6M13.5 20c0-2.6 1.6-4.6 3.5-4.6s3.5 2 3.5 4.6"/></svg></span><span><span class="nm">Família e sucessões</span><span class="ds">Divórcio, guarda, pensão, inventário e testamento.</span><span class="ver">Ver detalhes<svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></button></li>
+    <li><button class="area" type="button" data-area="civil"><span class="pl"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h5"/></svg></span><span><span class="nm">Civil e contratos</span><span class="ds">Contratos, cobranças, indenizações e acordos.</span><span class="ver">Ver detalhes<svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></button></li>
+    <li><button class="area" type="button" data-area="consumidor"><span class="pl"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span><span><span class="nm">Direito do consumidor</span><span class="ds">Cobrança indevida, produto com defeito, plano de saúde e voo.</span><span class="ver">Ver detalhes<svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></button></li>
+    <li><button class="area" type="button" data-area="imobiliario"><span class="pl"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span><span><span class="nm">Imobiliário</span><span class="ds">Compra e venda, aluguel, usucapião e regularização.</span><span class="ver">Ver detalhes<svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></button></li>
+    <li><button class="area" type="button" data-area="empresarial"><span class="pl"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="1.5"/><path d="M9 7V5h6v2M3 13h18"/></svg></span><span><span class="nm">Empresarial</span><span class="ds">Abertura, contrato social, sócios e contratos com fornecedores.</span><span class="ver">Ver detalhes<svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></button></li>
+    <li><button class="area" type="button" data-area="trabalhista"><span class="pl"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="1.5"/><path d="M9 4V3h6v1M8.5 10h7M8.5 14h7M8.5 18h4"/></svg></span><span><span class="nm">Trabalhista para empresas</span><span class="ds">Prevenção, contratos de trabalho e defesa em reclamações.</span><span class="ver">Ver detalhes<svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></button></li>
+  </ul>
+  <p class="rodape-a">Seu assunto não está na lista? <a href="https://wa.me/?text=Ol%C3%A1%21%20Vim%20pelo%20site%20do%20Brand%C3%A3o%20%26%20Seixas.%20Meu%20assunto%20n%C3%A3o%20est%C3%A1%20na%20lista%20de%20%C3%A1reas%3A%20" target="_blank" rel="noopener">Conte pelo WhatsApp</a> e indicamos o caminho, mesmo que seja outro escritório.</p>
+</div></section>
+
+<!-- 4. EQUIPE -->
+<section class="sec equipe" id="equipe" aria-labelledby="t-equipe"><div class="wrap">
+  <div class="cab">
+    <svg class="fio" viewBox="0 0 56 10" aria-hidden="true"><path d="M0 5h22M34 5h22" stroke="currentColor" stroke-width="1.2"/><path d="M28 1l4 4-4 4-4-4z" fill="currentColor"/></svg>
+    <h2 id="t-equipe">Quem cuida <em>do seu caso</em></h2>
+    <p class="lead">Cada caso tem um advogado responsável, do primeiro contato ao arquivamento.</p>
+  </div>
+  <div class="lista">
+    <figure class="pessoa rv" style="--i:0">
+      <div class="foto"><img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=700&q=70" alt="Retrato de Beatriz Seixas, advogada" width="700" height="875" loading="lazy"></div>
+      <figcaption><h3>Beatriz Seixas</h3><span class="cargo">Sócia fundadora</span><span class="oab">OAB/XX 000.001</span><p>Atua há 20 anos com família e sucessões. Mediadora formada, prefere o acordo sempre que ele protege as partes.</p><span class="ar"><span>Família e sucessões</span><span>Imobiliário</span></span></figcaption>
+    </figure>
+    <figure class="pessoa rv" style="--i:1">
+      <div class="foto"><img src="https://images.unsplash.com/photo-1559548331-f9cb98001426?w=700&q=70" alt="Retrato de Rodrigo Brandão, advogado" width="700" height="875" loading="lazy"></div>
+      <figcaption><h3>Rodrigo Brandão</h3><span class="cargo">Sócio fundador</span><span class="oab">OAB/XX 000.002</span><p>Especialista em direito empresarial. Cuida de contratos e da rotina jurídica de pequenas e médias empresas.</p><span class="ar"><span>Empresarial</span><span>Trabalhista para empresas</span></span></figcaption>
+    </figure>
+    <figure class="pessoa rv" style="--i:2">
+      <div class="foto"><img src="https://images.unsplash.com/photo-1607746882042-944635dfe10e?w=700&q=70" alt="Retrato de Larissa Moraes, advogada" width="700" height="875" loading="lazy"></div>
+      <figcaption><h3>Larissa Moraes</h3><span class="cargo">Advogada associada</span><span class="oab">OAB/XX 000.003</span><p>Cuida das causas de consumo e civis. Conduz a maior parte das audiências de conciliação do escritório.</p><span class="ar"><span>Consumidor</span><span>Civil e contratos</span></span></figcaption>
+    </figure>
+  </div>
+</div></section>
+
+<!-- 5. ATENDIMENTO -->
+<section class="sec atend" id="atendimento" aria-labelledby="t-atend">
+  <div class="wrap g">
+    <div>
+      <div class="cab">
+        <h2 id="t-atend">Como é o <em>atendimento</em></h2>
+        <p class="lead">Do primeiro contato ao acompanhamento do caso, nesta ordem.</p>
+      </div>
+      <ol class="passos">
+        <li class="passo"><h3>Você chama no WhatsApp</h3><p>Conte em poucas linhas o que aconteceu. Um advogado responde e, se fizer sentido, marca a conversa.</p><span class="quando">até 1 dia útil</span></li>
+        <li class="passo"><h3>Conversa inicial</h3><p>No escritório ou por vídeo. Ouvimos a história, olhamos os documentos e explicamos os caminhos possíveis.</p><span class="quando">cerca de 40 minutos</span></li>
+        <li class="passo"><h3>Proposta por escrito</h3><p>Você recebe o que será feito, os prazos esperados e os honorários, antes de assinar qualquer coisa.</p><span class="quando">em até 2 dias úteis</span></li>
+        <li class="passo"><h3>Acompanhamento</h3><p>A cada movimentação, um resumo em linguagem simples no canal que você preferir.</p><span class="quando">até o fim do caso</span></li>
+      </ol>
+    </div>
+    <figure class="rv">
+      <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=1100&q=70" alt="Advogada conversa com uma cliente numa mesa de reunião, com notebook aberto" width="1100" height="880" loading="lazy">
+      <figcaption>A conversa inicial pode ser no escritório ou por vídeo.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 6. DÚVIDAS -->
+<section class="sec duv" id="duvidas" aria-labelledby="t-duv"><div class="wrap">
+  <div class="cab">
+    <svg class="fio" viewBox="0 0 56 10" aria-hidden="true"><path d="M0 5h22M34 5h22" stroke="currentColor" stroke-width="1.2"/><path d="M28 1l4 4-4 4-4-4z" fill="currentColor"/></svg>
+    <h2 id="t-duv">Dúvidas <em>frequentes</em></h2>
+    <p class="lead">Não achou a sua? <a href="https://wa.me/?text=Ol%C3%A1%21%20Vim%20pelo%20site%20do%20Brand%C3%A3o%20%26%20Seixas%20e%20tenho%20uma%20d%C3%BAvida%3A%20" target="_blank" rel="noopener">Pergunte pelo WhatsApp</a>.</p>
+  </div>
+  <div class="faq">
+    <details><summary>A primeira conversa tem custo?<span class="mais" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>A triagem pelo WhatsApp, para entender o assunto, não tem custo. Se o caso pedir análise de documentos, a consulta é marcada e o valor é informado antes.</p></details>
+    <details><summary>Vocês atendem online?<span class="mais" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Sim. A conversa pode ser por vídeo, os documentos chegam por e-mail ou WhatsApp e o contrato é assinado digitalmente.</p></details>
+    <details><summary>O que levo para a primeira conversa?<span class="mais" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Documento com foto e o que tiver sobre o assunto: contrato, conversas, notas fiscais, certidões. Quando marcamos, mandamos a lista certa para o seu caso.</p></details>
+    <details><summary>Como fico sabendo do andamento?<span class="mais" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>A cada movimentação importante você recebe um resumo do advogado responsável. E pode perguntar quando quiser, pelo canal combinado.</p></details>
+    <details><summary>Atendem empresas?<span class="mais" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Sim. Além de casos pontuais, temos acompanhamento mensal para pequenas e médias empresas, com contratos, consultas e prevenção trabalhista.</p></details>
+    <details><summary>Meu caso é em outra cidade. Vocês atendem?<span class="mais" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Na maioria das vezes, sim: o processo eletrônico permite atuar em todo o estado. Quando precisar de audiência presencial longe, avisamos antes como fica.</p></details>
+  </div>
+</div></section>
+
+<!-- 7. CONTATO -->
+<section class="sec contato" id="contato" aria-labelledby="t-contato">
+  <div class="wrap g">
+    <div class="info">
+      <svg class="fio" viewBox="0 0 56 10" aria-hidden="true" style="color:var(--accent)"><path d="M0 5h22M34 5h22" stroke="currentColor" stroke-width="1.2"/><path d="M28 1l4 4-4 4-4-4z" fill="currentColor"/></svg>
+      <h2 id="t-contato">Fale com o <em>escritório</em></h2>
+      <p class="lead">Monte a mensagem e ela abre pronta no WhatsApp. Se preferir, venha até a gente.</p>
+      <dl>
+        <div><dt>Endereço</dt><dd>Rua Exemplo, 000, 4º andar, Centro, Sua Cidade</dd></div>
+        <div><dt>Horários</dt><dd>Segunda a sexta, das 9h às 18h</dd></div>
+        <div><dt>Online</dt><dd>Atendimento por vídeo em todo o estado</dd></div>
+        <div><dt>E-mail</dt><dd><a href="mailto:contato@exemplo.com">contato@exemplo.com</a></dd></div>
+      </dl>
+      <div class="mapa">
+        <svg viewBox="0 0 600 260" role="img" aria-label="Mapa ilustrativo do Centro, com o escritório marcado">
+          <rect width="600" height="260" fill="var(--surface)"/>
+          <g fill="var(--surface2)"><rect x="20" y="20" width="150" height="80" rx="3"/><rect x="200" y="20" width="120" height="80" rx="3"/><rect x="350" y="20" width="230" height="80" rx="3"/><rect x="20" y="130" width="90" height="110" rx="3"/><rect x="140" y="130" width="180" height="110" rx="3"/><rect x="350" y="130" width="100" height="110" rx="3"/><rect x="480" y="130" width="100" height="110" rx="3"/></g>
+          <rect x="140" y="130" width="180" height="110" rx="3" fill="var(--brand-soft)"/>
+          <g stroke="var(--line)" stroke-width="2" fill="none"><path d="M0 115h600M185 0v260M335 0v260M465 115v145M125 115v145"/></g>
+          <text x="40" y="66" font-family="Figtree,system-ui,sans-serif" font-size="13" fill="var(--muted)">Praça Central</text>
+          <text x="500" y="110" font-family="Figtree,system-ui,sans-serif" font-size="11" fill="var(--muted)">Rua Exemplo</text>
+          <g transform="translate(230 176)"><path d="M0 22C-12 8-16 0-16-8a16 16 0 0 1 32 0c0 8-4 16-16 30z" fill="var(--brand)"/><circle cy="-8" r="6" fill="var(--accent)"/></g>
+        </svg>
+        <span class="rot">mapa ilustrativo</span>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Centro" target="_blank" rel="noopener">Como chegar</a>
+      </div>
+    </div>
+    <form class="msg" id="form-msg" novalidate>
+      <h3>Monte sua mensagem</h3>
+      <p>Três respostas e o texto sai pronto para o advogado da área.</p>
+      <div class="campo"><label for="f-nome">Seu nome</label><input id="f-nome" name="nome" autocomplete="given-name" placeholder="Ex.: Carla"></div>
+      <div class="campo"><label for="f-area">Assunto</label>
+        <select id="f-area" name="area">
+          <option value="Família e sucessões">Família e sucessões</option>
+          <option value="Civil e contratos">Civil e contratos</option>
+          <option value="Direito do consumidor">Direito do consumidor</option>
+          <option value="Imobiliário">Imobiliário</option>
+          <option value="Empresarial">Empresarial</option>
+          <option value="Trabalhista para empresas">Trabalhista para empresas</option>
+          <option value="outro assunto">Outro assunto</option>
+        </select></div>
+      <fieldset class="campo"><legend>Como prefere ser atendido</legend>
+        <div class="opcoes"><label><input type="radio" name="formato" value="presencial" checked>Presencial</label><label><input type="radio" name="formato" value="por vídeo">Por vídeo</label></div>
+      </fieldset>
+      <div class="campo"><label for="f-resumo">Em poucas palavras (opcional)</label><textarea id="f-resumo" name="resumo" placeholder="Ex.: recebi uma cobrança que não reconheço"></textarea></div>
+      <div class="previa" aria-live="polite"><small>Prévia da mensagem</small><span id="previa-txt"></span></div>
+      <button class="btn" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.4 4.8 5-1.3A9.8 9.8 0 1 0 12 2.2zm0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.8 2c0 1.2.9 2.3 1 2.5.1.2 1.7 2.6 4.2 3.6 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3z"/></svg>Enviar pelo WhatsApp</button>
+    </form>
+  </div>
+</section>
+
+<!-- rodapé do escritório -->
+<section class="rod-esc" aria-label="Sobre esta página"><div class="wrap">
+  <div><b>Brandão &amp; Seixas Advogados</b><p class="mt">Sociedade de advogados · OAB/XX 0.000</p></div>
+  <div><p>Página de caráter informativo, sem promessa de resultado, conforme as regras de publicidade da advocacia (Provimento 205/2021 do Conselho Federal da OAB).</p><p>Brandão &amp; Seixas é um escritório fictício. Nomes, registros, endereço e fotos são de exemplo.</p></div>
+</div></section>
+
+</div>
+</main>
+
+<!-- KIT:bottomsheet-html ===== abrir com abrirSheet('<h3>..</h3>...'); fechar com [data-fecha] ===== -->
+<div class="sh-bg" id="sh-bg" data-fecha></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t" hidden><div class="grip"></div><div id="sh-c"></div></div>
+<!-- /KIT:bottomsheet-html -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- KIT:barra-html ===== âncoras da landing; 5 itens ===== -->
+<nav class="bar" aria-label="Navegação inferior">
+  <button type="button" data-tela="inicio"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V11a7 7 0 0 1 14 0v10z"/><path d="M3 21h18"/></svg>Início</button>
+  <button type="button" data-tela="areas"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M5 20h14M6 8h12M6 8l-3 6h6zM18 8l-3 6h6z"/></svg>Áreas</button>
+  <button type="button" data-tela="equipe"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.2c2.6.2 5 2.3 5 5.8"/></svg>Equipe</button>
+  <button type="button" data-tela="duvidas"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7M12 17h.01"/></svg>Dúvidas</button>
+  <button type="button" data-tela="contato"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1-4.2A8 8 0 1 1 20 12z"/></svg>Contato</button>
+</nav>
+<!-- /KIT:barra-html -->
+
+<!-- KIT:rodape-html -->
+<footer><div class="wrap">
+  <a class="sig" href="https://vlfcandido.github.io" target="_blank" rel="noopener" aria-label="Protótipo feito por Vinicius Candido, vlfcandido.github.io"><span class="sig-m"><svg viewBox="0 0 26 30" aria-hidden="true"><path d="M2 29V14A11 11 0 0 1 24 14v15" fill="none" stroke="#F7F2E7" stroke-width="1.6"/><path d="M7 29V15a6 6 0 0 1 12 0v14" fill="none" stroke="#D3A962" stroke-width="1.6"/><path d="M0 29h26" stroke="#F7F2E7" stroke-width="1.6"/></svg></span><span><small>Protótipo feito por</small><b>Vinicius Candido</b><em>vlfcandido.github.io</em></span></a>
+  <p class="aviso-med">Visitas medidas de forma anônima, sem gravar o que é digitado.</p>
+</div></footer>
+<!-- /KIT:rodape-html -->
+
+<script>
+/* KIT:js ===== tema, navegação por âncora com foco no título, sheet, toast. Sem trabalho no carregamento além de ligar ouvintes. ===== */
+(function(){
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const html=document.documentElement;
+const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!REDUCED)html.classList.add('anim');
+
+/* tema */
+const darkAgora=()=>html.dataset.theme?html.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+try{const t=localStorage.getItem('tema');if(t)html.dataset.theme=t}catch(e){}
+$('#tema').addEventListener('click',()=>{const n=darkAgora()?'light':'dark';html.dataset.theme=n;try{localStorage.setItem('tema',n)}catch(e){}});
+
+/* landing de rolagem única: cabeçalho e barra levam à seção; o foco vai para o título dela */
+const marca=id=>$$('.nav [data-tela],.bar [data-tela]').forEach(b=>{if(b.dataset.tela===id)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+function rolarPara(id){
+  const s=document.getElementById(id);if(!s)return;
+  s.scrollIntoView({behavior:REDUCED?'auto':'smooth',block:'start'});
+  const t=s.querySelector('h1,h2');if(t){t.setAttribute('tabindex','-1');try{t.focus({preventScroll:true})}catch(e){}}
+  try{history.replaceState(null,'','#'+id)}catch(e){}
+  marca(id);
+}
+window.ir=rolarPara;
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-tela],a[data-tela]');if(!b)return;e.preventDefault();rolarPara(b.dataset.tela)});
+
+/* seção visível acende o item do menu (escritório e atendimento acendem o item vizinho na barra) */
+if('IntersectionObserver' in window){
+  const vis=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)marca(x.target.id)}),{rootMargin:'-45% 0px -50% 0px'});
+  $$('main section[id]').forEach(s=>vis.observe(s));
+}
+
+/* bottom sheet */
+let sheetFoco=null;
+window.abrirSheet=function(conteudoHtml){const s=$('#sheet');$('#sh-c').innerHTML=conteudoHtml;sheetFoco=document.activeElement;s.hidden=false;html.classList.add('folha');requestAnimationFrame(()=>{s.classList.add('on');$('#sh-bg').classList.add('on');const h=$('#sh-c h3,#sh-c h2');if(h){h.id='sh-t';h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}})};
+window.fecharSheet=function(){const s=$('#sheet');s.classList.remove('on');$('#sh-bg').classList.remove('on');html.classList.remove('folha');setTimeout(()=>{s.hidden=true},REDUCED?0:280);if(sheetFoco&&sheetFoco.focus)sheetFoco.focus()};
+document.addEventListener('click',e=>{if(e.target.closest('[data-fecha]'))fecharSheet()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#sheet.on'))fecharSheet()});
+
+/* toast */
+window.toast=function(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600)};
+
+/* animações: entrada ao rolar (.rv) e números contando ([data-conta]) */
+function conta(el){const alvo=parseFloat(el.dataset.conta);if(REDUCED){el.textContent=alvo;return}
+  const t0=performance.now(),dur=900;(function passo(t){const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);el.textContent=Math.round(alvo*e);if(p<1)requestAnimationFrame(passo)})(t0)}
+function observa(){
+  const els=$$('.rv,[data-conta]');
+  if(!('IntersectionObserver' in window)||REDUCED){els.forEach(el=>el.classList.add('in'));return}
+  const io=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;const el=x.target;el.classList.add('in');if(el.dataset.conta&&!el.dataset.ok){el.dataset.ok=1;conta(el)}io.unobserve(el)}),{threshold:.15});
+  els.forEach(el=>io.observe(el));
+}
+
+/* partida: abre na seção do link, se houver, e liga as entradas ao rolar */
+function partida(){const id=location.hash.slice(1);if(id&&document.getElementById(id))document.getElementById(id).scrollIntoView({block:'start'});marca(id||'inicio');observa()}
+if(document.readyState==='loading')addEventListener('DOMContentLoaded',partida);else partida();
+})();
+</script>
+<script>
+/* PROJETO: folhas das áreas e a mensagem montada para o WhatsApp. Só liga ouvintes; nada roda além disso no carregamento. */
+(function(){
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const FOTO={bia:'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=120&q=60',rod:'https://images.unsplash.com/photo-1559548331-f9cb98001426?w=120&q=60',lar:'https://images.unsplash.com/photo-1607746882042-944635dfe10e?w=120&q=60'};
+const PESSOA={bia:['Beatriz Seixas','Sócia fundadora'],rod:['Rodrigo Brandão','Sócio fundador'],lar:['Larissa Moraes','Advogada associada']};
+/* conteúdo de exemplo de cada área; o escritório troca pelo texto dele */
+const AREAS={
+  familia:{nome:'Família e sucessões',txt:'Para momentos delicados da família, com cuidado para que a decisão seja tomada com calma e informação.',quando:['Divórcio consensual ou litigioso, em cartório ou na Justiça','Guarda, convivência e pensão alimentícia','Inventário, partilha e planejamento sucessório','Testamento e doação em vida'],quem:'bia'},
+  civil:{nome:'Civil e contratos',txt:'Contratos bem escritos evitam a maior parte dos problemas. Quando o problema já veio, buscamos o acordo antes do processo.',quando:['Revisão e redação de contratos','Cobrança de dívidas e negociação','Indenização por danos materiais e morais','Notificações extrajudiciais'],quem:'lar'},
+  consumidor:{nome:'Direito do consumidor',txt:'Quando a empresa não resolve pelo atendimento, o caminho jurídico costuma ser mais rápido do que parece.',quando:['Cobrança indevida e nome negativado sem motivo','Produto com defeito ou serviço não prestado','Negativa de cobertura do plano de saúde','Voo cancelado, atraso e bagagem extraviada'],quem:'lar'},
+  imobiliario:{nome:'Imobiliário',txt:'Comprar, vender ou alugar com segurança começa antes da assinatura: na análise dos documentos do imóvel.',quando:['Análise de documentos na compra e venda','Contratos de aluguel e despejo','Usucapião e regularização de imóvel','Problemas com construtora e atraso de obra'],quem:'bia'},
+  empresarial:{nome:'Empresarial',txt:'Apoio jurídico para quem empreende, do contrato social à rotina com clientes e fornecedores.',quando:['Abertura de empresa e contrato social','Acordo de sócios e saída de sócio','Contratos com clientes e fornecedores','Acompanhamento jurídico mensal'],quem:'rod'},
+  trabalhista:{nome:'Trabalhista para empresas',txt:'Prevenção custa menos que processo. Ajudamos a empresa a contratar, demitir e documentar do jeito certo.',quando:['Contratos de trabalho e de prestação de serviço','Orientação em demissões e acordos','Defesa em reclamações trabalhistas','Revisão de rotinas de RH'],quem:'rod'}
+};
+const wa=t=>'https://wa.me/?text='+encodeURIComponent(t);
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-area]');if(!b)return;
+  const a=AREAS[b.dataset.area];if(!a)return;
+  const p=PESSOA[a.quem];
+  const ico=b.querySelector('.pl').innerHTML;
+  abrirSheet(`<div class="fa"><span class="pl">${ico}</span><h3>${esc(a.nome)}</h3><p>${esc(a.txt)}</p><h4>Quando procurar</h4><ul>${a.quando.map(q=>`<li>${esc(q)}</li>`).join('')}</ul><div class="quem"><img src="${FOTO[a.quem]}" alt="" width="44" height="44"><span><b>${esc(p[0])}</b><small>${esc(p[1])}, responsável pela área</small></span></div><a class="btn" href="${wa('Olá! Vim pelo site do Brandão & Seixas e quero falar sobre '+a.nome+'.')}" target="_blank" rel="noopener">Falar sobre ${esc(a.nome.toLowerCase())}</a><button class="fechar" type="button" data-fecha>Fechar</button></div>`);
+});
+/* mensagem montada a partir do formulário */
+const f=$('#form-msg');
+function texto(){
+  const nome=f.nome.value.trim(),area=f.area.value,fmt=(f.querySelector('input[name=formato]:checked')||{}).value||'presencial',res=f.resumo.value.trim();
+  return `Olá! ${nome?'Sou '+nome+'. ':''}Vim pelo site do Brandão & Seixas e preciso de orientação sobre ${area.toLowerCase()}. Prefiro atendimento ${fmt}.${res?' Resumo: '+res:''}`;
+}
+const atualiza=()=>{$('#previa-txt').textContent=texto()};
+f.addEventListener('input',atualiza);f.addEventListener('change',atualiza);atualiza();
+f.addEventListener('submit',e=>{e.preventDefault();window.open(wa(texto()),'_blank','noopener');toast('Mensagem pronta no WhatsApp')});
+})();
+</script>
+<!-- KIT:beacon ===== telemetria própria (sem IP, sem user-agent); ?_i=1 desliga. ===== -->
+<script>
+(function(){try{/* 15/10/2026: ?_i=1 marca ESTE aparelho como nosso (localStorage, vale para todos os protótipos do domínio); aparelho marcado nunca conta como visita de cliente */if(/[?&]_i=1(&|$)/.test(location.search)){try{localStorage.setItem("_i","1")}catch(e){}return}try{if(localStorage.getItem("_i")==="1")return}catch(e){}/* 15/10/2026: navegador automatizado (Playwright, capturas, revisores) ou arquivo local nunca conta como visita */if(navigator.webdriver||location.protocol==="file:")return;var P=(/[?&]_p=([a-z0-9_-]{1,32})/.exec(location.search)||[0,"brandao-seixas"])[1],t0=Date.now(),T=[],sid;
+try{sid=sessionStorage.getItem("_sid");if(!sid){sid=Math.random().toString(36).slice(2,12);sessionStorage.setItem("_sid",sid)}}catch(e){sid=Math.random().toString(36).slice(2,12)}
+function add(s){s=String(s||"").replace(/\s+/g," ").trim().slice(0,50);if(s&&T[T.length-1]!==s&&T.length<40)T.push(s)}
+function env(ev){if(location.hash)add(location.hash);try{navigator.sendBeacon("/_v",JSON.stringify({proj:P,evento:ev,seg:Math.round((Date.now()-t0)/1000),telas:T,sid:sid}))}catch(e){}}
+add(location.hash||"#inicio");env("abriu");
+addEventListener("hashchange",function(){add(location.hash)});
+document.addEventListener("click",function(e){var x=e.target&&e.target.closest&&e.target.closest("[data-tela],[role=tab],nav a");if(x)add(x.dataset&&x.dataset.tela?"#"+x.dataset.tela:x.textContent)},true);
+addEventListener("pagehide",function(){env("saiu")});
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")env("saiu")});
+}catch(e){}})();
+</script>
+<!-- /KIT:beacon -->
+</body>
+</html>

@@ -1,0 +1,1177 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- KIT:head -->
+<!-- Trocar: vila-ipe (slug, ex.: clinica), Vila Ipê · CRM com WhatsApp, CRM da Vila Ipê Imóveis com WhatsApp oficial: funil de vendas, cinco follow-ups automáticos, pausa quando o comprador responde e reativação futura., #24211D. Gerar favicon.svg, apple-touch-icon.png e og.png na pasta (ver LEIAME). -->
+<title>Vila Ipê · CRM com WhatsApp · protótipo</title>
+<meta name="description" content="CRM da Vila Ipê Imóveis com WhatsApp oficial: funil de vendas, cinco follow-ups automáticos, pausa quando o comprador responde e reativação futura.">
+<link rel="canonical" href="https://vlfcandido.github.io/trabalhos/crm-imobiliaria-exemplo/">
+<meta name="theme-color" content="#24211D">
+<meta property="og:title" content="Vila Ipê · CRM com WhatsApp · protótipo">
+<meta property="og:description" content="CRM da Vila Ipê Imóveis com WhatsApp oficial: funil de vendas, cinco follow-ups automáticos, pausa quando o comprador responde e reativação futura.">
+<meta property="og:image" content="https://vlfcandido.github.io/trabalhos/crm-imobiliaria-exemplo/og.png">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="https://vlfcandido.github.io/trabalhos/crm-imobiliaria-exemplo/favicon.svg">
+<link rel="apple-touch-icon" href="https://vlfcandido.github.io/trabalhos/crm-imobiliaria-exemplo/apple-touch-icon.png">
+<!-- Fontes: escolha por projeto (nunca repetir o par do projeto anterior). Sem fonte externa, vale a pilha do sistema. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@400;500;600;700&family=Schibsted+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","yvd0mxjdrs");clarity("set","prototipo","vila-ipe");try{if(/[?&]_i=1(&|$)/.test(location.search)||localStorage.getItem("_i")==="1")clarity("set","interno","1")}catch(e){}</script>
+<!-- /KIT:head -->
+<style>
+/* KIT:tokens ===== TROCAR POR PROJETO: cores, fontes, espaço, raio, sombra. Não reaproveite a paleta de outro cliente. ===== */
+:root{
+  --bg:#F6F5F2;--surface:#FFFFFF;--surface2:#EFEDE8;--ink:#1B1B1F;--muted:#5E5E68;--line:#DEDBD3;
+  --brand:#3B5BDB;--brand-ink:#FFFFFF;--brand-soft:#E3E9FF;--accent:#E8590C;
+  --ok:#2B8A3E;--ok-soft:#DDF3E2;--warn:#B5540B;--warn-soft:#FFEBD6;--bad:#C92A2A;--bad-soft:#FFE0E0;
+  --bar-bg:#1B1B1F;--bar-ink:#FFFFFF;
+  --f-d:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;   /* títulos */
+  --f-t:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;   /* texto */
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:40px;--s7:72px;
+  --r-s:8px;--r-m:16px;--r-l:24px;--r-p:999px;
+  --shadow:0 1px 0 rgba(0,0,0,.05),0 10px 28px -14px rgba(0,0,0,.28);
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --head:56px;     /* altura do cabeçalho (usada no scroll-padding) */
+  --barra:60px;    /* altura da barra inferior mobile */
+  color-scheme:light;
+}
+/* /KIT:tokens */
+/* KIT:tema ===== claro/escuro: escuro automático, com botão que força (data-theme) ===== */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#121317;--surface:#1B1D23;--surface2:#242730;--ink:#ECECF0;--muted:#A3A5B2;--line:#2E313B;
+  --brand:#7C96FF;--brand-ink:#0E1220;--brand-soft:#232B4D;--accent:#FF8A4C;
+  --ok:#5FD07A;--ok-soft:#173523;--warn:#FFA45C;--warn-soft:#3A2410;--bad:#FF7A7A;--bad-soft:#3F1A1A;
+  --bar-bg:#0B0C0F;--shadow:0 1px 0 rgba(0,0,0,.4),0 12px 30px -14px rgba(0,0,0,.8);color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121317;--surface:#1B1D23;--surface2:#242730;--ink:#ECECF0;--muted:#A3A5B2;--line:#2E313B;
+  --brand:#7C96FF;--brand-ink:#0E1220;--brand-soft:#232B4D;--accent:#FF8A4C;
+  --ok:#5FD07A;--ok-soft:#173523;--warn:#FFA45C;--warn-soft:#3A2410;--bad:#FF7A7A;--bad-soft:#3F1A1A;
+  --bar-bg:#0B0C0F;--shadow:0 1px 0 rgba(0,0,0,.4),0 12px 30px -14px rgba(0,0,0,.8);color-scheme:dark}
+/* /KIT:tema */
+/* KIT:base ===== reset e tipografia ===== */
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scrollbar-gutter:stable}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--f-t);overflow-x:hidden;padding-bottom:84px}
+h1,h2,h3{font-family:var(--f-d);margin:0;line-height:1.1;letter-spacing:-.01em}
+h1{font-size:clamp(32px,6vw,56px)}h2{font-size:clamp(26px,4vw,38px)}h3{font-size:20px}
+p{margin:0}a{color:inherit}img,svg{display:block;max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:4px}
+[tabindex="-1"]:focus{outline:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 16px}
+@media(min-width:760px){.wrap{padding:0 32px}}
+.muted{color:var(--muted)}.small{font-size:14px}.mt{margin-top:var(--s4)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);padding:var(--s5);box-shadow:var(--shadow)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:var(--r-p);border:1px solid transparent;font-weight:700;text-decoration:none;background:var(--brand);color:var(--brand-ink);transition:transform .15s var(--ease)}
+.btn:active{transform:scale(.97)}
+.btn.g{background:transparent;color:var(--ink);border-color:var(--line)}
+.ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* /KIT:base */
+/* KIT:faixa ===== faixa do autor, cabeçalho enxuto, marca d'água ===== */
+.byline{background:var(--accent);color:#fff;font-size:13px;text-align:center;padding:6px 16px;line-height:1.3}
+.byline a{color:inherit;font-weight:700;text-underline-offset:3px}
+.top{position:sticky;top:0;z-index:50;height:var(--head);background:var(--bar-bg);color:var(--bar-ink)}
+.top .wrap{display:flex;align-items:center;gap:12px;height:100%}
+.top .logo{font:800 18px/1 var(--f-d);text-decoration:none;margin-right:auto}
+.nav{display:none;gap:4px}
+.nav a{text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:600;font-size:15px;opacity:.8}
+.nav a[aria-current="page"]{opacity:1;background:rgba(255,255,255,.14)}
+@media(min-width:900px){.nav{display:flex}}
+.tbtn{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:transparent;color:inherit;display:grid;place-items:center}
+.wm{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:45;overflow:hidden}
+.wm span{font-family:var(--f-d);font-weight:800;font-size:clamp(34px,8.5vw,120px);letter-spacing:-.03em;white-space:nowrap;color:var(--ink);opacity:.06;transform:rotate(-26deg);user-select:none}
+/* /KIT:faixa */
+/* KIT:snap ===== scroll snap suave (proximity) com folga do cabeçalho ===== */
+html{scroll-padding-top:calc(var(--head) + 8px)}
+@media(max-width:899px){
+  html{scroll-snap-type:y proximity}
+  .snap{scroll-snap-align:start;scroll-snap-stop:normal}
+}
+/* /KIT:snap */
+/* KIT:router ===== telas e troca travada ===== */
+.tela{display:none}.tela.on{display:block}
+.tela>section{padding:var(--s6) 0}
+html.trocando,html.trocando body,html.folha,html.folha body{overflow:hidden;overscroll-behavior:none}
+html.trocando body{touch-action:none;pointer-events:none}
+#view{transition:opacity .14s ease-in}
+#view.sai{opacity:0}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}
+/* /KIT:router */
+/* KIT:barra ===== barra inferior mobile no polegar, com área segura ===== */
+.bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:55;background:var(--surface);border-top:1px solid var(--line);padding:4px 2px env(safe-area-inset-bottom);box-shadow:0 -8px 24px -16px rgba(0,0,0,.4)}
+.bar button{flex:1;min-height:calc(var(--barra) - 8px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:none;border:0;border-radius:var(--r-s);font-size:12px;font-weight:600;color:var(--muted)}
+.bar button[aria-current="page"]{color:var(--brand)}
+body{padding-bottom:calc(var(--barra) + env(safe-area-inset-bottom) + 8px)}
+@media(min-width:900px){.bar{display:none}body{padding-bottom:84px}}
+/* /KIT:barra */
+/* KIT:assinatura ===== assinatura do desenvolvedor: elemento visual + motivo próprio do projeto ===== */
+.sig{display:inline-flex;align-items:center;gap:14px;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-p);padding:8px 22px 8px 8px}
+.sig-m{width:46px;height:46px;border-radius:50%;background:var(--bar-bg);display:grid;place-items:center;flex:none;color:var(--bar-ink)}
+.sig-m span{font:800 17px/1 var(--f-d);letter-spacing:-.04em}
+.sig small{display:block;font-size:12px;color:var(--muted);line-height:1.2}
+.sig b{display:block;font:700 18px/1.2 var(--f-d)}
+.sig em{font-style:normal;font-size:13px;color:var(--brand);font-weight:700}
+/* /KIT:assinatura */
+/* KIT:whatsapp ===== botão flutuante (número fica só no href; nunca escrito em texto) ===== */
+.dev{position:fixed;isolation:isolate;right:16px;bottom:16px;z-index:60;display:flex;align-items:center;gap:10px;text-decoration:none;background:var(--ink);color:var(--bg);border-radius:var(--r-p);padding:7px 18px 7px 7px;box-shadow:0 12px 30px -10px rgba(0,0,0,.45)}
+.dev .wa-c{width:40px;height:40px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;flex:none}
+.dev .wa-c svg{width:24px;height:24px}
+.dev b{display:block;font:700 15px/1.15 var(--f-d)}
+.dev small{display:block;font-size:11.5px;opacity:.7;line-height:1.2}
+@media(max-width:899px){.dev{right:12px;bottom:calc(var(--barra) + 12px + env(safe-area-inset-bottom));padding:5px}.dev span:last-child{display:none}}
+/* /KIT:whatsapp */
+/* KIT:rodape */
+footer{padding:var(--s6) 0 var(--s6);border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
+.aviso-med{flex-basis:100%;margin:0;font-size:12px;opacity:.85}
+/* /KIT:rodape */
+/* KIT:sheet ===== bottom sheet genérico (no desktop vira modal centralizado) ===== */
+.sh-bg{position:fixed;inset:0;background:rgba(10,10,14,.5);z-index:79;opacity:0;pointer-events:none;transition:opacity .22s}
+.sh-bg.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:80;background:var(--surface);border-radius:var(--r-l) var(--r-l) 0 0;padding:12px 16px calc(20px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .28s var(--ease);max-height:86vh;overflow:auto;visibility:hidden}
+.sheet.on{transform:none;visibility:visible}
+.sheet .grip{width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 12px}
+@media(min-width:900px){.sheet{left:50%;right:auto;bottom:auto;top:50%;width:min(520px,92vw);border-radius:var(--r-l);transform:translate(-50%,-46%);opacity:0}.sheet.on{transform:translate(-50%,-50%);opacity:1}.sheet .grip{display:none}}
+/* /KIT:sheet */
+/* KIT:anim ===== utilitários de animação (só quando html.anim; reduced-motion desliga tudo) ===== */
+html.anim .rv{opacity:0;transform:translateY(14px);transition:opacity .5s var(--ease),transform .5s var(--ease);transition-delay:calc(var(--i,0)*70ms)}
+html.anim .rv.in{opacity:1;transform:none}
+.barra-g{height:10px;border-radius:5px;background:var(--surface2);overflow:hidden}
+.barra-g i{display:block;height:100%;width:var(--w,50%);background:var(--brand);border-radius:5px}
+html.anim .barra-g i{width:0;transition:width .9s var(--ease) .1s}
+html.anim .rv.in .barra-g i,html.anim .barra-g.in i{width:var(--w,50%)}
+.sucesso{width:72px;height:72px;border-radius:50%;background:var(--ok-soft);color:var(--ok);display:grid;place-items:center}
+.sucesso svg{width:38px;height:38px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+html.anim .sucesso{animation:pop .45s var(--ease)}
+html.anim .sucesso path{stroke-dasharray:30;stroke-dashoffset:30;animation:draw .45s var(--ease) .25s forwards}
+@keyframes pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+@keyframes draw{to{stroke-dashoffset:0}}
+.toast{position:fixed;left:50%;bottom:calc(var(--barra) + 76px);transform:translate(-50%,40px);opacity:0;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:var(--r-p);z-index:100;transition:.25s;font-size:15px;pointer-events:none}
+.toast.on{transform:translate(-50%,0);opacity:1}
+/* /KIT:anim */
+/* KIT:skeleton */
+.sk{display:block;border-radius:var(--r-s);background:linear-gradient(90deg,var(--surface2) 25%,var(--line) 37%,var(--surface2) 63%);background-size:400% 100%;animation:sk 1.3s ease infinite;min-height:1em}
+@keyframes sk{0%{background-position:100% 50%}100%{background-position:0 50%}}
+/* /KIT:skeleton */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* PROJETO: estilos próprios abaixo desta linha */
+/* Vila Ipê · CRM imobiliário com WhatsApp oficial.
+   Linguagem: papel de planta (cal + grafite), tijolo como cor de ação e o amarelo do ipê como destaque.
+   Cartões planos com fio fino, raio curto e faixa lateral de etapa; nada de sombra flutuante. */
+:root{
+  --bg:#F3F0E8;--surface:#FFFFFF;--surface2:#EAE5D8;--ink:#1F1D1A;--muted:#625E56;--line:#DCD5C4;
+  --brand:#9C3B1C;--brand-ink:#FFFFFF;--brand-soft:#F6E2D7;--accent:#E5A812;
+  --ok:#25744A;--ok-soft:#DBEEE1;--warn:#9A5E06;--warn-soft:#FBEBC8;--bad:#B3261E;--bad-soft:#F9DEDB;
+  --bar-bg:#24211D;--bar-ink:#F5EFE3;
+  --f-d:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-t:"Red Hat Text",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r-s:6px;--r-m:10px;--r-l:18px;
+  --shadow:0 1px 0 rgba(36,33,29,.05);
+  --e-novo:#8B867B;--e-contato:#2F6F8F;--e-visita:#D99A08;--e-proposta:#9C3B1C;--e-fechado:#25744A;
+  --chat-bg:#EFE8DA;--b-in:#FFFFFF;--b-out:#DCF7D2;--evt-bg:#FFF2C2;--evt-ink:#5B4300;--tick:#3AA0D8;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#161412;--surface:#1F1D1A;--surface2:#29261F;--ink:#EFE9DD;--muted:#A9A294;--line:#38342C;
+  --brand:#E37A51;--brand-ink:#1C0E08;--brand-soft:#3A2218;--accent:#E5A812;
+  --ok:#62C98C;--ok-soft:#183423;--warn:#F0B44A;--warn-soft:#3A2A0E;--bad:#FF8A80;--bad-soft:#3F1A1A;
+  --bar-bg:#0F0E0C;--e-novo:#8F897C;--e-contato:#5FA6C8;--e-proposta:#E37A51;--e-fechado:#62C98C;
+  --chat-bg:#12100D;--b-in:#24211C;--b-out:#1D4430;--evt-bg:#3A2F10;--evt-ink:#F5DC94;--tick:#5DC2F5;
+  --shadow:0 1px 0 rgba(0,0,0,.4)}}
+:root[data-theme="dark"]{
+  --bg:#161412;--surface:#1F1D1A;--surface2:#29261F;--ink:#EFE9DD;--muted:#A9A294;--line:#38342C;
+  --brand:#E37A51;--brand-ink:#1C0E08;--brand-soft:#3A2218;--accent:#E5A812;
+  --ok:#62C98C;--ok-soft:#183423;--warn:#F0B44A;--warn-soft:#3A2A0E;--bad:#FF8A80;--bad-soft:#3F1A1A;
+  --bar-bg:#0F0E0C;--e-novo:#8F897C;--e-contato:#5FA6C8;--e-proposta:#E37A51;--e-fechado:#62C98C;
+  --chat-bg:#12100D;--b-in:#24211C;--b-out:#1D4430;--evt-bg:#3A2F10;--evt-ink:#F5DC94;--tick:#5DC2F5;
+  --shadow:0 1px 0 rgba(0,0,0,.4);color-scheme:dark}
+
+/* faixa do autor sobre o amarelo: texto escuro para ter contraste */
+.byline{color:#231F14}
+body{font-size:15.5px}
+
+/* cabeçalho */
+.top .logo{display:flex;align-items:center;gap:10px;font:700 19px/1 var(--f-d);letter-spacing:-.02em}
+.top .logo svg{width:30px;height:30px;flex:none}
+.top .logo small{display:block;font:500 12px/1.2 var(--f-t);opacity:.62;margin-top:3px;letter-spacing:0}
+.nav a{font-size:14.5px;padding:8px 11px;border-radius:var(--r-s)}
+.nav a[aria-current="page"]{background:rgba(229,168,18,.16);color:#F4D36B;opacity:1}
+.tbtn{border-color:rgba(255,255,255,.18)}
+
+/* área de trabalho */
+.tela>section.ws{padding:20px 0 44px}
+@media(min-width:900px){.tela>section.ws{padding:30px 0 64px}}
+.cabtela{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 20px;margin-bottom:18px}
+.cabtela h1{font-size:clamp(27px,4.2vw,38px);font-weight:700;letter-spacing:-.025em}
+.cabtela p{color:var(--muted);margin-top:6px;max-width:62ch}
+.cabtela .acoes{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border-radius:var(--r-s);min-height:44px;font-weight:600}
+.btn.sm{min-height:38px;padding:0 14px;font-size:14px}
+.btn.g{background:var(--surface)}
+.btn.ok{background:var(--ok);color:#fff}
+:root[data-theme="dark"] .btn.ok{color:#08170e}
+.btn svg{width:18px;height:18px}
+.lnk{background:none;border:0;padding:6px 0;color:var(--brand);font-weight:700;font-size:14px;text-underline-offset:3px}
+.lnk:hover{text-decoration:underline}
+
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none;margin-bottom:12px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:36px;padding:0 13px;border-radius:var(--r-p);border:1px solid var(--line);background:var(--surface);font-weight:600;font-size:14px;color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip b{font-weight:700;opacity:.55;margin-left:5px}
+
+.bloco{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m)}
+.bloco>header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 16px;border-bottom:1px solid var(--line)}
+.bloco>header h2{font-size:16.5px;letter-spacing:-.01em}
+.bloco>header span{font-size:13px;color:var(--muted)}
+.bloco .corpo{padding:16px}
+
+/* avatar com iniciais */
+.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:700 14px/1 var(--f-d);color:#fff;background:var(--c,#8B867B);flex:none;letter-spacing:.02em}
+.av.p{width:32px;height:32px;font-size:12px}
+
+/* sequência de cinco follow-ups: cinco traços */
+.seq{display:inline-flex;gap:3px;vertical-align:middle}
+.seq i{width:13px;height:5px;border-radius:3px;background:var(--line)}
+.seq i.on{background:var(--brand)}
+.seq.resp i.on{background:var(--ok)}
+.seq.reat i.on{background:var(--accent)}
+.seq.fim i.on{background:var(--muted)}
+.st{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--muted);margin-top:10px}
+.st.resp{color:var(--ok)}.st.reat{color:var(--warn)}.st.ativa{color:var(--brand)}
+
+/* ===== PAINEL ===== */
+.kpis{display:grid;grid-template-columns:1fr 1fr;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);overflow:hidden}
+.kpi{padding:15px 16px 16px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-width:0}
+.kpi:nth-child(2n){border-right:0}.kpi:nth-child(n+3){border-bottom:0}
+.kpi .l{font-size:13.5px;color:var(--muted);font-weight:600}
+.kpi .n{font:700 34px/1 var(--f-d);letter-spacing:-.035em;margin-top:9px}
+.kpi .d{font-size:12.5px;margin-top:7px;color:var(--muted)}
+.kpi .d b{color:var(--ok)}
+.kpi.dest{background:var(--bar-bg);color:var(--bar-ink)}
+.kpi.dest .l,.kpi.dest .d{color:rgba(245,239,227,.7)}
+.kpi.dest .n{color:var(--accent)}
+@media(min-width:900px){.kpis{grid-template-columns:1.2fr 1fr 1fr 1fr}.kpi{border-bottom:0}.kpi:nth-child(2n){border-right:1px solid var(--line)}.kpi:last-child{border-right:0}.kpi .n{font-size:40px}}
+.grade{display:grid;gap:16px;margin-top:16px}
+@media(min-width:900px){.grade{grid-template-columns:1.3fr 1fr;align-items:start}.grade .larga{grid-column:1/-1}}
+.espera{list-style:none;margin:0;padding:0}
+.espera li{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-bottom:1px solid var(--line)}
+.espera li:last-child{border-bottom:0}
+.espera .tx{flex:1;min-width:0}
+.espera .tx b{font-weight:700}
+.espera .tx q{display:block;color:var(--muted);font-size:14.5px;margin-top:2px;quotes:"“" "”"}
+.espera .tx small{display:block;font-size:12.5px;color:var(--muted);margin-top:4px}
+.espera .btn{flex:none}
+.vazio-ok{padding:18px 16px;color:var(--muted);font-size:14.5px}
+.taxas{display:grid;gap:12px}
+.taxa{display:grid;grid-template-columns:44px 1fr 42px;align-items:center;gap:10px;font-size:14px}
+.taxa b{font:700 14px var(--f-d)}
+.taxa span:last-child{text-align:right;font-weight:700}
+.taxa .barra-g{height:12px;border-radius:3px}
+.taxa .barra-g i{border-radius:3px}
+.nota{font-size:13.5px;color:var(--muted);margin-top:14px;line-height:1.5}
+.funil-m{display:grid;gap:7px}
+.fm{display:flex;align-items:center;gap:10px;font-size:14px}
+.fm .barra{height:30px;border-radius:4px;background:var(--c);width:var(--w);min-width:34px;display:flex;align-items:center;padding:0 10px;color:#fff;font:700 14px var(--f-d)}
+.fm .barra.cl{color:#231F14}
+.fm span{color:var(--muted);white-space:nowrap}
+.agenda{list-style:none;margin:0;padding:0}
+.agenda li{display:grid;grid-template-columns:58px 1fr;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);font-size:14.5px}
+.agenda li:last-child{border-bottom:0}
+.agenda time{font:700 15px/1.2 var(--f-d)}
+.agenda time small{display:block;font:500 12px var(--f-t);color:var(--muted)}
+.trilha-m{display:flex;gap:14px;align-items:center}
+.anel{width:64px;height:64px;flex:none}
+
+/* ===== FUNIL (kanban) ===== */
+.tela[data-tela="funil"] .wrap{max-width:1340px}
+.kanban{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(270px,84%);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 16px 14px;margin:0 -16px;scroll-padding:0 16px}
+@media(min-width:760px){.kanban{margin:0 -32px;padding:2px 32px 14px;scroll-padding:0 32px;grid-auto-columns:minmax(258px,1fr)}}
+@media(min-width:1240px){.kanban{grid-auto-columns:1fr;overflow:visible;margin:0;padding:2px 0 14px}}
+.col{scroll-snap-align:start;background:var(--surface2);border-radius:var(--r-m);padding:10px 8px 4px;min-height:260px;border-top:3px solid var(--c)}
+.col>header{display:flex;align-items:baseline;gap:8px;padding:4px 6px 10px}
+.col>header h2{font-size:15px;letter-spacing:-.01em}
+.col>header .q{font-size:12px;font-weight:700;background:var(--surface);border-radius:var(--r-p);padding:1px 8px;color:var(--muted)}
+.col>header .soma{margin-left:auto;font-size:12.5px;color:var(--muted);white-space:nowrap}
+.lc{display:block;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--c);border-radius:var(--r-s);padding:11px 12px 12px;margin-bottom:8px;transition:transform .15s var(--ease),border-color .15s}
+.lc:hover{border-color:color-mix(in srgb,var(--c) 55%,var(--line))}
+.lc:active{transform:scale(.985)}
+.lc .l1{display:flex;align-items:center;gap:8px}
+.lc .l1 b{font:700 15px/1.2 var(--f-d);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lc .l3{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:8px}
+.lc .l3 em{font-style:normal;font-size:13px;font-weight:700;color:var(--ink)}
+.lc .l2{font-size:13.5px;color:var(--muted);margin-top:4px}
+.lc .orig{display:inline-block;font-size:11.5px;font-weight:700;background:var(--surface2);border-radius:4px;padding:1px 6px;color:var(--muted)}
+.lc.novo-in{animation:entra .5s var(--ease)}
+@keyframes entra{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+
+/* ===== CONVERSAS ===== */
+.cv{display:grid;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);overflow:hidden;height:calc(100dvh - var(--head) - var(--barra) - 120px);min-height:500px;max-height:760px}
+@media(min-width:900px){.cv{grid-template-columns:320px 1fr;height:calc(100vh - var(--head) - 170px);min-height:560px}}
+.cv-lista{overflow:auto;border-right:1px solid var(--line);min-height:0}
+.cv-busca{padding:10px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--surface);z-index:1}
+.cv-busca input,.campo{width:100%;min-height:42px;border:1px solid var(--line);border-radius:var(--r-s);background:var(--bg);padding:0 12px;font-size:15px}
+.ci{display:flex;gap:11px;width:100%;text-align:left;padding:12px;border:0;border-bottom:1px solid var(--line);background:none;align-items:flex-start}
+.ci[aria-current="true"]{background:var(--brand-soft)}
+.ci .tx{flex:1;min-width:0}
+.ci .r1{display:flex;gap:8px;align-items:baseline}
+.ci .r1 b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.ci .r1 small{font-size:12px;color:var(--muted)}
+.ci .r2{display:flex;gap:8px;align-items:center;margin-top:2px}
+.ci .r2 span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;color:var(--muted)}
+.ci .nl{min-width:20px;height:20px;border-radius:10px;background:var(--ok);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;padding:0 6px}
+.ci .tag{display:inline-block;font-size:11.5px;font-weight:700;margin-top:6px;padding:1px 7px;border-radius:4px;background:var(--surface2);color:var(--muted)}
+.ci .tag.resp{background:var(--ok-soft);color:var(--ok)}
+.ci .tag.ativa{background:var(--brand-soft);color:var(--brand)}
+.cv-chat{display:none;flex-direction:column;min-width:0;min-height:0}
+@media(max-width:899px){.cv.abre .cv-lista{display:none}.cv.abre .cv-chat{display:flex}}
+@media(min-width:900px){.cv-chat{display:flex}}
+.ch{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--surface)}
+.ch .volta{width:40px;height:40px;border-radius:50%;border:0;background:none;display:grid;place-items:center;margin-left:-6px}
+@media(min-width:900px){.ch .volta{display:none}}
+.ch .tx{flex:1;min-width:0}
+.ch .tx b{display:block;font:700 16px/1.2 var(--f-d)}
+.ch .tx small{display:block;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch .ofi{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:var(--ok);background:var(--ok-soft);border-radius:var(--r-p);padding:3px 9px;white-space:nowrap}
+.ch .ofi svg{width:13px;height:13px}
+.seqbar{display:flex;align-items:center;gap:10px;padding:8px 12px;font-size:13px;border-bottom:1px solid var(--line);background:var(--surface2)}
+.seqbar .tx{flex:1;min-width:0;line-height:1.35}
+.seqbar.resp{background:var(--ok-soft)}
+.seqbar.resp .tx b{color:var(--ok)}
+.msgs{flex:1;overflow:auto;padding:12px 12px 16px;display:flex;flex-direction:column;gap:5px;min-height:0;
+  background-color:var(--chat-bg);
+  background-image:radial-gradient(color-mix(in srgb,var(--ink) 7%,transparent) 1px,transparent 1.2px);background-size:18px 18px}
+.b{max-width:min(84%,440px);padding:6px 9px 19px;border-radius:8px;position:relative;font-size:14.8px;line-height:1.42;box-shadow:0 1px .5px rgba(0,0,0,.13);background:var(--b-in);align-self:flex-start;overflow-wrap:anywhere;min-width:96px}
+.b.o{align-self:flex-end;background:var(--b-out)}
+.b .hr{position:absolute;right:7px;bottom:3px;font-size:11px;color:var(--muted);display:flex;gap:3px;align-items:center}
+.b .hr svg{width:16px;height:11px}
+.b .hr .lida{color:var(--tick)}
+.b .tpl{display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:var(--ok);margin-bottom:2px}
+.b .tpl svg{width:12px;height:12px}
+.b img{border-radius:6px;margin:-2px -5px 6px;width:calc(100% + 10px);max-width:none;aspect-ratio:4/3;object-fit:cover}
+.b.novo{animation:entra .35s var(--ease)}
+.dia{align-self:center;background:var(--b-in);font-size:12px;padding:4px 10px;border-radius:7px;color:var(--muted);margin:8px 0 4px;box-shadow:0 1px .5px rgba(0,0,0,.1)}
+.evt{align-self:center;background:var(--evt-bg);color:var(--evt-ink);font-size:12.5px;padding:7px 12px;border-radius:7px;text-align:center;max-width:92%;line-height:1.4;margin:4px 0}
+.evt.novo{animation:entra .4s var(--ease)}
+.sim{padding:8px 10px 2px;border-top:1px solid var(--line);background:var(--surface)}
+.sim p{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.sim .chips{margin:0}
+.sim .chip{font-size:13.5px;min-height:34px;background:var(--surface2);border-color:transparent;color:var(--ink);font-weight:500;max-width:86vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sim.rr .chip{background:var(--brand-soft);color:var(--brand);font-weight:600}
+.comp{display:flex;gap:8px;padding:10px;background:var(--surface2);align-items:center}
+.comp input{flex:1;min-width:0;border-radius:22px;border:1px solid var(--line);padding:0 16px;min-height:44px;background:var(--surface)}
+.comp .env{width:44px;height:44px;border-radius:50%;border:0;background:var(--ok);color:#fff;display:grid;place-items:center;flex:none}
+.comp .env svg{width:20px;height:20px}
+.comp.fechada{font-size:13px;color:var(--muted);line-height:1.35}
+.comp.fechada span{flex:1}
+@media(max-width:899px){[data-tela="conversas"] section.ws{padding-bottom:80px}}
+
+/* ===== CONTATOS ===== */
+.aviso-imp{display:flex;gap:12px;align-items:center;background:var(--ok-soft);color:var(--ink);border-radius:var(--r-m);padding:12px 14px;margin-bottom:12px;font-size:14.5px}
+.aviso-imp svg{width:22px;height:22px;color:var(--ok);flex:none}
+.tab-c{list-style:none;margin:0;padding:0}
+.tab-c .cab,.tab-c button{display:grid;grid-template-columns:40px 1fr auto;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 14px}
+.tab-c li:last-child button{border-bottom:0}
+.tab-c .cab{display:none;font-size:12.5px;font-weight:700;color:var(--muted);padding:10px 14px}
+.tab-c .nm b{display:block;font-weight:700}
+.tab-c .nm small{display:block;font-size:13px;color:var(--muted)}
+.tab-c .c-emp,.tab-c .c-or{display:none;font-size:14px}
+.tab-c .c-st{font-size:12.5px;font-weight:700;text-align:right}
+.tab-c .c-st .seq{display:flex;justify-content:flex-end;margin-bottom:5px}
+.tab-c .c-st.resp{color:var(--ok)}.tab-c .c-st.ativa{color:var(--brand)}.tab-c .c-st.reat{color:var(--warn)}.tab-c .c-st.fim{color:var(--muted)}
+.tab-c button:hover{background:var(--bg)}
+.tab-c .novo-in{animation:entra .5s var(--ease);background:var(--ok-soft)}
+@media(min-width:900px){
+  .tab-c .cab,.tab-c button{grid-template-columns:40px 1.3fr 1.2fr .9fr 1fr}
+  .tab-c .cab{display:grid}
+  .tab-c .c-emp,.tab-c .c-or{display:block}
+  .tab-c .c-st{text-align:left}.tab-c .c-st .seq{justify-content:flex-start}
+}
+.sem-res{padding:28px 16px;text-align:center;color:var(--muted)}
+
+/* ===== AUTOMAÇÃO ===== */
+.conexao{display:grid;gap:14px;background:var(--bar-bg);color:var(--bar-ink);border-radius:var(--r-m);padding:18px}
+.conexao .l1{display:flex;align-items:center;gap:12px}
+.conexao .l1 .wa{width:44px;height:44px;border-radius:12px;background:#25D366;display:grid;place-items:center;flex:none}
+.conexao .l1 .wa svg{width:26px;height:26px;color:#fff}
+.conexao h2{font-size:18px}
+.conexao .l1 small{display:block;opacity:.7;font-size:13px;margin-top:2px}
+.conexao dl{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;margin:0}
+.conexao dt{font-size:12.5px;opacity:.65}
+.conexao dd{margin:2px 0 0;font:700 15px/1.25 var(--f-d)}
+.conexao dd.ok{color:#7FE0A6}
+@media(min-width:900px){.conexao{grid-template-columns:1fr 1.6fr;align-items:center;padding:20px 24px}.conexao dl{grid-template-columns:repeat(4,1fr)}}
+.auto-g{display:grid;gap:16px;margin-top:16px}
+@media(min-width:1000px){.auto-g{grid-template-columns:1.45fr 1fr;align-items:start}}
+.passos{list-style:none;margin:0;padding:6px 16px 10px}
+.passo{display:grid;grid-template-columns:40px 1fr;gap:12px;position:relative;padding:12px 0}
+.passo::before{content:"";position:absolute;left:19px;top:52px;bottom:-12px;width:2px;background:var(--line)}
+.passo:last-child::before{display:none}
+.passo .mk{width:40px;height:40px;border-radius:50%;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font:700 14px var(--f-d);position:relative;z-index:1}
+.passo .t1{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.passo .t1 b{font:700 16px/1.25 var(--f-d)}
+.passo .t1 span{font-size:13px;color:var(--muted)}
+.passo .msg{background:var(--chat-bg);border-radius:8px;padding:10px 12px;margin-top:8px;font-size:14.5px;line-height:1.45}
+.passo .msg var{font-style:normal;background:var(--warn-soft);color:var(--warn);border-radius:4px;padding:0 4px;font-weight:600}
+.passo .meta{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:8px;font-size:12.5px;color:var(--muted)}
+.passo .meta .aprov{color:var(--ok);font-weight:700}
+.passo .meta .anal{color:var(--warn);font-weight:700}
+.passo .meta .lnk{margin-left:auto;font-size:13px;padding:0}
+.passo.pausa .mk{background:var(--ok-soft);color:var(--ok)}
+.passo.pausa .msg{background:var(--ok-soft)}
+.regras{list-style:none;margin:0;padding:0}
+.regras li{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-bottom:1px solid var(--line)}
+.regras li:last-child{border-bottom:0}
+.regras .tx{flex:1}
+.regras .tx b{display:block;font-weight:700}
+.regras .tx small{display:block;color:var(--muted);font-size:13.5px;margin-top:2px;line-height:1.45}
+.sw{width:50px;height:30px;border-radius:15px;border:0;background:var(--line);position:relative;flex:none;margin-top:2px;transition:background .2s}
+.sw::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s var(--ease)}
+.sw[aria-checked="true"]{background:var(--ok)}
+.sw[aria-checked="true"]::after{transform:translateX(20px)}
+.reat-cfg{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14.5px}
+.reat-cfg select{min-height:40px;border:1px solid var(--line);border-radius:var(--r-s);background:var(--bg);padding:0 10px;font-weight:700}
+.lista-r{list-style:none;margin:12px 0 0;padding:0}
+.lista-r li{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.lista-r time{font:700 15px/1.1 var(--f-d);text-align:center;background:var(--warn-soft);color:var(--warn);border-radius:6px;padding:6px 0}
+.lista-r time small{display:block;font:600 11px var(--f-t)}
+.lista-r small{display:block;color:var(--muted);font-size:13px}
+
+/* ===== TREINAMENTO ===== */
+.tr-topo{display:grid;gap:16px}
+@media(min-width:900px){.tr-topo{grid-template-columns:1.4fr 1fr}}
+.prog{display:flex;gap:16px;align-items:center}
+.prog .n{font:700 44px/1 var(--f-d);letter-spacing:-.04em}
+.prog .n small{font-size:20px;color:var(--muted)}
+.prog .tx{flex:1}
+.prog .barra-g{margin-top:8px}
+.aulas{list-style:none;margin:0;padding:0}
+.aulas button{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:13px 16px}
+.aulas li:last-child button{border-bottom:0}
+.aulas .ck{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;color:transparent}
+.aulas .ck svg{width:16px;height:16px}
+.aulas .feita .ck{background:var(--ok);border-color:var(--ok);color:#fff}
+.aulas .tx b{display:block;font-weight:700;line-height:1.3}
+.aulas .tx small{color:var(--muted);font-size:13px}
+.aulas .dur{font-size:13px;color:var(--muted);white-space:nowrap}
+.aulas .prox .ck{border-color:var(--brand)}
+.encontros{list-style:none;margin:0;padding:0}
+.encontros li{padding:13px 16px;border-bottom:1px solid var(--line);font-size:14.5px}
+.encontros li:last-child{border-bottom:0}
+.encontros b{display:block}
+.encontros small{color:var(--muted)}
+.encontros .ok{color:var(--ok);font-weight:700}
+.guias{display:grid;gap:10px}
+@media(min-width:700px) and (max-width:899px){.guias{grid-template-columns:repeat(3,1fr)}}
+.guia{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);padding:14px 16px}
+.guia b{display:block;font:700 16px/1.3 var(--f-d)}
+.guia small{display:block;color:var(--muted);margin-top:4px;font-size:13.5px;line-height:1.45}
+.guia:nth-child(1){border-top:3px solid var(--ok)}
+.guia:nth-child(2){border-top:3px solid var(--bad)}
+.guia:nth-child(3){border-top:3px solid var(--accent)}
+
+/* ===== FOLHAS (lead, importação, modelos, aulas) ===== */
+.fl-cab{display:flex;gap:12px;align-items:center;margin-bottom:14px}
+.fl-cab .av{width:52px;height:52px;font-size:17px}
+.fl-cab h3{font-size:21px}
+.fl-cab small{display:block;color:var(--muted);font-size:13.5px;margin-top:2px}
+.fl-emp{display:grid;grid-template-columns:92px 1fr;gap:12px;align-items:center;background:var(--bg);border-radius:var(--r-m);padding:8px;margin-bottom:14px}
+.fl-emp img{width:92px;height:72px;object-fit:cover;border-radius:6px}
+.fl-emp b{display:block;font:700 15px/1.25 var(--f-d)}
+.fl-emp small{display:block;color:var(--muted);font-size:13px}
+.fl-t{font:700 14px var(--f-d);margin:16px 0 8px}
+.fl-seq{list-style:none;margin:0;padding:0;font-size:14px}
+.fl-seq li{display:flex;gap:10px;align-items:center;padding:7px 0;border-bottom:1px dashed var(--line)}
+.fl-seq li:last-child{border-bottom:0}
+.fl-seq .k{width:30px;height:24px;border-radius:5px;display:grid;place-items:center;font:700 12px var(--f-d);background:var(--surface2);flex:none}
+.fl-seq .feito .k{background:var(--brand);color:#fff}
+.fl-seq .canc{color:var(--muted);text-decoration:line-through}
+.fl-seq .prox .k{background:var(--accent);color:#231F14}
+.fl-seq span{flex:1}
+.fl-seq small{color:var(--muted);font-size:12.5px;white-space:nowrap}
+.etapas{display:flex;flex-wrap:wrap;gap:6px}
+.etapas .chip[aria-pressed="true"]{background:var(--c);border-color:var(--c);color:#fff}
+.fl-acoes{display:grid;gap:8px;margin-top:18px}
+.fl-acoes .btn{width:100%}
+.form{display:grid;gap:12px}
+.form label{display:grid;gap:5px;font-size:13.5px;font-weight:700}
+.form select.campo{appearance:auto}
+.drop{display:grid;place-items:center;text-align:center;gap:6px;border:1.5px solid var(--line);background:var(--bg);border-radius:var(--r-m);padding:22px 16px}
+.drop svg{width:34px;height:34px;color:var(--brand)}
+.drop small{color:var(--muted)}
+.fontes{display:grid;gap:8px;margin-top:12px}
+.fonte{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:var(--r-s);padding:11px 12px}
+.fonte b{display:block;font-size:14.5px}
+.fonte small{display:block;color:var(--muted);font-size:12.5px}
+.fonte .ic{width:36px;height:36px;border-radius:8px;display:grid;place-items:center;flex:none;font:800 12px var(--f-d);color:#fff}
+.mapa{width:100%;border-collapse:collapse;font-size:14px}
+.mapa th{text-align:left;font-size:12px;color:var(--muted);font-weight:700;padding:6px 4px}
+.mapa td{padding:8px 4px;border-top:1px solid var(--line)}
+.mapa td:nth-child(2){color:var(--muted);text-align:center;width:24px}
+.mapa td:last-child{font-weight:700}
+.prev{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+.prev td{padding:6px 4px;border-top:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:120px}
+.ck-l{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin-top:10px;font-weight:500}
+.ck-l input{width:20px;height:20px;margin-top:1px;accent-color:var(--ok);flex:none}
+.res-imp{display:grid;gap:8px;margin:14px 0}
+.res-imp div{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;background:var(--bg);border-radius:var(--r-s);font-size:14.5px}
+.res-imp b{font:700 16px var(--f-d)}
+.passos-imp{display:flex;gap:6px;margin-bottom:14px}
+.passos-imp i{flex:1;height:4px;border-radius:2px;background:var(--line)}
+.passos-imp i.on{background:var(--brand)}
+.ed textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:var(--r-s);background:var(--bg);padding:10px 12px;font-size:15px;line-height:1.45;resize:vertical}
+.ed .pv{background:var(--chat-bg);border-radius:var(--r-m);padding:14px 12px;margin-top:10px;display:flex}
+.ed .pv .b{max-width:100%}
+.ed .dica{font-size:12.5px;color:var(--muted);margin-top:6px}
+.aula-p{counter-reset:p;list-style:none;margin:0;padding:0}
+.aula-p li{counter-increment:p;display:grid;grid-template-columns:28px 1fr;gap:10px;padding:8px 0;font-size:14.5px;line-height:1.5}
+.aula-p li::before{content:counter(p);width:26px;height:26px;border-radius:50%;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font:700 13px var(--f-d)}
+.tpls{display:grid;gap:8px}
+.tpls button{text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:var(--r-s);padding:10px 12px}
+.tpls b{display:block;font-size:14.5px}
+.tpls small{display:block;color:var(--muted);font-size:13px;margin-top:2px;line-height:1.4}
+
+/* assinatura: flor do ipê no lugar das iniciais */
+.sig-m svg{width:30px;height:30px}
+
+/* ajustes de leitura: estado da sequência em bloco no cartão, selo de não lidas, conversa no celular */
+.lc .st{display:block;line-height:1.35}
+.lc .st .seq{display:flex;margin-bottom:6px}
+.ci .r2 span.nl{flex:none;min-width:20px;overflow:visible}
+@media(max-width:899px){
+  .cv{height:calc(100dvh - var(--head) - var(--barra) - 24px);min-height:480px;max-height:none}
+  .comp{padding-right:68px}
+  .sim .chip{white-space:normal;text-align:left;padding:7px 12px;max-width:78vw;line-height:1.3}
+  .ch .ofi{padding:5px}
+  .ch .ofi .t{display:none}
+  .ch .ofi svg{width:16px;height:16px}
+  .ch .tx b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .comp.fechada{flex-wrap:wrap}
+  .espera .btn{padding:0 12px}
+}
+
+</style>
+</head>
+<body>
+<!-- KIT:faixa-html -->
+<div class="byline">Protótipo de Vinicius Candido · <a href="https://vlfcandido.github.io" target="_blank" rel="noopener">ver portfólio</a></div>
+<div class="wm" aria-hidden="true"><span>PROTÓTIPO · Vinicius Candido</span></div>
+<!-- /KIT:faixa-html -->
+<!-- KIT:whatsapp-html -->
+<!-- Trocar só o texto depois de ?text= (codificado). O número fica apenas neste href. -->
+<a class="dev" href="https://wa.me/5545936180413?text=Oi%2C%20Vinicius%21%20Vi%20o%20prot%C3%B3tipo%20de%20CRM%20com%20WhatsApp%20oficial%20para%20imobili%C3%A1ria%20e%20quero%20conversar." target="_blank" rel="noopener" aria-label="Falar com o Vinicius, desenvolvedor do protótipo, pelo WhatsApp"><span class="wa-c"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.4 4.8 5-1.3A9.8 9.8 0 1 0 12 2.2zm0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.8 2c0 1.2.9 2.3 1 2.5.1.2 1.7 2.6 4.2 3.6 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3z"/></svg></span><span><b>Falar com o Vinicius</b><small>quem fez este protótipo</small></span></a>
+<!-- /KIT:whatsapp-html -->
+<!-- KIT:cabecalho -->
+<header class="top" role="banner"><div class="wrap">
+  <a class="logo" href="#inicio" data-tela="inicio"><svg viewBox="0 0 64 64" aria-hidden="true"><g transform="translate(32 33)" fill="#E5A812"><ellipse rx="7" ry="12" cy="-11"/><ellipse rx="7" ry="12" cy="-11" transform="rotate(72)"/><ellipse rx="7" ry="12" cy="-11" transform="rotate(144)"/><ellipse rx="7" ry="12" cy="-11" transform="rotate(216)"/><ellipse rx="7" ry="12" cy="-11" transform="rotate(288)"/></g><circle cx="32" cy="33" r="5.5" fill="#C4562C"/></svg><span>Vila Ipê<small>CRM de vendas</small></span></a>
+  <nav class="nav" aria-label="Principal"><a href="#inicio" data-tela="inicio">Painel</a><a href="#funil" data-tela="funil">Funil</a><a href="#conversas" data-tela="conversas">Conversas</a><a href="#contatos" data-tela="contatos">Contatos</a><a href="#automacao" data-tela="automacao">Automação</a><a href="#treino" data-tela="treino">Treinamento</a></nav>
+  <button class="tbtn" id="tema" type="button" aria-label="Alternar tema claro e escuro"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+</div></header>
+<!-- /KIT:cabecalho -->
+
+<main id="view">
+<!-- KIT:telas ===== uma <div class="tela" data-tela="id" data-titulo="..."> por tela; a primeira leva class="on" ===== -->
+<div class="tela on" data-tela="inicio" data-titulo="Painel">
+  <section class="ws"><div class="wrap">
+    <div class="cabtela">
+      <div><h1 id="t-inicio">Bom dia, Camila</h1><p>Terça, 8 de dezembro. <span id="resumo-resp">3 compradores responderam desde ontem</span>, e a sequência parou sozinha para cada um deles.</p></div>
+      <div class="acoes"><button class="btn sm" type="button" data-tela="conversas">Abrir conversas</button></div>
+    </div>
+    <div class="kpis">
+      <div class="kpi dest"><div class="l">Responderam até o 5º follow-up</div><div class="n" data-conta="32" data-suf="%">32%</div><div class="d">de 141 compradores que entraram em novembro</div></div>
+      <div class="kpi"><div class="l">Leads ativos</div><div class="n" data-conta="184">184</div><div class="d"><b>+23</b> nesta semana</div></div>
+      <div class="kpi"><div class="l">Em sequência agora</div><div class="n" data-conta="63">63</div><div class="d">próximo envio amanhã, 09:00</div></div>
+      <div class="kpi"><div class="l">Visitas na semana</div><div class="n" data-conta="9">9</div><div class="d"><b>4</b> vieram de follow-up</div></div>
+    </div>
+    <div class="grade">
+      <div class="bloco"><header><h2>Responderam e esperam você</h2><span id="n-espera"></span></header><ul class="espera" id="espera"></ul></div>
+      <div class="bloco"><header><h2>Quem responde em cada follow-up</h2><span>novembro</span></header><div class="corpo">
+        <div class="taxas" id="taxas"></div>
+        <p class="nota">O F1 sai em até 1 minuto depois do cadastro. Quem responde sai da sequência na hora e vira conversa sua.</p>
+      </div></div>
+      <div class="bloco"><header><h2>Funil do mês</h2><span>dezembro até hoje</span></header><div class="corpo"><div class="funil-m" id="funil-m"></div></div></div>
+      <div class="bloco"><header><h2>Sua agenda</h2><button class="lnk" type="button" data-tela="funil">Ver funil</button></header><ul class="agenda">
+        <li><time>10:30<small>hoje</small></time><span><b>Ligar para Renato Albuquerque</b><br><span class="muted">Quer ver a casa modelo do Recanto Verde no sábado.</span></span></li>
+        <li><time>15:00<small>qui 10</small></time><span><b>Visita · Sônia Ribeiro</b><br><span class="muted">Casa 14 do Recanto Verde, com o marido.</span></span></li>
+        <li><time>11:00<small>sáb 12</small></time><span><b>Visita · Eduardo Lins</b><br><span class="muted">Decorado do Lofts Batel 220.</span></span></li>
+      </ul></div>
+      <div class="bloco larga"><header><h2>Treinamento da equipe</h2><button class="lnk" type="button" data-tela="treino">Continuar</button></header><div class="corpo trilha-m">
+        <svg class="anel" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="none" stroke="var(--line)" stroke-width="4"/><circle id="anel-p" cx="18" cy="18" r="15" fill="none" stroke="var(--ok)" stroke-width="4" stroke-linecap="round" stroke-dasharray="94.2" stroke-dashoffset="40.4" transform="rotate(-90 18 18)"/><text id="anel-t" x="18" y="22" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor">4/7</text></svg>
+        <div><b>Próxima aula: Sequência de 5 follow-ups e pausa automática</b><p class="muted small">11 minutos. Depois dela você já ajusta os textos sozinha.</p></div>
+      </div></div>
+    </div>
+  </div></section>
+</div>
+
+<div class="tela" data-tela="funil" data-titulo="Funil">
+  <section class="ws"><div class="wrap">
+    <div class="cabtela">
+      <div><h1 id="t-funil">Funil de vendas</h1><p>Toque num comprador para ver a sequência, abrir a conversa ou mudar a etapa.</p></div>
+      <div class="acoes"><button class="btn sm" type="button" id="b-novo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Novo lead</button></div>
+    </div>
+    <div class="chips" id="f-emp" role="group" aria-label="Filtrar por empreendimento"></div>
+    <div class="kanban" id="kanban"></div>
+  </div></section>
+</div>
+
+<div class="tela" data-tela="conversas" data-titulo="Conversas">
+  <section class="ws"><div class="wrap">
+    <div class="cabtela"><div><h1 id="t-conv">Conversas</h1><p>WhatsApp oficial da Vila Ipê. Teste: abra o Marcos e responda como se fosse ele.</p></div></div>
+    <div class="cv" id="cv">
+      <div class="cv-lista"><div class="cv-busca"><input type="search" id="cv-q" placeholder="Buscar conversa" aria-label="Buscar conversa"></div><div id="cv-itens"></div></div>
+      <div class="cv-chat" id="cv-chat"></div>
+    </div>
+  </div></section>
+</div>
+
+<div class="tela" data-tela="contatos" data-titulo="Contatos">
+  <section class="ws"><div class="wrap">
+    <div class="cabtela">
+      <div><h1 id="t-cont">Contatos</h1><p>Todos os compradores, com a origem, o empreendimento e onde cada um está na sequência.</p></div>
+      <div class="acoes"><button class="btn sm" type="button" id="b-imp"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Importar contatos</button></div>
+    </div>
+    <div id="aviso-imp"></div>
+    <input class="campo" type="search" id="c-q" placeholder="Buscar por nome, telefone ou empreendimento" aria-label="Buscar contato" style="margin-bottom:10px">
+    <div class="chips" id="c-f" role="group" aria-label="Filtrar contatos"></div>
+    <div class="bloco"><ul class="tab-c" id="c-lista"></ul></div>
+  </div></section>
+</div>
+
+<div class="tela" data-tela="automacao" data-titulo="Automação">
+  <section class="ws"><div class="wrap">
+    <div class="cabtela"><div><h1 id="t-auto">Sequência e reativação</h1><p>O que sai sozinho pelo WhatsApp, quando sai e quando para.</p></div></div>
+    <div class="conexao">
+      <div class="l1"><span class="wa"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.4 4.8 5-1.3A9.8 9.8 0 1 0 12 2.2zm0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.8 2c0 1.2.9 2.3 1 2.5.1.2 1.7 2.6 4.2 3.6 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3z"/></svg></span><div><h2>WhatsApp oficial conectado</h2><small>API da Meta (WhatsApp Business Platform), sem celular ligado no escritório</small></div></div>
+      <dl><div><dt>Número</dt><dd>Vila Ipê Imóveis ✓</dd></div><div><dt>Qualidade</dt><dd class="ok">Alta</dd></div><div><dt>Limite diário</dt><dd>1.000 conversas</dd></div><div><dt>Modelos</dt><dd id="n-modelos">7 aprovados</dd></div></dl>
+    </div>
+    <div class="auto-g">
+      <div class="bloco"><header><h2>Compradores de lançamento · 5 follow-ups</h2><span>ativa</span></header><ol class="passos" id="passos"></ol></div>
+      <div>
+        <div class="bloco"><header><h2>Quando a sequência para</h2></header><ul class="regras" id="regras"></ul></div>
+        <div class="bloco" style="margin-top:16px"><header><h2>Reativação futura</h2><span id="n-reat"></span></header><div class="corpo">
+          <div class="reat-cfg">Quem passar pelos 5 sem responder volta a receber mensagem <select id="reat-d" aria-label="Prazo da reativação"><option value="30">30 dias</option><option value="60" selected>60 dias</option><option value="90">90 dias</option></select> depois do F5.</div>
+          <p class="nota" style="margin-top:10px">Quem pedir “agora não” no meio da conversa também entra aqui, na data que você marcar. Se responder de novo, volta para Em conversa.</p>
+          <ul class="lista-r" id="lista-r"></ul>
+        </div></div>
+      </div>
+    </div>
+  </div></section>
+</div>
+
+<div class="tela" data-tela="treino" data-titulo="Treinamento">
+  <section class="ws"><div class="wrap">
+    <div class="cabtela"><div><h1 id="t-treino">Treinamento</h1><p>Aulas curtas e dois encontros ao vivo para a equipe operar o CRM sem depender de ninguém.</p></div></div>
+    <div class="tr-topo">
+      <div class="bloco"><header><h2>Trilha da equipe</h2><span>Camila Rezende</span></header>
+        <div class="corpo prog"><div class="n"><span id="tr-n">4</span><small>/7</small></div><div class="tx"><b>aulas concluídas</b><div class="barra-g" id="tr-b" style="--w:57%"><i></i></div></div></div>
+        <ul class="aulas" id="aulas"></ul>
+      </div>
+      <div>
+        <div class="bloco"><header><h2>Encontros ao vivo</h2></header><ul class="encontros">
+          <li><b>Encontro 1 · Funil e conversas</b><small><span class="ok">Feito</span> em 03/12 · gravação na aula 1</small></li>
+          <li><b>Encontro 2 · Sequência, importação e reativação</b><small>Quinta, 10/12, 19h · 50 minutos, pelo Google Meet</small></li>
+        </ul></div>
+        <h2 style="font-size:17px;margin:20px 0 10px">Guias rápidos</h2>
+        <div class="guias" id="guias"></div>
+      </div>
+    </div>
+  </div></section>
+</div>
+<!-- /KIT:telas -->
+</main>
+
+<!-- KIT:bottomsheet-html ===== abrir com abrirSheet('<h3>..</h3>...'); fechar com [data-fecha] ===== -->
+<div class="sh-bg" id="sh-bg" data-fecha></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t" hidden><div class="grip"></div><div id="sh-c"></div></div>
+<!-- /KIT:bottomsheet-html -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- KIT:barra-html ===== mesmos destinos do cabeçalho; 3 a 5 itens ===== -->
+<nav class="bar" aria-label="Navegação inferior">
+  <button type="button" data-tela="inicio"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="9" rx="1.5"/><rect x="13" y="4" width="7" height="5" rx="1.5"/><rect x="13" y="11" width="7" height="9" rx="1.5"/><rect x="4" y="15" width="7" height="5" rx="1.5"/></svg>Painel</button>
+  <button type="button" data-tela="funil"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="5" height="16" rx="1.5"/><rect x="9.5" y="4" width="5" height="11" rx="1.5"/><rect x="15.5" y="4" width="5" height="7" rx="1.5"/></svg>Funil</button>
+  <button type="button" data-tela="conversas"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.1A8 8 0 1 1 20 12z"/></svg>Conversas</button>
+  <button type="button" data-tela="contatos"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 5.2a3.4 3.4 0 0 1 0 6.6M18.5 14.8c1.7.7 2.7 2.4 3 5.2"/></svg>Contatos</button>
+  <button type="button" data-tela="automacao"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-14.3 4.9M4 12A8 8 0 0 1 18.3 7.1"/><path d="M18.5 3v4.3h-4.3M5.5 21v-4.3h4.3"/></svg>Automação</button>
+</nav>
+<!-- /KIT:barra-html -->
+
+<!-- KIT:rodape-html -->
+<footer><div class="wrap">
+  <!-- KIT:assinatura-html: o motivo do projeto vai em .sig-m (troque o <span>VC</span> por um SVG/forma que lembre o tema do cliente) -->
+  <a class="sig" href="https://vlfcandido.github.io" target="_blank" rel="noopener" aria-label="Protótipo feito por Vinicius Candido, vlfcandido.github.io"><span class="sig-m"><svg viewBox="0 0 64 64" aria-hidden="true"><g transform="translate(32 32)" fill="#E5A812"><ellipse rx="7" ry="12" cy="-11" transform="rotate(0)"/><ellipse rx="7" ry="12" cy="-11" transform="rotate(72)"/><ellipse rx="7" ry="12" cy="-11" transform="rotate(144)"/><ellipse rx="7" ry="12" cy="-11" transform="rotate(216)"/><ellipse rx="7" ry="12" cy="-11" transform="rotate(288)"/></g><circle cx="32" cy="32" r="5.5" fill="#C4562C"/></svg></span><span><small>Protótipo feito por</small><b>Vinicius Candido</b><em>vlfcandido.github.io</em></span></a>
+  <p class="aviso-med">Visitas medidas de forma anônima, sem gravar o que é digitado.</p>
+</div></footer>
+<!-- /KIT:rodape-html -->
+
+<script>
+/* KIT:js ===== tema, roteador com troca travada, sheet, animações. Sem trabalho no carregamento além de ligar ouvintes. ===== */
+(function(){
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const html=document.documentElement,view=$('#view');
+const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!REDUCED)html.classList.add('anim');
+
+/* tema */
+const darkAgora=()=>html.dataset.theme?html.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+try{const t=localStorage.getItem('tema');if(t)html.dataset.theme=t}catch(e){}
+$('#tema').addEventListener('click',()=>{const n=darkAgora()?'light':'dark';html.dataset.theme=n;try{localStorage.setItem('tema',n)}catch(e){}});
+
+/* troca travada: trava rolagem e toque até a animação acabar; volta ao topo; foco no título */
+const TROCA={on:false};
+const topo=()=>{html.style.scrollBehavior='auto';scrollTo(0,0);html.style.scrollBehavior=''};
+const focaTitulo=()=>{const t=$('.tela.on h1,.tela.on h2');if(!t)return;t.setAttribute('tabindex','-1');try{t.focus({preventScroll:true})}catch(e){}};
+const travar=()=>{TROCA.on=true;html.classList.add('trocando')},soltar=()=>{TROCA.on=false;html.classList.remove('trocando')};
+['touchmove','wheel'].forEach(ev=>addEventListener(ev,e=>{if(TROCA.on)e.preventDefault()},{passive:false}));
+document.addEventListener('click',e=>{if(TROCA.on){e.preventDefault();e.stopPropagation()}},true);
+function trocar(f){
+  if(TROCA.on)return;
+  if(REDUCED){f();topo();focaTitulo();return}
+  travar();const t=setTimeout(soltar,1200),fim=()=>{clearTimeout(t);soltar()};
+  if(document.startViewTransition){const v=document.startViewTransition(()=>{f();topo()});v.updateCallbackDone.then(focaTitulo,focaTitulo);v.finished.then(fim,fim)}
+  else{view.classList.add('sai');setTimeout(()=>{f();topo();view.classList.remove('sai');focaTitulo();setTimeout(fim,320)},140)}
+}
+
+/* roteador por hash: #id da tela */
+function mostrar(id){
+  const alvo=$(`.tela[data-tela="${id}"]`)||$('.tela');if(!alvo)return;
+  $$('.tela').forEach(t=>t.classList.toggle('on',t===alvo));
+  $$('[data-tela]').forEach(b=>{if(!b.classList.contains('tela')){if(b.dataset.tela===alvo.dataset.tela)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}});
+  document.title=(alvo.dataset.titulo?alvo.dataset.titulo+' · ':'')+'Vila Ipê · CRM com WhatsApp · protótipo';
+  observa();
+}
+window.ir=function(id){if(location.hash==='#'+id)return;trocar(()=>{history.pushState(null,'','#'+id);mostrar(id)})};
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-tela],a[data-tela]');if(!b)return;e.preventDefault();ir(b.dataset.tela)});
+addEventListener('popstate',()=>trocar(()=>mostrar(location.hash.slice(1))));
+
+/* bottom sheet */
+let sheetFoco=null;
+window.abrirSheet=function(conteudoHtml){const s=$('#sheet');$('#sh-c').innerHTML=conteudoHtml;sheetFoco=document.activeElement;s.hidden=false;html.classList.add('folha');requestAnimationFrame(()=>{s.classList.add('on');$('#sh-bg').classList.add('on');const h=$('#sh-c h3,#sh-c h2');if(h){h.id='sh-t';h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}})};
+window.fecharSheet=function(){const s=$('#sheet');s.classList.remove('on');$('#sh-bg').classList.remove('on');html.classList.remove('folha');setTimeout(()=>{s.hidden=true},REDUCED?0:280);if(sheetFoco&&sheetFoco.focus)sheetFoco.focus()};
+document.addEventListener('click',e=>{if(e.target.closest('[data-fecha]'))fecharSheet()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#sheet.on'))fecharSheet()});
+
+/* toast */
+window.toast=function(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600)};
+
+/* animações: entrada ao rolar (.rv), números contando ([data-conta]), barras (.barra-g dentro de .rv) */
+function conta(el){const alvo=parseFloat(el.dataset.conta),dec=+(el.dataset.dec||0),pre=el.dataset.pre||'',suf=el.dataset.suf||'';
+  const fmt=v=>pre+v.toLocaleString('pt-BR',{minimumFractionDigits:dec,maximumFractionDigits:dec})+suf;
+  if(REDUCED){el.textContent=fmt(alvo);return}
+  const t0=performance.now(),dur=900;(function passo(t){const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);el.textContent=fmt(alvo*e);if(p<1)requestAnimationFrame(passo)})(t0)}
+let io=null;
+function observa(){
+  const els=$$('.tela.on .rv:not(.in),.tela.on [data-conta]:not([data-ok]),.tela.on .barra-g:not(.in)');
+  if(!('IntersectionObserver' in window)||REDUCED){els.forEach(el=>{el.classList.add('in');if(el.dataset.conta){el.dataset.ok=1;conta(el)}});return}
+  io=io||new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;const el=x.target;el.classList.add('in');if(el.dataset.conta&&!el.dataset.ok){el.dataset.ok=1;conta(el)}io.unobserve(el)}),{threshold:.2});
+  els.forEach(el=>io.observe(el));
+}
+/* microanimação de sucesso: sucessoHtml() devolve o selo para colocar numa tela de confirmação */
+window.sucessoHtml=()=>'<div class="sucesso" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>';
+
+/* partida: só liga o que já existe na página */
+addEventListener('DOMContentLoaded',()=>mostrar(location.hash.slice(1)||$('.tela').dataset.tela));
+if(document.readyState!=='loading')mostrar(location.hash.slice(1)||$('.tela').dataset.tela);
+})();
+/* /KIT:js */
+</script>
+<script>
+/* PROJETO: CRM da Vila Ipê. Dados de exemplo (fictícios) e telas desenhadas a partir deles.
+   Tudo roda no navegador: nenhuma mensagem sai de verdade. */
+(function(){
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const img=(id,w)=>`https://images.unsplash.com/photo-${id}?w=${w||600}&q=70&auto=format&fit=crop`;
+const agora=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+const CORES=['#9C3B1C','#2F6F8F','#5E7A2E','#7A4E9C','#B07A12','#3F5B57','#A3485F','#4C5DA8'];
+const ini=n=>n.split(' ').filter(Boolean).map(p=>p[0]).slice(0,2).join('').toUpperCase();
+const pri=n=>n.split(' ')[0];
+const mil=v=>v>=1000?('R$ '+(v/1000).toLocaleString('pt-BR',{maximumFractionDigits:2})+' mi'):('R$ '+v+' mil');
+
+/* empreendimentos de exemplo */
+const EMP={
+  alto:{n:'Residencial Alto do Ipê',c:'Alto do Ipê',d:'2 e 3 dormitórios · 58 a 82 m²',p:'a partir de R$ 389 mil',img:'1545324418-cc1a3fa10c00'},
+  vertice:{n:'Vértice Ecoville',c:'Vértice Ecoville',d:'studios e 1 dormitório · 28 a 41 m²',p:'a partir de R$ 298 mil',img:'1502672260266-1c1ef2d93688'},
+  recanto:{n:'Casas Recanto Verde',c:'Recanto Verde',d:'casas em condomínio · 3 suítes',p:'a partir de R$ 740 mil',img:'1600596542815-ffad4c1539a9'},
+  batel:{n:'Lofts Batel 220',c:'Batel 220',d:'lofts · 46 a 63 m²',p:'a partir de R$ 515 mil',img:'1560448204-e02f11c3d0e2'}
+};
+const ETAPAS=[['novo','Novo lead'],['contato','Em conversa'],['visita','Visita agendada'],['proposta','Proposta'],['fechado','Vendido']];
+const NOME_ETAPA=Object.fromEntries(ETAPAS);
+
+/* compradores de exemplo. p = follow-ups já enviados (0 a 5); s = ativa | resp (respondeu, sequência parada) | reat (reativação marcada) | fim (vendido) */
+let L=[
+  {id:1,n:'Marcos Teixeira',t:'2381',e:'alto',v:412,o:'Portal ZAP',etapa:'novo',p:3,s:'ativa',x:'qui 10/12 · 10:00'},
+  {id:2,n:'Juliana Prado',t:'7740',e:'vertice',v:305,o:'Instagram',etapa:'novo',p:1,s:'ativa',x:'amanhã · 09:00'},
+  {id:3,n:'Renato Albuquerque',t:'1196',e:'recanto',v:760,o:'Indicação',etapa:'contato',p:2,s:'resp',q:'Pode ser sábado de manhã?',qh:'há 18 min'},
+  {id:4,n:'Patrícia Moura',t:'5502',e:'alto',v:398,o:'Feirão de novembro',etapa:'contato',p:4,s:'resp'},
+  {id:5,n:'Eduardo Lins',t:'8833',e:'batel',v:529,o:'Site',etapa:'visita',p:2,s:'resp',x:'sáb 12/12 · 11:00'},
+  {id:6,n:'Felipe Andrade',t:'3018',e:'vertice',v:298,o:'Portal ZAP',etapa:'novo',p:2,s:'ativa',x:'qua 09/12 · 09:00'},
+  {id:7,n:'Sônia Ribeiro',t:'6624',e:'recanto',v:745,o:'Instagram',etapa:'visita',p:3,s:'resp',x:'qui 10/12 · 15:00'},
+  {id:8,n:'Thiago Bastos',t:'4471',e:'alto',v:455,o:'Site',etapa:'proposta',p:1,s:'resp',x:'proposta enviada em 05/12'},
+  {id:9,n:'Larissa Kogut',t:'9055',e:'batel',v:538,o:'Portal VivaReal',etapa:'proposta',p:2,s:'resp',x:'aguardando o banco'},
+  {id:10,n:'André Vieira',t:'2210',e:'vertice',v:312,o:'Feirão de novembro',etapa:'fechado',p:1,s:'fim',x:'contrato em 27/11'},
+  {id:11,n:'Beatriz Nunes',t:'6407',e:'alto',v:401,o:'Indicação',etapa:'fechado',p:3,s:'fim',x:'contrato em 02/12'},
+  {id:12,n:'Gustavo Pereira',t:'1873',e:'recanto',v:790,o:'Portal ZAP',etapa:'novo',p:5,s:'reat',x:'15/02',r:'Sem resposta aos 5 follow-ups'},
+  {id:13,n:'Helena Castro',t:'3359',e:'vertice',v:301,o:'Instagram',etapa:'novo',p:4,s:'ativa',x:'seg 14/12 · 09:00'},
+  {id:14,n:'Roberto Siqueira',t:'7192',e:'batel',v:547,o:'Site',etapa:'contato',p:3,s:'resp',q:'Vocês aceitam carro como parte da entrada?',qh:'ontem, 21:14'},
+  {id:15,n:'Vanessa Lopes',t:'4028',e:'alto',v:389,o:'Portal ZAP',etapa:'novo',p:0,s:'ativa',x:'em 1 minuto'},
+  {id:16,n:'Otávio Mendes',t:'5560',e:'recanto',v:812,o:'Feirão de novembro',etapa:'novo',p:5,s:'reat',x:'02/03',r:'Pediu para falar depois do carnaval'},
+  {id:17,n:'Marina Coelho',t:'6150',e:'alto',v:420,o:'Indicação',etapa:'contato',p:1,s:'resp',q:'Me manda o memorial descritivo?',qh:'há 2 h'}
+];
+L.forEach((l,i)=>l.cor=CORES[i%CORES.length]);
+const lead=id=>L.find(l=>l.id===id);
+const tel=l=>`(41) 9••••-${l.t}`;
+
+/* modelos aprovados na Meta: os 5 follow-ups e os avulsos */
+const TPL={
+  f1:{k:'F1',n:'Recepção',q:'Na hora',cat:'Marketing',taxa:14,ok:true,tx:'Oi, {nome}! Aqui é a Camila, da Vila Ipê Imóveis. Vi que você se interessou pelo {emp}. Posso te mandar a planta e a tabela de valores por aqui?'},
+  f2:{k:'F2',n:'Planta e decorado',q:'1 dia depois',cat:'Marketing',taxa:8,ok:true,foto:true,tx:'{nome}, separei a planta e algumas fotos do decorado do {emp}. Qual tamanho faz mais sentido para a sua família?'},
+  f3:{k:'F3',n:'Simulação',q:'3 dias depois',cat:'Marketing',taxa:5,ok:true,tx:'Fiz uma simulação para o {emp}: entrada a partir de R$ 39 mil, dividida até a entrega das chaves. Quer que eu refaça com a sua renda?'},
+  f4:{k:'F4',n:'Convite para o decorado',q:'7 dias depois',cat:'Marketing',taxa:3,ok:true,tx:'O decorado do {emp} abre neste sábado, das 9h às 13h. Se quiser, reservo um horário para você, sem compromisso.'},
+  f5:{k:'F5',n:'Último contato',q:'15 dias depois',cat:'Marketing',taxa:2,ok:true,tx:'{nome}, não quero lotar seu WhatsApp. Vou deixar seu contato na lista de condições especiais e te aviso quando abrir a próxima fase.'},
+  reat:{k:'R',n:'Reativação · novidade',q:'60 dias depois do F5',cat:'Marketing',ok:true,tx:'Oi, {nome}! Abrimos a torre B do {emp}, com condição de lançamento até o fim do mês. Quer que eu te mande a tabela nova?'},
+  visita:{k:'V',n:'Confirmação de visita',q:'quando a visita é marcada',cat:'Utilidade',ok:true,tx:'Sua visita ao decorado do {emp} está confirmada. Se precisar trocar o horário, é só responder aqui.'}
+};
+const SEQ=['f1','f2','f3','f4','f5'];
+const preencher=(tx,l)=>tx.replace(/\{nome\}/g,pri(l.n)).replace(/\{emp\}/g,EMP[l.e].n);
+const varHtml=tx=>esc(tx).replace(/\{(nome|emp)\}/g,(m,v)=>`<var>${v==='nome'?'nome':'empreendimento'}</var>`);
+
+/* conversas de exemplo (WhatsApp simulado) */
+const C={
+  1:{jan:false,nl:0,msgs:[
+    {k:'d',x:'Quinta, 3 de dezembro'},{k:'o',tpl:'f1',h:'14:07',st:3},
+    {k:'d',x:'Sexta, 4 de dezembro'},{k:'o',tpl:'f2',h:'14:10',st:3},
+    {k:'d',x:'Segunda, 7 de dezembro'},{k:'e',x:'O F3 caiu no domingo e saiu na segunda, às 9h (regra de dias úteis).'},{k:'o',tpl:'f3',h:'09:00',st:3}],
+    sim:['Oi, Camila! Vi a simulação. Qual a entrada mínima?','Tem unidade de 3 quartos com sacada?','Agora não, talvez no ano que vem.'],
+    rr:['A entrada começa em R$ 39 mil e dá para dividir até as chaves.','Tem sim, a final 03 de 3 quartos ainda está livre. Te mando a planta.','Quer passar no decorado neste sábado de manhã?']},
+  3:{jan:true,ate:'amanhã, 09:52',nl:1,msgs:[
+    {k:'d',x:'Sexta, 4 de dezembro'},{k:'o',tpl:'f1',h:'16:22',st:3},
+    {k:'d',x:'Sábado, 5 de dezembro'},{k:'o',tpl:'f2',h:'16:25',st:3},
+    {k:'d',x:'Hoje'},{k:'i',x:'Oi, Camila. Gostei das casas. Já têm escritura?',h:'09:31'},
+    {k:'e',x:'Sequência pausada: Renato respondeu. F3, F4 e F5 não saem mais.'},
+    {k:'o',x:'Oi, Renato! A escritura sai na entrega das chaves, prevista para março. Quer conhecer a casa modelo?',h:'09:40',st:3},
+    {k:'i',x:'Pode ser sábado de manhã?',h:'09:52'}],
+    rr:['Sábado às 10h está livre. Posso confirmar?','Te mando a localização da casa modelo.','Quer que eu leve a simulação impressa?']},
+  14:{jan:true,ate:'hoje, 21:14',nl:1,msgs:[
+    {k:'d',x:'Terça, 1 de dezembro'},{k:'o',tpl:'f1',h:'11:05',st:3},
+    {k:'d',x:'Quarta, 2 de dezembro'},{k:'o',tpl:'f2',h:'11:05',st:3},
+    {k:'d',x:'Sexta, 4 de dezembro'},{k:'o',tpl:'f3',h:'09:00',st:3},
+    {k:'d',x:'Ontem'},{k:'i',x:'Vocês aceitam carro como parte da entrada?',h:'21:14'},
+    {k:'e',x:'Sequência pausada: Roberto respondeu. F4 e F5 não saem mais.'}],
+    rr:['Aceitamos sim, com avaliação pela tabela Fipe.','Qual o modelo e o ano do carro?','Posso te ligar amanhã às 10h para ver isso?']},
+  17:{jan:true,ate:'amanhã, 07:48',nl:1,msgs:[
+    {k:'d',x:'Hoje'},{k:'o',tpl:'f1',h:'07:40',st:3},{k:'i',x:'Me manda o memorial descritivo?',h:'07:48'},
+    {k:'e',x:'Sequência pausada: Marina respondeu. F2 a F5 não saem mais.'}],
+    rr:['Mando sim, segue o PDF do memorial.','Quer receber a tabela junto?']},
+  4:{jan:false,nl:0,msgs:[
+    {k:'d',x:'Segunda, 16 de novembro'},{k:'o',tpl:'f1',h:'10:12',st:3},
+    {k:'d',x:'Terça, 17 de novembro'},{k:'o',tpl:'f2',h:'10:12',st:3},
+    {k:'d',x:'Quinta, 19 de novembro'},{k:'o',tpl:'f3',h:'09:00',st:3},
+    {k:'d',x:'Segunda, 23 de novembro'},{k:'o',tpl:'f4',h:'09:00',st:3},
+    {k:'d',x:'Ontem'},{k:'i',x:'Estou vendo com meu marido. Te chamo semana que vem, pode ser?',h:'08:02'},
+    {k:'e',x:'Sequência pausada: Patrícia respondeu. O F5 não sai mais.'},
+    {k:'o',x:'Claro, Patrícia! Fico no aguardo. Qualquer dúvida dele, me chama.',h:'08:15',st:3}]},
+  2:{jan:false,nl:0,msgs:[{k:'d',x:'Ontem'},{k:'o',tpl:'f1',h:'18:40',st:2}],sim:['Oi! Qual o tamanho do studio?','Aceita FGTS?']},
+  5:{jan:false,nl:0,msgs:[
+    {k:'d',x:'Quarta, 2 de dezembro'},{k:'o',tpl:'f1',h:'20:03',st:3},{k:'i',x:'Oi! Quero visitar o decorado.',h:'20:31'},
+    {k:'e',x:'Sequência pausada: Eduardo respondeu. F2 a F5 não saem mais.'},
+    {k:'o',x:'Que bom, Eduardo! Sábado, dia 12, às 11h fica bom?',h:'20:40',st:3},{k:'i',x:'Fechado!',h:'20:44'},
+    {k:'d',x:'Hoje'},{k:'o',tpl:'visita',h:'08:12',st:3}]}
+};
+const ORDEM_CV=[3,14,17,1,4,2,5];
+const S={emp:'todos',cf:'todos',cq:'',cvq:'',chat:1,imp:0,reatD:60,regras:[true,true,true,true],aulas:[1,1,1,1,0,0,0]};
+
+const ICK={
+  1:'<svg viewBox="0 0 16 11" aria-hidden="true"><path d="M1.5 5.8l3 3 6.5-7.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  2:'<svg viewBox="0 0 16 11" aria-hidden="true"><path d="M1 5.8l3 3 6.5-7.3M6.5 8.6l.4.2 6.5-7.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+};
+const tick=st=>st===1?ICK[1]:`<span class="${st===3?'lida':''}" style="display:flex">${ICK[2]}</span>`;
+const selo='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l2.4 2.2 3.2-.4.9 3.1 2.9 1.5-.9 3.1 1.5 2.9-2.6 1.9-.2 3.2-3.2.3L14.4 22 12 20l-2.4 2-1.6-2.8-3.2-.3-.2-3.2L2 13.8l1.5-2.9-.9-3.1 2.9-1.5.9-3.1 3.2.4z"/><path d="M8 12.3l2.6 2.5L16 9.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+/* rótulo de estado da sequência, igual no funil, nos contatos e na ficha */
+function seqHtml(l){return `<span class="seq ${l.s}" aria-label="${l.p} de 5 follow-ups enviados">${[0,1,2,3,4].map(i=>`<i class="${i<l.p?'on':''}"></i>`).join('')}</span>`}
+function stTexto(l){
+  if(l.s==='ativa')return l.p===0?`F1 sai ${l.x}`:`F${l.p+1} · ${l.x}`;
+  if(l.s==='resp')return l.etapa==='visita'?`Visita ${l.x}`:l.etapa==='proposta'?`Respondeu · ${l.x}`:'Respondeu · sequência parada';
+  if(l.s==='reat')return `Reativa em ${l.x}`;
+  return `Vendido · ${l.x}`;
+}
+
+/* ===== PAINEL ===== */
+function rPainel(){
+  const esp=L.filter(l=>l.q);
+  $('#n-espera').textContent=esp.length+(esp.length===1?' pessoa':' pessoas');
+  $('#resumo-resp').textContent=`${esp.length} compradores responderam desde ontem`;
+  $('#espera').innerHTML=esp.map(l=>`<li><span class="av" style="--c:${l.cor}">${ini(l.n)}</span><div class="tx"><b>${esc(l.n)}</b><q>${esc(l.q)}</q><small>${esc(EMP[l.e].c)} · ${esc(l.qh)}</small></div><button class="btn sm g" type="button" data-chat="${l.id}">Responder</button></li>`).join('')||'<li class="vazio-ok">Ninguém esperando. Tudo respondido.</li>';
+  $('#taxas').innerHTML=SEQ.map((k,i)=>`<div class="taxa"><b>${TPL[k].k}</b><div class="barra-g" style="--w:${TPL[k].taxa*6}%"><i></i></div><span>${TPL[k].taxa}%</span></div>`).join('');
+  const fm=[['Novos',184,'var(--e-novo)'],['Em conversa',58,'var(--e-contato)'],['Visita',21,'var(--e-visita)'],['Proposta',9,'var(--e-proposta)'],['Vendidos',4,'var(--e-fechado)']];
+  if($('.tela.on[data-tela="inicio"]'))requestAnimationFrame(()=>$$('#taxas .barra-g').forEach(b=>b.classList.add('in')));
+  $('#funil-m').innerHTML=fm.map(([n,v,c],i)=>`<div class="fm"><div class="barra${i===2?' cl':''}" style="--c:${c};--w:${Math.max(8,v/184*78)}%">${v}</div><span>${n}</span></div>`).join('');
+}
+
+/* ===== FUNIL ===== */
+function rFunil(){
+  const f=$('#f-emp');
+  f.innerHTML=[['todos','Todos']].concat(Object.entries(EMP).map(([k,e])=>[k,e.c])).map(([k,n])=>`<button class="chip" type="button" data-emp="${k}" aria-pressed="${S.emp===k}">${esc(n)}</button>`).join('');
+  const vis=L.filter(l=>S.emp==='todos'||l.e===S.emp);
+  $('#kanban').innerHTML=ETAPAS.map(([k,n])=>{
+    const ls=vis.filter(l=>l.etapa===k),soma=ls.reduce((a,l)=>a+l.v,0);
+    return `<div class="col" style="--c:var(--e-${k})"><header><h2>${n}</h2><span class="q">${ls.length}</span><span class="soma">${ls.length?mil(soma):''}</span></header>${ls.map(cartao).join('')}</div>`;
+  }).join('');
+}
+function cartao(l){
+  return `<button class="lc${l.novo?' novo-in':''}" type="button" data-lead="${l.id}" style="--c:var(--e-${l.etapa})"><span class="l1"><span class="av p" style="--c:${l.cor}">${ini(l.n)}</span><b>${esc(l.n)}</b></span><span class="l2">${esc(EMP[l.e].n)}</span><span class="l3"><em>${mil(l.v)}</em><span class="orig">${esc(l.o)}</span></span><span class="st ${l.s}">${seqHtml(l)}${esc(stTexto(l))}</span></button>`;
+}
+
+/* ===== CONVERSAS ===== */
+function ultima(id){const m=C[id].msgs.filter(m=>m.k==='o'||m.k==='i').pop();if(!m)return['',''];const l=lead(id);return[m.k==='i'?(m.x):('Você: '+(m.tpl?preencher(TPL[m.tpl].tx,l):m.x)),m.h]}
+function rListaCv(){
+  const q=S.cvq.toLowerCase();
+  $('#cv-itens').innerHTML=ORDEM_CV.filter(id=>!q||lead(id).n.toLowerCase().includes(q)).map(id=>{
+    const l=lead(id),c=C[id],[u,h]=ultima(id);
+    const tag=l.s==='ativa'?`<span class="tag ativa">Sequência ${l.p}/5</span>`:l.s==='resp'?`<span class="tag resp">Respondeu · sequência parada</span>`:'';
+    return `<button class="ci" type="button" data-cv="${id}" aria-current="${S.chat===id}"><span class="av" style="--c:${l.cor}">${ini(l.n)}</span><span class="tx"><span class="r1"><b>${esc(l.n)}</b><small>${esc(h)}</small></span><span class="r2"><span>${esc(u)}</span>${c.nl?`<span class="nl">${c.nl}</span>`:''}</span>${tag}</span></button>`;
+  }).join('')||'<p class="sem-res">Nenhuma conversa com esse nome.</p>';
+}
+function bolha(m,l,novo){
+  if(m.k==='d')return `<div class="dia">${esc(m.x)}</div>`;
+  if(m.k==='e')return `<div class="evt${novo?' novo':''}">${esc(m.x)}</div>`;
+  const nv=novo?' novo':'';
+  if(m.k==='i')return `<div class="b${nv}">${esc(m.x)}<span class="hr">${esc(m.h)}</span></div>`;
+  let corpo='',cab='';
+  if(m.tpl){const t=TPL[m.tpl];cab=`<span class="tpl">${selo}Modelo aprovado · ${t.k} ${esc(t.n)}</span>`;
+    if(t.foto)corpo+=`<img src="${img(EMP[l.e].img,700)}" alt="Foto do decorado do ${esc(EMP[l.e].n)}" loading="lazy">`;
+    corpo+=esc(preencher(t.tx,l));}
+  else corpo=esc(m.x);
+  return `<div class="b o${nv}">${cab}${corpo}<span class="hr">${esc(m.h)} ${tick(m.st)}</span></div>`;
+}
+function rChat(novoIdx){
+  const id=S.chat,l=lead(id),c=C[id];
+  if(!l){$('#cv-chat').innerHTML='';return}
+  const fase=l.s==='ativa'?`<div class="seqbar">${seqHtml(l)}<span class="tx"><b>Sequência ativa</b> · ${l.p} de 5 enviados. ${l.p<5?`Próximo: ${TPL[SEQ[l.p]].k}, ${esc(l.x)}.`:''}</span></div>`
+    :l.s==='resp'?`<div class="seqbar resp">${seqHtml(l)}<span class="tx"><b>Sequência parada</b> porque ${esc(pri(l.n))} respondeu. A conversa agora é sua.</span></div>`
+    :l.s==='reat'?`<div class="seqbar">${seqHtml(l)}<span class="tx"><b>Reativação</b> marcada para ${esc(l.x)}.</span></div>`:'';
+  const sim=(c.sim&&c.sim.length&&l.s==='ativa')?`<div class="sim"><p>Teste: responda como ${esc(pri(l.n))}</p><div class="chips">${c.sim.map((s,i)=>`<button class="chip" type="button" data-sim="${i}">${esc(s)}</button>`).join('')}</div></div>`
+    :(c.jan&&c.rr&&c.rr.length)?`<div class="sim rr"><p>Respostas rápidas</p><div class="chips">${c.rr.map((s,i)=>`<button class="chip" type="button" data-rr="${i}">${esc(s)}</button>`).join('')}</div></div>`:'';
+  const comp=c.jan?`<form class="comp" id="comp"><input id="comp-i" type="text" placeholder="Mensagem" aria-label="Escrever mensagem" autocomplete="off"><button class="env" type="submit" aria-label="Enviar"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.4 20.4l17.5-7.5c.8-.4.8-1.5 0-1.8L3.4 3.6c-.7-.3-1.4.3-1.2 1L4 11l9 1-9 1-1.8 6.4c-.2.7.5 1.3 1.2 1z"/></svg></button></form>`
+    :`<div class="comp fechada"><span>Fora da janela de 24 h: o WhatsApp oficial só aceita modelo aprovado até ${esc(pri(l.n))} responder.</span><button class="btn sm" type="button" id="b-tpl">Enviar modelo</button></div>`;
+  $('#cv-chat').innerHTML=`<div class="ch"><button class="volta" type="button" id="cv-volta" aria-label="Voltar para a lista"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="av" style="--c:${l.cor}">${ini(l.n)}</span><span class="tx"><b>${esc(l.n)}</b><small>${esc(EMP[l.e].c)} · ${c.jan?'janela aberta até '+esc(c.ate):'janela fechada'}</small></span><span class="ofi">${selo}<span class="t">API oficial</span></span></div>${fase}<div class="msgs" id="msgs" role="log" aria-live="polite">${c.msgs.map((m,i)=>bolha(m,l,novoIdx!=null&&i>=novoIdx)).join('')}</div>${sim}${comp}`;
+  const ms=$('#msgs');ms.scrollTop=ms.scrollHeight;
+}
+function abrirChat(id,mostrarTela){
+  S.chat=id;if(C[id])C[id].nl=0;
+  $('#cv').classList.add('abre');rListaCv();rChat();
+  if(mostrarTela)ir('conversas');
+}
+function enviar(id,m){
+  const c=C[id],i=c.msgs.length;c.msgs.push(m);rChat(i);rListaCv();
+  setTimeout(()=>{m.st=2;if(S.chat===id)rChat()},700);
+  setTimeout(()=>{m.st=3;if(S.chat===id)rChat()},2200);
+}
+function simular(id,ix){
+  const l=lead(id),c=C[id],txt=c.sim[ix],i=c.msgs.length;
+  if(!c.msgs.some(m=>m.d==='hoje'))c.msgs.push({k:'d',x:'Hoje',d:'hoje'});
+  c.msgs.push({k:'i',x:txt,h:agora()});
+  const falta=5-l.p,nomes=falta===1?'O F5 não sai mais':falta===2?'F4 e F5 não saem mais':`F${l.p+1} a F5 não saem mais`;
+  const agoraNao=/agora não/i.test(txt);
+  if(agoraNao){
+    l.s='reat';l.x='08/02';l.r='Pediu para falar no ano que vem';
+    c.msgs.push({k:'e',x:`Sequência pausada: ${pri(l.n)} respondeu “agora não”. ${nomes}. Reativação marcada para 08/02, 60 dias.`});
+  }else{
+    l.s='resp';l.q=txt;l.qh='agora';if(l.etapa==='novo')l.etapa='contato';
+    c.msgs.push({k:'e',x:`Sequência pausada: ${pri(l.n)} respondeu. ${nomes}. Foi para Em conversa.`});
+  }
+  c.jan=true;c.ate='amanhã, '+agora();c.sim=[];
+  rChat(i);rListaCv();rTudoMenosChat();
+  toast(agoraNao?`Sequência pausada. ${pri(l.n)} volta em 08/02.`:`Sequência pausada: ${pri(l.n)} respondeu.`);
+}
+
+/* ===== CONTATOS ===== */
+const FILTROS=[['todos','Todos',()=>true],['ativa','Em sequência',l=>l.s==='ativa'],['resp','Responderam',l=>l.s==='resp'],['reat','Reativação',l=>l.s==='reat'],['fim','Vendidos',l=>l.s==='fim']];
+function rContatos(){
+  $('#c-f').innerHTML=FILTROS.map(([k,n,f])=>`<button class="chip" type="button" data-cf="${k}" aria-pressed="${S.cf===k}">${n}<b>${L.filter(f).length}</b></button>`).join('');
+  const f=FILTROS.find(x=>x[0]===S.cf)[2],q=S.cq.toLowerCase().trim();
+  const ls=L.filter(f).filter(l=>!q||(l.n+' '+l.t+' '+EMP[l.e].n+' '+l.o).toLowerCase().includes(q));
+  $('#c-lista').innerHTML=`<li class="cab" aria-hidden="true"><span></span><span>Nome</span><span>Empreendimento</span><span>Origem</span><span>Sequência</span></li>`+(ls.map(l=>`<li><button type="button" data-lead="${l.id}" class="${l.novo?'novo-in':''}"><span class="av" style="--c:${l.cor}">${ini(l.n)}</span><span class="nm"><b>${esc(l.n)}</b><small>${tel(l)} · ${esc(NOME_ETAPA[l.etapa])}</small></span><span class="c-emp">${esc(EMP[l.e].c)}</span><span class="c-or">${esc(l.o)}</span><span class="c-st ${l.s}">${seqHtml(l)}${esc(stTexto(l))}</span></button></li>`).join('')||'<li class="sem-res">Nenhum contato com essa busca.</li>');
+  $('#aviso-imp').innerHTML=S.imp?`<div class="aviso-imp"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>${S.imp} contatos importados hoje</b> da planilha do feirão. O F1 sai amanhã a partir das 09:00, em lotes de 50.</span></div>`:'';
+}
+
+/* ===== AUTOMAÇÃO ===== */
+const REGRAS=[
+  ['Pausar quando o cliente responder','Qualquer resposta para a sequência na hora e manda o lead para Em conversa.'],
+  ['Pausar quando a visita for marcada','Registrou visita ou ligação no funil, os follow-ups param.'],
+  ['Enviar só de segunda a sábado, das 9h às 20h','Mensagem que cairia fora do horário espera o próximo dia útil.'],
+  ['Parar de vez se pedir para sair','Respondeu “sair” ou “não quero”, o contato sai de todas as sequências.']
+];
+function rAuto(){
+  $('#passos').innerHTML=SEQ.map((k,i)=>{const t=TPL[k];return `<li class="passo"><span class="mk">${t.k}</span><div><div class="t1"><b>${esc(t.n)}</b><span>${esc(t.q)}</span></div><div class="msg">${varHtml(t.tx)}${t.foto?' <span class="muted small">+ 3 fotos do decorado</span>':''}</div><div class="meta"><span class="${t.ok?'aprov':'anal'}">${t.ok?'Aprovado pela Meta':'Em análise na Meta'}</span><span>${esc(t.cat)}</span><span>${t.taxa}% respondem</span><button class="lnk" type="button" data-ed="${k}">Editar texto</button></div></div></li>`}).join('')+
+    `<li class="passo pausa"><span class="mk"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></span><div><div class="t1"><b>Respondeu em qualquer ponto</b><span>a qualquer hora</span></div><div class="msg">A sequência para sozinha, o corretor recebe o aviso e a conversa segue livre por 24 horas.</div></div></li>`;
+  $('#regras').innerHTML=REGRAS.map(([b,s],i)=>`<li><span class="tx"><b>${b}</b><small>${s}</small></span><button class="sw" type="button" role="switch" aria-checked="${S.regras[i]}" aria-label="${esc(b)}" data-rg="${i}"></button></li>`).join('');
+  const rs=L.filter(l=>l.s==='reat');
+  $('#n-reat').textContent=rs.length+' marcadas';
+  $('#lista-r').innerHTML=rs.map(l=>{const [d,m]=l.x.split('/');const mes=['','jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'][+m];return `<li><time>${d}<small>${mes}</small></time><span><b>${esc(l.n)}</b><small>${esc(EMP[l.e].c)} · ${esc(l.r||'')}</small></span></li>`}).join('');
+  $('#n-modelos').textContent=Object.values(TPL).filter(t=>t.ok).length+' aprovados';
+}
+
+/* ===== TREINAMENTO ===== */
+const AULAS=[
+  ['Primeiro acesso e o painel',8,['Entre com o e-mail da imobiliária e crie a sua senha.','No Painel, a lista “Responderam e esperam você” é o primeiro lugar a olhar pela manhã.','Os números de cima comparam com a semana anterior.']],
+  ['Funil: criar lead, mover etapa e marcar visita',12,['Em Funil, toque em “Novo lead”, preencha nome, WhatsApp e empreendimento.','Toque no cartão para abrir a ficha e escolher a nova etapa.','Ao marcar visita, a sequência para e a confirmação sai pelo modelo de visita.']],
+  ['Conversas e a janela de 24 horas',10,['Quando o cliente responde, você pode escrever livre por 24 horas.','Depois disso, o WhatsApp oficial só aceita modelo aprovado. O botão “Enviar modelo” aparece sozinho.','Use as respostas rápidas para não digitar a mesma coisa toda vez.']],
+  ['Modelos aprovados: como pedir e editar',9,['Em Automação, toque em “Editar texto” no follow-up que quer mudar.','Use as variáveis nome e empreendimento para personalizar.','A Meta costuma aprovar em minutos. Até lá, o texto antigo continua saindo.']],
+  ['Sequência de 5 follow-ups e pausa automática',11,['Cada lead novo entra no F1 em até 1 minuto.','Os próximos saem em 1, 3, 7 e 15 dias, só em dia útil e horário comercial.','Respondeu, parou. Você vê o aviso no Painel e a conversa é sua.']],
+  ['Importar a planilha do plantão ou do portal',7,['Em Contatos, toque em “Importar contatos”.','Confira se cada coluna caiu no campo certo.','Marque “começar a sequência” só para quem autorizou contato.']],
+  ['Reativação e relatório do mês',10,['Quem passa pelos 5 sem responder vai para Reativação.','Escolha o prazo (30, 60 ou 90 dias) e o texto da novidade.','No fim do mês, o Painel mostra quanto cada follow-up trouxe de resposta e de visita.']]
+];
+const GUIAS=[
+  ['O cliente respondeu. E agora?','Abra pelo Painel, responda em até 1 hora e mova o cartão quando marcar visita.',['A sequência já parou sozinha, não precisa fazer nada nela.','Responda pelo próprio CRM, não pelo celular, para tudo ficar no histórico.','Marcou visita? Mova o cartão para Visita agendada e mande o modelo de confirmação.']],
+  ['Pediu para não receber mais','Uma palavra basta: o contato sai de todas as sequências.',['Se o cliente escrever “sair” ou “não quero”, o CRM tira o contato das sequências na hora.','O contato fica marcado e não entra em importações futuras.','Isso protege a qualidade do número junto à Meta.']],
+  ['Mensagem com erro de envio','Número errado ou sem WhatsApp aparece em vermelho na ficha.',['Confira o número com o cliente por ligação.','Corrija na ficha do contato e reenvie o modelo.','Três erros seguidos pausam o contato para não gastar a cota.']]
+];
+function rTreino(){
+  const feitas=S.aulas.filter(Boolean).length,prox=S.aulas.indexOf(0);
+  $('#aulas').innerHTML=AULAS.map(([n,m],i)=>`<li><button type="button" data-aula="${i}" class="${S.aulas[i]?'feita':i===prox?'prox':''}"><span class="ck"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="tx"><b>${i+1}. ${esc(n)}</b><small>${S.aulas[i]?'Concluída':i===prox?'Próxima aula':'Ainda não vista'}</small></span><span class="dur">${m} min</span></button></li>`).join('');
+  $('#tr-n').textContent=feitas;$('#tr-b').style.setProperty('--w',Math.round(feitas/7*100)+'%');
+  $('#anel-t').textContent=feitas+'/7';$('#anel-p').setAttribute('stroke-dashoffset',(94.2*(1-feitas/7)).toFixed(1));
+  $('#guias').innerHTML=GUIAS.map(([b,s],i)=>`<button class="guia" type="button" data-guia="${i}"><b>${b}</b><small>${s}</small></button>`).join('');
+}
+
+function rTudoMenosChat(){rPainel();rFunil();rContatos();rAuto()}
+
+/* ===== FOLHAS ===== */
+function folhaLead(id){
+  const l=lead(id),e=EMP[l.e];
+  const linhas=SEQ.map((k,i)=>{const t=TPL[k];let cls='',info='';
+    if(i<l.p){cls='feito';info='enviado'}
+    else if(l.s==='ativa'&&i===l.p){cls='prox';info=l.x}
+    else if(l.s==='ativa'){info=t.q}
+    else if(l.s==='reat'&&l.p===5){info=''}
+    else{cls='canc';info='não sai'}
+    return `<li class="${cls}"><span class="k">${t.k}</span><span class="${cls==='canc'?'canc':''}">${esc(t.n)}</span><small>${esc(info)}</small></li>`}).join('');
+  const extra=l.s==='resp'?'<p class="nota" style="margin-top:6px">Parou porque o cliente respondeu.</p>':l.s==='reat'?`<p class="nota" style="margin-top:6px">Reativação em ${esc(l.x)} com o modelo de novidade.</p>`:'';
+  abrirSheet(`<div class="fl-cab"><span class="av" style="--c:${l.cor}">${ini(l.n)}</span><div><h3>${esc(l.n)}</h3><small>${tel(l)} · ${esc(l.o)} · opt-in registrado</small></div></div>
+    <div class="fl-emp"><img src="${img(e.img,300)}" alt="${esc(e.n)}" loading="lazy"><div><b>${esc(e.n)}</b><small>${esc(e.d)}</small><small>Interesse em ${mil(l.v)}</small></div></div>
+    <p class="fl-t">Sequência de follow-up</p><ul class="fl-seq">${linhas}</ul>${extra}
+    <p class="fl-t">Etapa no funil</p><div class="etapas">${ETAPAS.map(([k,n])=>`<button class="chip" type="button" data-mover="${k}" data-id="${l.id}" style="--c:var(--e-${k})" aria-pressed="${l.etapa===k}">${n}</button>`).join('')}</div>
+    <div class="fl-acoes">${C[l.id]?`<button class="btn ok" type="button" data-chat="${l.id}">Abrir conversa no WhatsApp</button>`:''}${l.s==='ativa'?`<button class="btn g" type="button" data-agoranao="${l.id}">Agora não: reativar em 90 dias</button>`:''}<button class="btn g" type="button" data-fecha>Fechar</button></div>`);
+}
+function folhaNovo(){
+  abrirSheet(`<h3>Novo lead</h3><p class="muted small" style="margin:4px 0 14px">O F1 sai pelo WhatsApp oficial em até 1 minuto.</p>
+  <form class="form" id="f-novo"><label>Nome<input class="campo" name="n" required value="Carolina Mendes" autocomplete="off"></label>
+  <label>WhatsApp<input class="campo" name="t" inputmode="tel" required value="(41) 99812-5507" autocomplete="off"></label>
+  <label>Empreendimento<select class="campo" name="e">${Object.entries(EMP).map(([k,e])=>`<option value="${k}">${esc(e.n)}</option>`).join('')}</select></label>
+  <label>Origem<select class="campo" name="o"><option>Portal ZAP</option><option>Portal VivaReal</option><option>Instagram</option><option>Site</option><option>Indicação</option><option>Plantão de vendas</option></select></label>
+  <label class="ck-l"><input type="checkbox" checked name="opt">Cliente autorizou contato pelo WhatsApp</label>
+  <button class="btn" type="submit">Salvar e começar a sequência</button></form>`);
+}
+function folhaImport(passo){
+  const barras=`<div class="passos-imp">${[1,2,3].map(i=>`<i class="${i<=passo?'on':''}"></i>`).join('')}</div>`;
+  if(passo===1)return abrirSheet(`${barras}<h3>Importar contatos</h3><p class="muted small" style="margin:4px 0 14px">Planilha do plantão, exportação do portal ou contatos do Google.</p>
+    <div class="drop"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5M5 20h14"/></svg><b>Arraste a planilha aqui</b><small>.xlsx ou .csv, até 10 mil linhas</small></div>
+    <div class="fontes"><button class="fonte" type="button" data-imp="2"><span class="ic" style="background:#1D6F42">XLS</span><span><b>feirao-novembro.xlsx</b><small>248 linhas · enviado pela recepção</small></span></button>
+    <button class="fonte" type="button" data-imp="2"><span class="ic" style="background:#E8590C">ZAP</span><span><b>Leads do Portal ZAP</b><small>últimos 30 dias · 96 contatos</small></span></button>
+    <button class="fonte" type="button" data-imp="2"><span class="ic" style="background:#4285F4">G</span><span><b>Google Contatos</b><small>etiqueta “Compradores”</small></span></button></div>`);
+  if(passo===2)return abrirSheet(`${barras}<h3>Conferir as colunas</h3><p class="muted small" style="margin:4px 0 10px">feirao-novembro.xlsx · 248 linhas</p>
+    <table class="mapa"><tr><th>Na planilha</th><th></th><th>No CRM</th></tr><tr><td>Nome completo</td><td>→</td><td>Nome</td></tr><tr><td>Celular</td><td>→</td><td>WhatsApp</td></tr><tr><td>Produto</td><td>→</td><td>Empreendimento</td></tr><tr><td>Como conheceu</td><td>→</td><td>Origem</td></tr><tr><td>Aceita contato?</td><td>→</td><td>Opt-in</td></tr></table>
+    <p class="fl-t">Primeiras linhas</p><table class="prev"><tr><td>Marina Coelho</td><td>(41) 9••••-6150</td><td>Alto do Ipê</td></tr><tr><td>Paulo H. Dias</td><td>(41) 9••••-0934</td><td>Vértice</td></tr><tr><td>Rafaela Martins</td><td>(41) 9••••-2287</td><td>Batel 220</td></tr></table>
+    <label class="ck-l"><input type="checkbox" checked id="imp-seq">Começar a sequência de 5 follow-ups para quem autorizou contato</label>
+    <label class="ck-l"><input type="checkbox" checked>Juntar com o cadastro que já existir no mesmo número</label>
+    <div class="fl-acoes"><button class="btn" type="button" data-imp="3">Importar 248 contatos</button><button class="btn g" type="button" data-imp="1">Voltar</button></div>`);
+  abrirSheet(`${barras}<div style="display:grid;place-items:center;margin:6px 0 10px">${sucessoHtml()}</div><h3 style="text-align:center">Importação concluída</h3>
+    <div class="res-imp"><div><span>Contatos novos</span><b>231</b></div><div><span>Juntados a cadastros que já existiam</span><b>12</b></div><div><span>Números inválidos</span><b>5</b></div></div>
+    <p class="muted small">Os 5 números inválidos ficaram numa lista para a recepção conferir. O F1 sai amanhã a partir das 09:00, em lotes de 50, para respeitar o limite do número.</p>
+    <div class="fl-acoes"><button class="btn" type="button" data-fecha>Ver contatos</button></div>`);
+}
+function folhaEditar(k){
+  const t=TPL[k],ex=lead(1);
+  abrirSheet(`<div class="ed"><h3>${t.k} · ${esc(t.n)}</h3><p class="muted small" style="margin:4px 0 12px">Sai ${esc(t.q.toLowerCase())}. Use {nome} e {emp} para personalizar.</p>
+  <textarea id="ed-t" aria-label="Texto do modelo">${esc(t.tx)}</textarea><p class="dica">Prévia com o Marcos Teixeira:</p>
+  <div class="pv"><div class="b o" id="ed-pv"></div></div>
+  <div class="fl-acoes"><button class="btn" type="button" data-salva="${k}">Enviar para aprovação da Meta</button><button class="btn g" type="button" data-fecha>Cancelar</button></div></div>`);
+  const pv=()=>{$('#ed-pv').innerHTML=`<span class="tpl">${selo}Modelo · ${t.k}</span>${esc(preencher($('#ed-t').value,ex))}<span class="hr">09:00 ${tick(3)}</span>`};
+  pv();$('#ed-t').addEventListener('input',pv);
+}
+function folhaTpl(){
+  const l=lead(S.chat),opc=['f1','f2','f3','f4','f5','reat','visita'];
+  abrirSheet(`<h3>Enviar modelo aprovado</h3><p class="muted small" style="margin:4px 0 12px">Para ${esc(l.n)}. Fora da janela de 24 h, só modelo aprovado pela Meta sai.</p><div class="tpls">${opc.map(k=>`<button type="button" data-tpl="${k}"><b>${TPL[k].k} · ${esc(TPL[k].n)}</b><small>${esc(preencher(TPL[k].tx,l))}</small></button>`).join('')}</div>`);
+}
+function folhaAula(i){
+  const [n,m,ps]=AULAS[i];
+  abrirSheet(`<h3>${i+1}. ${esc(n)}</h3><p class="muted small" style="margin:4px 0 12px">${m} minutos · vídeo curto e o passo a passo abaixo</p><ol class="aula-p">${ps.map(p=>`<li><span>${esc(p)}</span></li>`).join('')}</ol>
+  <div class="fl-acoes">${S.aulas[i]?'<button class="btn g" type="button" data-fecha>Fechar</button>':`<button class="btn ok" type="button" data-feita="${i}">Marcar como concluída</button>`}</div>`);
+}
+function folhaGuia(i){
+  const [n,s,ps]=GUIAS[i];
+  abrirSheet(`<h3>${esc(n)}</h3><p class="muted small" style="margin:4px 0 12px">${esc(s)}</p><ol class="aula-p">${ps.map(p=>`<li><span>${esc(p)}</span></li>`).join('')}</ol><div class="fl-acoes"><button class="btn g" type="button" data-fecha>Entendi</button></div>`);
+}
+
+/* ===== EVENTOS ===== */
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button,[data-cv]');if(!t)return;
+  const d=t.dataset;
+  if(d.emp){S.emp=d.emp;rFunil();return}
+  if(d.cf){S.cf=d.cf;rContatos();return}
+  if(d.lead){folhaLead(+d.lead);return}
+  if(d.chat){const id=+d.chat;if($('#sheet.on'))fecharSheet();abrirChat(id,!$('.tela.on[data-tela="conversas"]'));return}
+  if(d.cv){abrirChat(+d.cv,false);return}
+  if(t.id==='cv-volta'){$('#cv').classList.remove('abre');return}
+  if(d.sim!=null){simular(S.chat,+d.sim);return}
+  if(d.rr!=null){const i=$('#comp-i');if(i){i.value=C[S.chat].rr[+d.rr];i.focus()}return}
+  if(t.id==='b-tpl'){folhaTpl();return}
+  if(d.tpl){fecharSheet();enviar(S.chat,{k:'o',tpl:d.tpl,h:agora(),st:1});toast('Modelo enviado pelo WhatsApp oficial.');return}
+  if(d.mover){const l=lead(+d.id);l.etapa=d.mover;
+    if(['visita','proposta','fechado'].includes(d.mover)&&l.s==='ativa'){l.s='resp';l.x=d.mover==='visita'?'a confirmar':d.mover==='proposta'?'proposta em preparo':'contrato hoje'}
+    if(d.mover==='fechado'){l.s='fim';l.x='contrato hoje'}
+    fecharSheet();rTudoMenosChat();rListaCv();toast(`${pri(l.n)} foi para ${NOME_ETAPA[d.mover]}.`);return}
+  if(d.agoranao){const l=lead(+d.agoranao);l.s='reat';l.x='08/03';l.r='Marcado como “agora não”';fecharSheet();rTudoMenosChat();rListaCv();if(S.chat===l.id)rChat();toast(`Sequência parada. ${pri(l.n)} volta em 08/03.`);return}
+  if(t.id==='b-novo'){folhaNovo();return}
+  if(t.id==='b-imp'){folhaImport(1);return}
+  if(d.imp){const p=+d.imp;if(p===3)importar();folhaImport(p);return}
+  if(d.ed){folhaEditar(d.ed);return}
+  if(d.salva){const k=d.salva,v=$('#ed-t').value.trim();if(!v)return;TPL[k].tx=v;TPL[k].ok=false;fecharSheet();rAuto();toast('Enviado para a Meta. O texto antigo segue saindo até aprovar.');
+    setTimeout(()=>{TPL[k].ok=true;rAuto();toast(`A Meta aprovou o ${TPL[k].k}.`)},4500);return}
+  if(d.rg!=null){const i=+d.rg;S.regras[i]=!S.regras[i];t.setAttribute('aria-checked',S.regras[i]);
+    toast(S.regras[i]?'Regra ligada.':i===0?'Desligada: a sequência continua mesmo depois da resposta.':'Regra desligada.');return}
+  if(d.aula!=null){folhaAula(+d.aula);return}
+  if(d.feita!=null){S.aulas[+d.feita]=1;fecharSheet();rTreino();toast('Aula concluída.');return}
+  if(d.guia!=null){folhaGuia(+d.guia);return}
+});
+document.addEventListener('submit',e=>{
+  if(e.target.id==='comp'){e.preventDefault();const i=$('#comp-i'),v=i.value.trim();if(!v)return;i.value='';enviar(S.chat,{k:'o',x:v,h:agora(),st:1});return}
+  if(e.target.id==='f-novo'){e.preventDefault();const f=new FormData(e.target),n=String(f.get('n')).trim();if(!n)return;
+    const dig=String(f.get('t')).replace(/\D/g,'').slice(-4)||'0000';
+    const novo={id:Date.now(),n,t:dig,e:f.get('e'),v:parseInt(EMP[f.get('e')].p.replace(/\D/g,''),10)||400,o:f.get('o'),etapa:'novo',p:0,s:'ativa',x:'em 1 minuto',cor:CORES[L.length%CORES.length],novo:true};
+    L.unshift(novo);fecharSheet();S.emp='todos';rTudoMenosChat();toast(`${pri(n)} entrou no funil. O F1 sai em 1 minuto.`);
+    setTimeout(()=>{novo.p=1;novo.x='amanhã · 09:00';novo.novo=false;rTudoMenosChat()},6000);}
+});
+function importar(){
+  if(S.imp)return;S.imp=231;
+  [['Paulo H. Dias','0934','vertice',299],['Rafaela Martins','2287','batel',521]].forEach(([n,t,e,v],i)=>L.unshift({id:900+i,n,t,e,v,o:'Planilha do feirão',etapa:'novo',p:0,s:'ativa',x:'amanhã · 09:00',cor:CORES[(L.length+i)%CORES.length],novo:true}));
+  rTudoMenosChat();
+}
+$('#c-q').addEventListener('input',e=>{S.cq=e.target.value;rContatos()});
+$('#cv-q').addEventListener('input',e=>{S.cvq=e.target.value;rListaCv()});
+$('#reat-d').addEventListener('change',e=>{S.reatD=+e.target.value;TPL.reat.q=`${S.reatD} dias depois do F5`;toast(`Reativação ajustada para ${S.reatD} dias depois do F5.`)});
+
+/* partida: desenha as telas a partir dos dados de exemplo */
+rTudoMenosChat();rListaCv();rChat();rTreino();
+if(matchMedia('(min-width:900px)').matches)$('#cv').classList.add('abre');
+})();
+</script>
+<!-- KIT:beacon ===== telemetria própria (sem IP, sem user-agent); ?_i=1 desliga. Trocar só o nome padrão. ===== -->
+<script>
+(function(){try{/* 15/10/2026: ?_i=1 marca ESTE aparelho como nosso (localStorage, vale para todos os protótipos do domínio); aparelho marcado nunca conta como visita de cliente */if(/[?&]_i=1(&|$)/.test(location.search)){try{localStorage.setItem("_i","1")}catch(e){}return}try{if(localStorage.getItem("_i")==="1")return}catch(e){}/* 15/10/2026: navegador automatizado (Playwright, capturas, revisores) ou arquivo local nunca conta como visita */if(navigator.webdriver||location.protocol==="file:")return;var P=(/[?&]_p=([a-z0-9_-]{1,32})/.exec(location.search)||[0,"vila-ipe"])[1],t0=Date.now(),T=[],sid;
+try{sid=sessionStorage.getItem("_sid");if(!sid){sid=Math.random().toString(36).slice(2,12);sessionStorage.setItem("_sid",sid)}}catch(e){sid=Math.random().toString(36).slice(2,12)}
+function add(s){s=String(s||"").replace(/\s+/g," ").trim().slice(0,50);if(s&&T[T.length-1]!==s&&T.length<40)T.push(s)}
+function env(ev){if(location.hash)add(location.hash);try{navigator.sendBeacon("/_v",JSON.stringify({proj:P,evento:ev,seg:Math.round((Date.now()-t0)/1000),telas:T,sid:sid}))}catch(e){}}
+add(location.hash||"#inicio");env("abriu");
+addEventListener("hashchange",function(){add(location.hash)});
+document.addEventListener("click",function(e){var x=e.target&&e.target.closest&&e.target.closest("[data-tela],[role=tab],nav a");if(x)add(x.dataset&&x.dataset.tela?"#"+x.dataset.tela:x.textContent)},true);
+addEventListener("pagehide",function(){env("saiu")});
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")env("saiu")});
+}catch(e){}})();
+</script>
+<!-- /KIT:beacon -->
+</body>
+</html>

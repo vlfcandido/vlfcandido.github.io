@@ -1,0 +1,15 @@
+{
+  "name": "Mímica · vídeos com IA",
+  "short_name": "Mímica",
+  "description": "App privado para gerar vídeos curtos em 9:16 com IA (protótipo).",
+  "start_url": "./#gerar",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0E0C14",
+  "theme_color": "#0E0C14",
+  "icons": [
+    {"src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"},
+    {"src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png"}
+  ]
+}

@@ -1,0 +1,1048 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- KIT:head -->
+<!-- Trocar: mimica (slug, ex.: clinica), Mímica, App privado da equipe para gerar vídeos curtos em 9:16 com IA: foto do personagem + vídeo de referência, fila em tempo real e histórico., #0E0C14. Gerar favicon.svg, apple-touch-icon.png e og.png na pasta (ver LEIAME). -->
+<title>Mímica · protótipo</title>
+<meta name="description" content="App privado da equipe para gerar vídeos curtos em 9:16 com IA: foto do personagem + vídeo de referência, fila em tempo real e histórico.">
+<link rel="canonical" href="https://vlfcandido.github.io/trabalhos/app-videos-ia-exemplo/">
+<meta name="theme-color" content="#0E0C14">
+<meta property="og:title" content="Mímica · protótipo">
+<meta property="og:description" content="App privado da equipe para gerar vídeos curtos em 9:16 com IA: foto do personagem + vídeo de referência, fila em tempo real e histórico.">
+<meta property="og:image" content="https://vlfcandido.github.io/trabalhos/app-videos-ia-exemplo/og.png">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="https://vlfcandido.github.io/trabalhos/app-videos-ia-exemplo/favicon.svg">
+<link rel="apple-touch-icon" href="https://vlfcandido.github.io/trabalhos/app-videos-ia-exemplo/apple-touch-icon.png">
+<!-- Fontes: escolha por projeto (nunca repetir o par do projeto anterior). Sem fonte externa, vale a pilha do sistema. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mímica">
+<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","yvd0mxjdrs");clarity("set","prototipo","mimica");try{if(/[?&]_i=1(&|$)/.test(location.search)||localStorage.getItem("_i")==="1")clarity("set","interno","1")}catch(e){}</script>
+<!-- /KIT:head -->
+<style>
+/* KIT:tokens ===== Mímica: noite de ilha de edição, violeta elétrico e verde-limão de "gravando ok" ===== */
+:root{
+  --bg:#F1EFF6;--surface:#FFFFFF;--surface2:#E8E4F1;--ink:#16131F;--muted:#5D586E;--line:#DAD4E6;
+  --brand:#5B2EE6;--brand-ink:#FFFFFF;--brand-soft:#E8E0FF;--accent:#D93A1F;
+  --lima:#B7E62A;--lima-ink:#16131F;
+  --ok:#23824A;--ok-soft:#DBF2E3;--warn:#A35A00;--warn-soft:#FCEBD2;--bad:#C3281E;--bad-soft:#FDE1DD;
+  --bar-bg:#0E0C14;--bar-ink:#F1EEF8;
+  --f-d:"Unbounded",system-ui,sans-serif;          /* títulos: larga, de tela de cinema */
+  --f-t:"Onest",system-ui,-apple-system,sans-serif; /* texto */
+  --f-m:"JetBrains Mono",ui-monospace,Menlo,monospace; /* tempo, status, ids */
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:36px;--s7:64px;
+  --r-s:8px;--r-m:14px;--r-l:22px;--r-p:999px;
+  --shadow:0 1px 0 rgba(22,19,31,.04),0 14px 30px -20px rgba(40,20,90,.35);
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --head:58px;--barra:62px;
+  color-scheme:light;
+}
+/* /KIT:tokens */
+/* KIT:tema ===== claro/escuro ===== */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0E0C14;--surface:#17141F;--surface2:#221E2D;--ink:#F1EEF8;--muted:#A49EB6;--line:#2D2839;
+  --brand:#A68BFF;--brand-ink:#120E1E;--brand-soft:#2A2147;--accent:#E4492C;
+  --lima:#CFFF4A;--lima-ink:#0E0C14;
+  --ok:#62D98F;--ok-soft:#163323;--warn:#FFB255;--warn-soft:#3A2810;--bad:#FF7B6E;--bad-soft:#3F1A17;
+  --bar-bg:#08070C;--shadow:0 1px 0 rgba(0,0,0,.4),0 16px 32px -18px rgba(0,0,0,.9);color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E0C14;--surface:#17141F;--surface2:#221E2D;--ink:#F1EEF8;--muted:#A49EB6;--line:#2D2839;
+  --brand:#A68BFF;--brand-ink:#120E1E;--brand-soft:#2A2147;--accent:#E4492C;
+  --lima:#CFFF4A;--lima-ink:#0E0C14;
+  --ok:#62D98F;--ok-soft:#163323;--warn:#FFB255;--warn-soft:#3A2810;--bad:#FF7B6E;--bad-soft:#3F1A17;
+  --bar-bg:#08070C;--shadow:0 1px 0 rgba(0,0,0,.4),0 16px 32px -18px rgba(0,0,0,.9);color-scheme:dark}
+/* /KIT:tema */
+/* KIT:base ===== reset e tipografia ===== */
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scrollbar-gutter:stable}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--f-t);overflow-x:hidden;padding-bottom:84px}
+h1,h2,h3{font-family:var(--f-d);margin:0;line-height:1.1;letter-spacing:-.01em}
+h1{font-size:clamp(32px,6vw,56px)}h2{font-size:clamp(26px,4vw,38px)}h3{font-size:20px}
+p{margin:0}a{color:inherit}img,svg{display:block;max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:4px}
+[tabindex="-1"]:focus{outline:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 16px}
+@media(min-width:760px){.wrap{padding:0 32px}}
+.muted{color:var(--muted)}.small{font-size:14px}.mt{margin-top:var(--s4)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);padding:var(--s5);box-shadow:var(--shadow)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:var(--r-p);border:1px solid transparent;font-weight:700;text-decoration:none;background:var(--brand);color:var(--brand-ink);transition:transform .15s var(--ease)}
+.btn:active{transform:scale(.97)}
+.btn.g{background:transparent;color:var(--ink);border-color:var(--line)}
+.ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* /KIT:base */
+/* KIT:faixa ===== faixa do autor, cabeçalho enxuto, marca d'água ===== */
+.byline{background:var(--accent);color:#fff;font-size:13px;text-align:center;padding:6px 16px;line-height:1.3}
+.byline a{color:inherit;font-weight:700;text-underline-offset:3px}
+.top{position:sticky;top:0;z-index:50;height:var(--head);background:var(--bar-bg);color:var(--bar-ink)}
+.top .wrap{display:flex;align-items:center;gap:12px;height:100%}
+.top .logo{font:800 18px/1 var(--f-d);text-decoration:none;margin-right:auto}
+.nav{display:none;gap:4px}
+.nav a{text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:600;font-size:15px;opacity:.8}
+.nav a[aria-current="page"]{opacity:1;background:rgba(255,255,255,.14)}
+@media(min-width:900px){.nav{display:flex}}
+.tbtn{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:transparent;color:inherit;display:grid;place-items:center}
+.wm{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:45;overflow:hidden}
+.wm span{font-family:var(--f-d);font-weight:800;font-size:clamp(34px,8.5vw,120px);letter-spacing:-.03em;white-space:nowrap;color:var(--ink);opacity:.06;transform:rotate(-26deg);user-select:none}
+/* /KIT:faixa */
+/* KIT:snap ===== scroll snap suave (proximity) com folga do cabeçalho ===== */
+html{scroll-padding-top:calc(var(--head) + 8px)}
+@media(max-width:899px){
+  html{scroll-snap-type:y proximity}
+  .snap{scroll-snap-align:start;scroll-snap-stop:normal}
+}
+/* /KIT:snap */
+/* KIT:router ===== telas e troca travada ===== */
+.tela{display:none}.tela.on{display:block}
+.tela>section{padding:var(--s6) 0}
+html.trocando,html.trocando body,html.folha,html.folha body{overflow:hidden;overscroll-behavior:none}
+html.trocando body{touch-action:none;pointer-events:none}
+#view{transition:opacity .14s ease-in}
+#view.sai{opacity:0}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}
+/* /KIT:router */
+/* KIT:barra ===== barra inferior mobile no polegar, com área segura ===== */
+.bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:55;background:var(--surface);border-top:1px solid var(--line);padding:4px 2px env(safe-area-inset-bottom);box-shadow:0 -8px 24px -16px rgba(0,0,0,.4)}
+.bar button{flex:1;min-height:calc(var(--barra) - 8px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:none;border:0;border-radius:var(--r-s);font-size:12px;font-weight:600;color:var(--muted)}
+.bar button[aria-current="page"]{color:var(--brand)}
+body{padding-bottom:calc(var(--barra) + env(safe-area-inset-bottom) + 8px)}
+@media(min-width:900px){.bar{display:none}body{padding-bottom:84px}}
+/* /KIT:barra */
+/* KIT:assinatura ===== assinatura do desenvolvedor: elemento visual + motivo próprio do projeto ===== */
+.sig{display:inline-flex;align-items:center;gap:14px;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-p);padding:8px 22px 8px 8px}
+.sig-m{width:46px;height:46px;border-radius:50%;background:var(--bar-bg);display:grid;place-items:center;flex:none;color:var(--bar-ink)}
+.sig-m span{font:800 17px/1 var(--f-d);letter-spacing:-.04em}
+.sig small{display:block;font-size:12px;color:var(--muted);line-height:1.2}
+.sig b{display:block;font:700 18px/1.2 var(--f-d)}
+.sig em{font-style:normal;font-size:13px;color:var(--brand);font-weight:700}
+/* /KIT:assinatura */
+/* KIT:whatsapp ===== botão flutuante (número fica só no href; nunca escrito em texto) ===== */
+.dev{position:fixed;isolation:isolate;right:16px;bottom:16px;z-index:60;display:flex;align-items:center;gap:10px;text-decoration:none;background:var(--ink);color:var(--bg);border-radius:var(--r-p);padding:7px 18px 7px 7px;box-shadow:0 12px 30px -10px rgba(0,0,0,.45)}
+.dev .wa-c{width:40px;height:40px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;flex:none}
+.dev .wa-c svg{width:24px;height:24px}
+.dev b{display:block;font:700 15px/1.15 var(--f-d)}
+.dev small{display:block;font-size:11.5px;opacity:.7;line-height:1.2}
+@media(max-width:899px){.dev{right:12px;bottom:calc(var(--barra) + 12px + env(safe-area-inset-bottom));padding:5px}.dev span:last-child{display:none}}
+/* /KIT:whatsapp */
+/* KIT:rodape */
+footer{padding:var(--s6) 0 var(--s6);border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
+.aviso-med{flex-basis:100%;margin:0;font-size:12px;opacity:.85}
+/* /KIT:rodape */
+/* KIT:sheet ===== bottom sheet genérico (no desktop vira modal centralizado) ===== */
+.sh-bg{position:fixed;inset:0;background:rgba(10,10,14,.5);z-index:79;opacity:0;pointer-events:none;transition:opacity .22s}
+.sh-bg.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:80;background:var(--surface);border-radius:var(--r-l) var(--r-l) 0 0;padding:12px 16px calc(20px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .28s var(--ease);max-height:86vh;overflow:auto;visibility:hidden}
+.sheet.on{transform:none;visibility:visible}
+.sheet .grip{width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 12px}
+@media(min-width:900px){.sheet{left:50%;right:auto;bottom:auto;top:50%;width:min(520px,92vw);border-radius:var(--r-l);transform:translate(-50%,-46%);opacity:0}.sheet.on{transform:translate(-50%,-50%);opacity:1}.sheet .grip{display:none}}
+/* /KIT:sheet */
+/* KIT:anim ===== utilitários de animação (só quando html.anim; reduced-motion desliga tudo) ===== */
+html.anim .rv{opacity:0;transform:translateY(14px);transition:opacity .5s var(--ease),transform .5s var(--ease);transition-delay:calc(var(--i,0)*70ms)}
+html.anim .rv.in{opacity:1;transform:none}
+.barra-g{height:10px;border-radius:5px;background:var(--surface2);overflow:hidden}
+.barra-g i{display:block;height:100%;width:var(--w,50%);background:var(--brand);border-radius:5px}
+html.anim .barra-g i{width:0;transition:width .9s var(--ease) .1s}
+html.anim .rv.in .barra-g i,html.anim .barra-g.in i{width:var(--w,50%)}
+.sucesso{width:72px;height:72px;border-radius:50%;background:var(--ok-soft);color:var(--ok);display:grid;place-items:center}
+.sucesso svg{width:38px;height:38px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+html.anim .sucesso{animation:pop .45s var(--ease)}
+html.anim .sucesso path{stroke-dasharray:30;stroke-dashoffset:30;animation:draw .45s var(--ease) .25s forwards}
+@keyframes pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+@keyframes draw{to{stroke-dashoffset:0}}
+.toast{position:fixed;left:50%;bottom:calc(var(--barra) + 76px);transform:translate(-50%,40px);opacity:0;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:var(--r-p);z-index:100;transition:.25s;font-size:15px;pointer-events:none}
+.toast.on{transform:translate(-50%,0);opacity:1}
+/* /KIT:anim */
+/* KIT:skeleton */
+.sk{display:block;border-radius:var(--r-s);background:linear-gradient(90deg,var(--surface2) 25%,var(--line) 37%,var(--surface2) 63%);background-size:400% 100%;animation:sk 1.3s ease infinite;min-height:1em}
+@keyframes sk{0%{background-position:100% 50%}100%{background-position:0 50%}}
+/* /KIT:skeleton */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* PROJETO: estilos próprios abaixo desta linha */
+h1{font-size:clamp(24px,4.6vw,38px);font-weight:600;letter-spacing:-.02em}
+h2{font-size:clamp(18px,2.6vw,22px);font-weight:600}
+h3{font-size:16px;font-weight:600;font-family:var(--f-t)}
+.mono{font-family:var(--f-m);font-variant-numeric:tabular-nums}
+.tela>section{padding:28px 0 48px}
+@media(min-width:900px){.tela>section{padding:44px 0 72px}}
+
+/* cabeçalho: barra escura de ilha de edição */
+.top{border-bottom:1px solid rgba(255,255,255,.06)}
+.top .logo{display:flex;align-items:center;gap:10px;font:600 17px/1 var(--f-d);letter-spacing:-.02em}
+.top .logo svg{width:30px;height:30px;flex:none}
+.top .logo small{display:block;font:500 11.5px/1.2 var(--f-t);opacity:.6;letter-spacing:0;margin-top:3px}
+.nav a{font-size:14.5px;display:flex;align-items:center;gap:6px}
+.nav a[aria-current="page"]{background:rgba(166,139,255,.18);color:#fff}
+.nav .qt,.bar .qt{font:700 11px/1 var(--f-m);background:var(--lima);color:var(--lima-ink);border-radius:var(--r-p);padding:3px 6px}
+.sair{height:40px;padding:0 14px;border-radius:var(--r-p);border:1px solid rgba(255,255,255,.22);background:transparent;color:inherit;font-weight:600;font-size:14px;display:none}
+@media(min-width:900px){.sair{display:inline-flex;align-items:center}}
+html[data-tela="entrar"] .nav,html[data-tela="entrar"] .sair,html[data-tela="entrar"] .bar{display:none}
+html[data-tela="entrar"] body{padding-bottom:84px}
+.bar button{position:relative}
+.bar .qt{position:absolute;top:4px;left:calc(50% + 6px)}
+
+/* botões e campos próprios */
+.btn{border-radius:12px;font-weight:600}
+.btn.lima{background:var(--lima);color:var(--lima-ink)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.big{min-height:54px;font-size:17px;width:100%}
+.campo{display:grid;gap:6px}
+.campo label{font-size:14px;font-weight:600}
+.campo input,.campo select{min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--surface);padding:0 14px;font-size:16px;width:100%}
+.campo input:focus{outline:2px solid var(--brand);outline-offset:1px;border-color:transparent}
+.seg{display:flex;background:var(--surface2);border-radius:12px;padding:4px;gap:4px}
+.seg button{flex:1;min-height:40px;border:0;background:transparent;border-radius:9px;font-weight:600;font-size:14px;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+
+/* quadro: cartão com cantos de visor de câmera em vez de sombra */
+.qd{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);padding:18px}
+.qd::before{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;
+  background:
+   linear-gradient(var(--brand),var(--brand)) top left/14px 2px,linear-gradient(var(--brand),var(--brand)) top left/2px 14px,
+   linear-gradient(var(--brand),var(--brand)) bottom right/14px 2px,linear-gradient(var(--brand),var(--brand)) bottom right/2px 14px;
+  background-repeat:no-repeat;opacity:.9}
+.qd.plano::before{display:none}
+
+/* quadro 9:16 */
+.f916{display:block;position:relative;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#1B1726;color:#fff;isolation:isolate}
+.f916>img,.f916>.arte{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.f916 .esq{position:absolute;inset:0;width:100%;height:100%;z-index:2}
+/* vídeo de exemplo (clipe gratuito do Mixkit) no lugar do resultado */
+.f916>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#1B1726}
+.tc.ex{background:var(--lima);color:var(--lima-ink)}
+.legenda-ex{font-size:12.5px;color:var(--muted);margin-top:8px}
+.f916::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(14,12,20,.0) 50%,rgba(14,12,20,.82))}
+.f916.limpo::after{display:none}
+.tc{font:600 11.5px/1 var(--f-m);background:rgba(14,12,20,.72);color:#fff;padding:5px 7px;border-radius:6px;position:absolute;z-index:3}
+
+/* chips de status */
+.st{display:inline-flex;align-items:center;gap:7px;font:600 12.5px/1 var(--f-m);padding:6px 10px;border-radius:var(--r-p);white-space:nowrap}
+.st i{width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
+.st.fila{background:var(--surface2);color:var(--muted)}
+.st.proc{background:var(--brand-soft);color:var(--brand)}
+.st.pronto{background:var(--ok-soft);color:var(--ok)}
+.st.erro{background:var(--bad-soft);color:var(--bad)}
+html.anim .st.proc i{animation:pulso 1.1s ease-in-out infinite}
+@keyframes pulso{50%{transform:scale(.5);opacity:.4}}
+.simu{display:inline-flex;align-items:center;gap:6px;font:600 12px/1 var(--f-m);color:var(--warn);background:var(--warn-soft);padding:6px 10px;border-radius:var(--r-p)}
+
+/* ===== ENTRAR ===== */
+.entrada{overflow:hidden;min-height:calc(100svh - var(--head) - 26px);display:flex;align-items:center;background:
+  radial-gradient(120% 70% at 85% 0%,color-mix(in srgb,var(--brand) 22%,transparent),transparent 60%),var(--bg)}
+.entrada .wrap{display:grid;gap:28px;width:100%}
+@media(min-width:900px){.entrada .wrap{grid-template-columns:1fr 420px;gap:72px;align-items:center}}
+.leque{position:relative;height:300px;max-width:420px;margin:0 auto;width:100%}
+@media(min-width:900px){.leque{height:520px;max-width:none}}
+.leque .f916{position:absolute;width:40%;top:50%;left:50%;box-shadow:0 30px 60px -30px rgba(20,10,50,.7);border:3px solid var(--surface)}
+.leque .a{transform:translate(-125%,-50%) rotate(-9deg)}
+.leque .b{transform:translate(-50%,-54%);width:46%;z-index:2}
+.leque .c{transform:translate(25%,-50%) rotate(9deg)}
+.leque .rot{position:absolute;z-index:4;font:600 11px/1 var(--f-m);background:var(--lima);color:var(--lima-ink);padding:6px 9px;border-radius:var(--r-p);white-space:nowrap}
+.leque .r1{left:4%;top:6%}.leque .r2{right:2%;bottom:6%;background:var(--brand);color:#fff}
+html.anim .leque .f916{animation:abre .8s var(--ease) both}
+html.anim .leque .c{animation-delay:.12s}html.anim .leque .b{animation-delay:.22s}
+@keyframes abre{from{opacity:0;margin-top:30px}to{opacity:1;margin-top:0}}
+.login h1{font-size:clamp(28px,5vw,40px)}
+.login .sub{color:var(--muted);margin-top:10px;font-size:17px}
+.login form{display:grid;gap:14px;margin-top:24px}
+.login .linha{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px}
+.login .linha button{white-space:nowrap;background:none;border:0;color:var(--brand);font-weight:600;padding:8px 0}
+.convite{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--muted);margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.convite svg{color:var(--brand);margin-top:1px}
+
+/* ===== GERAR ===== */
+.cabt{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:22px}
+.cabt p{color:var(--muted);margin-top:6px;max-width:52ch}
+.ger{display:grid;gap:18px}
+@media(min-width:900px){.ger{grid-template-columns:minmax(0,1fr) 330px;gap:32px;align-items:start}.ger .lado{position:sticky;top:calc(var(--head) + 20px)}}
+.passo{display:grid;gap:14px}
+.passo h2{display:flex;align-items:center;gap:12px}
+.passo h2 .n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 14px/1 var(--f-m);background:var(--ink);color:var(--bg);flex:none}
+.passo h2 small{font:500 13px/1.3 var(--f-t);color:var(--muted);margin-left:auto;text-align:right}
+.pers{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:10px}
+.pers{align-items:start}
+.pers button{border:0;padding:0;background:none;text-align:left;display:grid;align-content:start;gap:6px;font-size:13px;font-weight:600;line-height:1.3}
+.pers .f916{border:2px solid transparent;border-radius:12px;transition:border-color .15s}
+.pers .f916::after{display:none}
+.pers button[aria-pressed="true"] .f916{border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 30%,transparent)}
+.pers small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.subir{border:1.5px solid color-mix(in srgb,var(--brand) 40%,var(--line));border-radius:12px;aspect-ratio:9/16;display:grid;place-items:center;text-align:center;color:var(--brand);font-size:12.5px;padding:8px;cursor:pointer;background:color-mix(in srgb,var(--brand-soft) 45%,transparent)}
+.subir svg{margin:0 auto 6px;width:26px;height:26px}
+.subir input,.vsub input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.refs{display:grid;gap:10px}
+.ref{display:grid;grid-template-columns:54px 1fr auto;gap:14px;align-items:center;width:100%;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:8px 12px 8px 8px}
+.ref[aria-pressed="true"]{border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand)}
+.ref .mini{aspect-ratio:9/16;border-radius:8px;background:#1B1726;overflow:hidden}
+.ref b{display:block;font-size:14.5px;font-weight:600}
+.ref .nm{font:500 12px/1.3 var(--f-m);color:var(--muted);word-break:break-all}
+.dur{display:block;margin-top:8px;position:relative;height:6px;border-radius:3px;background:var(--surface2)}
+.dur i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--ok)}
+.dur.passa i{background:var(--bad)}
+.dur::after{content:"";position:absolute;left:var(--lim,62.5%);top:-4px;bottom:-4px;width:2px;background:var(--ink);opacity:.55}
+.ref .tm{font:600 13px/1 var(--f-m);text-align:right}
+.ref .tm small{display:block;font:500 11px/1.2 var(--f-t);margin-top:4px;color:var(--ok)}
+.ref .tm.passa{color:var(--bad)}.ref .tm.passa small{color:var(--bad)}
+.vsub{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border:1.5px solid color-mix(in srgb,var(--brand) 40%,var(--line));border-radius:12px;color:var(--brand);font-weight:600;cursor:pointer;background:color-mix(in srgb,var(--brand-soft) 45%,transparent);font-size:15px}
+.trava{display:none;gap:10px;align-items:flex-start;background:var(--bad-soft);color:var(--bad);border-radius:12px;padding:12px 14px;font-size:14.5px}
+.trava.on{display:flex}
+.trava b{display:block}
+.trava svg{margin-top:2px}
+.legenda15{font-size:13px;color:var(--muted)}
+.legenda15 i{width:2px;height:12px;background:var(--ink);opacity:.55;display:inline-block;margin-right:8px;vertical-align:-1px}
+
+.comp{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:6px;align-items:center}
+.comp .op{font:700 18px/1 var(--f-m);color:var(--muted)}
+.comp .f916 .tag{left:8px;top:8px}
+.comp .res{box-shadow:0 0 0 2px var(--lima)}
+.comp .res .rp{position:absolute;z-index:3;left:50%;top:44%;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.92);color:#16131F;display:grid;place-items:center}
+.comp .res .rp svg{width:12px;height:12px;margin-left:2px}
+.comp .res .rb{position:absolute;z-index:3;left:6px;right:6px;bottom:7px;display:flex;align-items:center;gap:5px;font:600 9.5px/1 var(--f-m);color:#fff}
+.comp .res .rb span{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden}
+.comp .res .rb i{display:block;height:100%;width:0;background:var(--lima)}
+.comp .res .tc.ex{left:5px;top:5px;font-size:9.5px;padding:4px 5px}
+@keyframes anda{from{width:0}to{width:100%}}
+.resumo{margin:16px 0 0;padding:0;display:grid;gap:0;font-size:14px}
+.resumo div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.resumo dt{color:var(--muted)}.resumo dd{margin:0;font-weight:600;text-align:right}
+.porque{font-size:13px;color:var(--muted);margin-top:10px;text-align:center}
+.porque.bloq{color:var(--bad);font-weight:600}
+
+/* ===== FILA ===== */
+.aviso-sim{display:flex;gap:12px;align-items:flex-start;border:1px solid color-mix(in srgb,var(--warn) 40%,transparent);background:var(--warn-soft);border-radius:var(--r-m);padding:14px 16px;font-size:14.5px;margin-bottom:18px}
+.aviso-sim svg{color:var(--warn);margin-top:2px}
+.aviso-sim b{color:var(--ink)}
+.jobs{display:grid;gap:14px}
+@media(min-width:900px){.jobs{grid-template-columns:1fr 1fr}}
+.job{display:grid;grid-template-columns:78px 1fr;gap:14px}
+.job .f916{border-radius:10px}
+.job .f916::after{display:none}
+.job .f916.esp>img,.job .f916.esp>.arte{filter:grayscale(.85) brightness(.8)}
+.job .f916.err>img,.job .f916.err>.arte{filter:grayscale(1) brightness(.6)}
+.job .scan{position:absolute;z-index:2;left:0;right:0;top:58%;height:30%;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--lima) 45%,transparent));border-bottom:2px solid var(--lima)}
+html.anim .job .scan{animation:varre 1.8s ease-in-out infinite alternate}
+@keyframes varre{from{top:-10%}to{top:80%}}
+.job .topo{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.job .topo .st{order:-1}
+.job h3{font-size:16px;line-height:1.25}
+.job .meta{font-size:13px;color:var(--muted);margin-top:4px}
+.trilho{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:14px}
+.trilho span{display:block;height:5px;border-radius:3px;background:var(--surface2);position:relative;overflow:hidden}
+.trilho span i{position:absolute;inset:0;width:var(--p,0%);background:var(--brand);border-radius:3px;transition:width .9s linear}
+.trilho span.ok i{width:100%;background:var(--ok)}
+.trilho span.err i{width:100%;background:var(--bad)}
+.trilho-l{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;font-size:11.5px;color:var(--muted);margin-top:6px}
+.job .rodj{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;flex-wrap:wrap}
+.job .rodj .mono{font-size:13px;color:var(--muted)}
+.job .acao{min-height:38px;padding:0 14px;font-size:14px}
+.job .erro-msg{margin-top:10px;font-size:13.5px;color:var(--bad)}
+.tec{grid-column:1/-1;margin-top:2px;border-top:1px solid var(--line);padding-top:10px}
+.tec button{background:none;border:0;padding:4px 0;color:var(--brand);font-weight:600;font-size:13.5px;display:flex;align-items:center;gap:6px}
+.tec ol{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:8px;font-size:13px}
+.tec li{display:grid;grid-template-columns:14px 1fr;gap:10px;color:var(--muted)}
+.tec li::before{content:"";width:9px;height:9px;border-radius:50%;border:2px solid var(--line);margin-top:4px}
+.tec li.f::before{background:var(--ok);border-color:var(--ok)}
+.tec li.f{color:var(--ink)}
+.tec code{font:500 12px var(--f-m);background:var(--surface2);padding:1px 5px;border-radius:4px;word-break:break-all}
+.vazia{text-align:center;color:var(--muted);padding:40px 16px}
+
+/* ===== HISTÓRICO ===== */
+.armaz{display:grid;gap:14px;margin-bottom:20px}
+@media(min-width:900px){.armaz{grid-template-columns:1.3fr 1fr}}
+.armaz .barra-g{height:12px;margin:12px 0 8px}
+.armaz .barra-g i{background:linear-gradient(90deg,var(--brand),color-mix(in srgb,var(--brand) 55%,var(--lima)))}
+.armaz .num{font:600 24px/1 var(--f-d)}
+.limpa{display:flex;gap:12px;align-items:flex-start}
+.limpa .rel{width:42px;height:42px;border-radius:12px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;flex:none}
+.filtros{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:16px;scrollbar-width:none}
+.filtros button{flex:none;min-height:38px;padding:0 14px;border-radius:var(--r-p);border:1px solid var(--line);background:var(--surface);font-weight:600;font-size:14px;color:var(--muted)}
+.filtros button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:620px){.grade{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1000px){.grade{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}}
+.vid{border:0;padding:0;background:none;text-align:left;display:block;width:100%}
+.vid .f916{transition:box-shadow .2s var(--ease)}
+.vid:hover .f916{box-shadow:0 0 0 2px var(--brand)}
+.vid .play{position:absolute;z-index:3;left:50%;top:44%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.92);color:#16131F;display:grid;place-items:center}
+.vid .play svg{width:18px;height:18px;margin-left:3px}
+.vid .info{position:absolute;z-index:3;left:10px;right:10px;bottom:10px}
+.vid .info b{display:block;font:600 13.5px/1.25 var(--f-t)}
+.vid .info small{display:block;font-size:11.5px;opacity:.78;margin-top:2px}
+.vid .tc.d{right:8px;top:8px}
+.vid .tc.x{left:8px;top:8px;background:var(--lima);color:var(--lima-ink)}
+.vid .tc.x.quase{background:var(--accent);color:#fff}
+.vid.novo .f916{box-shadow:0 0 0 3px var(--lima)}
+
+/* player (folha) */
+.player{display:grid;gap:16px}
+@media(min-width:900px){.player{grid-template-columns:230px 1fr;align-items:start}}
+.player .f916{max-width:250px;width:100%;margin:0 auto}
+.mexe>img,.mexe>.arte{transform:scale(1.06);transform-origin:50% 85%}
+html.anim .mexe.tocando>img,html.anim .mexe.tocando>.arte{animation:balanco 1.6s ease-in-out infinite}
+html.anim .mexe.tocando.m3>img,html.anim .mexe.tocando.m3>.arte{animation-name:lateral}
+html.anim .mexe.tocando.m5>img,html.anim .mexe.tocando.m5>.arte{animation-name:pulo;animation-duration:1.1s}
+@keyframes balanco{0%,100%{transform:scale(1.06) rotate(0) translateX(0)}25%{transform:scale(1.08) rotate(-2deg) translateX(-3%)}75%{transform:scale(1.08) rotate(2deg) translateX(3%)}}
+@keyframes lateral{0%,100%{transform:scale(1.08) translateX(-4%)}50%{transform:scale(1.08) translateX(4%)}}
+@keyframes pulo{0%,100%{transform:scale(1.06) translateY(0)}40%{transform:scale(1.08) translateY(-5%)}60%{transform:scale(1.06) translateY(1%)}}
+/* janela do movimento de referência, pequena no canto do player */
+.pip{position:absolute;z-index:3;right:8px;top:8px;width:30%;aspect-ratio:9/16;border-radius:8px;overflow:hidden;border:2px solid rgba(255,255,255,.85);box-shadow:0 6px 16px -6px rgba(0,0,0,.6)}
+.pip .esq{position:absolute;inset:0}
+.pip small{position:absolute;z-index:3;left:4px;bottom:4px;font:600 9px/1 var(--f-m);color:#fff;opacity:.8}
+.player .ctl{position:absolute;z-index:3;left:10px;right:10px;bottom:10px;display:flex;align-items:center;gap:8px;font:600 11px/1 var(--f-m)}
+.player .ctl .tr{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.3);overflow:hidden}
+.player .ctl .tr i{display:block;height:100%;width:0;background:var(--lima)}
+.player .ctl button{width:30px;height:30px;border-radius:50%;border:0;background:#fff;color:#16131F;display:grid;place-items:center;flex:none}
+.player .ctl button svg{width:14px;height:14px}
+.player .tag{left:8px;top:8px}
+.player .nota-ex{font-size:12.5px;color:var(--muted);margin-top:10px;text-align:center}
+.player dl{margin:0;display:grid;font-size:14px}
+.player dl div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line)}
+.player dt{color:var(--muted)}.player dd{margin:0;font-weight:600;text-align:right}
+.player .bts{display:grid;gap:10px;margin-top:14px}
+
+/* ===== AJUSTES ===== */
+.aj{display:grid;gap:16px}
+@media(min-width:900px){.aj{grid-template-columns:1fr 1fr;gap:20px}.aj .larga{grid-column:1/-1}}
+.aj h2{margin-bottom:4px}
+.aj .desc{font-size:14px;color:var(--muted);margin-bottom:14px}
+.pessoas{list-style:none;margin:0;padding:0;display:grid}
+.pessoas li{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.pessoas li:first-child{border-top:0}
+.av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:700 13px/1 var(--f-d);flex:none;color:#fff}
+.pessoas b{display:block;font-size:15px;font-weight:600}
+.pessoas small{display:block;font-size:12.5px;color:var(--muted)}
+.pessoas .pp{margin-left:auto;font:600 11.5px/1 var(--f-m);padding:5px 8px;border-radius:var(--r-p);background:var(--surface2);color:var(--muted)}
+.pessoas .pp.adm{background:var(--brand-soft);color:var(--brand)}
+.regra{display:grid;gap:8px;padding:12px 0;border-top:1px solid var(--line)}
+.regra:first-of-type{border-top:0;padding-top:0}
+.regra b{font-size:15px;font-weight:600}
+.regra small{font-size:13px;color:var(--muted)}
+.chave{display:flex;align-items:center;gap:12px;background:var(--surface2);border-radius:12px;padding:12px 14px;font:500 13.5px/1.3 var(--f-m)}
+.chave .cad{width:34px;height:34px;border-radius:10px;background:var(--ok-soft);color:var(--ok);display:grid;place-items:center;flex:none}
+.chave b{font-family:var(--f-t);display:block;font-size:14.5px}
+.fluxo{display:grid;gap:10px;counter-reset:f}
+@media(min-width:900px){.fluxo{grid-template-columns:repeat(5,1fr);gap:0}}
+.no{position:relative;padding:14px;border-radius:12px;background:var(--surface2);font-size:13.5px}
+.no b{display:block;font:600 13.5px/1.25 var(--f-d);margin-bottom:6px}
+.no span{color:var(--muted)}
+.no.srv{background:var(--brand-soft)}
+.no.srv b{color:var(--brand)}
+@media(min-width:900px){.no{margin-right:22px}.no:not(:last-child)::after{content:"";position:absolute;right:-17px;top:50%;width:12px;height:12px;border-top:2px solid var(--muted);border-right:2px solid var(--muted);transform:translateY(-50%) rotate(45deg)}.no:last-child{margin-right:0}}
+@media(max-width:899px){.no:not(:last-child)::after{content:"";position:absolute;left:24px;bottom:-9px;width:2px;height:8px;background:var(--muted)}}
+.inst{display:grid;gap:14px}
+@media(min-width:620px){.inst{grid-template-columns:1fr 1fr}}
+.inst ol{margin:6px 0 0;padding-left:20px;font-size:14px;display:grid;gap:4px;color:var(--muted)}
+.inst h3{display:flex;align-items:center;gap:8px}
+
+/* assinatura: quadro 9:16 com play */
+.sig-m svg{width:26px;height:26px}
+
+.armaz .cabg{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px}
+.armaz .cabg>span{white-space:nowrap}
+</style>
+</head>
+<body>
+<!-- KIT:faixa-html -->
+<div class="byline">Protótipo de Vinicius Candido · <a href="https://vlfcandido.github.io" target="_blank" rel="noopener">ver portfólio</a></div>
+<div class="wm" aria-hidden="true"><span>PROTÓTIPO · Vinicius Candido</span></div>
+<!-- /KIT:faixa-html -->
+<!-- KIT:whatsapp-html -->
+<!-- Trocar só o texto depois de ?text= (codificado). O número fica apenas neste href. -->
+<a class="dev" href="https://wa.me/5545936180413?text=Oi%2C%20Vinicius%21%20Vi%20o%20prot%C3%B3tipo%20de%20app%20de%20v%C3%ADdeos%20com%20IA%20e%20quero%20conversar." target="_blank" rel="noopener" aria-label="Falar com o Vinicius, desenvolvedor do protótipo, pelo WhatsApp"><span class="wa-c"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.4 4.8 5-1.3A9.8 9.8 0 1 0 12 2.2zm0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.8 2c0 1.2.9 2.3 1 2.5.1.2 1.7 2.6 4.2 3.6 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3z"/></svg></span><span><b>Falar com o Vinicius</b><small>quem fez este protótipo</small></span></a>
+<!-- /KIT:whatsapp-html -->
+<!-- KIT:cabecalho -->
+<header class="top" role="banner"><div class="wrap">
+  <a class="logo" href="#gerar" aria-label="Mímica, início"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="#5B2EE6"/><rect x="10" y="5.5" width="12" height="21" rx="3" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16" cy="11.5" r="2.2" fill="#CFFF4A"/><path d="M12.6 22l3.4-5 3.4 5M12.8 15.6h6.4M16 14v3" stroke="#CFFF4A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><span>Mímica<small>Lume Conteúdo</small></span></a>
+  <nav class="nav" aria-label="Principal"><a href="#gerar" data-tela="gerar">Gerar</a><a href="#fila" data-tela="fila">Em andamento <span class="qt qt-fila">2</span></a><a href="#historico" data-tela="historico">Histórico</a><a href="#ajustes" data-tela="ajustes">Ajustes</a></nav>
+  <button class="sair" type="button">Sair</button>
+  <button class="tbtn" id="tema" type="button" aria-label="Alternar tema claro e escuro"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+</div></header>
+<!-- /KIT:cabecalho -->
+
+<main id="view">
+<!-- KIT:telas ===== uma <div class="tela" data-tela="id" data-titulo="..."> por tela; a primeira leva class="on" ===== -->
+
+<!-- 1. ENTRAR: acesso privado, sem cadastro aberto -->
+<div class="tela on" data-tela="entrar" data-titulo="Entrar">
+<section class="entrada" aria-labelledby="t-entrar"><div class="wrap">
+  <div class="leque" aria-hidden="true">
+    <div class="f916 a"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=600&q=70" alt=""><span class="tc" style="left:8px;top:8px">nina.jpg</span></div>
+    <div class="f916 c limpo"><svg class="esq" data-pose="0" viewBox="0 0 90 160"></svg><span class="tc" style="left:8px;top:8px">ref · 0:12</span></div>
+    <div class="f916 b mexe tocando"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=600&q=70" alt=""><span class="tc" style="right:8px;top:8px">0:12</span></div>
+    <span class="rot r1">foto + movimento</span>
+    <span class="rot r2">vídeo pronto em 9:16</span>
+  </div>
+  <div class="login qd">
+    <h1 id="t-entrar">Mímica</h1>
+    <p class="sub">Vídeos curtos com IA da equipe Lume Conteúdo. Você sobe a foto do personagem e um vídeo de referência, e ele repete o movimento.</p>
+    <form id="f-login" novalidate>
+      <div class="campo"><label for="l-email">E-mail</label><input id="l-email" type="email" autocomplete="username" value="bia@lume.exemplo"></div>
+      <div class="campo"><label for="l-senha">Senha</label><input id="l-senha" type="password" autocomplete="current-password" value="demonstracao"></div>
+      <button class="btn big" type="submit" id="bt-entrar">Entrar</button>
+      <div class="linha"><label><input type="checkbox" checked> Manter conectada neste celular</label><button type="button" id="esqueci">Esqueci a senha</button></div>
+    </form>
+    <p class="convite"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Não existe cadastro aberto. Só entra quem recebe convite do administrador.</span></p>
+  </div>
+</div></section>
+</div>
+
+<!-- 2. GERAR: foto + vídeo de referência, com trava de 15 s no próprio celular -->
+<div class="tela" data-tela="gerar" data-titulo="Novo vídeo">
+<section aria-labelledby="t-gerar"><div class="wrap">
+  <div class="cabt"><div><h1 id="t-gerar">Novo vídeo</h1><p>Escolha quem aparece e qual movimento ele repete. O vídeo sai em 9:16, pronto para Reels e TikTok.</p></div></div>
+  <div class="ger">
+    <div style="display:grid;gap:16px">
+      <div class="qd passo">
+        <h2><span class="n">1</span>Personagem<small>foto JPG ou PNG</small></h2>
+        <div class="pers" id="pers"></div>
+        <div class="trava" id="trava-img" role="alert"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><div><b id="trava-img-t"></b><span id="trava-img-d"></span></div></div>
+      </div>
+      <div class="qd passo">
+        <h2><span class="n">2</span>Vídeo de referência<small>MP4 de até 15 s</small></h2>
+        <div class="refs" id="refs"></div>
+        <label class="vsub"><input type="file" id="in-video" accept="video/mp4,.mp4"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg>Enviar vídeo do celular</label>
+        <p class="legenda15"><i></i>A marca na barra é o limite de 15 s. Acima disso o botão de gerar fica travado, para não gastar crédito à toa.</p>
+        <div class="trava" id="trava" role="alert"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><div><b id="trava-t"></b><span id="trava-d"></span></div></div>
+      </div>
+      <div class="qd passo">
+        <h2><span class="n">3</span>Como gerar</h2>
+        <div class="campo"><span style="font-size:14px;font-weight:600">Modelo</span><div class="seg" id="seg-modelo" role="group" aria-label="Modelo de IA"><button type="button" aria-pressed="true" data-v="Kling Motion Control">Kling Motion Control</button><button type="button" aria-pressed="false" data-v="Wan 2.2">Wan 2.2</button></div></div>
+        <div class="campo"><label for="in-nome">Nome do vídeo</label><input id="in-nome" value="Nina · refrão da dança" maxlength="60"></div>
+      </div>
+    </div>
+    <aside class="lado" aria-label="Resumo do vídeo">
+      <div class="qd">
+        <div class="comp">
+          <div class="f916" id="cp-pers"></div>
+          <span class="op" aria-hidden="true">+</span>
+          <div class="f916 limpo" id="cp-ref"></div>
+          <span class="op" aria-hidden="true">=</span>
+          <div class="f916 res" id="cp-res" aria-label="Vídeo de exemplo de um resultado pronto"></div>
+        </div>
+        <p class="legenda-ex">O quadro de borda verde toca um vídeo de exemplo de resultado. A geração aqui é simulada.</p>
+        <dl class="resumo">
+          <div><dt>Personagem</dt><dd id="rs-pers">Nina</dd></div>
+          <div><dt>Movimento</dt><dd id="rs-ref">Refrão da dança · 0:12</dd></div>
+          <div><dt>Modelo</dt><dd id="rs-mod">Kling Motion Control</dd></div>
+          <div><dt>Créditos</dt><dd>conta fal.ai da Lume</dd></div>
+        </dl>
+        <button class="btn big lima mt" type="button" id="bt-gerar">Gerar vídeo</button>
+        <p class="porque" id="porque">Leva de 1 a 5 minutos. Você pode fechar o app enquanto isso.</p>
+      </div>
+    </aside>
+  </div>
+</div></section>
+</div>
+
+<!-- 3. FILA: status em tempo real, simulado e rotulado -->
+<div class="tela" data-tela="fila" data-titulo="Em andamento">
+<section aria-labelledby="t-fila"><div class="wrap">
+  <div class="cabt"><div><h1 id="t-fila">Em andamento</h1><p>O status muda sozinho. Pode sair desta tela que nada se perde.</p></div><span class="simu">simulação acelerada</span></div>
+  <div class="aviso-sim"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><p><b>Aqui a geração é simulada.</b> O status anda em cerca de 30 segundos e nenhum vídeo é gerado de verdade. No app, quem manda o status é a fila da fal.ai, e cada vídeo leva de 1 a 5 minutos. Quando um pedido fica pronto, ele toca um vídeo de exemplo.</p></div>
+  <div class="jobs" id="jobs"></div>
+</div></section>
+</div>
+
+<!-- 4. HISTÓRICO: player, download e limpeza automática -->
+<div class="tela" data-tela="historico" data-titulo="Histórico">
+<section aria-labelledby="t-hist"><div class="wrap">
+  <div class="cabt"><div><h1 id="t-hist">Últimos vídeos</h1><p id="hist-sub">Toque para assistir e baixar. Cada vídeo fica guardado por 15 dias.</p></div></div>
+  <div class="armaz">
+    <div class="qd plano">
+      <div class="cabg"><h2>Armazenamento</h2><span class="muted small"><span class="num" data-conta="3.1" data-dec="1" data-suf=" GB">3,1 GB</span> de 8 GB</span></div>
+      <div class="barra-g rv" style="--w:39%"><i></i></div>
+      <p class="small muted">47 vídeos guardados no Storage. A limpeza libera 640 MB nos próximos 3 dias.</p>
+    </div>
+    <div class="qd plano limpa">
+      <span class="rel"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></span>
+      <div><h3>Limpeza automática ligada</h3><p class="small muted" id="limpa-txt" style="margin-top:4px">Vídeo com mais de 15 dias sai sozinho toda madrugada. O selo em cada vídeo mostra quanto falta.</p></div>
+    </div>
+  </div>
+  <div class="aviso-sim"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4.5-2.5z"/></svg><p><b>Os vídeos abaixo são exemplos de resultado.</b> São clipes gratuitos do Mixkit, só para mostrar o player e o download. A geração aqui é simulada. No app, cada card toca o MP4 que a fal.ai devolveu.</p></div>
+  <div class="filtros" role="group" aria-label="Filtrar vídeos" id="filtros">
+    <button type="button" aria-pressed="true" data-f="todos">Todos</button>
+    <button type="button" aria-pressed="false" data-f="semana">Esta semana</button>
+    <button type="button" aria-pressed="false" data-f="vencendo">Saem em breve</button>
+    <button type="button" aria-pressed="false" data-f="meus">Feitos por mim</button>
+  </div>
+  <div class="grade" id="grade"></div>
+</div></section>
+</div>
+
+<!-- 5. AJUSTES: equipe, regras, chave no servidor, PWA e o fluxo por dentro -->
+<div class="tela" data-tela="ajustes" data-titulo="Ajustes">
+<section aria-labelledby="t-aj"><div class="wrap">
+  <div class="cabt"><div><h1 id="t-aj">Ajustes</h1><p>Só quem é administrador vê esta tela.</p></div></div>
+  <div class="aj">
+    <div class="qd">
+      <h2>Equipe com acesso</h2>
+      <p class="desc">Quem não está nesta lista não entra.</p>
+      <ul class="pessoas" id="pessoas"></ul>
+      <button class="btn g mt" type="button" id="bt-convidar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Convidar pessoa</button>
+    </div>
+    <div class="qd">
+      <h2>Regras de uso</h2>
+      <p class="desc">Valem para toda a equipe.</p>
+      <div class="regra"><b>Limite do vídeo de referência</b><div class="seg" id="seg-lim" role="group" aria-label="Limite de duração"><button type="button" aria-pressed="false" data-v="10">10 s</button><button type="button" aria-pressed="true" data-v="15">15 s</button></div><small>Vídeo maior é barrado no celular, antes de subir.</small></div>
+      <div class="regra"><b>Limpeza automática</b><div class="seg" id="seg-limpa" role="group" aria-label="Dias até apagar"><button type="button" aria-pressed="false" data-v="7">7 dias</button><button type="button" aria-pressed="true" data-v="15">15 dias</button></div><small>Apaga o vídeo gerado e os arquivos enviados.</small></div>
+      <div class="regra"><b>Formato</b><small>9:16 vertical, para todos os vídeos.</small></div>
+    </div>
+    <div class="qd">
+      <h2>Conta fal.ai</h2>
+      <p class="desc">A geração usa a conta e os créditos da própria Lume.</p>
+      <div class="chave"><span class="cad"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span><b>Chave da API guardada no servidor</b>desde 02/12 · nunca chega ao celular</span></div>
+      <div class="chave mt"><span class="cad"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h4l2-5 4 10 2-5h4"/></svg></span><span><b>Avisos da fila chegando</b>último recebido há 2 min</span></div>
+      <button class="btn g mt" type="button" id="bt-chave">Trocar a chave</button>
+    </div>
+    <div class="qd">
+      <h2>Instalar no celular</h2>
+      <p class="desc">Abre como app, em tela cheia, sem passar por loja.</p>
+      <div class="inst">
+        <div><h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg>iPhone</h3><ol><li>Abra no Safari</li><li>Toque em Compartilhar</li><li>Escolha "Adicionar à Tela de Início"</li></ol></div>
+        <div><h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 5h4"/></svg>Android</h3><ol><li>Abra no Chrome</li><li>Toque no menu ⋮</li><li>Escolha "Instalar app"</li></ol></div>
+      </div>
+      <button class="btn mt" type="button" id="bt-instalar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Instalar agora</button>
+    </div>
+    <div class="qd larga">
+      <h2>Como funciona por dentro</h2>
+      <p class="desc">A chave da fal.ai fica no servidor. O celular só conversa com o servidor.</p>
+      <div class="fluxo">
+        <div class="no"><b>Celular</b><span>Sobe a foto e o vídeo para o Storage e pede a geração.</span></div>
+        <div class="no srv"><b>Função no servidor</b><span>Edge Function do Supabase lê a chave e chama <code class="mono">queue.submit</code>.</span></div>
+        <div class="no"><b>Fila da fal.ai</b><span>Kling ou Wan gera o vídeo em 1 a 5 minutos.</span></div>
+        <div class="no srv"><b>Aviso de pronto</b><span>O webhook grava o vídeo no Storage e muda o status.</span></div>
+        <div class="no"><b>Celular</b><span>A tela atualiza sozinha e o vídeo entra no histórico.</span></div>
+      </div>
+      <p class="small muted mt">Se um aviso não chegar, o servidor consulta a fila de tempos em tempos até ter a resposta. Nenhuma requisição fica pendurada esperando o vídeo.</p>
+    </div>
+  </div>
+</div></section>
+</div>
+<!-- /KIT:telas -->
+</main>
+
+<!-- KIT:bottomsheet-html ===== abrir com abrirSheet('<h3>..</h3>...'); fechar com [data-fecha] ===== -->
+<div class="sh-bg" id="sh-bg" data-fecha></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t" hidden><div class="grip"></div><div id="sh-c"></div></div>
+<!-- /KIT:bottomsheet-html -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- KIT:barra-html ===== mesmos destinos do cabeçalho; 3 a 5 itens ===== -->
+<nav class="bar" aria-label="Navegação inferior">
+  <button type="button" data-tela="gerar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M12 9v6M9 12h6"/></svg>Gerar</button>
+  <button type="button" data-tela="fila"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Andamento<span class="qt qt-fila">2</span></button>
+  <button type="button" data-tela="historico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7.5" height="16" rx="2"/><rect x="13.5" y="4" width="7.5" height="16" rx="2"/></svg>Histórico</button>
+  <button type="button" data-tela="ajustes"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Ajustes</button>
+</nav>
+<!-- /KIT:barra-html -->
+
+<!-- KIT:rodape-html -->
+<footer><div class="wrap">
+  <!-- KIT:assinatura-html: o motivo do projeto vai em .sig-m (troque o <span>VC</span> por um SVG/forma que lembre o tema do cliente) -->
+  <a class="sig" href="https://vlfcandido.github.io" target="_blank" rel="noopener" aria-label="Protótipo feito por Vinicius Candido, vlfcandido.github.io"><span class="sig-m"><svg viewBox="0 0 26 26" aria-hidden="true"><rect x="7" y="2" width="12" height="22" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 9.5v7l6-3.5z" fill="#CFFF4A"/></svg></span><span><small>Protótipo feito por</small><b>Vinicius Candido</b><em>vlfcandido.github.io</em></span></a>
+  <p class="aviso-med">Visitas medidas de forma anônima, sem gravar o que é digitado.</p>
+</div></footer>
+<!-- /KIT:rodape-html -->
+
+<script>
+/* KIT:js ===== tema, roteador com troca travada, sheet, animações. Sem trabalho no carregamento além de ligar ouvintes. ===== */
+(function(){
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const html=document.documentElement,view=$('#view');
+const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!REDUCED)html.classList.add('anim');
+
+/* tema */
+const darkAgora=()=>html.dataset.theme?html.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+try{const t=localStorage.getItem('tema');if(t)html.dataset.theme=t}catch(e){}
+$('#tema').addEventListener('click',()=>{const n=darkAgora()?'light':'dark';html.dataset.theme=n;try{localStorage.setItem('tema',n)}catch(e){}});
+
+/* troca travada: trava rolagem e toque até a animação acabar; volta ao topo; foco no título */
+const TROCA={on:false};
+const topo=()=>{html.style.scrollBehavior='auto';scrollTo(0,0);html.style.scrollBehavior=''};
+const focaTitulo=()=>{const t=$('.tela.on h1,.tela.on h2');if(!t)return;t.setAttribute('tabindex','-1');try{t.focus({preventScroll:true})}catch(e){}};
+const travar=()=>{TROCA.on=true;html.classList.add('trocando')},soltar=()=>{TROCA.on=false;html.classList.remove('trocando')};
+['touchmove','wheel'].forEach(ev=>addEventListener(ev,e=>{if(TROCA.on)e.preventDefault()},{passive:false}));
+document.addEventListener('click',e=>{if(TROCA.on){e.preventDefault();e.stopPropagation()}},true);
+function trocar(f){
+  if(TROCA.on)return;
+  if(REDUCED){f();topo();focaTitulo();return}
+  travar();const t=setTimeout(soltar,1200),fim=()=>{clearTimeout(t);soltar()};
+  if(document.startViewTransition){const v=document.startViewTransition(()=>{f();topo()});v.updateCallbackDone.then(focaTitulo,focaTitulo);v.finished.then(fim,fim)}
+  else{view.classList.add('sai');setTimeout(()=>{f();topo();view.classList.remove('sai');focaTitulo();setTimeout(fim,320)},140)}
+}
+
+/* roteador por hash: #id da tela */
+function mostrar(id){
+  const alvo=$(`.tela[data-tela="${id}"]`)||$('.tela');if(!alvo)return;
+  html.dataset.tela=alvo.dataset.tela;
+  $$('.tela').forEach(t=>t.classList.toggle('on',t===alvo));
+  $$('[data-tela]').forEach(b=>{if(!b.classList.contains('tela')){if(b.dataset.tela===alvo.dataset.tela)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}});
+  document.title=(alvo.dataset.titulo?alvo.dataset.titulo+' · ':'')+'Mímica · protótipo';
+  observa();
+}
+window.ir=function(id){if(location.hash==='#'+id)return;trocar(()=>{history.pushState(null,'','#'+id);mostrar(id)})};
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-tela],a[data-tela]');if(!b)return;e.preventDefault();ir(b.dataset.tela)});
+addEventListener('popstate',()=>trocar(()=>mostrar(location.hash.slice(1))));
+
+/* bottom sheet */
+let sheetFoco=null;
+window.abrirSheet=function(conteudoHtml){const s=$('#sheet');$('#sh-c').innerHTML=conteudoHtml;sheetFoco=document.activeElement;s.hidden=false;html.classList.add('folha');requestAnimationFrame(()=>{s.classList.add('on');$('#sh-bg').classList.add('on');const h=$('#sh-c h3,#sh-c h2');if(h){h.id='sh-t';h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}})};
+window.fecharSheet=function(){const s=$('#sheet');s.classList.remove('on');$('#sh-bg').classList.remove('on');html.classList.remove('folha');setTimeout(()=>{s.hidden=true},REDUCED?0:280);if(sheetFoco&&sheetFoco.focus)sheetFoco.focus()};
+document.addEventListener('click',e=>{if(e.target.closest('[data-fecha]'))fecharSheet()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#sheet.on'))fecharSheet()});
+
+/* toast */
+window.toast=function(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600)};
+
+/* animações: entrada ao rolar (.rv), números contando ([data-conta]), barras (.barra-g dentro de .rv) */
+function conta(el){const alvo=parseFloat(el.dataset.conta),dec=+(el.dataset.dec||0),pre=el.dataset.pre||'',suf=el.dataset.suf||'';
+  const fmt=v=>pre+v.toLocaleString('pt-BR',{minimumFractionDigits:dec,maximumFractionDigits:dec})+suf;
+  if(REDUCED){el.textContent=fmt(alvo);return}
+  const t0=performance.now(),dur=900;(function passo(t){const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);el.textContent=fmt(alvo*e);if(p<1)requestAnimationFrame(passo)})(t0)}
+let io=null;
+function observa(){
+  const els=$$('.tela.on .rv:not(.in),.tela.on [data-conta]:not([data-ok]),.tela.on .barra-g:not(.in)');
+  if(!('IntersectionObserver' in window)||REDUCED){els.forEach(el=>{el.classList.add('in');if(el.dataset.conta){el.dataset.ok=1;conta(el)}});return}
+  io=io||new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;const el=x.target;el.classList.add('in');if(el.dataset.conta&&!el.dataset.ok){el.dataset.ok=1;conta(el)}io.unobserve(el)}),{threshold:.2});
+  els.forEach(el=>io.observe(el));
+}
+/* microanimação de sucesso: sucessoHtml() devolve o selo para colocar numa tela de confirmação */
+window.sucessoHtml=()=>'<div class="sucesso" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>';
+
+/* partida: só liga o que já existe na página */
+addEventListener('DOMContentLoaded',()=>mostrar(location.hash.slice(1)||$('.tela').dataset.tela));
+if(document.readyState!=='loading')mostrar(location.hash.slice(1)||$('.tela').dataset.tela);
+})();
+/* /KIT:js */
+</script>
+<script>
+/* PROJETO Mímica: dados de exemplo e telas do app. Tudo é fictício e a geração é simulada.
+   Nada roda no carregamento além de ligar ouvintes; a montagem acontece em iniciar(). */
+(function(){
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const US=id=>`https://images.unsplash.com/photo-${id}?w=600&q=70`;
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const mmss=s=>{s=Math.max(0,Math.round(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+const dur=s=>'0:'+String(Math.round(s)).padStart(2,'0');
+
+/* ---------- esqueleto de movimento (o "vídeo de referência" desenhado) ---------- */
+/* ângulos em graus a partir da vertical para baixo: [braço E sup, inf], [braço D sup, inf], [perna E sup, inf], [perna D sup, inf] */
+const POSES=[
+  [[-140,-165],[125,95],[-14,-4],[18,8]],     /* 0 refrão da dança */
+  [[-18,-8],[150,175],[-8,0],[8,2]],          /* 1 aceno */
+  [[-60,-125],[60,125],[-20,-2],[26,34]],     /* 2 trend do café */
+  [[-85,-80],[85,80],[-34,-18],[10,0]],       /* 3 passo lateral */
+  [[-12,0],[95,90],[-10,-4],[12,6]],          /* 4 apontar pro produto */
+  [[-150,-150],[150,150],[-22,-30],[22,30]]   /* 5 pulo */
+];
+function ponta(x,y,a,l){const r=a*Math.PI/180;return[x+Math.sin(r)*l,y+Math.cos(r)*l]}
+function esqueleto(k,cor,fantasma){
+  const p=POSES[k%POSES.length],om=[45,50],qd=[45,90];
+  const membro=(o,[a1,a2],l1,l2)=>{const j=ponta(o[0],o[1],a1,l1),m=ponta(j[0],j[1],a2,l2);return{j,m,d:`M${o[0]} ${o[1]}L${j[0].toFixed(1)} ${j[1].toFixed(1)}L${m[0].toFixed(1)} ${m[1].toFixed(1)}`}};
+  const ms=[membro(om,p[0],20,18),membro(om,p[1],20,18),membro(qd,p[2],25,25),membro(qd,p[3],25,25)];
+  const c=cor||'#CFFF4A',op=fantasma?.42:1;
+  let s=`<g fill="none" stroke="${c}" stroke-width="${fantasma?1.6:3}" stroke-linecap="round" stroke-linejoin="round" opacity="${op}"><path d="M45 40L45 90"/>`;
+  ms.forEach(m=>{s+=`<path d="${m.d}"/>`});
+  s+=`<circle cx="45" cy="29" r="9"/></g><g fill="${c}" opacity="${op}">`;
+  ms.forEach(m=>{s+=`<circle cx="${m.j[0].toFixed(1)}" cy="${m.j[1].toFixed(1)}" r="2.6"/><circle cx="${m.m[0].toFixed(1)}" cy="${m.m[1].toFixed(1)}" r="2.6"/>`});
+  return s+`<circle cx="45" cy="50" r="2.6"/><circle cx="45" cy="90" r="2.6"/></g>`;
+}
+function svgEsq(k,fantasma){return`<svg class="esq" viewBox="0 0 90 160" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${fantasma?'':'<rect width="90" height="160" fill="#1B1726"/><path d="M0 136H90" stroke="#3A3350"/>'}${esqueleto(k,null,fantasma)}</svg>`}
+
+/* mascote desenhado (personagem que não é foto) */
+const GRAO=`<svg class="arte" viewBox="0 0 90 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="background:linear-gradient(180deg,#FFD8A8,#F59F5A)"><circle cx="70" cy="26" r="12" fill="#FFF3E0"/><ellipse cx="45" cy="88" rx="27" ry="36" fill="#6B3A1F"/><path d="M45 54c-9 14-9 54 0 70" stroke="#4A2612" stroke-width="3" fill="none"/><ellipse cx="36" cy="80" rx="5" ry="6" fill="#fff"/><ellipse cx="54" cy="80" rx="5" ry="6" fill="#fff"/><circle cx="37" cy="81" r="2.6" fill="#16131F"/><circle cx="55" cy="81" r="2.6" fill="#16131F"/><path d="M37 96q8 7 16 0" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M19 86l-9-10M71 86l9-12" stroke="#6B3A1F" stroke-width="5" stroke-linecap="round"/><path d="M36 122l-4 14M54 122l4 14" stroke="#6B3A1F" stroke-width="5" stroke-linecap="round"/></svg>`;
+
+/* ---------- dados de exemplo (fictícios) ---------- */
+const PERS=[
+  {id:'nina',nome:'Nina',papel:'avatar da loja',foto:US('1494790108377-be9c29b29330')},
+  {id:'teo',nome:'Téo',papel:'apresentador',foto:US('1507003211169-0a1dd7228f2d')},
+  {id:'grao',nome:'Grão',papel:'mascote do café',arte:GRAO},
+  {id:'lia',nome:'Lia',papel:'influencer da marca',foto:US('1438761681033-6461ffad8d80')},
+  {id:'davi',nome:'Davi',papel:'vendedor',foto:US('1500648767791-00dcc994a43e')}
+];
+const REFS=[
+  {id:'refrao',titulo:'Refrão da dança',arq:'refrao-danca.mp4',dur:12,pose:0},
+  {id:'aceno',titulo:'Aceno da vitrine',arq:'aceno-vitrine.mp4',dur:8,pose:1},
+  {id:'trend',titulo:'Trend do café',arq:'trend-cafe.mp4',dur:24,pose:2}
+];
+/* vídeos de exemplo do resultado: clipes verticais 9:16 do Mixkit (licença gratuita do Mixkit),
+   tocados pela URL pública. Nada é gerado, baixado ou recodificado aqui. */
+const MK=id=>({src:`https://assets.mixkit.co/videos/${id}/${id}-360.mp4`,poster:`https://assets.mixkit.co/videos/${id}/${id}-thumb-360-0.jpg`});
+const VIDS=[MK(51287),MK(51770),MK(51771),MK(42450)];
+const vidDe=h=>VIDS[((h.v??h.pose)%VIDS.length+VIDS.length)%VIDS.length];
+/* tag <video> do exemplo; sem autoplay quando a pessoa pediu menos movimento */
+const vtag=(h,extra='')=>{const v=vidDe(h);return`<video src="${v.src}" poster="${v.poster}" muted loop playsinline preload="metadata"${REDUCED?'':' autoplay'}${extra}></video>`};
+const EQUIPE=[
+  {nome:'Rafa Torres',mail:'rafa@lume.exemplo',papel:'admin',cor:'#5B2EE6',ult:'agora'},
+  {nome:'Bia Nogueira',mail:'bia@lume.exemplo',papel:'equipe',cor:'#D93A1F',ult:'você'},
+  {nome:'Caio Ventura',mail:'caio@lume.exemplo',papel:'equipe',cor:'#23824A',ult:'ontem'},
+  {nome:'Júlia Amaral',mail:'julia@lume.exemplo',papel:'equipe',cor:'#A35A00',ult:'há 3 dias'}
+];
+/* histórico: dias = idade do vídeo em dias (hoje = 0) */
+let HIST=[
+  {id:'h1',titulo:'Lia · passo lateral',pers:'lia',pose:3,v:0,dur:11,mod:'Kling Motion Control',por:'Caio Ventura',dias:0,hora:'09:12'},
+  {id:'h2',titulo:'Grão · trend do café',pers:'grao',pose:2,v:2,dur:14,mod:'Wan 2.2',por:'Bia Nogueira',dias:1,hora:'17:40'},
+  {id:'h3',titulo:'Téo · apontar a promoção',pers:'teo',pose:4,v:1,dur:6,mod:'Kling Motion Control',por:'Bia Nogueira',dias:2,hora:'11:05'},
+  {id:'h4',titulo:'Nina · aceno da vitrine',pers:'nina',pose:1,v:3,dur:10,mod:'Kling Motion Control',por:'Rafa Torres',dias:4,hora:'15:22'},
+  {id:'h5',titulo:'Davi · pulo do lançamento',pers:'davi',pose:5,v:0,dur:11,mod:'Wan 2.2',por:'Júlia Amaral',dias:6,hora:'10:48'},
+  {id:'h6',titulo:'Lia · refrão da dança',pers:'lia',pose:0,v:2,dur:14,mod:'Kling Motion Control',por:'Bia Nogueira',dias:9,hora:'14:30'},
+  {id:'h7',titulo:'Grão · aceno de bom dia',pers:'grao',pose:1,v:1,dur:6,mod:'Wan 2.2',por:'Caio Ventura',dias:12,hora:'08:15'},
+  {id:'h8',titulo:'Téo · passo lateral',pers:'teo',pose:3,v:3,dur:10,mod:'Kling Motion Control',por:'Rafa Torres',dias:14,hora:'16:02'}
+];
+/* fila: fase fila → proc → pronto | erro. t = segundos desde o envio */
+let JOBS=[
+  {id:'j1',titulo:'Davi · apontar o cupom',pers:'davi',pose:4,v:0,dur:11,mod:'Kling Motion Control',st:'proc',t:9,prog:40,req:'4f2c9a1e-7b0d-4e55-9a31-c2d8e6b17f04'},
+  {id:'j2',titulo:'Nina · pulo do lançamento',pers:'nina',pose:5,v:1,dur:6,mod:'Wan 2.2',st:'fila',t:2,prog:0,req:'a91d03b7-55e2-4c1f-8f60-0b7e94d2c3aa'},
+  {id:'j3',titulo:'Téo · trend do café',pers:'teo',pose:2,v:2,dur:15,mod:'Kling Motion Control',st:'erro',t:0,prog:0,req:'0c7e2f58-19ab-4d0e-b6c2-73f1a8e5d921'}
+];
+const CFG={limite:15,limpeza:15,modelo:'Kling Motion Control',pers:'nina',ref:'refrao',filtro:'todos'};
+const persDe=id=>PERS.find(p=>p.id===id)||PERS[0];
+const arteDe=(id)=>{const p=persDe(id);return p.arte?p.arte:`<img src="${p.foto}" alt="Foto de exemplo de ${esc(p.nome)}" loading="lazy">`};
+const uuid=()=>'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16)});
+
+/* ---------- ENTRAR ---------- */
+function ligarEntrada(){
+  $$('[data-pose]').forEach(s=>{s.innerHTML=(s.hasAttribute('data-fantasma')?'':'<rect width="90" height="160" fill="#1B1726"/>')+esqueleto(+s.dataset.pose,null,s.hasAttribute('data-fantasma'))});
+  $('#f-login').addEventListener('submit',e=>{
+    e.preventDefault();const b=$('#bt-entrar'),m=$('#l-email').value.trim();
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)||!$('#l-senha').value){toast('Confira o e-mail e a senha');return}
+    b.textContent='Entrando…';b.disabled=true;
+    setTimeout(()=>{b.textContent='Entrar';b.disabled=false;ir('gerar')},500);
+  });
+  $('#esqueci').addEventListener('click',()=>toast('Link de acesso enviado para o seu e-mail (simulação)'));
+  $('.sair').addEventListener('click',()=>ir('entrar'));
+}
+
+/* ---------- GERAR ---------- */
+function refAtual(){return REFS.find(r=>r.id===CFG.ref)}
+function desenhaPers(){
+  $('#pers').innerHTML=PERS.map(p=>`<button type="button" aria-pressed="${p.id===CFG.pers}" data-p="${p.id}"><span class="f916">${p.arte||`<img src="${p.foto}" alt="Foto de exemplo de ${esc(p.nome)}" loading="lazy">`}</span><span>${esc(p.nome)}<small>${esc(p.papel)}</small></span></button>`).join('')
+    +`<label class="subir"><input type="file" id="in-foto" accept="image/jpeg,image/png,.jpg,.jpeg,.png"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg>Enviar foto</span></label>`;
+  $('#in-foto').addEventListener('change',fotoEnviada);
+}
+function desenhaRefs(){
+  $('#refs').innerHTML=REFS.map(r=>{const passa=r.dur>CFG.limite,w=Math.min(100,r.dur/24*100);
+    return`<button type="button" class="ref" aria-pressed="${r.id===CFG.ref}" data-r="${r.id}"><span class="mini">${r.thumb?`<video src="${r.thumb}" muted playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover"></video>`:svgEsq(r.pose)}</span><span><b>${esc(r.titulo)}</b><span class="nm">${esc(r.arq)}</span><span class="dur${passa?' passa':''}" style="--lim:${CFG.limite/24*100}%"><i style="width:${w}%"></i></span></span><span class="tm${passa?' passa':''}">${dur(r.dur)}<small>${passa?'passa do limite':'ok'}</small></span></button>`}).join('');
+  $$('#refs .dur').forEach(d=>d.style.setProperty('--lim',(CFG.limite/24*100)+'%'));
+}
+function atualizaResumo(){
+  const p=persDe(CFG.pers),r=refAtual();
+  $('#cp-pers').innerHTML=p.arte||`<img src="${p.foto}" alt="">`;
+  $('#cp-ref').innerHTML=r&&r.thumb?`<video src="${r.thumb}" muted playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>`:svgEsq(r?r.pose:0);
+  /* prévia do resultado: a foto do personagem já com o movimento escolhido */
+  const res=$('#cp-res'),k=r?r.pose:0,d=r?Math.min(r.dur,CFG.limite):12;
+  /* o terceiro quadro toca um vídeo de exemplo de resultado (a geração aqui é simulada) */
+  res.className='f916 res';
+  res.innerHTML=vtag({pose:k})+`<span class="tc ex">exemplo</span><span class="rb" aria-hidden="true"><span><i></i></span><b id="cp-tm">${dur(d)}</b></span>`;
+  const rv=res.querySelector('video'),ri=res.querySelector('.rb i');
+  rv.addEventListener('timeupdate',()=>{if(rv.duration)ri.style.width=(rv.currentTime/rv.duration*100)+'%';$('#cp-tm').textContent=dur(Math.floor(rv.currentTime))});
+  $('#rs-pers').textContent=p.nome;
+  $('#rs-ref').textContent=r?`${r.titulo} · ${dur(r.dur)}`:'escolha um vídeo';
+  $('#rs-mod').textContent=CFG.modelo;
+  const bloq=r&&r.dur>CFG.limite,bt=$('#bt-gerar'),pq=$('#porque');
+  $('#trava').classList.toggle('on',!!bloq);
+  if(bloq){$('#trava-t').textContent=`Este vídeo tem ${dur(r.dur)}.`;$('#trava-d').textContent=` O limite é ${CFG.limite} s. Corte o trecho do movimento e envie de novo.`}
+  bt.disabled=!r||bloq;
+  pq.classList.toggle('bloq',!!bloq);
+  pq.textContent=bloq?`Travado: vídeo acima de ${CFG.limite} s não sobe.`:'Leva de 1 a 5 minutos. Você pode fechar o app enquanto isso.';
+}
+function sugereNome(){const p=persDe(CFG.pers),r=refAtual();if(r)$('#in-nome').value=`${p.nome} · ${r.titulo.toLowerCase()}`}
+function fotoEnviada(e){
+  const f=e.target.files&&e.target.files[0];if(!f)return;
+  const ok=['image/jpeg','image/png'].includes(f.type)||/\.(jpe?g|png)$/i.test(f.name);
+  const tv=$('#trava-img');
+  if(!ok){tv.classList.add('on');$('#trava-img-t').textContent='Formato não aceito.';$('#trava-img-d').textContent=` "${f.name}" não é JPG nem PNG.`;e.target.value='';return}
+  if(f.size>10*1024*1024){tv.classList.add('on');$('#trava-img-t').textContent='Foto muito pesada.';$('#trava-img-d').textContent=' Envie uma foto de até 10 MB.';e.target.value='';return}
+  tv.classList.remove('on');
+  const id='up'+Date.now();PERS.unshift({id,nome:'Sua foto',papel:f.name.slice(0,22),foto:URL.createObjectURL(f)});
+  CFG.pers=id;desenhaPers();atualizaResumo();sugereNome();toast('Foto aceita');
+}
+function videoEnviado(e){
+  const f=e.target.files&&e.target.files[0];if(!f)return;e.target.value='';
+  const ok=f.type==='video/mp4'||/\.mp4$/i.test(f.name);
+  if(!ok){$('#trava').classList.add('on');$('#trava-t').textContent='Formato não aceito.';$('#trava-d').textContent=` "${f.name}" não é MP4.`;return}
+  /* trava real no celular: mede a duração antes de qualquer envio */
+  const url=URL.createObjectURL(f),v=document.createElement('video');v.preload='metadata';v.muted=true;
+  v.onloadedmetadata=()=>{const d=v.duration;const r={id:'up'+Date.now(),titulo:'Vídeo enviado',arq:f.name,dur:Math.round(d*10)/10,pose:3,thumb:url};
+    REFS.unshift(r);CFG.ref=r.id;desenhaRefs();atualizaResumo();
+    toast(d>CFG.limite?`Vídeo com ${dur(d)}: acima do limite`:`Vídeo de ${dur(d)} aceito`)};
+  v.onerror=()=>{toast('Não deu para ler este vídeo. Tente outro MP4')};
+  v.src=url;
+}
+function ligarGerar(){
+  desenhaPers();desenhaRefs();atualizaResumo();
+  $('#pers').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;CFG.pers=b.dataset.p;$$('#pers [data-p]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#trava-img').classList.remove('on');atualizaResumo();sugereNome()});
+  $('#refs').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;CFG.ref=b.dataset.r;$$('#refs [data-r]').forEach(x=>x.setAttribute('aria-pressed',x===b));atualizaResumo();sugereNome()});
+  $('#in-video').addEventListener('change',videoEnviado);
+  segmento('#seg-modelo',v=>{CFG.modelo=v;atualizaResumo()});
+  $('#bt-gerar').addEventListener('click',()=>{
+    const r=refAtual();if(!r||r.dur>CFG.limite)return;
+    JOBS.unshift({id:'j'+Date.now(),titulo:$('#in-nome').value.trim()||'Vídeo sem nome',pers:CFG.pers,pose:r.pose,v:r.pose,dur:Math.min(r.dur,CFG.limite),mod:CFG.modelo,st:'fila',t:0,prog:0,req:uuid(),novo:true,aberto:true});
+    desenhaFila();ir('fila');setTimeout(()=>toast('Pedido enviado ao servidor'),350);
+  });
+}
+
+/* ---------- FILA (simulada) ---------- */
+const ROT={fila:'Na fila',proc:'Processando',pronto:'Pronto',erro:'Erro'};
+function passos(j){
+  const f=(c)=>c?' class="f"':'';const a=j.st!=='fila'&&j.st!=='erro'?true:false;
+  return`<ol>
+    <li class="f"><span>Foto e vídeo salvos no Storage</span></li>
+    <li class="f"><span>Servidor chamou <code>queue.submit</code> com a chave guardada · pedido <code>${j.req.slice(0,8)}…</code></span></li>
+    <li${f(j.st!=='fila')}><span>${j.st==='erro'?'fal.ai devolveu erro (aviso recebido pelo webhook)':'fal.ai começou a gerar'}</span></li>
+    <li${f(j.st==='pronto')}><span>Webhook recebido, vídeo gravado no Storage</span></li>
+  </ol>`;
+}
+function cartaoJob(j){
+  const tri=j.st==='fila'?['',``,'']:j.st==='proc'?['ok','',''] :j.st==='pronto'?['ok','ok','ok']:['ok','err',''];
+  const pFila=j.st==='fila'?Math.min(100,j.t/5*100):0;
+  return`<article class="qd job" data-j="${j.id}">
+    <div class="f916${j.st==='fila'?' esp':j.st==='erro'?' err':''}">${j.st==='pronto'?vtag(j,' aria-label="Vídeo de exemplo do resultado"')+'<span class="tc ex" style="left:4px;top:4px;font-size:9px;padding:3px 4px">exemplo</span>':arteDe(j.pers)}${j.st==='proc'?'<span class="scan" aria-hidden="true"></span>':''}</div>
+    <div>
+      <div class="topo"><div><h3>${esc(j.titulo)}</h3><p class="meta">${esc(j.mod)} · ${dur(j.dur)} · 9:16</p></div><span class="st ${j.st}" role="status"><i></i>${ROT[j.st]}</span></div>
+      <div class="trilho" aria-hidden="true"><span class="${tri[0]}"><i style="--p:${pFila}%"></i></span><span class="${tri[1]}"><i style="--p:${j.st==='proc'?j.prog:0}%"></i></span><span class="${tri[2]}"><i></i></span></div>
+      <div class="trilho-l" aria-hidden="true"><span>Na fila</span><span>Processando${j.st==='proc'?' '+Math.round(j.prog)+'%':''}</span><span>Pronto</span></div>
+      ${j.st==='erro'?`<p class="erro-msg">A geração falhou na fal.ai. Confira se a pessoa aparece de corpo inteiro no vídeo de referência e tente de novo.</p>`:''}
+      <div class="rodj"><span class="mono">${j.st==='pronto'?'pronto em '+mmss(j.t):j.st==='erro'?'parou em 01:12':'tempo '+mmss(j.t)}</span>
+      ${j.st==='pronto'?`<button class="btn acao lima" type="button" data-ver="${j.id}">Ver no histórico</button>`:j.st==='erro'?`<button class="btn acao g" type="button" data-de-novo="${j.id}">Tentar de novo</button>`:''}</div>
+    </div>
+    <div class="tec"><button type="button" data-tec="${j.id}" aria-expanded="${!!j.aberto}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;transform:rotate(${j.aberto?90:0}deg)"><path d="M9 6l6 6-6 6"/></svg>Por onde passou</button>${j.aberto?passos(j):''}</div>
+  </article>`;
+}
+function desenhaFila(){
+  const lista=$('#jobs');
+  if(!JOBS.length){lista.innerHTML=`<div class="vazia qd plano">Nada em andamento. <button class="btn g mt" type="button" onclick="ir('gerar')">Gerar um vídeo</button></div>`}
+  else{
+    /* troca só o cartão que mudou: o vídeo de um pedido pronto não reinicia a cada segundo */
+    const velhos=new Map($$('#jobs>[data-j]').map(a=>[a.dataset.j,a])),tmp=document.createElement('div');
+    lista.replaceChildren(...JOBS.map(j=>{const h=cartaoJob(j),a=velhos.get(j.id);if(a&&a._h===h)return a;tmp.innerHTML=h;const n=tmp.firstElementChild;n._h=h;return n}));
+  }
+  const n=JOBS.filter(j=>j.st==='fila'||j.st==='proc').length;
+  $$('.qt-fila').forEach(q=>{q.textContent=n;q.hidden=!n});
+}
+function tique(){
+  let mudou=false;
+  JOBS.forEach(j=>{
+    if(j.st==='fila'){j.t++;if(j.t>=5){j.st='proc';mudou=true}}
+    else if(j.st==='proc'){j.t++;j.prog=Math.min(100,j.prog+100/24);if(j.prog>=100){j.st='pronto';mudou=true;
+      HIST.unshift({id:'h'+j.id,titulo:j.titulo,pers:j.pers,pose:j.pose,v:j.v,dur:j.dur,mod:j.mod,por:'Bia Nogueira',dias:0,hora:new Date().toTimeString().slice(0,5),novo:true});
+      desenhaHist();toast(`"${j.titulo}" ficou pronto`)}}
+  });
+  /* só redesenha a fila se ela estiver na tela ou o status mudou */
+  if(mudou||$('.tela.on[data-tela="fila"]'))desenhaFila();
+}
+function ligarFila(){
+  desenhaFila();
+  $('#jobs').addEventListener('click',e=>{
+    const t=e.target.closest('[data-tec]');if(t){const j=JOBS.find(x=>x.id===t.dataset.tec);j.aberto=!j.aberto;desenhaFila();return}
+    const v=e.target.closest('[data-ver]');if(v){const id='h'+v.dataset.ver;ir('historico');setTimeout(()=>abrirPlayer(id),420);return}
+    const d=e.target.closest('[data-de-novo]');if(d){const j=JOBS.find(x=>x.id===d.dataset.deNovo);Object.assign(j,{st:'fila',t:0,prog:0,req:uuid(),aberto:true});desenhaFila();toast('Pedido reenviado à fila')}
+  });
+  setInterval(tique,1000);
+}
+
+/* ---------- HISTÓRICO ---------- */
+const resta=h=>CFG.limpeza-h.dias;
+function quando(h){return h.dias===0?`hoje, ${h.hora}`:h.dias===1?`ontem, ${h.hora}`:(()=>{const d=new Date(2026,11,8-h.dias);return`${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}, ${h.hora}`})()}
+function desenhaHist(){
+  let l=HIST.filter(h=>resta(h)>0);
+  if(CFG.filtro==='semana')l=l.filter(h=>h.dias<7);
+  if(CFG.filtro==='vencendo')l=l.filter(h=>resta(h)<=3);
+  if(CFG.filtro==='meus')l=l.filter(h=>h.por==='Bia Nogueira');
+  $('#grade').innerHTML=l.length?l.map(h=>{const r=resta(h);return`<button type="button" class="vid${h.novo?' novo':''}" data-h="${h.id}" aria-label="Assistir ${esc(h.titulo)}">
+    <span class="f916">${vtag(h,' aria-hidden="true"')}
+      <span class="tc x${r<=3?' quase':''}">${r===1?'sai amanhã':'sai em '+r+' dias'}</span><span class="tc d">${dur(h.dur)}</span>
+      ${REDUCED?'<span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15l12-7.5z"/></svg></span>':''}
+      <span class="info"><b>${esc(h.titulo)}</b><small>${quando(h)}</small></span></span></button>`}).join(''):`<p class="vazia" style="grid-column:1/-1">Nenhum vídeo neste filtro.</p>`;
+  $('#hist-sub').textContent=`Toque para assistir e baixar. Cada vídeo fica guardado por ${CFG.limpeza} dias.`;
+  $('#limpa-txt').textContent=`Vídeo com mais de ${CFG.limpeza} dias sai sozinho toda madrugada, junto com a foto e o vídeo enviados. O selo em cada vídeo mostra quanto falta.`;
+}
+let tocaH=null;
+function abrirPlayer(id){
+  const h=HIST.find(x=>x.id===id);if(!h)return;h.novo=false;const p=persDe(h.pers),v=vidDe(h);
+  const arq=h.titulo.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'.mp4';
+  abrirSheet(`<h3 style="font:600 18px/1.25 var(--f-d);margin-bottom:12px">${esc(h.titulo)}</h3>
+  <div class="player">
+    <div>
+    <div class="f916" id="pl">${vtag(h,' id="pl-v" aria-label="Vídeo de exemplo do resultado"')}<span class="pip" aria-hidden="true"><span id="pl-esq">${svgEsq(h.pose)}</span><small>ref</small></span><span class="tc ex tag">exemplo de resultado</span>
+      <div class="ctl"><button type="button" id="pl-bt" aria-label="Pausar"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button><span class="tr"><i id="pl-tr"></i></span><span id="pl-tm">0:00</span></div></div>
+    <p class="nota-ex">Vídeo de exemplo do Mixkit. A geração aqui é simulada.</p>
+    </div>
+    <div>
+      <dl>
+        <div><dt>Personagem</dt><dd>${esc(p.nome)}</dd></div>
+        <div><dt>Modelo</dt><dd>${esc(h.mod)}</dd></div>
+        <div><dt>Duração</dt><dd>${dur(h.dur)} · 9:16 · MP4</dd></div>
+        <div><dt>Feito por</dt><dd>${esc(h.por)}</dd></div>
+        <div><dt>Gerado</dt><dd>${quando(h)}</dd></div>
+        <div><dt>Apaga em</dt><dd>${resta(h)===1?'1 dia':resta(h)+' dias'}</dd></div>
+      </dl>
+      <div class="bts"><a class="btn lima big" href="${v.src}" download="${arq}" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Baixar MP4</a><button class="btn g" type="button" id="pl-compart">Compartilhar</button><button class="btn g" type="button" data-fecha>Fechar</button></div>
+    </div>
+  </div>`);
+  /* player do exemplo: o vídeo é real; a janela "ref" alterna as poses do movimento */
+  const vid=$('#pl-v'),bt=$('#pl-bt');let k=0;
+  const icone=on=>on?'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15l12-7.5z"/></svg>';
+  const marca=()=>{const on=!vid.paused;bt.setAttribute('aria-label',on?'Pausar':'Tocar');bt.innerHTML=icone(on)};
+  vid.addEventListener('play',marca);vid.addEventListener('pause',marca);marca();
+  vid.addEventListener('timeupdate',()=>{if(vid.duration)$('#pl-tr').style.width=(vid.currentTime/vid.duration*100)+'%';$('#pl-tm').textContent=dur(Math.floor(vid.currentTime))});
+  bt.addEventListener('click',()=>{if(vid.paused)vid.play().catch(()=>toast('Toque de novo para tocar'));else vid.pause()});
+  const seq=[h.pose,(h.pose+3)%POSES.length];
+  clearInterval(tocaH);
+  tocaH=setInterval(()=>{if(!$('#pl')){clearInterval(tocaH);return}if(vid.paused)return;k++;$('#pl-esq').innerHTML=svgEsq(seq[k%2])},750);
+  $('#pl-compart').addEventListener('click',()=>toast('Simulação: abre o compartilhar do celular'));
+}
+function ligarHist(){
+  desenhaHist();
+  $('#grade').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(b){abrirPlayer(b.dataset.h);desenhaHist()}});
+  $('#filtros').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;CFG.filtro=b.dataset.f;$$('#filtros [data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));desenhaHist()});
+}
+
+/* ---------- AJUSTES ---------- */
+function segmento(sel,cb){$(sel).addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;$$(sel+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b.dataset.v)})}
+let promptInstalar=null;
+function ligarAjustes(){
+  $('#pessoas').innerHTML=EQUIPE.map(p=>`<li><span class="av" style="background:${p.cor}">${p.nome.split(' ').map(x=>x[0]).join('')}</span><span><b>${esc(p.nome)}</b><small>${esc(p.mail)} · ${p.ult==='você'?'é você':'entrou '+p.ult}</small></span><span class="pp${p.papel==='admin'?' adm':''}">${p.papel}</span></li>`).join('');
+  segmento('#seg-lim',v=>{CFG.limite=+v;desenhaRefs();atualizaResumo();toast(`Limite agora é ${v} s`)});
+  segmento('#seg-limpa',v=>{CFG.limpeza=+v;desenhaHist();toast(`Vídeos saem com ${v} dias`)});
+  $('#bt-convidar').addEventListener('click',()=>{
+    abrirSheet(`<h3 style="font:600 18px/1.25 var(--f-d)">Convidar pessoa</h3><p class="muted small" style="margin:6px 0 16px">Ela recebe um link para criar a senha. Sem o convite, não entra.</p>
+    <form id="f-conv" style="display:grid;gap:12px" novalidate><div class="campo"><label for="cv-mail">E-mail</label><input id="cv-mail" type="email" placeholder="nome@lume.exemplo"></div>
+    <div class="seg" role="group" aria-label="Papel"><button type="button" aria-pressed="true">Equipe</button><button type="button" aria-pressed="false">Admin</button></div>
+    <button class="btn big" type="submit">Enviar convite</button></form>`);
+    $('#f-conv .seg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)$$('#f-conv .seg button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+    $('#f-conv').addEventListener('submit',e=>{e.preventDefault();const m=$('#cv-mail').value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){toast('Digite um e-mail válido');return}fecharSheet();toast(`Convite enviado para ${m} (simulação)`)});
+  });
+  $('#bt-chave').addEventListener('click',()=>abrirSheet(`<h3 style="font:600 18px/1.25 var(--f-d)">Trocar a chave da fal.ai</h3><p class="muted" style="margin:10px 0 16px">A chave é um segredo do servidor. Por isso ela não é digitada nem mostrada no app: o administrador troca no painel do Supabase e o app passa a usar a nova na hora.</p><div class="chave"><span class="cad"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span><b>FAL_KEY</b>segredo da Edge Function · ••••••••</span></div><button class="btn g big mt" type="button" data-fecha>Entendi</button>`));
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptInstalar=e});
+  $('#bt-instalar').addEventListener('click',()=>{if(promptInstalar){promptInstalar.prompt();promptInstalar=null}else toast('No celular, siga os 3 passos acima')});
+}
+
+/* atalho: tocar no logo leva ao gerar (ou ao entrar, se ainda não entrou) */
+function iniciar(){
+  ligarEntrada();ligarGerar();ligarFila();ligarHist();ligarAjustes();
+  $('.top .logo').addEventListener('click',e=>{e.preventDefault();ir(document.documentElement.dataset.tela==='entrar'?'entrar':'gerar')});
+}
+if(document.readyState==='loading')addEventListener('DOMContentLoaded',iniciar);else iniciar();
+})();
+</script>
+<!-- KIT:beacon ===== telemetria própria (sem IP, sem user-agent); ?_i=1 desliga. Trocar só o nome padrão. ===== -->
+<script>
+(function(){try{/* 15/10/2026: ?_i=1 marca ESTE aparelho como nosso (localStorage, vale para todos os protótipos do domínio); aparelho marcado nunca conta como visita de cliente */if(/[?&]_i=1(&|$)/.test(location.search)){try{localStorage.setItem("_i","1")}catch(e){}return}try{if(localStorage.getItem("_i")==="1")return}catch(e){}/* 15/10/2026: navegador automatizado (Playwright, capturas, revisores) ou arquivo local nunca conta como visita */if(navigator.webdriver||location.protocol==="file:")return;var P=(/[?&]_p=([a-z0-9_-]{1,32})/.exec(location.search)||[0,"mimica"])[1],t0=Date.now(),T=[],sid;
+try{sid=sessionStorage.getItem("_sid");if(!sid){sid=Math.random().toString(36).slice(2,12);sessionStorage.setItem("_sid",sid)}}catch(e){sid=Math.random().toString(36).slice(2,12)}
+function add(s){s=String(s||"").replace(/\s+/g," ").trim().slice(0,50);if(s&&T[T.length-1]!==s&&T.length<40)T.push(s)}
+function env(ev){if(location.hash)add(location.hash);try{navigator.sendBeacon("/_v",JSON.stringify({proj:P,evento:ev,seg:Math.round((Date.now()-t0)/1000),telas:T,sid:sid}))}catch(e){}}
+add(location.hash||"#inicio");env("abriu");
+addEventListener("hashchange",function(){add(location.hash)});
+document.addEventListener("click",function(e){var x=e.target&&e.target.closest&&e.target.closest("[data-tela],[role=tab],nav a");if(x)add(x.dataset&&x.dataset.tela?"#"+x.dataset.tela:x.textContent)},true);
+addEventListener("pagehide",function(){env("saiu")});
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")env("saiu")});
+}catch(e){}})();
+</script>
+<!-- /KIT:beacon -->
+</body>
+</html>
