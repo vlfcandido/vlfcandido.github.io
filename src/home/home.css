@@ -1281,3 +1281,73 @@ body:has(.home) .flutuante { display: none; }
 /* No celular a animação usa a largura inteira (o desenho já tem margem própria): no recuo de 20 px da seção a letra
    pequena caía para 7 px numa tela de 390 px. */
 @media (max-width: 899px) { .abertura .bancada { margin-inline: -16px; } .bancada-svg { max-width: none; } }
+
+/* ------------------------------------------------------------------------------------------------------------
+   Reforma de 08/12/2026, pedido do dono: "sem contraste, tudo junto no celular", "a versão clara padrão tá me
+   fritando" (o escuro virou o padrão) e "seguir o estilo desenhado do kit dos protótipos". O escuro deixa de ser
+   preto neutro e vira azul-noite com cor própria; o texto secundário sobe de contraste; cartões com fundo próprio,
+   ícone desenhado num quadradinho de cor e mais respiro entre e dentro dos blocos.
+   ------------------------------------------------------------------------------------------------------------ */
+:root[data-tema="escuro"] .home, :root:not([data-tema="claro"]) .home {
+  --capa-fundo: #10162a; --capa-faixa: #151d36; --capa-cartao: #19233f; --capa-tinta: #f5f2ea; --capa-suave: #c3c9db;
+  --capa-linha: #2b3658; --capa-sol: #ffc83d; --capa-on-sol: #10162a;
+  --chip-sol: #ffc83d; --chip-mata: #74c39a; --chip-mar: #8fb4ff; --chip-coral: #ff8a63; --chip-lilas: #c3a6ff;
+}
+:root[data-tema="claro"] .home {
+  --capa-fundo: #f7f4ee; --capa-faixa: #efe9dc; --capa-cartao: #fffdf9; --capa-tinta: #15140f; --capa-suave: #4a463e;
+  --capa-linha: #ddd5c6; --capa-sol: #f6b90a; --capa-on-sol: #15140f;
+  --chip-sol: #c98a00; --chip-mata: #2e6a4e; --chip-mar: #1f3a6b; --chip-coral: #c2461f; --chip-lilas: #6b4bb0;
+}
+:root[data-tema="escuro"] body:has(.home), :root:not([data-tema="claro"]) body:has(.home),
+:root[data-tema="escuro"] body:has(.home) .cabecalho, :root:not([data-tema="claro"]) body:has(.home) .cabecalho { background: #10162a; }
+:root[data-tema="claro"] body:has(.home), :root[data-tema="claro"] body:has(.home) .cabecalho { background: #f7f4ee; }
+
+/* Respiro: seções mais altas, sem a etiqueta "01 · ABERTURA" em caixa alta acima de cada título. */
+.home > .secao { padding: 72px 20px; }
+@media (min-width: 1024px) { .home > .secao { padding-block: 96px; } }
+.home > .secao[data-numero]::before { display: none; }
+.home :is(.trabalhos-titulo, .categorias-titulo, .depoimentos-titulo, .quem-titulo) {
+  font-size: clamp(1.75rem, 4.2vw, 2.5rem); line-height: 1.1; margin-bottom: 28px; }
+.abertura-subtitulo { font-size: 1.1875rem; line-height: 1.5; color: var(--capa-suave); }
+
+/* Categorias em cartões, com o ícone desenhado. */
+.categorias-lista { gap: 14px; }
+@media (min-width: 720px) { .categorias-lista { column-gap: 16px; row-gap: 16px; } }
+@media (min-width: 1100px) { .categorias-lista { column-gap: 20px; row-gap: 20px; } }
+.categoria-link { height: 100%; gap: 10px; padding: 24px 22px; border: 1px solid var(--capa-linha); border-radius: 18px;
+  background: var(--capa-cartao); transition: border-color var(--mov-toque, 150ms), transform var(--mov-padrao, 260ms) var(--mov-ease, ease); }
+@media (hover: hover) { .categoria-link:hover { border-color: var(--capa-sol); transform: translateY(-2px); }
+  .categoria-link:hover .categoria-nome { text-decoration: none; } }
+.categoria-icone { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; margin-bottom: 6px;
+  color: var(--chip, var(--chip-sol)); background: color-mix(in srgb, var(--chip, var(--chip-sol)) 16%, transparent); }
+.categoria-icone[data-cor="sol"] { --chip: var(--chip-sol); }
+.categoria-icone[data-cor="mata"] { --chip: var(--chip-mata); }
+.categoria-icone[data-cor="mar"] { --chip: var(--chip-mar); }
+.categoria-icone[data-cor="coral"] { --chip: var(--chip-coral); }
+.categoria-icone[data-cor="lilas"] { --chip: var(--chip-lilas); }
+.categoria-nome { font-family: var(--fonte-titulo); font-size: 1.3125rem; line-height: 1.2; }
+.categoria-resolve { font-size: 1rem; line-height: 1.5; color: var(--capa-suave); flex: 1; }
+.categoria-ver { margin-top: 8px; font-size: 0.9375rem; font-weight: 700; text-decoration: underline;
+  text-decoration-color: var(--capa-sol); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+
+/* Trabalhos: cada um num cartão; o ramo numa pílula; os três tempos separados; o resultado em destaque. */
+.trabalhos-lista { gap: 20px; }
+@media (min-width: 1024px) { .trabalhos-lista { gap: 24px; } }
+.trabalho { padding: 14px 14px 24px; border: 1px solid var(--capa-linha); border-radius: 20px; background: var(--capa-cartao); }
+.trabalho .tela-moldura { border-radius: 12px; }
+.trabalho .tela-legenda { padding-inline: 6px; }
+.trabalho-nome { margin: 20px 6px 0; font-size: 1.5rem; line-height: 1.15; }
+.trabalho-ramo { justify-self: start; align-self: flex-start; margin: 10px 6px 0; padding: 4px 12px; border-radius: 999px;
+  font-size: 0.8125rem; font-weight: 700; color: var(--capa-tinta); background: color-mix(in srgb, var(--capa-sol) 18%, transparent); }
+.trabalho-tempos { margin: 20px 6px 0; gap: 16px; }
+.trabalho-tempos div { gap: 4px; padding-left: 14px; border-left: 2px solid var(--capa-linha); }
+.trabalho-tempos dt { font-size: 0.8125rem; letter-spacing: 0; text-transform: none; font-weight: 700; color: var(--capa-suave); }
+.trabalho-tempos dd { font-size: 1rem; line-height: 1.55; }
+.trabalho-tempos div:last-child { border-left-color: var(--capa-sol); }
+.trabalho-resultado { font-size: 1.0625rem; font-weight: 700; }
+.trabalho .tela-legenda { min-height: 0; }
+
+/* Depoimentos e quem sou ganham cartão e respiro. */
+.home .depoimento { padding: 24px; border-radius: 18px; background: var(--capa-cartao); }
+.quem-sou { background: var(--capa-faixa); }
+.quem-texto { gap: 12px; font-size: 1.0625rem; line-height: 1.6; }

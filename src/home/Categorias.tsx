@@ -1,23 +1,43 @@
-// As cinco portas de /trabalhos/ na capa (02/12/2026): links leves, sem miniatura e sem quadro colorido.
-// Antes a capa abria as peças em cartazes e prints, e o Clarity mostrou que a maioria saía sem rolar 20%. Aqui é
-// só o nome, uma linha do que a categoria resolve e o link para a página dela.
+// As portas de /trabalhos/ na capa (02/12/2026; revisto em 08/12/2026, pedido do dono: "tudo junto, sem contraste",
+// seguir o estilo desenhado do kit dos protótipos). Cada categoria vira um cartão com o ícone desenhado num
+// quadradinho de cor, o nome, uma linha do que resolve e o convite para ver os trabalhos.
 import { CATEGORIAS } from '../trabalhos/categorias'
 import { CATEGORIAS_TITULO } from './conteudo'
 
-/** Categorias da capa: as cinco portas na ordem de `CATEGORIAS`, a mesma fonte da página /trabalhos/. */
+/** Ícone desenhado (traço 1,8 em 24×24) e a cor do quadradinho de cada categoria. */
+const ICONES: Record<string, { cor: string; desenho: string }> = {
+  ia: { cor: 'mata', desenho: 'M4 18.5l1.3-3.6A7.8 7.8 0 1 1 9 18.2zM12 7.5l1 2.6 2.6 1-2.6 1-1 2.6-1-2.6-2.6-1 2.6-1z' },
+  loja: { cor: 'sol', desenho: 'M5 8h14l-1.2 11H6.2zM9 8V6.5a3 3 0 0 1 6 0V8M9.5 12.5a2.5 2.5 0 0 0 5 0' },
+  sistema: { cor: 'mar', desenho: 'M3.5 4.5h17v12h-17zM8 20h8M12 16.5V20M7 13l3-3 2.5 2 4-4.5' },
+  site: { cor: 'coral', desenho: 'M3.5 5h17v14h-17zM3.5 9h17M6 7h.01M8 7h.01M7 12.5h6M7 15.5h4M15.5 12.5h2v3h-2z' },
+  ux: { cor: 'lilas', desenho: 'M8 3h8a1.5 1.5 0 0 1 1.5 1.5v15A1.5 1.5 0 0 1 16 21H8a1.5 1.5 0 0 1-1.5-1.5v-15A1.5 1.5 0 0 1 8 3zM9.5 7h5M9.5 10h3M10 14.5l2 4 1-2 2-1z' },
+  video: { cor: 'coral', desenho: 'M3.5 6h12v12h-12zM15.5 10.5l5-3v9l-5-3zM8 9.5v5l4-2.5z' },
+}
+
+/** Categorias da capa: um cartão por porta, na ordem de `CATEGORIAS`, a mesma fonte da página /trabalhos/. */
 export function Categorias() {
   return (
     <section id="categorias" data-numero="03" data-secao="categorias" className="secao categorias" aria-labelledby="categorias-titulo">
       <h2 id="categorias-titulo" className="categorias-titulo">{CATEGORIAS_TITULO}</h2>
       <ul className="categorias-lista">
-        {CATEGORIAS.map((c) => (
-          <li key={c.id}>
-            <a className="categoria-link toque" href={c.href}>
-              <span className="categoria-nome">{c.nome}</span>
-              <span className="categoria-resolve">{c.resolve}</span>
-            </a>
-          </li>
-        ))}
+        {CATEGORIAS.map((c) => {
+          const icone = ICONES[c.id]
+          return (
+            <li key={c.id}>
+              <a className="categoria-link toque" href={c.href}>
+                {icone && (
+                  <span className="categoria-icone" data-cor={icone.cor} aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.8"
+                      strokeLinecap="round" strokeLinejoin="round"><path d={icone.desenho} /></svg>
+                  </span>
+                )}
+                <span className="categoria-nome">{c.nome}</span>
+                <span className="categoria-resolve">{c.resolve}</span>
+                <span className="categoria-ver" aria-hidden="true">Ver trabalhos</span>
+              </a>
+            </li>
+          )
+        })}
       </ul>
     </section>
   )
