@@ -8,7 +8,7 @@ export function Depoimentos() {
   const { depoimentos } = conteudoHome()
   return (
     <section id="depoimentos" data-numero="04" data-secao="depoimentos" aria-labelledby="depoimentos-titulo" className="secao depoimentos">
-      <h2 id="depoimentos-titulo" className="titulo-bloco alvo-secao lg:!text-[1.75rem]">
+      <h2 id="depoimentos-titulo" className="titulo-bloco alvo-secao">
         <span className="titulo-texto">{depoimentos.titulo}</span>
       </h2>
       <p className="depoimentos-nota">

@@ -26,8 +26,8 @@ describe('Abertura', () => {
   })
 
   it('a linha de prova traz a nota, os concluídos e as três marcas, sem grifo', () => {
-    expect(html).toContain(`${PROVA_99.nota} no 99Freelas`)
-    expect(html).toContain(`${PROVA_99.concluidos} projetos`)
+    expect(html).toContain(`<strong>${PROVA_99.nota}</strong><span>nota no 99Freelas</span>`)
+    expect(html).toContain(`<strong>${PROVA_99.concluidos}</strong><span>projetos entregues</span>`)
     for (const slug of MARCAS_TOPO) expect(html, slug).toContain(`data-slug="${slug}"`)
     expect(html).not.toContain('class="marcacao')
   })

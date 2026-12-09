@@ -35,24 +35,32 @@ export function Abertura() {
       <div className="abertura-tela">
         <Bancada />
       </div>
-      <p className="prova-linha">
-        <span className="prova-marcas">
+      <div className="prova-linha">
+        <ul className="prova-numeros">
+          <li>
+            <a className="prova-numero-link" href={PROVA_99.perfil} target="_blank" rel="noopener">
+              <strong>{PROVA_99.nota}</strong>
+              <span>nota no 99Freelas</span>
+              <span className="sr-only"> (abre o perfil em nova aba)</span>
+            </a>
+          </li>
+          <li>
+            <strong>{PROVA_99.concluidos}</strong>
+            <span>projetos entregues</span>
+          </li>
+          <li>
+            <strong>{numeros.anos}</strong>
+            <span>anos de software</span>
+          </li>
+        </ul>
+        <p className="prova-marcas">
+          <span className="prova-marcas-rotulo">Já passei por</span>
           {marcas.map((e) => (
             <img key={e.slug} className="logo-empresa" data-slug={e.slug} data-clara={logoClara(e.slug)}
               src={caminhoPublico(base, e.logo)} alt={e.nome} height={24} decoding="async" />
           ))}
-        </span>
-        <span className="prova-numeros">
-          <a className="prova-numero-link" href={PROVA_99.perfil} target="_blank" rel="noopener">
-            {PROVA_99.nota} no 99Freelas
-            <span className="sr-only"> (abre o perfil em nova aba)</span>
-          </a>
-          <span aria-hidden="true"> · </span>
-          {PROVA_99.concluidos} projetos
-          <span aria-hidden="true"> · </span>
-          {numeros.anos} anos
-        </span>
-      </p>
+        </p>
+      </div>
     </section>
   )
 }
