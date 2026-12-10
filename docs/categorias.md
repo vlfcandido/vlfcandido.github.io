@@ -22,7 +22,7 @@ foi direto a um exemplo do tipo que procurava.
 | Loja e catálogo | `/trabalhos/loja/` | O cliente escolhe sozinho e o pedido chega pronto, com o estoque certo. | 4, 1 de cliente |
 | Sistema e painel | `/trabalhos/sistema/` | O controle que hoje vive na planilha e no caderno, numa tela só. | 7, 3 de cliente |
 | Site e página | `/trabalhos/site/` | Rápido no celular, com o assunto na primeira tela e o contato a dois toques. | 6, 3 de cliente |
-| Vídeo e arte | `/trabalhos/criativo/` | Anúncio, reel e vídeo do seu produto, do roteiro ao arquivo final. | 14 vídeos, 6 de cliente |
+| Vídeo e arte | `/trabalhos/criativo/` | Anúncio, reel e vídeo do seu produto, do roteiro ao arquivo final. | 18 vídeos, 8 de cliente |
 
 Regra da página de categoria (dono, 02/12): **até 6 cartões à vista**, os de cliente na frente. O que passar de
 seis abre em "Ver todos", na mesma página, sem navegar (`MAXIMO_VISIVEL` em `categorias.ts`). Hoje só Sistema e
@@ -56,7 +56,7 @@ painel passa de seis. O endereço é curto e fixo, para a proposta mandar direto
 | | 7 | Doze Avos Contabilidade | exemplo | o exemplo | Em "Ver todos". |
 | | 8 | Liga Várzea FC | exemplo | o exemplo | Em "Ver todos". Portal de dados com painel. Alternativa: Sistema e painel. |
 | | 9 | Céu Interior | exemplo | o exemplo | Em "Ver todos". Parecer de produto e UX: é o que menos se encaixa em qualquer porta. |
-| Vídeo e arte | `/trabalhos/criativo/` | Anúncio, reel e vídeo do seu produto, do roteiro ao arquivo final. | 14 vídeos, 6 de cliente |
+| Vídeo e arte | `/trabalhos/criativo/` | Anúncio, reel e vídeo do seu produto, do roteiro ao arquivo final. | 18 vídeos, 8 de cliente |
 
 Regra da página de categoria (dono, 02/12): **até 6 cartões à vista**, os de cliente na frente. O que passar de
 seis abre em "Ver todos", na mesma página, sem navegar (`MAXIMO_VISIVEL` em `categorias.ts`). Hoje só Sistema e
@@ -144,6 +144,22 @@ Duas coisas ficaram de fora de propósito:
 - O botão da vitrine da home que leva a `/trabalhos/` diz "Ver trabalhos por categoria". Antes: "Abrir e testar
   as dez".
 - O link antigo com âncora (`/trabalhos/#<peça>`) abre a peça direto.
+
+## Vídeo e arte por tipo de pedido (10/12/2026)
+
+`/trabalhos/criativo/` deixou de separar "trabalho de cliente" de "marca inventada". Agora é uma seção por tipo de
+pedido, e cada cartão leva o selo `cliente` ou `exemplo`. A fonte é `src/trabalhos/criativo.ts`, quem monta é
+`src/trabalhos/criativo-paginas.ts` e `npm run trabalhos` grava. O índice não se edita mais à mão.
+
+- **Âncoras fixas**, porque as propostas apontam para elas: `#tiktok-shop`, `#ugc`, `#servico-local`,
+  `#institucional`, `#animacao`, `#app`, `#documentario`, `#tutorial` e `#edicao`. O id de cada peça também é âncora.
+- **Seção sem peça não aparece**, nem no atalho. TikTok Shop e animação já estão no mapa, vazias.
+- **Vídeo novo:** `video.mp4` e `poster.jpg` em `public/trabalhos/criativo/<slug>/`, a peça na seção e
+  `npm run trabalhos`. Com `pagina`, o módulo monta a página da peça; as 14 antigas têm página escrita à mão.
+- Até 4 cartões por seção, o resto em "Ver mais". Cada peça fica em uma seção; a outra leva um "Veja também".
+- O vídeo só carrega no toque e toca no próprio cartão. Sem script, a capa abre a página da peça.
+- Vídeo com tela de loja ou painel é conferido de 0,5 em 0,5 s antes de entrar: nome, endereço, telefone, e-mail ou
+  documento de comprador não aparecem.
 
 ## Imagens
 

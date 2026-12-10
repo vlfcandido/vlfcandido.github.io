@@ -138,10 +138,9 @@ describe('/trabalhos/ é a página de portas', () => {
   })
   it('a porta de vídeo e arte conta o que a página de criativo mostra', () => {
     const criativo = readFileSync('public/trabalhos/criativo/index.html', 'utf8')
-    const [deCliente, inventadas] = criativo.split('marca inventada, feita do zero')
-    const conta = (html: string) => (html.match(/<a class="peca[ "]/g) ?? []).length
+    const conta = (trecho: RegExp) => (criativo.match(trecho) ?? []).length
     const video = CATEGORIAS.find((c) => c.id === 'video')
-    expect(video?.contagem).toBe(`${conta(deCliente) + conta(inventadas)} vídeos, ${conta(deCliente)} de cliente`)
+    expect(video?.contagem).toBe(`${conta(/<article class="peca[ "]/g)} vídeos, ${conta(/class="selo selo-cliente"/g)} de cliente`)
   })
   it('o link antigo com âncora abre a peça, para as dez de PECAS', () => {
     const lista = /var p=(\[[^\]]+\])/.exec(portas)?.[1] ?? '[]'

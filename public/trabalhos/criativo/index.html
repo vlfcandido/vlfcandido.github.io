@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Criativo · Vinicius Candido</title>
-<meta name="description" content="Peças de criativo e vídeo: vídeos feitos para clientes, publicados com autorização, e peças de marca inventada, feitas do zero. Story, reel, anúncio e documentário, com texto, direção de arte, animação e vídeo final.">
+<title>Vídeo e arte · Vinicius Candido</title>
+<meta name="description" content="Vídeos separados por tipo de pedido: UGC, serviço local, institucional, app e sistema, documentário, tutorial e edição. São 18 vídeos, 8 de cliente, e os outros são exemplos feitos do zero.">
 <link rel="canonical" href="https://vlfcandido.github.io/trabalhos/criativo/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Criativo · Vinicius Candido">
-<meta property="og:description" content="Vídeos feitos para clientes e peças de marca inventada: ideia, arte, animação e vídeo final.">
+<meta property="og:title" content="Vídeo e arte · Vinicius Candido">
+<meta property="og:description" content="Vídeos por tipo de pedido: trabalhos de cliente e exemplos feitos do zero, do roteiro ao arquivo final.">
 <meta property="og:image" content="https://vlfcandido.github.io/trabalhos/criativo/assinatura-padaria/poster.jpg">
 <meta name="theme-color" content="#14161a">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -20,175 +20,349 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { background: var(--fundo); color: var(--texto); font-family: "Public Sans", system-ui, sans-serif; line-height: 1.55; }
   a { color: inherit; }
+  a:focus-visible, summary:focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; }
   .topo { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px clamp(20px, 5vw, 56px);
     border-bottom: 2px solid var(--linha); font-size: .92rem; }
   .topo a { text-decoration: none; font-weight: 600; }
-  .topo .selo { color: #a5a8b3; }
+  .topo span { color: #a5a8b3; }
   main { max-width: 1080px; margin: 0 auto; padding: clamp(36px, 7vw, 84px) clamp(20px, 5vw, 56px) 72px; }
   .abre { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: clamp(1.2rem, 2.2vw, 1.6rem); color: var(--azul); }
   h1 { font-family: "Anton", Impact, sans-serif; font-weight: 400; text-transform: lowercase; font-size: clamp(2.6rem, 7vw, 4.6rem);
     line-height: .92; margin-top: 12px; letter-spacing: -.01em; }
   .abre-texto { margin-top: 22px; max-width: 62ch; color: #c9ccd3; font-size: 1.02rem; }
-  .grade { margin-top: 52px; display: grid; gap: 26px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); }
-  .peca { display: grid; grid-template-columns: 148px 1fr; gap: 22px; text-decoration: none; padding: 20px;
-    border: 2px solid var(--linha); border-radius: 22px; background: #191c22; transition: border-color .2s, transform .2s; }
-  .peca:hover, .peca:focus-visible { border-color: var(--azul); transform: translateY(-2px); }
-  .peca img { width: 100%; height: auto; border-radius: 12px; display: block; aspect-ratio: 9 / 16; object-fit: cover; }
+  .atalhos { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px; list-style: none; }
+  .atalhos a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px; border: 2px solid var(--linha);
+    border-radius: 999px; background: #191c22; text-decoration: none; font-weight: 600; font-size: .92rem; transition: border-color .2s; }
+  .atalhos a:hover { border-color: var(--azul); }
+  .tipo { margin-top: 60px; scroll-margin-top: 20px; }
+  .titulo-grade { font-family: "Anton", Impact, sans-serif; font-weight: 400; text-transform: lowercase;
+    font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.1; color: #f2efe8; letter-spacing: -.01em; }
+  .tipo-linha { margin-top: 8px; color: #a5a8b3; font-size: .98rem; }
+  .grade { margin-top: 24px; display: grid; gap: 26px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); }
+  .peca { display: grid; grid-template-columns: 148px 1fr; gap: 22px; padding: 20px; scroll-margin-top: 20px; align-content: start;
+    border: 2px solid var(--linha); border-radius: 22px; background: #191c22; transition: border-color .2s; }
+  .peca:hover, .peca:target { border-color: var(--azul); }
+  .capa { position: relative; display: block; align-self: start; border-radius: 12px; overflow: hidden; }
+  .capa img { width: 100%; height: auto; display: block; aspect-ratio: 9 / 16; object-fit: cover; }
+  .capa::before { content: ""; position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px;
+    border-radius: 50%; background: rgba(20,22,26,.78); border: 2px solid rgba(242,239,232,.85); }
+  .capa::after { content: ""; position: absolute; left: 50%; top: 50%; margin: -10px 0 0 -6px;
+    border-left: 17px solid #f2efe8; border-top: 10px solid transparent; border-bottom: 10px solid transparent; }
+  .capa:hover::before { background: var(--azul); }
   .peca-larga { grid-column: 1 / -1; grid-template-columns: minmax(0, 420px) 1fr; }
-  .peca-larga img { aspect-ratio: 16 / 9; align-self: start; }
-  @media (max-width: 640px) { .peca-larga { grid-template-columns: 1fr; } .peca { grid-template-columns: 112px 1fr; gap: 16px; } .peca-larga { grid-template-columns: 1fr; } }
-  .peca .marca { font-size: .78rem; letter-spacing: .02em; color: #a5a8b3; }
-  .peca h2 { font-family: "Anton", Impact, sans-serif; font-weight: 400; text-transform: lowercase; font-size: 1.6rem; line-height: 1.05; margin-top: 8px; }
-  .peca p { margin-top: 10px; font-size: .92rem; color: #c9ccd3; }
+  .peca-larga .capa img { aspect-ratio: 16 / 9; }
+  .peca.tocando { grid-template-columns: 1fr; }
+  .tocando .tela { display: flex; justify-content: center; }
+  .tela video { display: block; max-width: 100%; max-height: 80vh; width: auto; height: auto; border-radius: 12px; background: #000; }
+  .tela .deitado { width: 100%; aspect-ratio: 16 / 9; }
+  .tela .em-pe { width: min(100%, 45vh); min-width: min(100%, 260px); aspect-ratio: 9 / 16; }
+  @media (max-width: 640px) { .peca { grid-template-columns: 112px 1fr; gap: 16px; padding: 16px; } .peca-larga { grid-template-columns: 1fr; } }
+  .marca { font-size: .78rem; letter-spacing: .02em; color: #a5a8b3; }
+  .selo { display: inline-block; margin-right: 6px; padding: 2px 10px; border: 1.5px solid var(--linha); border-radius: 999px;
+    font-size: .74rem; font-weight: 600; color: #f2efe8; }
+  .selo-cliente { background: #f2efe8; border-color: #f2efe8; color: #14161a; }
+  .peca h3 { font-family: "Anton", Impact, sans-serif; font-weight: 400; text-transform: lowercase; font-size: 1.6rem; line-height: 1.05; margin-top: 10px; }
+  .peca-linha { margin-top: 10px; font-size: .92rem; color: #c9ccd3; }
   .peca ul { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px; list-style: none; }
   .peca li { border: 1.5px solid var(--linha); border-radius: 999px; padding: 4px 10px; font-size: .74rem; color: #b9bcc6; }
-  .titulo-grade { margin-top: 56px; font-family: 'Anton', Impact, sans-serif; font-weight: 400; text-transform: lowercase;
-    font-size: clamp(1.5rem, 3vw, 2.2rem); color: #f2efe8; letter-spacing: -.01em; }
-  .nota { margin-top: 44px; padding-top: 22px; border-top: 2px solid var(--linha); font-size: .88rem; color: #a5a8b3; }
+  .acoes { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 0 20px; font-size: .88rem; font-weight: 600; }
+  .acoes a { display: inline-flex; align-items: center; min-height: 40px; text-decoration-color: var(--azul); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .mais { margin-top: 26px; }
+  .mais summary { display: inline-flex; align-items: center; min-height: 48px; padding: 10px 22px; border: 2px solid var(--linha);
+    border-radius: 999px; font-weight: 600; font-size: .95rem; cursor: pointer; list-style: none; transition: border-color .2s; }
+  .mais summary::-webkit-details-marker { display: none; }
+  .mais summary:hover { border-color: var(--azul); }
+  .mais[open] .fechado { display: none; }
+  .mais:not([open]) .aberto { display: none; }
+  .veja { margin-top: 20px; font-size: .92rem; color: #a5a8b3; }
+  .veja a { display: inline-block; padding: 6px 0; color: #f2efe8; text-decoration-color: var(--azul); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .nota { margin-top: 64px; padding-top: 22px; border-top: 2px solid var(--linha); font-size: .88rem; color: #a5a8b3; max-width: 76ch; }
+  .nota p + p { margin-top: 8px; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
 <header class="topo">
   <a href="/trabalhos/">← Trabalhos</a>
-  <span class="selo">criativo e vídeo</span>
+  <span>criativo e vídeo</span>
 </header>
 <main>
+  <!-- Página montada por src/trabalhos/criativo-paginas.ts (npm run trabalhos). Não edite à mão: mude criativo.ts. -->
   <p class="abre">anúncio, arte e vídeo</p>
-  <h1>peça vertical <br>que vende uma coisa só</h1>
-  <p class="abre-texto">Peças feitas para clientes de verdade, publicadas com autorização: sistema, plataforma, tutorial e reel. Abaixo delas, as peças de marca inventada, feitas do zero — nome, oferta, direção de arte, animação e o vídeo final, sem foto pronta nem banco de imagem.</p>
-  <h2 class="titulo-grade">trabalho de cliente</h2>
-  <section class="grade">
-    <a class="peca peca-larga" href="viveras-life/">
-      <img src="viveras-life/poster.jpg" alt="Viveras Life: simulador de preço com o apartamento em 3D" width="1280" height="720" loading="lazy">
-      <div>
-        <p class="marca">imóveis para estudantes · sistema</p>
-        <h2>Viveras Life</h2>
-        <p>O caminho de quem procura quarto na Itália: o apartamento em 3D, o simulador de preço e o pedido de reserva.</p>
-        <ul><li>16:9</li><li>28 s</li><li>captura de tela</li></ul>
-      </div>
-    </a>
-    <a class="peca peca-larga" href="match5/">
-      <img src="match5/poster.jpg" alt="Match5: apps do atleta e do público e o painel do organizador" width="1280" height="720" loading="lazy">
-      <div>
-        <p class="marca">evento esportivo · plataforma</p>
-        <h2>Match5</h2>
-        <p>Apps para atleta e público, agenda de provas e o painel de quem organiza o campeonato de ginástica.</p>
-        <ul><li>16:9</li><li>30 s</li><li>apps + painel</li></ul>
-      </div>
-    </a>
-    <a class="peca peca-larga" href="acervo-da-familia/">
-      <img src="acervo-da-familia/poster.jpg" alt="Acervo: o livro da família aberto no sistema" width="1280" height="720" loading="lazy">
-      <div>
-        <p class="marca">livro de família · tutorial</p>
-        <h2>Acervo</h2>
-        <p>Conversas, fotos e documentos da família viram capítulos de um livro, mostrado tela por tela.</p>
-        <ul><li>16:9</li><li>30 s</li><li>tutorial narrado</li></ul>
-      </div>
-    </a>
-    <a class="peca peca-larga" href="seu-buscador/">
-      <img src="seu-buscador/poster.jpg" alt="Seu Buscador: lista de fornecedor lida e preço comparado no site" width="1280" height="720" loading="lazy">
-      <div>
-        <p class="marca">preço de fornecedor · demonstração</p>
-        <h2>Seu Buscador</h2>
-        <p>A lista que chega no WhatsApp vira busca no site: fornecedor identificado e o mesmo item lado a lado, com o preço de cada um.</p>
-        <ul><li>16:9</li><li>30 s</li><li>narração em português</li></ul>
-      </div>
-    </a>
-    <a class="peca" href="reel-sainte-chapelle/">
-      <img src="reel-sainte-chapelle/poster.jpg" alt="Reel com o apresentador em frente à Sainte Chapelle e legenda queimada" width="720" height="1280" loading="lazy">
-      <div>
-        <p class="marca">viagem · reel de edição</p>
-        <h2>Sainte Chapelle</h2>
-        <p>O material gravado virou um passeio por Paris com narração em inglês, corte no ritmo da fala e legendas queimadas.</p>
-        <ul><li>9:16</li><li>45 s</li><li>edição + legendas</li></ul>
-      </div>
-    </a>
-    <a class="peca" href="tm-engenharia/">
-      <img src="tm-engenharia/poster.jpg" alt="Fecho do reel da TM Engenharia com a placa do logo e o maquinário no canteiro" width="720" height="1280" loading="lazy">
-      <div>
-        <p class="marca">engenharia e terraplenagem · reel de marca</p>
-        <h2>TM Engenharia</h2>
-        <p>Seis fotos do canteiro viraram reel de 30 segundos, com movimento de drone, corte na batida, legenda do guia da marca e narração.</p>
-        <ul><li>9:16</li><li>30 s</li><li>foto + narração</li></ul>
-      </div>
-    </a>
+  <h1>escolha o tipo <br>de vídeo que você quer</h1>
+  <p class="abre-texto">Cada peça leva um selo: <b>cliente</b> é trabalho feito para a marca que aparece no vídeo, <b>exemplo</b> é peça feita por minha conta para mostrar o formato. Toque na capa para assistir.</p>
+  <nav aria-label="Tipos de vídeo">
+    <ul class="atalhos">
+      <li><a href="#ugc">UGC</a></li>
+      <li><a href="#servico-local">Serviço local</a></li>
+      <li><a href="#institucional">Institucional</a></li>
+      <li><a href="#app">App e sistema</a></li>
+      <li><a href="#documentario">Documentário</a></li>
+      <li><a href="#tutorial">Tutorial</a></li>
+      <li><a href="#edicao">Edição</a></li>
+    </ul>
+  </nav>
+  <section class="tipo" id="ugc">
+    <h2 class="titulo-grade">UGC e reels</h2>
+    <p class="tipo-linha">Alguém falando com a câmera, como quem indica para um amigo.</p>
+    <div class="grade">
+      <article class="peca" id="ugc-lume-skin">
+        <a class="capa" href="ugc-lume-skin/" data-video="ugc-lume-skin/video.mp4" data-formato="em-pe" data-titulo="Vídeo: Lumê Skin" aria-label="Assistir: Lumê Skin"><img src="ugc-lume-skin/poster.jpg" alt="Vídeo UGC da Lumê Skin: a apresentadora gerada por IA aplica o sérum antes do hidratante" width="720" height="1280" loading="lazy" decoding="async"></a>
+        <div>
+          <p class="marca"><span class="selo selo-exemplo">exemplo</span> skincare · feito com IA</p>
+          <h3>Lumê Skin</h3>
+          <p class="peca-linha">Depoimento de 15 segundos para uma marca inventada de skincare: a pele opaca de manhã, a ordem certa dos produtos e o viço no fim.</p>
+          <ul><li>9:16</li><li>15 s</li><li>apresentadora por IA</li></ul>
+          <p class="acoes"><a href="ugc-lume-skin/" aria-label="Como foi feito: Lumê Skin">Como foi feito</a></p>
+        </div>
+      </article>
+      <article class="peca" id="anuncio-app-lembrina">
+        <a class="capa" href="anuncio-app-lembrina/" data-video="anuncio-app-lembrina/video.mp4" data-formato="em-pe" data-titulo="Vídeo: Lembrina" aria-label="Assistir: Lembrina"><img src="anuncio-app-lembrina/poster.jpg" alt="Anúncio do aplicativo Lembrina: a mãe que perdeu a reunião da escola olha o celular" width="720" height="1280" loading="lazy" decoding="async"></a>
+        <div>
+          <p class="marca"><span class="selo selo-exemplo">exemplo</span> aplicativo · feito com IA</p>
+          <h3>Lembrina</h3>
+          <p class="peca-linha">Anúncio de app da agenda da casa, para uma marca inventada: a reunião da escola que passou, o aviso na tela de bloqueio e a semana organizada.</p>
+          <ul><li>9:16</li><li>30 s</li><li>narração + atriz por IA</li></ul>
+          <p class="acoes"><a href="anuncio-app-lembrina/" aria-label="Como foi feito: Lembrina">Como foi feito</a></p>
+        </div>
+      </article>
+    </div>
+    <p class="veja">Veja também: <a href="#reel-sainte-chapelle">Sainte Chapelle</a>, <a href="#reels-pilates">Estúdio Alonga</a></p>
   </section>
-  <h2 class="titulo-grade">marca inventada, feita do zero</h2>
-  <section class="grade">
-    <a class="peca peca-larga" href="casa-norte/">
-      <img src="casa-norte/poster.jpg" alt="Painel do sistema da Casa Norte com o pedido 2148 faturado" width="1280" height="720" loading="lazy">
-      <div>
-        <p class="marca">atacado de construção · filme de produto · feito com IA</p>
-        <h2>Casa Norte</h2>
-        <p>Marca inventada, três produtos na tela: o painel com o pedido faturado, o WhatsApp respondendo com o estoque real e a loja vendendo do mesmo estoque.</p>
-        <ul><li>16:9</li><li>40 s</li><li>telas gravadas + narração</li></ul>
-      </div>
-    </a>
-    <a class="peca" href="assinatura-padaria/">
-      <img src="assinatura-padaria/poster.jpg" alt="Story da padaria Torra do Bairro com o selo de preço de R$ 39 por mês" width="540" height="960" loading="lazy">
-      <div>
-        <p class="marca">padaria · story</p>
-        <h2>Torra do Bairro</h2>
-        <p>Assinatura de pão e café. O horário da entrega virou o argumento e o preço entrou como selo carimbado.</p>
-        <ul><li>9:16</li><li>6 s</li><li>arte + animação</li></ul>
-      </div>
-    </a>
-    <a class="peca" href="reels-pilates/">
-      <img src="reels-pilates/poster.jpg" alt="Reel do Estúdio Alonga com a grade de horários da semana e as vagas de cada turma" width="540" height="960" loading="lazy">
-      <div>
-        <p class="marca">estúdio de pilates · reel</p>
-        <h2>Estúdio Alonga</h2>
-        <p>Captação para aula experimental em três cenas: a dor, a grade real de horários e o convite no WhatsApp.</p>
-        <ul><li>9:16</li><li>9 s</li><li>roteiro + edição</li></ul>
-      </div>
-    </a>
-    <a class="peca" href="anuncio-app-lembrina/">
-      <img src="anuncio-app-lembrina/poster.jpg" alt="Anúncio do aplicativo Lembrina: a mãe que perdeu a reunião da escola olha o celular" width="720" height="1280" loading="lazy">
-      <div>
-        <p class="marca">aplicativo · anúncio · feito com IA</p>
-        <h2>Lembrina</h2>
-        <p>Anúncio de app da agenda da casa, para uma marca inventada: a reunião da escola que passou, o aviso na tela de bloqueio e a semana organizada.</p>
-        <ul><li>9:16</li><li>30 s</li><li>narração + atriz por IA</li></ul>
-      </div>
-    </a>
-    <a class="peca" href="ugc-lume-skin/">
-      <img src="ugc-lume-skin/poster.jpg" alt="Vídeo UGC da Lumê Skin: a apresentadora gerada por IA aplica o sérum antes do hidratante" width="720" height="1280" loading="lazy">
-      <div>
-        <p class="marca">skincare · ugc · feito com IA</p>
-        <h2>Lumê Skin</h2>
-        <p>Depoimento de 15 segundos para uma marca inventada de skincare: a pele opaca de manhã, a ordem certa dos produtos e o viço no fim.</p>
-        <ul><li>9:16</li><li>15 s</li><li>apresentadora por IA</li></ul>
-      </div>
-    </a>
-    <a class="peca peca-larga" href="documentario-rio-saara/">
-      <img src="documentario-rio-saara/poster.jpg" alt="Homem caminha ao lado de tubos gigantes de concreto no deserto do Saara" width="1280" height="720" loading="lazy">
-      <div>
-        <p class="marca">documentário · espanhol · feito com IA</p>
-        <h2>O rio sob o Saara</h2>
-        <p>Mini documentário narrado em espanhol sobre o rio artificial da Líbia: da duna vazia à água chegando à cidade.</p>
-        <ul><li>16:9</li><li>26 s</li><li>narração + cenas por IA</li></ul>
-      </div>
-    </a>
-    <a class="peca peca-larga" href="tutorial-petshop/">
-      <img src="tutorial-petshop/poster.jpg" alt="Painel do pet shop de exemplo dentro do tutorial, com zoom e cursor" width="1280" height="720" loading="lazy">
-      <div>
-        <p class="marca">tutorial de tela · pet shop de exemplo</p>
-        <h2>Pelo Solto em 30 segundos</h2>
-        <p>O atendimento com IA no WhatsApp mostrado na própria tela, com zoom no ponto da ação, cursor e narração, e o convite no fim.</p>
-        <ul><li>16:9</li><li>30 s</li><li>tela gravada + narração</li></ul>
-      </div>
-    </a>
-    <a class="peca" href="anuncio-temagente/">
-      <img src="anuncio-temagente/poster.jpg" alt="Anúncio do Tem Agente: a conversa no WhatsApp respondida em 3 segundos" width="720" height="1280" loading="lazy">
-      <div>
-        <p class="marca">saas · anúncio em motion · feito com IA</p>
-        <h2>Tem Agente</h2>
-        <p>A mesma mensagem duas vezes: sem resposta e o cliente vai embora; com o agente de IA, resposta em 3 segundos e horário marcado.</p>
-        <ul><li>9:16</li><li>21 s</li><li>motion de interface</li></ul>
-      </div>
-    </a>
+  <section class="tipo" id="servico-local">
+    <h2 class="titulo-grade">Comércio e serviço local</h2>
+    <p class="tipo-linha">Para quem atende na cidade: o que você faz, quanto custa e como chamar.</p>
+    <div class="grade">
+      <article class="peca" id="tm-engenharia">
+        <a class="capa" href="tm-engenharia/" data-video="tm-engenharia/video.mp4" data-formato="em-pe" data-titulo="Vídeo: TM Engenharia" aria-label="Assistir: TM Engenharia"><img src="tm-engenharia/poster.jpg" alt="Fecho do reel da TM Engenharia com a placa do logo e o maquinário no canteiro" width="720" height="1280" loading="lazy" decoding="async"></a>
+        <div>
+          <p class="marca"><span class="selo selo-cliente">cliente</span> engenharia e terraplenagem</p>
+          <h3>TM Engenharia</h3>
+          <p class="peca-linha">Seis fotos do canteiro viraram reel de 30 segundos, com movimento de drone, corte na batida, legenda do guia da marca e narração.</p>
+          <ul><li>9:16</li><li>30 s</li><li>foto + narração</li></ul>
+          <p class="acoes"><a href="tm-engenharia/" aria-label="Como foi feito: TM Engenharia">Como foi feito</a></p>
+        </div>
+      </article>
+      <article class="peca" id="reels-pilates">
+        <a class="capa" href="reels-pilates/" data-video="reels-pilates/video.mp4" data-formato="em-pe" data-titulo="Vídeo: Estúdio Alonga" aria-label="Assistir: Estúdio Alonga"><img src="reels-pilates/poster.jpg" alt="Reel do Estúdio Alonga com a grade de horários da semana e as vagas de cada turma" width="540" height="960" loading="lazy" decoding="async"></a>
+        <div>
+          <p class="marca"><span class="selo selo-exemplo">exemplo</span> estúdio de pilates</p>
+          <h3>Estúdio Alonga</h3>
+          <p class="peca-linha">Captação para aula experimental em três cenas: a dor, a grade de horários e o convite no WhatsApp.</p>
+          <ul><li>9:16</li><li>9 s</li><li>roteiro + edição</li></ul>
+          <p class="acoes"><a href="reels-pilates/" aria-label="Como foi feito: Estúdio Alonga">Como foi feito</a></p>
+        </div>
+      </article>
+      <article class="peca" id="assinatura-padaria">
+        <a class="capa" href="assinatura-padaria/" data-video="assinatura-padaria/video.mp4" data-formato="em-pe" data-titulo="Vídeo: Torra do Bairro" aria-label="Assistir: Torra do Bairro"><img src="assinatura-padaria/poster.jpg" alt="Story da padaria Torra do Bairro com o selo de preço de R$ 39 por mês" width="540" height="960" loading="lazy" decoding="async"></a>
+        <div>
+          <p class="marca"><span class="selo selo-exemplo">exemplo</span> padaria</p>
+          <h3>Torra do Bairro</h3>
+          <p class="peca-linha">Assinatura de pão e café. O horário da entrega virou o argumento e o preço entrou como selo carimbado.</p>
+          <ul><li>9:16</li><li>6 s</li><li>arte + animação</li></ul>
+          <p class="acoes"><a href="assinatura-padaria/" aria-label="Como foi feito: Torra do Bairro">Como foi feito</a></p>
+        </div>
+      </article>
+    </div>
   </section>
-  <p class="nota">Horários, preços e pessoas são de exemplo, e as pessoas dos vídeos feitos com IA foram geradas. Nada aqui é venda ou resultado real: são peças para mostrar o trabalho.</p>
+  <section class="tipo" id="institucional">
+    <h2 class="titulo-grade">Institucional e lançamento</h2>
+    <p class="tipo-linha">A empresa, o lugar ou o produto apresentado do começo ao fim.</p>
+    <div class="grade">
+      <article class="peca peca-larga" id="viveras-residencia">
+        <a class="capa" href="viveras-residencia/" data-video="viveras-residencia/video.mp4" data-formato="deitado" data-titulo="Vídeo: Viveras Life, a residência" aria-label="Assistir: Viveras Life, a residência"><img src="viveras-residencia/poster.jpg" alt="Vídeo da Viveras Life: o quarto da residência universitária com a cama, a mesa de estudo e a legenda em italiano" width="1280" height="720" loading="lazy" decoding="async"></a>
+        <div>
+          <p class="marca"><span class="selo selo-cliente">cliente</span> residência universitária · Itália</p>
+          <h3>Viveras Life, a residência</h3>
+          <p class="peca-linha">A residência ainda está em obra. O vídeo mostra onde ela fica, como está o canteiro, como vão ser os quartos e a data de abertura. Narração em italiano, legenda também em inglês.</p>
+          <ul><li>16:9 e 9:16</li><li>48 s</li><li>mapa animado + narração</li></ul>
+          <p class="acoes"><a href="viveras-residencia/video-vertical.mp4" data-video="viveras-residencia/video-vertical.mp4" data-formato="em-pe" data-poster="viveras-residencia/poster-vertical.jpg" data-titulo="Vídeo: Viveras Life, a residência, versão vertical">Ver na vertical</a><a href="viveras-residencia/" aria-label="Como foi feito: Viveras Life, a residência">Como foi feito</a></p>
+        </div>
+      </article>
+      <article class="peca peca-larga" id="casa-norte">
+        <a class="capa" href="casa-norte/" data-video="casa-norte/video.mp4" data-formato="deitado" data-titulo="Vídeo: Casa Norte" aria-label="Assistir: Casa Norte"><img src="casa-norte/poster.jpg" alt="Painel do sistema da Casa Norte com o pedido 2148 faturado" width="1280" height="720" loading="lazy" decoding="async"></a>
+        <div>
+          <p class="marca"><span class="selo selo-exemplo">exemplo</span> atacado de construção · feito com IA</p>
+          <h3>Casa Norte</h3>
+          <p class="peca-linha">Marca inventada, três produtos na tela: o painel com o pedido faturado, o WhatsApp respondendo com o estoque e a loja vendendo do mesmo estoque.</p>
+          <ul><li>16:9 e 9:16</li><li>40 s</li><li>telas gravadas + narração</li></ul>
+          <p class="acoes"><a href="casa-norte/video-vertical.mp4" data-video="casa-norte/video-vertical.mp4" data-formato="em-pe" data-poster="casa-norte/poster-vertical.jpg" data-titulo="Vídeo: Casa Norte, versão vertical">Ver na vertical</a><a href="casa-norte/" aria-label="Como foi feito: Casa Norte">Como foi feito</a></p>
+        </div>
+      </article>
+    </div>
+    <p class="veja">Veja também: <a href="#tm-engenharia">TM Engenharia</a></p>
+  </section>
+  <section class="tipo" id="app">
+    <h2 class="titulo-grade">App, loja e sistema</h2>
+    <p class="tipo-linha">O produto na tela e o que ele faz, em poucos segundos.</p>
+    <div class="grade">
+      <article class="peca peca-larga" id="limey">
+        <a class="capa" href="limey/" data-video="limey/video.mp4" data-formato="deitado" data-titulo="Vídeo: Limey Atacado" aria-label="Assistir: Limey Atacado"><img src="limey/poster.jpg" alt="Vídeo da loja Limey: o pedido pago vai para o WhatsApp de uma das vendedoras, em rodízio" width="1280" height="720" loading="lazy" decoding="async"></a>
+        <div>
+          <p class="marca"><span class="selo selo-cliente">cliente</span> loja de roupa no atacado</p>
+          <h3>Limey Atacado</h3>
+          <p class="peca-linha">A loja nova em 35 segundos: a vitrine, o fechamento do pedido, a venda que cai no WhatsApp da vendedora da vez e o que roda sozinho por trás.</p>
+          <ul><li>16:9</li><li>35 s</li><li>tela gravada + narração</li></ul>
+          <p class="acoes"><a href="limey/" aria-label="Como foi feito: Limey Atacado">Como foi feito</a></p>
+        </div>
+      </article>
+      <article class="peca peca-larga" id="sdr-por-dentro">
+        <a class="capa" href="sdr-por-dentro/" data-video="sdr-por-dentro/video.mp4" data-formato="deitado" data-titulo="Vídeo: SDR por dentro" aria-label="Assistir: SDR por dentro"><img src="sdr-por-dentro/poster.jpg" alt="Painel do SDR com a ficha de uma empresa inventada e a legenda explicando a tela" width="1280" height="720" loading="lazy" decoding="async"></a>
+        <div>
+          <p class="marca"><span class="selo selo-exemplo">exemplo</span> painel de prospecção com IA</p>
+          <h3>SDR por dentro</h3>
+          <p class="peca-linha">O painel que procura empresas, estuda cada uma e escreve a primeira mensagem. A legenda explica cada tela, então dá para ver sem som.</p>
+          <ul><li>16:9</li><li>30 s</li><li>sem áudio, com legenda</li></ul>
+          <p class="acoes"><a href="sdr-por-dentro/" aria-label="Como foi feito: SDR por dentro">Como foi feito</a></p>
+        </div>
+      </article>
+      <article class="peca" id="zion-protege">
+        <a class="capa" href="zion-protege/" data-video="zion-protege/video.mp4" data-formato="em-pe" data-titulo="Vídeo: Zion Protege" aria-label="Assistir: Zion Protege"><img src="zion-protege/poster.jpg" alt="Prévia do anúncio do Zion Protege: o celular com o passo a passo e a frase &quot;dinheiro protegido&quot;" width="720" height="1280" loading="lazy" decoding="async"></a>
+        <div>
+          <p class="marca"><span class="selo selo-exemplo">exemplo</span> compra protegida · prévia</p>
+          <h3>Zion Protege</h3>
+          <p class="peca-linha">Prévia de anúncio para um app que segura o pagamento até o comprador confirmar a entrega. O medo de golpe abre o vídeo e a tela do app responde.</p>
+          <ul><li>9:16</li><li>23 s</li><li>motion + narração</li></ul>
+          <p class="acoes"><a href="zion-protege/" aria-label="Como foi feito: Zion Protege">Como foi feito</a></p>
+        </div>
+      </article>
+      <article class="peca" id="anuncio-temagente">
+        <a class="capa" href="anuncio-temagente/" data-video="anuncio-temagente/video.mp4" data-formato="em-pe" data-titulo="Vídeo: Tem Agente" aria-label="Assistir: Tem Agente"><img src="anuncio-temagente/poster.jpg" alt="Anúncio do Tem Agente: a conversa no WhatsApp respondida em 3 segundos" width="720" height="1280" loading="lazy" decoding="async"></a>
+        <div>
+          <p class="marca"><span class="selo selo-exemplo">exemplo</span> atendimento no WhatsApp</p>
+          <h3>Tem Agente</h3>
+          <p class="peca-linha">A mesma mensagem duas vezes: sem resposta e o cliente vai embora; com o agente de IA, resposta em 3 segundos e horário marcado.</p>
+          <ul><li>9:16</li><li>21 s</li><li>motion de interface</li></ul>
+          <p class="acoes"><a href="anuncio-temagente/" aria-label="Como foi feito: Tem Agente">Como foi feito</a></p>
+        </div>
+      </article>
+    </div>
+    <details class="mais">
+      <summary><span class="fechado">Ver mais 3 vídeos</span><span class="aberto">Mostrar menos</span></summary>
+      <div class="grade">
+      <article class="peca peca-larga" id="viveras-life">
+        <a class="capa" href="viveras-life/" data-video="viveras-life/video.mp4" data-formato="deitado" data-titulo="Vídeo: Viveras Life" aria-label="Assistir: Viveras Life"><img src="viveras-life/poster.jpg" alt="Viveras Life: simulador de preço com o apartamento em 3D" width="1280" height="720" loading="lazy" decoding="async"></a>
+        <div>
+          <p class="marca"><span class="selo selo-cliente">cliente</span> imóveis para estudantes · sistema</p>
+          <h3>Viveras Life</h3>
+          <p class="peca-linha">O caminho de quem procura quarto na Itália: o apartamento em 3D, o simulador de preço e o pedido de reserva.</p>
+          <ul><li>16:9</li><li>28 s</li><li>captura de tela</li></ul>
+          <p class="acoes"><a href="viveras-life/" aria-label="Como foi feito: Viveras Life">Como foi feito</a></p>
+        </div>
+      </article>
+      <article class="peca peca-larga" id="seu-buscador">
+        <a class="capa" href="seu-buscador/" data-video="seu-buscador/video.mp4" data-formato="deitado" data-titulo="Vídeo: Seu Buscador" aria-label="Assistir: Seu Buscador"><img src="seu-buscador/poster.jpg" alt="Seu Buscador: lista de fornecedor lida e preço comparado no site" width="1280" height="720" loading="lazy" decoding="async"></a>
+        <div>
+          <p class="marca"><span class="selo selo-cliente">cliente</span> preço de fornecedor · demonstração</p>
+          <h3>Seu Buscador</h3>
+          <p class="peca-linha">A lista que chega no WhatsApp vira busca no site: fornecedor identificado e o mesmo item lado a lado, com o preço de cada um.</p>
+          <ul><li>16:9</li><li>30 s</li><li>narração em português</li></ul>
+          <p class="acoes"><a href="seu-buscador/" aria-label="Como foi feito: Seu Buscador">Como foi feito</a></p>
+        </div>
+      </article>
+      <article class="peca peca-larga" id="match5">
+        <a class="capa" href="match5/" data-video="match5/video.mp4" data-formato="deitado" data-titulo="Vídeo: Match5" aria-label="Assistir: Match5"><img src="match5/poster.jpg" alt="Match5: apps do atleta e do público e o painel do organizador" width="1280" height="720" loading="lazy" decoding="async"></a>
+        <div>
+          <p class="marca"><span class="selo selo-cliente">cliente</span> evento esportivo · plataforma</p>
+          <h3>Match5</h3>
+          <p class="peca-linha">Apps para atleta e público, agenda de provas e o painel de quem organiza o campeonato de ginástica.</p>
+          <ul><li>16:9</li><li>30 s</li><li>apps + painel</li></ul>
+          <p class="acoes"><a href="match5/" aria-label="Como foi feito: Match5">Como foi feito</a></p>
+        </div>
+      </article>
+      </div>
+    </details>
+  </section>
+  <section class="tipo" id="documentario">
+    <h2 class="titulo-grade">Documentário</h2>
+    <p class="tipo-linha">Um assunto contado com narração, imagem e trilha.</p>
+    <div class="grade">
+      <article class="peca peca-larga" id="documentario-rio-saara">
+        <a class="capa" href="documentario-rio-saara/" data-video="documentario-rio-saara/video.mp4" data-formato="deitado" data-titulo="Vídeo: O rio sob o Saara" aria-label="Assistir: O rio sob o Saara"><img src="documentario-rio-saara/poster.jpg" alt="Homem caminha ao lado de tubos gigantes de concreto no deserto do Saara" width="1280" height="720" loading="lazy" decoding="async"></a>
+        <div>
+          <p class="marca"><span class="selo selo-exemplo">exemplo</span> mini documentário · espanhol · feito com IA</p>
+          <h3>O rio sob o Saara</h3>
+          <p class="peca-linha">Mini documentário narrado em espanhol sobre o rio artificial da Líbia: da duna vazia à água chegando à cidade.</p>
+          <ul><li>16:9</li><li>26 s</li><li>narração + cenas por IA</li></ul>
+          <p class="acoes"><a href="documentario-rio-saara/" aria-label="Como foi feito: O rio sob o Saara">Como foi feito</a></p>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section class="tipo" id="tutorial">
+    <h2 class="titulo-grade">Tutorial e treinamento</h2>
+    <p class="tipo-linha">O passo a passo mostrado na própria tela do sistema.</p>
+    <div class="grade">
+      <article class="peca peca-larga" id="acervo-da-familia">
+        <a class="capa" href="acervo-da-familia/" data-video="acervo-da-familia/video.mp4" data-formato="deitado" data-titulo="Vídeo: Acervo" aria-label="Assistir: Acervo"><img src="acervo-da-familia/poster.jpg" alt="Acervo: o livro da família aberto no sistema" width="1280" height="720" loading="lazy" decoding="async"></a>
+        <div>
+          <p class="marca"><span class="selo selo-cliente">cliente</span> livro de família</p>
+          <h3>Acervo</h3>
+          <p class="peca-linha">Conversas, fotos e documentos da família viram capítulos de um livro, mostrado tela por tela.</p>
+          <ul><li>16:9</li><li>30 s</li><li>tutorial narrado</li></ul>
+          <p class="acoes"><a href="acervo-da-familia/" aria-label="Como foi feito: Acervo">Como foi feito</a></p>
+        </div>
+      </article>
+      <article class="peca peca-larga" id="tutorial-petshop">
+        <a class="capa" href="tutorial-petshop/" data-video="tutorial-petshop/video.mp4" data-formato="deitado" data-titulo="Vídeo: Pelo Solto em 30 segundos" aria-label="Assistir: Pelo Solto em 30 segundos"><img src="tutorial-petshop/poster.jpg" alt="Painel do pet shop de exemplo dentro do tutorial, com zoom e cursor" width="1280" height="720" loading="lazy" decoding="async"></a>
+        <div>
+          <p class="marca"><span class="selo selo-exemplo">exemplo</span> pet shop</p>
+          <h3>Pelo Solto em 30 segundos</h3>
+          <p class="peca-linha">O atendimento com IA no WhatsApp mostrado na própria tela, com zoom no ponto da ação, cursor e narração, e o convite no fim.</p>
+          <ul><li>16:9</li><li>30 s</li><li>tela gravada + narração</li></ul>
+          <p class="acoes"><a href="tutorial-petshop/" aria-label="Como foi feito: Pelo Solto em 30 segundos">Como foi feito</a></p>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section class="tipo" id="edicao">
+    <h2 class="titulo-grade">Edição do seu material</h2>
+    <p class="tipo-linha">Você manda o que já tem, gravado ou fotografado, e recebe o vídeo montado.</p>
+    <div class="grade">
+      <article class="peca" id="reel-sainte-chapelle">
+        <a class="capa" href="reel-sainte-chapelle/" data-video="reel-sainte-chapelle/video.mp4" data-formato="em-pe" data-titulo="Vídeo: Sainte Chapelle" aria-label="Assistir: Sainte Chapelle"><img src="reel-sainte-chapelle/poster.jpg" alt="Reel com o apresentador em frente à Sainte Chapelle e legenda queimada" width="720" height="1280" loading="lazy" decoding="async"></a>
+        <div>
+          <p class="marca"><span class="selo selo-cliente">cliente</span> viagem</p>
+          <h3>Sainte Chapelle</h3>
+          <p class="peca-linha">O material gravado virou um passeio por Paris com narração em inglês, corte no ritmo da fala e legendas queimadas.</p>
+          <ul><li>9:16</li><li>45 s</li><li>edição + legendas</li></ul>
+          <p class="acoes"><a href="reel-sainte-chapelle/" aria-label="Como foi feito: Sainte Chapelle">Como foi feito</a></p>
+        </div>
+      </article>
+    </div>
+    <p class="veja">Veja também: <a href="#tm-engenharia">TM Engenharia</a></p>
+  </section>
+  <footer class="nota">
+    <p><b>Cliente:</b> vídeo feito para a marca que aparece nele.</p>
+    <p><b>Exemplo:</b> marca inventada, produto meu ou prévia para mostrar uma ideia. Nas marcas inventadas, os horários, os preços e as pessoas são de exemplo, e as pessoas dos vídeos feitos com IA foram geradas.</p>
+  </footer>
 </main>
+<script>
+// O vídeo só existe na página depois do toque: até lá o cartão tem apenas a capa.
+(function(){
+  function tocar(link){
+    var peca=link.closest('.peca'),tela=peca.querySelector('.capa,.tela'),foto=peca.querySelector('.capa img');
+    document.querySelectorAll('.tela video').forEach(function(v){v.pause()});
+    var v=document.createElement('video');
+    v.controls=true;v.playsInline=true;v.preload='none';v.className=link.dataset.formato;
+    v.setAttribute('aria-label',link.dataset.titulo);
+    v.poster=link.dataset.poster||(foto?foto.currentSrc||foto.src:'');v.src=link.dataset.video;
+    var caixa=document.createElement('div');caixa.className='tela';caixa.appendChild(v);
+    tela.replaceWith(caixa);peca.classList.add('tocando');
+    caixa.scrollIntoView({block:'nearest'});v.focus({preventScroll:true});
+    var p=v.play();if(p&&p.catch)p.catch(function(){});
+  }
+  document.addEventListener('click',function(e){
+    var link=e.target.closest('a[data-video]');
+    if(!link||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    e.preventDefault();tocar(link);
+  });
+  // Um vídeo por vez, também quando a pessoa volta a um que já tinha aberto.
+  document.addEventListener('play',function(e){document.querySelectorAll('.tela video').forEach(function(v){if(v!==e.target)v.pause()})},true);
+  // Link para uma peça que está dentro do "Ver mais": abre o bloco antes de ir até ela.
+  function abrirAlvo(){var a=location.hash.length>1&&document.getElementById(decodeURIComponent(location.hash.slice(1))),m=a&&a.closest('details');if(m&&!m.open){m.open=true;a.scrollIntoView()}}
+  addEventListener('hashchange',abrirAlvo);abrirAlvo();
+})();
+</script>
 </body>
 </html>

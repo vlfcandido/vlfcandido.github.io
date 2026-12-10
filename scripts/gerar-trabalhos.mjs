@@ -1,6 +1,6 @@
-// Grava /trabalhos/ (as portas) e as páginas de categoria em public/trabalhos/.
-// Uso: npm run trabalhos. Lê src/trabalhos/paginas.ts pelo Vite (a mesma fonte do site e do teste).
-// Rodar de novo sempre que src/trabalhos/categorias.ts mudar; o teste reprova página fora de dia.
+// Grava /trabalhos/ (as portas), as páginas de categoria e as de vídeo em public/trabalhos/.
+// Uso: npm run trabalhos. Lê src/trabalhos/paginas.ts e criativo-paginas.ts pelo Vite (a mesma fonte do site e do teste).
+// Rodar de novo sempre que categorias.ts ou criativo.ts mudar; o teste reprova página fora de dia.
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -17,7 +17,8 @@ async function gerar() {
   const vite = await createServer({ root: raiz, logLevel: 'error', server: { middlewareMode: true } })
   try {
     const { montarPaginas } = await vite.ssrLoadModule('/src/trabalhos/paginas.ts')
-    for (const { arquivo, html } of montarPaginas()) {
+    const { montarPaginasDeVideo } = await vite.ssrLoadModule('/src/trabalhos/criativo-paginas.ts')
+    for (const { arquivo, html } of [...montarPaginas(), ...montarPaginasDeVideo()]) {
       const destino = join(raiz, arquivo)
       mkdirSync(dirname(destino), { recursive: true })
       writeFileSync(destino, html)

@@ -6,6 +6,7 @@
 // Histórico do mesmo dia: a prévia tinha limite de 5 por página, só "Sistema e painel" pronta (`pronta`) e uma
 // lista `FORA_DAS_PAGINAS` com a Atlética Maré Alta. O dono aprovou e subiu o limite para 6, com "ver todos".
 import { DEPOIMENTOS, PECAS, type Depoimento } from '../home/conteudo'
+import { contagemDosVideos } from './criativo'
 
 /** De onde veio o trabalho: feito para cliente, exemplo com dados inventados ou produto próprio. */
 export type Origem = 'cliente' | 'exemplo' | 'proprio'
@@ -63,8 +64,8 @@ export interface Categoria {
   /** Uma ou duas avaliações do 99 que falam de trabalho desta categoria. Vazio quando nenhuma cabe. */
   avaliacoes: readonly AvaliacaoDaCategoria[]
   /**
-   * Contagem escrita à mão, só para a porta que leva a uma página que este módulo não monta
-   * (/trabalhos/criativo/ mostra todos os vídeos, inclusive os de sistema). O teste confere contra a página.
+   * Contagem própria, só para a porta que leva a uma página que este módulo não monta: /trabalhos/criativo/ mostra
+   * todos os vídeos, inclusive os de sistema, e a conta sai de criativo.ts. O teste confere contra a página.
    */
   contagem?: string
 }
@@ -326,7 +327,7 @@ export const CATEGORIAS: readonly Categoria[] = [
   {
     // A página de vídeo e arte já existe (/trabalhos/criativo/) e mostra todos os vídeos, inclusive os de sistema.
     // Aqui ficam só os que não entram em outra categoria; a porta conta o que a página mostra (o teste confere).
-    id: 'video', nome: 'Vídeo e arte', href: '/trabalhos/criativo/', contagem: '14 vídeos, 6 de cliente',
+    id: 'video', nome: 'Vídeo e arte', href: '/trabalhos/criativo/', contagem: contagemDosVideos(),
     resolve: 'Anúncio, reel e vídeo do seu produto, do roteiro ao arquivo final.',
     miniaturas: ['reel-sainte-chapelle', 'casa-norte', 'assinatura-padaria'],
     avaliacoes: [],
