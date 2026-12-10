@@ -265,12 +265,6 @@ export const SECOES_DE_VIDEO: readonly SecaoDeVideo[] = [
         etiquetas: ['16:9', '30 s', 'narração em português'],
         alt: 'Seu Buscador: lista de fornecedor lida e preço comparado no site',
       },
-      {
-        slug: 'match5', nome: 'Match5', origem: 'cliente', ramo: 'evento esportivo · plataforma', formato: '16:9', poster: DEITADO,
-        linha: 'Apps para atleta e público, agenda de provas e o painel de quem organiza o campeonato de ginástica.',
-        etiquetas: ['16:9', '30 s', 'apps + painel'],
-        alt: 'Match5: apps do atleta e do público e o painel do organizador',
-      },
     ],
   },
   {

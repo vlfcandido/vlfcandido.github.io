@@ -18,9 +18,9 @@ const texto = (html: string) => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' 
 /** Página estática de um endereço do site (ex.: "/trabalhos/sistema/"). */
 const arquivoDe = (href: string) => `public${href}index.html`
 
-/** As 12 peças de vídeo que /trabalhos/ mostrava até 02/12/2026, além das dez de `PECAS`. */
+/** As 11 peças de vídeo que /trabalhos/ mostrava até 02/12/2026, além das dez de `PECAS`. */
 const VIDEOS_DE_ANTES = [
-  'viveras-life', 'match5', 'acervo-da-familia', 'seu-buscador', 'reel-sainte-chapelle', 'casa-norte',
+  'viveras-life', 'acervo-da-familia', 'seu-buscador', 'reel-sainte-chapelle', 'casa-norte',
   'assinatura-padaria', 'reels-pilates', 'anuncio-app-lembrina', 'anuncio-temagente', 'documentario-rio-saara',
   'tutorial-petshop',
 ]
@@ -38,7 +38,7 @@ describe('mapa das categorias', () => {
       '/trabalhos/criativo/',
     ])
   })
-  it('cada um dos 22 trabalhos de antes está em uma categoria só', () => {
+  it('cada um dos 21 trabalhos de antes está em uma categoria só', () => {
     const mapeados = CATEGORIAS.flatMap((c) => c.trabalhos.map((t) => t.slug))
     expect(new Set(mapeados).size, 'trabalho repetido em duas categorias').toBe(mapeados.length)
     for (const slug of [...PECAS.map((p) => p.slug), ...VIDEOS_DE_ANTES]) expect(mapeados, slug).toContain(slug)
@@ -78,7 +78,7 @@ describe('mapa das categorias', () => {
   it('a linha de abertura diz do que a categoria é feita', () => {
     const de = (id: string) => composicaoDaCategoria(CATEGORIAS.find((c) => c.id === id)!)
     expect(de('ia')).toBe('Um trabalho de cliente, dois exemplos e um produto próprio para abrir e ver.')
-    expect(de('sistema')).toBe('Um trabalho de cliente e nove exemplos para abrir e ver.')
+    expect(de('sistema')).toBe('Nove exemplos para abrir e ver.')
     expect(de('ux')).toBe('Três trabalhos de cliente para abrir e ver.')
   })
 })

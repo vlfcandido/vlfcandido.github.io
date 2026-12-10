@@ -24,7 +24,6 @@ LARGURA, TETO = 1600, 2000
 ALVOS = [
     (f"{BASE}/trabalhos/pet-shop-whatsapp-ia-exemplo/", "pelo-solto.jpg"),
     ("https://limeyatacado.com/", "limey-atacado.jpg"),
-    (f"{BASE}/trabalhos/criativo/match5/", "match5.jpg"),
     (f"{BASE}/trabalhos/criativo/acervo-da-familia/", "acervo-da-familia.jpg"),
 ]
 

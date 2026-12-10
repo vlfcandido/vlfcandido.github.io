@@ -118,8 +118,8 @@ describe('galeria de projetos', () => {
     itens.filter((i) => i.site).forEach((i) => expect(i.site!.url, i.slug).toMatch(/^https:\/\//)))
   it('a galeria tem a seção de clientes, separada dos próprios e das empresas', () => {
     const s = separarGaleria(itens)
-    // 08/12/2026: o Viveras Life entra por último, depois do Puzzle5.
-    expect(s.clientes.map((i) => i.slug)).toEqual(['loja-virtual', 'limey-atacado', 'puzzle5', 'viveras-life'])
+    // 08/12/2026: o Viveras Life entra por último.
+    expect(s.clientes.map((i) => i.slug)).toEqual(['loja-virtual', 'limey-atacado', 'viveras-life'])
     expect(s.proprios.map((i) => i.slug)).not.toContain('loja-virtual')
   })
   it('app de score: prova de conceito, sem link de código e sem citar país do cliente', () => {

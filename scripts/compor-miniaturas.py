@@ -105,7 +105,6 @@ ALVOS: tuple[Alvo, ...] = (
     Alvo("catalogo-whatsapp-exemplo", _pagina("/trabalhos/catalogo-whatsapp-exemplo/")),
     Alvo("consignacao-veiculos-exemplo", _pagina("/trabalhos/consignacao-veiculos-exemplo/")),
     # Sistema e painel
-    Alvo("match5", _poster("match5"), "player", video=True),
     Alvo("atletica-associados-exemplo", _pagina("/trabalhos/atletica-associados-exemplo/")),
     Alvo("consultorio-exemplo", _pagina("/trabalhos/consultorio-exemplo/")),
     Alvo("escritorio-arquitetura-exemplo", _pagina("/trabalhos/escritorio-arquitetura-exemplo/")),

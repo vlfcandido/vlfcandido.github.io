@@ -39,8 +39,6 @@ prova, e não tem nenhuma assinatura visual.
 - Só publica no fim, com OK do dono no print; até lá fica na branch `capa/o-problema-primeiro`.
 - Foto nova depende do dono; até chegar, fica a atual.
 - Nome de família da cliente nunca aparece: o Acervo usa o poster com tarja (`criativo/acervo-da-familia/poster.jpg`).
-- O produto da Silvana aparece como **Puzzle5** (nome novo do cliente) e o rótulo antigo Match5 sai do cartão
-  quando o vídeo citado disser Puzzle5.
 
 ## Abordagens consideradas
 
@@ -72,7 +70,7 @@ Três cartões grandes, um embaixo do outro no celular, três colunas no PC a pa
 - três linhas curtas, rotuladas em versalete: **O problema** / **O que fiz** / **O resultado**;
 - o link para o case ou para o exemplo.
 
-Ordem: **Puzzle5** (o vídeo e o app do evento), **Limey Atacado** (a loja) e **Acervo** (o livro de família,
+Ordem: um trabalho que saiu do site em 10/12/2026, **Limey Atacado** (a loja) e **Acervo** (o livro de família,
 com o poster de tarja). O Pelo Solto não se repete: ele já é a abertura. Se o dono preferir outro terceiro,
 troca-se uma linha de `TRABALHOS`.
 
@@ -109,16 +107,13 @@ tinha:
    O construtor tira captura nova do demo estático (`public/trabalhos/pet-shop-whatsapp-ia-exemplo/`) em
    Chromium headless, 2x, página inteira — e é isso que permite o pan, porque a imagem fica mais alta que a
    moldura. Mesmo caminho para Limey e Acervo quando a imagem atual não servir. Respeita a trava de load ≤ 8.
-2. **Puzzle5 ou Match5.** Fica **Match5** até o vídeo novo, que já diz Puzzle5, substituir o atual. É a regra
-   que o próprio repo registra ("o cartão segue Match5 enquanto o vídeo disser Match5"). O cartão aponta para
-   a página de vídeo que já existe, não para case nem exemplo, porque nenhum dos dois existe para essa peça.
-   Quando o vídeo v4 entrar, card, página e rótulo viram Puzzle5 no mesmo commit.
+2. **Item retirado.** Tratava de um trabalho que saiu do site em 10/12/2026.
 3. **Primeira dobra no celular.** A meta vale inteira no PC. No celular a ordem vira h1, subtítulo, botão,
    **tela**, prova de credencial — a tela aparece antes dos logos, ainda que exija um dedo de rolagem.
 4. **O que cada cartão promete.** Os três são trabalho de cliente, sem exemplo na faixa (o Friagem sai). O
    resultado leva número só quando existe no banco de provas, como na régua dos cases: Limey tem (1.033
-   produtos, estoque casado); Match5 e Acervo têm entrega, não métrica ("30 s que apresentam os três apps",
-   "no ar, para assistir"). Cada cartão leva o rótulo discreto de origem, como /trabalhos/.
+   produtos, estoque casado); Acervo tem entrega, não métrica
+   ("no ar, para assistir"). Cada cartão leva o rótulo discreto de origem, como /trabalhos/.
 5. **Numeração.** A página inteira: 01 abertura, 02 trabalhos, 03 categorias, 04 depoimentos, 05 quem sou.
 
 ### 6. Sexta categoria UI/UX (dono, 03/12)

@@ -167,20 +167,14 @@ export const CATEGORIAS: readonly Categoria[] = [
   {
     id: 'sistema', nome: 'Sistema e painel', href: '/trabalhos/sistema/',
     resolve: 'O controle que hoje vive na planilha e no caderno, numa tela só.',
-    descricao: 'Sistemas e painéis feitos por Vinicius Candido: três trabalhos de cliente e exemplos de condomínio, CRM com WhatsApp, gestão e agendamento para abrir e testar, com avaliações de clientes no 99Freelas.',
-    miniaturas: ['match5', 'escritorio-arquitetura-exemplo', 'sistema-gestao-exemplo'],
+    descricao: 'Sistemas e painéis feitos por Vinicius Candido: nove exemplos de condomínio, CRM com WhatsApp, gestão e agendamento para abrir e testar, com avaliações de clientes no 99Freelas.',
+    miniaturas: ['app-condominio-exemplo', 'escritorio-arquitetura-exemplo', 'sistema-gestao-exemplo'],
     // Nota 5,0 nas duas, lida do perfil público (freelas-99/conhecimento/perfil/avaliacoes-99.md, 17/11/2026).
     avaliacoes: [
       { projeto: 'Web app para eventos', nota: '5,0' },
       { projeto: 'Planilha online com acesso restrito', nota: '5,0' },
     ],
     trabalhos: [
-      // O cliente passou a chamar o produto de Puzzle5; o cartão segue Match5 enquanto o vídeo disser Match5.
-      video('match5', {
-        nome: 'Match5', origem: 'cliente', ramo: 'Evento esportivo', botao: 'Ver o vídeo de 30 s',
-        linha: 'O campeonato de ginástica num lugar só: app do atleta, app do público e o painel de quem organiza.',
-        alt: 'Match5: os aplicativos do atleta e do público e o painel do organizador',
-      }),
       // 09/12/2026: protótipo de 08/12 que entrou no portfólio (nenhum dos clientes respondeu). Nomes e dados inventados;
       // a marca que o cliente deu ao produto saiu da cópia.
       {

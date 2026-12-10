@@ -712,47 +712,6 @@
   }
 }
 
-/* ---------- Puzzle5: o encontro das peças e o tabuleiro do evento (03/12/2026) ---------- */
-.tabuleiro { display: grid; gap: 20px; }
-.tabuleiro-encontro {
-  display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; align-items: center;
-  justify-items: center; padding: 20px; border: 1px solid var(--linha); border-radius: 2px;
-  background: var(--papel-alto);
-}
-@media (min-width: 720px) { .tabuleiro-encontro { grid-template-columns: minmax(0, 1fr) 88px minmax(0, 1fr); } }
-.tabuleiro-cartao {
-  display: grid; justify-items: center; gap: 4px; padding: 16px; width: 100%; max-width: 240px;
-  border: 1px solid var(--linha); border-radius: 2px; background: var(--papel);
-}
-.tabuleiro-forma { width: 84px; height: 84px; }
-.tabuleiro-forma path { fill: var(--sol); stroke: var(--tinta); stroke-width: 2.5; stroke-linejoin: round; }
-.tabuleiro-cartao--direita .tabuleiro-forma { transform: scaleX(-1); }
-.tabuleiro-peca { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fundo-suave); }
-.tabuleiro-nome { font-size: 1.0625rem; font-weight: 700; }
-.tabuleiro-cracha { font-size: 0.875rem; color: var(--fundo-suave); }
-.tabuleiro-encaixe { display: flex; flex-direction: column; align-items: center; gap: 4px; }
-.tabuleiro-encaixe-linha { display: block; width: 2px; height: 28px; background: var(--sol); }
-@media (min-width: 720px) { .tabuleiro-encaixe-linha { width: 40px; height: 2px; } }
-.tabuleiro-encaixe-rotulo { font-size: 0.75rem; line-height: 1.2; text-align: center; color: var(--fundo-suave); white-space: nowrap; }
-.tabuleiro-palco {
-  padding: 20px; border: 1px solid var(--linha); border-radius: 2px;
-  /* O telão é escuro nos dois temas: tela de evento não vira cartão claro no modo escuro. */
-  background: #17130a; color: #f3ecdc;
-}
-.tabuleiro-palco-topo { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
-.tabuleiro-palco-titulo { margin: 0; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.7; }
-.tabuleiro-palco-conta { margin: 0; font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
-.tabuleiro-palco-conta strong { font-size: 1.25rem; }
-.tabuleiro-grade { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 5px; max-width: 560px; margin-inline: auto; }
-.tabuleiro-celula { display: block; aspect-ratio: 1; border: 1px dashed rgba(243, 236, 220, 0.22); border-radius: 3px; }
-.tabuleiro-celula--peca { border: 0; background: var(--sol); }
-.tabuleiro-celula--encaixe { border: 1px solid var(--sol); background: color-mix(in srgb, var(--sol) 24%, transparent); }
-.tabuleiro-regras { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
-@media (min-width: 720px) { .tabuleiro-regras { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.tabuleiro-regra { padding: 14px 16px; border: 1px solid var(--linha); border-radius: 2px; }
-.tabuleiro-regra-titulo { font-weight: 700; }
-.tabuleiro-regra-texto { margin-top: 4px; font-size: 0.9rem; line-height: 1.45; color: var(--fundo-suave); }
-
 /* ---------- Viveras Life: a planta, o quarto e a reserva (08/12/2026, pedido do dono) ---------- */
 /* Material da peça: prancha de arquiteto. Papel pontilhado, parede em traço de 1,8 px, corredor em tom raso e o
    quarto escolhido na cor de destaque. Só tokens de identidade.css, então o claro e o escuro vêm sozinhos.

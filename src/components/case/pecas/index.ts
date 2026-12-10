@@ -19,7 +19,6 @@ import { RaioX } from './RaioX'
 import { RecorteImprensa } from './RecorteImprensa'
 import { RelogioLead } from './RelogioLead'
 import { SalaDeControle } from './SalaDeControle'
-import { TabuleiroPuzzle } from './TabuleiroPuzzle'
 import { TerminalCota } from './TerminalCota'
 import type { PecaProps } from './tipos'
 
@@ -31,7 +30,6 @@ export const PECAS: Record<IdPeca, ComponentType<PecaProps>> = {
   'caderno-decisoes': CadernoDecisoes,
   'sala-de-controle': SalaDeControle,
   'terminal-cota': TerminalCota,
-  'tabuleiro-puzzle': TabuleiroPuzzle,
   'balcao-extrato': BalcaoExtrato,
   'envelope-injecao': EnvelopeInjecao,
   'diff-com-nota': DiffComNota,

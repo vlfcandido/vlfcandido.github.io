@@ -11,9 +11,9 @@ const PASTA = 'public/trabalhos/criativo'
 const indice = readFileSync(`${PASTA}/index.html`, 'utf8')
 const pecas = pecasDeVideo()
 
-/** Os 14 vídeos que a página já mostrava antes da divisão por tipo. */
+/** Os 13 vídeos que a página já mostrava antes da divisão por tipo. */
 const DE_ANTES = [
-  'viveras-life', 'match5', 'acervo-da-familia', 'seu-buscador', 'reel-sainte-chapelle', 'tm-engenharia', 'casa-norte',
+  'viveras-life', 'acervo-da-familia', 'seu-buscador', 'reel-sainte-chapelle', 'tm-engenharia', 'casa-norte',
   'assinatura-padaria', 'reels-pilates', 'anuncio-app-lembrina', 'ugc-lume-skin', 'documentario-rio-saara',
   'tutorial-petshop', 'anuncio-temagente',
 ]

@@ -16,7 +16,6 @@
 - Texto visível passa pelo humanizer: sem `:` e sem travessão (`—`/`–`), frase curta, uma ideia por parágrafo. O teste de humanizer da home reprova.
 - Nenhum dado inventado: resultado com número só quando existe em `src/casos.ts`; o resto é entrega.
 - Nada de nome de família da cliente: o Acervo usa `trabalhos/criativo/acervo-da-familia/poster.jpg`, que já tem tarja.
-- O cartão do evento fica **Match5** até o vídeo novo substituir `trabalhos/criativo/match5/video.mp4`.
 - Import não executa efeito colateral: conteúdo em função, não em constante montada.
 - Docstring em toda função exportada, em pt-BR.
 - Máquina: nenhum Chromium novo com load > 8; conferir com `sysctl -n vm.loadavg` antes das capturas.
@@ -39,7 +38,7 @@
 - Create: `public/trabalhos/img/capa/pelo-solto.jpg`, `limey-atacado.jpg` (as peças de vídeo usam o poster que já existe)
 
 **Interfaces:**
-- Produces: dois JPEGs de 1600 px de largura e até 2.000 px de altura (Pelo Solto e Limey). Match5 e Acervo usam `trabalhos/criativo/<slug>/poster.jpg`, que já é a tela da peça.
+- Produces: dois JPEGs de 1600 px de largura e até 2.000 px de altura (Pelo Solto e Limey). O Acervo usa `trabalhos/criativo/<slug>/poster.jpg`, que já é a tela da peça.
 
 - [ ] **Step 1: Escrever o script de captura**
 
@@ -88,7 +87,7 @@ it('a abertura usa a tela do Pelo Solto', () => {
   expect(telasDaLoja().capa.imagem).toBe('trabalhos/img/capa/pelo-solto.jpg')
 })
 it('a faixa tem três trabalhos de cliente, na ordem do dono', () => {
-  expect(telasDaLoja().faixa.map((t) => t.nome)).toEqual(['Match5', 'Limey Atacado', 'Acervo'])
+  expect(telasDaLoja().faixa.map((t) => t.nome)).toEqual(['Limey Atacado', 'Acervo'])
 })
 it('todo destino existe em public/', () => {
   const alvos = [telasDaLoja().capa, ...telasDaLoja().faixa]
@@ -113,7 +112,6 @@ Expected: FAIL, `telasDaLoja is not exported`.
 Função `telasDaLoja()` devolve o objeto, com a copy exata:
 
 - capa: Pelo Solto, `href: 'trabalhos/pet-shop-whatsapp-ia-exemplo/'`, `externo: false`, `legenda: 'Exemplo que você abre e testa. O WhatsApp responde sozinho e passa para a equipe quando o assunto é de gente.'`
-- Match5: `id: 'match5'`, `ramo: 'Evento esportivo'`, `imagem: 'trabalhos/img/capa/match5.jpg'`, `href: 'trabalhos/criativo/match5/'`, `problema: 'O app do atleta, o do público e o painel de quem organiza não cabiam em um anúncio.'`, `feito: 'Roteiro, telas próprias e narração em 30 segundos, com legenda em português.'`, `resultado: 'O evento se explica sozinho antes da primeira inscrição.'`
 - Limey Atacado: `ramo: 'Moda atacado'`, `imagem: 'trabalhos/img/capa/limey-atacado.jpg'`, `href: 'https://limeyatacado.com/'`, `externo: true`, `problema: 'A loja estava no ar e não vinha vendendo.'`, `feito: 'Estoque ligado na empresa certa, catálogo puxado do outro site, tema próprio e frete no carrinho.'`, `resultado: `${regua[0].valor} produtos à venda, contra 11 no começo``
 - Acervo: `ramo: 'Livro de família'`, `imagem: 'trabalhos/img/capa/acervo-da-familia.jpg'`, `href: 'trabalhos/criativo/acervo-da-familia/'`, `problema: 'Conversas, fotos e documentos da família viviam espalhados, sem ordem e sem lugar.'`, `feito: 'Capítulos do livro com a conversa transcrita, o áudio no lugar e o documento junto.'`, `resultado: 'Tudo em um livro só, com a Didi no meio.'`
 
@@ -240,7 +238,7 @@ git commit -m "capa: a abertura mostra a tela do Pelo Solto e os cartões de dor
 ```tsx
 it('a faixa mostra os três trabalhos na ordem, com os três tempos', () => {
   const html = renderToStaticMarkup(createElement(Trabalhos))
-  const nomes = ['Match5', 'Limey Atacado', 'Acervo']
+  const nomes = ['Limey Atacado', 'Acervo']
   expect(nomes.every((n) => html.includes(n))).toBe(true)
   expect(html.match(/O problema/g)).toHaveLength(3)
   expect(html.match(/O que fiz/g)).toHaveLength(3)

@@ -49,21 +49,6 @@ export function telasDaLoja(): { faixa: readonly TrabalhoDaLoja[] } {
         legenda: 'Instalações e reforma, com o orçamento a um clique.',
       },
       {
-        // 03/12/2026: o cartão do Match5 vira o case do Puzzle5, com a história que veio da conversa da cliente.
-        id: 'puzzle5',
-        nome: 'Puzzle5',
-        ramo: 'Evento esportivo',
-        origem: 'cliente',
-        imagem: 'trabalhos/criativo/match5/poster.jpg',
-        alt: 'Puzzle5: os aplicativos do atleta e do público e o painel do organizador',
-        href: '#/projetos/puzzle5',
-        externo: false,
-        problema: 'Evento internacional onde as pessoas não se conhecem e não têm com quem falar.',
-        feito: 'Protótipo na mesma noite, peça única por participante, painel da organizadora, telão e oito idiomas.',
-        resultado: '282 pessoas e 71 pares no evento de Thessaloniki.',
-        legenda: 'O app do atleta, o app do público e o painel de quem organiza.',
-      },
-      {
         id: 'limey',
         nome: 'Limey Atacado',
         ramo: 'Moda atacado',
@@ -118,6 +103,21 @@ export function telasDaLoja(): { faixa: readonly TrabalhoDaLoja[] } {
         feito: 'Site com as áreas de atuação e a chamada no WhatsApp na primeira tela.',
         resultado: 'No ar em gruporochafernandes.adv.br.',
         legenda: 'As áreas de atuação e o contato na primeira tela.',
+      },
+      {
+        // 10/12/2026: fecha os seis cartões da faixa (3 x 2 no PC). O texto segue o de categorias.ts.
+        id: 'imob-global',
+        nome: 'IMOB GLOBAL',
+        ramo: 'Rede de imobiliárias',
+        origem: 'cliente',
+        imagem: 'trabalhos/img/imob-global.jpg',
+        alt: 'Tela inicial do aplicativo IMOB GLOBAL, com a busca de imóveis',
+        href: 'https://imob-global-prototipo.pages.dev/',
+        externo: true,
+        problema: 'Quem procura imóvel não sabe qual corretor está autorizado a atender.',
+        feito: 'Protótipo do aplicativo que junta imobiliárias e corretores da cidade, com a busca e a escolha de quem atende.',
+        resultado: 'Protótipo no ar, para abrir e testar.',
+        legenda: 'Imobiliárias e corretores da cidade num app só.',
       },
     ],
   }

@@ -26,7 +26,6 @@ export type IdPeca =
   | 'barras-status'
   | 'mesa-diagnostico'
   | 'diario-de-obra'
-  | 'tabuleiro-puzzle'
   | 'planta-reserva'
 
 /** Número da régua: sem origem não existe (a origem é obrigatória no tipo e conferida no teste). */
@@ -217,59 +216,6 @@ export function listarCasos(): CaseDetalhe[] {
         'A medição já está no ar (GA4, GTM, Pixel da Meta e o feed do Google Shopping); falta a primeira campanha, que é decisão do cliente.',
         'O backup diário do banco roda no servidor; o dos arquivos espera uma conta de armazenamento da loja.',
         'O Pix com taxa fixa espera a conta do meio de pagamento, aberta pelo cliente.',
-      ],
-    },
-    {
-      // 03/12/2026: case do Puzzle5, com o tabuleiro como peça. Nasceu como PlayLink, virou Match5 e depois Puzzle5.
-      // Os números saem do painel do evento durante Thessaloniki; não existe fechamento oficial depois da festa de
-      // 29/11. A peça usa nomes e peças de exemplo, e o rótulo `ficticio` diz isso na página.
-      slug: 'puzzle5',
-      peca: 'tabuleiro-puzzle',
-      tituloPeca: 'O encaixe, do celular ao telão',
-      legendaPeca: 'Cada participante recebe uma peça, e a ponta livre só aceita quem veio de outro país.',
-      ficticio: 'Nomes, peças e contagem do tabuleiro são de exemplo. Os números do evento estão na régua acima.',
-      status: { texto: 'No ar em Thessaloniki e na preparação de Budva', tom: 'vivo' },
-      periodo: 'out/2026 a dez/2026',
-      regua: [
-        {
-          valor: '282',
-          rotulo: 'pessoas no evento de Thessaloniki, com 71 pares formados',
-          origem: 'painel do evento, 29/11/2026',
-        },
-        { valor: '17', rotulo: 'países em jogo ao mesmo tempo', origem: 'painel do evento, 27/11/2026' },
-        { valor: '8', rotulo: 'idiomas na tela do participante e no telão', origem: 'entrega de 27/11/2026' },
-      ],
-      papel: {
-        meu: 'Protótipo, sistema, painel da organizadora, telão, mural de fotos, cartazes e vídeos do evento.',
-        resto:
-          'A produção dos eventos, o balcão de credenciais e as artes do evento são da Aerobic5. Aqui vai o que o sistema fez e o que o painel mediu.',
-      },
-      historia: [
-        {
-          titulo: 'O problema',
-          texto:
-            'O evento junta ginastas de dezenas de países que não se conhecem e não têm com quem falar. A proposta inicial pareava metades de imagem, e a própria cliente viu o furo antes da reunião. Ela pediu o quebra-cabeça, porque só ele garante uma peça única por participante.',
-        },
-        {
-          titulo: 'O protótipo na mesma noite',
-          texto:
-            'No mesmo dia saiu um protótipo com o celular do participante e o telão lado a lado. A aba da organizadora trazia um simulador que respondia a pergunta dela sobre quem ficaria sem par. Na reunião do dia seguinte ela aprovou e ajustou o tamanho de cada quadro.',
-        },
-        {
-          titulo: 'O primeiro teste de verdade',
-          texto:
-            'A festa de Halloween foi o primeiro uso real, com 28 peças e cerca de 50 pessoas. O teste com 5 pessoas formou o primeiro par em menos de 2 minutos. A festa mostrou o que faltava, do leitor de QR que falhava no iPhone ao código longo demais, e cada item virou correção na semana seguinte.',
-        },
-        {
-          titulo: 'Thessaloniki',
-          texto:
-            'De 25 a 29 de novembro o jogo rodou no evento internacional. No pico foram 282 pessoas e 71 pares, e o prêmio saiu para 164 pessoas. No meio do evento ela trocou o nome para Puzzle5, porque o público dizia "deu puzzle" e ela não queria a comparação com aplicativo de namoro.',
-        },
-        {
-          titulo: 'O que o evento ensinou',
-          texto:
-            'Juiz não podia cair no quadro dos ginastas, adulto do board não podia parear com atleta, e as duas modalidades não se cruzavam no ginásio. Cada quadro passou a ter regra própria, e o coringa virou botão no painel para a organizadora resolver sozinha, sem esperar por mim.',
-        },
       ],
     },
     {

@@ -20,9 +20,9 @@ foi direto a um exemplo do tipo que procurava.
 |---|---|---|---|
 | Atendimento com IA | `/trabalhos/ia/` | O WhatsApp responde na hora, marca o horário e chama você quando precisa. | 4, 1 de cliente |
 | Loja e catálogo | `/trabalhos/loja/` | O cliente escolhe sozinho e o pedido chega pronto, com o estoque certo. | 4, 1 de cliente |
-| Sistema e painel | `/trabalhos/sistema/` | O controle que hoje vive na planilha e no caderno, numa tela só. | 7, 3 de cliente |
+| Sistema e painel | `/trabalhos/sistema/` | O controle que hoje vive na planilha e no caderno, numa tela só. | 9, só exemplos |
 | Site e página | `/trabalhos/site/` | Rápido no celular, com o assunto na primeira tela e o contato a dois toques. | 6, 3 de cliente |
-| Vídeo e arte | `/trabalhos/criativo/` | Anúncio, reel e vídeo do seu produto, do roteiro ao arquivo final. | 18 vídeos, 8 de cliente |
+| Vídeo e arte | `/trabalhos/criativo/` | Anúncio, reel e vídeo do seu produto, do roteiro ao arquivo final. | 17 vídeos, 7 de cliente |
 
 Regra da página de categoria (dono, 02/12): **até 6 cartões à vista**, os de cliente na frente. O que passar de
 seis abre em "Ver todos", na mesma página, sem navegar (`MAXIMO_VISIVEL` em `categorias.ts`). Hoje só Sistema e
@@ -40,13 +40,12 @@ painel passa de seis. O endereço é curto e fixo, para a proposta mandar direto
 | | 2 | Trama Atacado | exemplo | o exemplo | |
 | | 3 | Novelo | exemplo | o exemplo | |
 | | 4 | Pátio Aberto | exemplo | o exemplo | Catálogo de carros com estoque. Alternativa: Site e página. |
-| Sistema e painel | 1 | Match5 | cliente | vídeo de 30 s | O cliente passou a chamar o produto de Puzzle5. O cartão segue Match5 porque o vídeo e a página da peça dizem Match5. |
-| | 2 | Acervo | cliente | vídeo de 30 s | Miniatura com tarja nos nomes dos familiares. |
-| | 3 | IMOB GLOBAL | cliente | o protótipo, em nova aba | **Novo.** Print da primeira tela do protótipo. |
-| | 4 | Atlética Maré Alta | exemplo | o exemplo | |
-| | 5 | Consultório Exemplo | exemplo | o exemplo | |
-| | 6 | Atelier Linha | exemplo | o exemplo | |
-| | 7 | Friagem | exemplo | o exemplo | **Novo**, em "Ver todos". Página em `/trabalhos/sistema-gestao-exemplo/`. |
+| Sistema e painel | 1 | Acervo | cliente | vídeo de 30 s | Miniatura com tarja nos nomes dos familiares. |
+| | 2 | IMOB GLOBAL | cliente | o protótipo, em nova aba | **Novo.** Print da primeira tela do protótipo. |
+| | 3 | Atlética Maré Alta | exemplo | o exemplo | |
+| | 4 | Consultório Exemplo | exemplo | o exemplo | |
+| | 5 | Atelier Linha | exemplo | o exemplo | |
+| | 6 | Friagem | exemplo | o exemplo | **Novo**, em "Ver todos". Página em `/trabalhos/sistema-gestao-exemplo/`. |
 | Site e página | 1 | Ana Penteado (psicóloga) | cliente | o site, em nova aba | **Novo.** Site público da própria profissional; o print não mostra paciente, e-mail nem endereço. |
 | | 2 | Grupo Rocha Fernandes (advocacia) | cliente | o site, em nova aba | **Novo.** Print com desfoque no telefone do topo e na faixa de endereço. |
 | | 3 | Viveras Life (residência de estudantes, Itália) | cliente | a prévia do site, em nova aba | **Novo** (07/12, dono: "entram pela prévia"). Slug `viveras-life-site`; o vídeo segue em UI/UX. Print sem a faixa de prévia e sem o aviso de cookies. |
@@ -56,7 +55,7 @@ painel passa de seis. O endereço é curto e fixo, para a proposta mandar direto
 | | 7 | Doze Avos Contabilidade | exemplo | o exemplo | Em "Ver todos". |
 | | 8 | Liga Várzea FC | exemplo | o exemplo | Em "Ver todos". Portal de dados com painel. Alternativa: Sistema e painel. |
 | | 9 | Céu Interior | exemplo | o exemplo | Em "Ver todos". Parecer de produto e UX: é o que menos se encaixa em qualquer porta. |
-| Vídeo e arte | `/trabalhos/criativo/` | Anúncio, reel e vídeo do seu produto, do roteiro ao arquivo final. | 18 vídeos, 8 de cliente |
+| Vídeo e arte | `/trabalhos/criativo/` | Anúncio, reel e vídeo do seu produto, do roteiro ao arquivo final. | 17 vídeos, 7 de cliente |
 
 Regra da página de categoria (dono, 02/12): **até 6 cartões à vista**, os de cliente na frente. O que passar de
 seis abre em "Ver todos", na mesma página, sem navegar (`MAXIMO_VISIVEL` em `categorias.ts`). Hoje só Sistema e
@@ -74,13 +73,12 @@ painel passa de seis. O endereço é curto e fixo, para a proposta mandar direto
 | | 2 | Trama Atacado | exemplo | o exemplo | |
 | | 3 | Novelo | exemplo | o exemplo | |
 | | 4 | Pátio Aberto | exemplo | o exemplo | Catálogo de carros com estoque. Alternativa: Site e página. |
-| Sistema e painel | 1 | Match5 | cliente | vídeo de 30 s | O cliente passou a chamar o produto de Puzzle5. O cartão segue Match5 porque o vídeo e a página da peça dizem Match5. |
-| | 2 | Acervo | cliente | vídeo de 30 s | Miniatura com tarja nos nomes dos familiares. |
-| | 3 | IMOB GLOBAL | cliente | o protótipo, em nova aba | **Novo.** Print da primeira tela do protótipo. |
-| | 4 | Atlética Maré Alta | exemplo | o exemplo | |
-| | 5 | Consultório Exemplo | exemplo | o exemplo | |
-| | 6 | Atelier Linha | exemplo | o exemplo | |
-| | 7 | Friagem | exemplo | o exemplo | **Novo**, em "Ver todos". Página em `/trabalhos/sistema-gestao-exemplo/`. |
+| Sistema e painel | 1 | Acervo | cliente | vídeo de 30 s | Miniatura com tarja nos nomes dos familiares. |
+| | 2 | IMOB GLOBAL | cliente | o protótipo, em nova aba | **Novo.** Print da primeira tela do protótipo. |
+| | 3 | Atlética Maré Alta | exemplo | o exemplo | |
+| | 4 | Consultório Exemplo | exemplo | o exemplo | |
+| | 5 | Atelier Linha | exemplo | o exemplo | |
+| | 6 | Friagem | exemplo | o exemplo | **Novo**, em "Ver todos". Página em `/trabalhos/sistema-gestao-exemplo/`. |
 | Site e página | 1 | Ana Penteado (psicóloga) | cliente | o site, em nova aba | **Novo.** Site público da própria profissional; o print não mostra paciente, e-mail nem endereço. |
 | | 2 | Grupo Rocha Fernandes (advocacia) | cliente | o site, em nova aba | **Novo.** Print com desfoque no telefone do topo e na faixa de endereço. |
 | | 3 | Viveras Life | cliente | vídeo de 28 s | Por enquanto é o vídeo. O site entra quando estiver no ar (ver abaixo). |
@@ -91,14 +89,13 @@ painel passa de seis. O endereço é curto e fixo, para a proposta mandar direto
 | | 6 | Céu Interior | exemplo | o exemplo | Parecer de produto e UX: é o que menos se encaixa em qualquer porta. |
 | Vídeo e arte | | Sainte Chapelle, Casa Norte, Torra do Bairro, Estúdio Alonga, Lembrina, O rio sob o Saara | 1 de cliente, 5 exemplos | a peça | A página (`/trabalhos/criativo/`) já existia e mostra os 14 vídeos, inclusive os de sistema. Aqui ficam só os que não entram em outra porta. |
 
-Os 22 trabalhos que `/trabalhos/` mostrava antes continuam todos no mapa, cada um numa categoria só. Entraram
+Os 21 trabalhos que `/trabalhos/` mostrava antes continuam todos no mapa, cada um numa categoria só. Entraram
 cinco novos: Limey Atacado, IMOB GLOBAL, Ana Penteado, Grupo Rocha Fernandes e Friagem.
 
 ## Fora por enquanto
 
 | Trabalho | Categoria | Por que ficou fora | O que falta para entrar |
 |---|---|---|---|
-| Puzzle5 (nome novo do Match5) | Sistema e painel | O vídeo e a página da peça ainda dizem Match5. | Trocar o nome no vídeo e na peça; depois, no cartão (`categorias.ts`). Sem converter vídeo agora. |
 | Tutoriais de tela de cliente | na categoria do sistema que mostram | Não estão no repositório. | A lista e o poster de cada um. Sem converter vídeo. |
 | Peça de colagem em movimento | Vídeo e arte | Saiu da página de criativo por decisão do dono. | Fica fora. |
 

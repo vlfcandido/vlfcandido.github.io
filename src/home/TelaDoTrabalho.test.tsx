@@ -7,7 +7,7 @@ import { TelaDoTrabalho } from './TelaDoTrabalho'
 import { telasDaLoja } from './telas'
 
 // Desde 08/12/2026 a abertura é desenho; a moldura segue na faixa (o cartão da Limey abre fora do site).
-const capa = telasDaLoja().faixa.find((t) => t.id === 'puzzle5')!
+const capa = telasDaLoja().faixa.find((t) => t.id === 'acervo')!
 const html = renderToStaticMarkup(createElement(TelaDoTrabalho, { tela: capa, prioridade: true }))
 
 describe('moldura da tela', () => {
