@@ -9,6 +9,7 @@ import {
   type PaginaDoVideo, type PecaDeVideo, type SecaoDeVideo,
 } from './criativo'
 import { montarPaginasDeIlustracao } from './ilustracao'
+import { montarPaginasDoPlanner } from './planner'
 import type { PaginaMontada } from './paginas'
 
 /** Pasta das peças, no endereço do site. */
@@ -487,5 +488,6 @@ export function montarPaginasDeVideo(): PaginaMontada[] {
       ? [{ arquivo: `public${BASE}${p.slug}/index.html`, html: montarPaginaDaPeca({ ...p, pagina: p.pagina }) }]
       : [])),
     ...montarPaginasDeIlustracao(),
+    ...montarPaginasDoPlanner(),
   ]
 }

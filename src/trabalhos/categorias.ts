@@ -364,9 +364,9 @@ export const CATEGORIAS: readonly Categoria[] = [
   {
     // 11/12/2026, dono: porta própria para o que é imagem parada. Peça nova entra com `tipo`; com o segundo tipo, o
     // filtro aparece sozinho. As imagens são geradas com IA, e a página não diz nem sugere que foram feitas à mão.
-    id: 'arte', nome: 'Arte e design', href: '/trabalhos/arte/', contagem: '3 ilustrações',
+    id: 'arte', nome: 'Arte e design', href: '/trabalhos/arte/', contagem: '3 ilustrações e 1 planner',
     resolve: 'A imagem que dá cara ao seu livro, à sua marca e ao seu material.',
-    descricao: 'Arte e design de Vinicius Candido: ilustração de livro com o mesmo personagem em várias cenas, mantendo rosto, roupa e luz. Veja as peças em tamanho grande.',
+    descricao: 'Arte e design de Vinicius Candido: ilustração de livro com o mesmo personagem em várias cenas e planner em PDF para imprimir ou usar na tela. Veja as peças grandes.',
     miniaturas: ['vigia-na-ronda', 'vigia-na-cripta', 'cidade-do-vigia'],
     avaliacoes: [],
     trabalhos: [
@@ -387,6 +387,12 @@ export const CATEGORIAS: readonly Categoria[] = [
         href: '/trabalhos/criativo/vigia-da-noite/', botao: 'Ver o cenário inteiro', foco: 'centro',
         linha: 'Uma cidade de 1430 antes do amanhecer: história nas casas e na torre, fantasia no céu.',
         alt: 'Cidade murada à beira do rio, com a torre em obra e uma única janela acesa',
+      },
+      {
+        slug: 'planner-casa-em-obra', nome: 'Casa em Obra', origem: 'exemplo', ramo: 'Planner em PDF', tipo: 'E-book e planner',
+        href: '/trabalhos/arte/planner-casa-em-obra/', botao: 'Folhear o planner', foco: 'centro',
+        linha: 'Oito páginas para organizar a reforma, com as abas da trena funcionando como links.',
+        alt: 'Três páginas do planner Casa em Obra: a capa com a planta, o dinheiro e a ordem dos serviços',
       },
     ],
   },
