@@ -56,9 +56,9 @@ describe('página /trabalhos/criativo/', () => {
   })
   it('mostra só as seções com peça, na ordem, e um atalho para cada uma', () => {
     const noAr = secoesNoAr().map((s) => s.id)
-    expect([...indice.matchAll(/<section class="tipo" id="([^"]+)">/g)].map((m) => m[1])).toEqual(noAr)
+    expect([...indice.matchAll(/<section class="tipo" id="([^"]+)">/g)].map((m) => m[1])).toEqual([...noAr, 'ilustracao'])
     const atalhos = indice.slice(indice.indexOf('<ul class="atalhos">'), indice.indexOf('</nav>'))
-    expect([...atalhos.matchAll(/href="#([^"]+)"/g)].map((m) => m[1])).toEqual(noAr)
+    expect([...atalhos.matchAll(/href="#([^"]+)"/g)].map((m) => m[1])).toEqual([...noAr, 'ilustracao'])
     for (const s of SECOES_DE_VIDEO.filter((v) => !v.pecas.length)) expect(indice, s.id).not.toContain(`"#${s.id}"`)
   })
   it('a primeira peça basta para a seção vazia entrar no ar', () => {
@@ -107,7 +107,7 @@ describe('página /trabalhos/criativo/', () => {
     expect(indice).not.toMatch(/<video\b/)
     expect(indice).toContain("v.preload='none'")
     expect(indice).toContain('v.controls=true')
-    expect((indice.match(/<img [^>]*loading="lazy"/g) ?? []).length).toBe(pecas.length)
+    expect((indice.match(/<img [^>]*loading="lazy"/g) ?? []).length).toBe(pecas.length + 1) // os vídeos e a ilustração
     for (const { arquivo, html } of montarPaginasDeVideo().slice(1)) {
       for (const [tag] of html.matchAll(/<video\b[^>]*>/g)) {
         expect(tag, arquivo).toContain('preload="none"')
@@ -128,5 +128,19 @@ describe('página /trabalhos/criativo/', () => {
       // Montado em pedaços para este arquivo não conter o termo que procura.
       expect(html.toLowerCase(), arquivo).not.toContain(['cla', 'ude'].join(''))
     }
+  })
+})
+
+describe('ilustração de livro', () => {
+  const pagina = readFileSync('public/trabalhos/criativo/vigia-da-noite/index.html', 'utf8')
+  it('diz que é exemplo e não trabalho de cliente, e não sugere que foi feito à mão', () => {
+    expect(pagina).toContain('<span>exemplo</span>')
+    expect(pagina).toContain('e não trabalho de cliente')
+    expect(pagina.replace(/<!--.*?-->/gs, '')).not.toMatch(/à mão|desenhad|pintad|desenhei|pintei|aquarela|nanquim/i)
+  })
+  it('toda imagem citada existe na pasta da peça', () => {
+    const nomes = [...pagina.matchAll(/\b([\w-]+\.webp)\b/g)].map((m) => m[1])
+    expect(nomes.length).toBeGreaterThanOrEqual(9)
+    for (const n of nomes) expect(existsSync(`public/trabalhos/criativo/vigia-da-noite/${n}`), n).toBe(true)
   })
 })

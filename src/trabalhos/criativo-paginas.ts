@@ -8,6 +8,7 @@ import {
   MAXIMO_POR_SECAO, MELHORES, PECA_EM_DESTAQUE, contagemDosVideos, pecasDeVideo, secoesNoAr,
   type PaginaDoVideo, type PecaDeVideo, type SecaoDeVideo,
 } from './criativo'
+import { CSS_DA_ILUSTRACAO, montarIlustracao, montarPaginasDeIlustracao } from './ilustracao'
 import type { PaginaMontada } from './paginas'
 
 /** Pasta das peças, no endereço do site. */
@@ -101,7 +102,7 @@ const ESTILO_DO_INDICE = `  :root { --fundo: #14161a; --texto: #f2efe8; --linha:
   .acoes { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 0 20px; font-size: .88rem; font-weight: 600; }
   .acoes a { display: inline-flex; align-items: center; min-height: 40px; text-decoration-color: var(--azul); text-decoration-thickness: 2px; text-underline-offset: 4px; }
   .mais { margin-top: 26px; }
-  .mais summary { display: inline-flex; align-items: center; min-height: 48px; padding: 10px 22px; border: 2px solid var(--linha);
+${CSS_DA_ILUSTRACAO}  .mais summary { display: inline-flex; align-items: center; min-height: 48px; padding: 10px 22px; border: 2px solid var(--linha);
     border-radius: 999px; font-weight: 600; font-size: .95rem; cursor: pointer; list-style: none; transition: border-color .2s; }
   .mais summary::-webkit-details-marker { display: none; }
   .mais summary:hover { border-color: var(--azul); }
@@ -288,9 +289,11 @@ ${montarMelhores()}
   <nav aria-label="Tipos de vídeo">
     <ul class="atalhos">
 ${secoes.map((s) => `      <li><a href="#${s.id}">${esc(s.atalho)}</a></li>`).join('\n')}
+      <li><a href="#ilustracao">Ilustração</a></li>
     </ul>
   </nav>
 ${secoes.map(montarSecao).join('\n')}
+${montarIlustracao()}
   <footer class="nota">
     <p><b>Cliente:</b> vídeo feito para a marca que aparece nele.</p>
     <p><b>Exemplo:</b> marca inventada, produto meu ou prévia para mostrar uma ideia. Nas marcas inventadas, os horários, os preços e as pessoas são de exemplo, e as pessoas dos vídeos feitos com IA foram geradas.</p>
@@ -440,5 +443,6 @@ export function montarPaginasDeVideo(): PaginaMontada[] {
     ...pecasDeVideo().flatMap((p) => (p.pagina
       ? [{ arquivo: `public${BASE}${p.slug}/index.html`, html: montarPaginaDaPeca({ ...p, pagina: p.pagina }) }]
       : [])),
+    ...montarPaginasDeIlustracao(),
   ]
 }
