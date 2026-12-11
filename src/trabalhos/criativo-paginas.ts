@@ -5,7 +5,7 @@
 // Só funções puras: nada roda ao importar.
 import { SITE } from '../lib/site'
 import {
-  MAXIMO_POR_SECAO, PECA_EM_DESTAQUE, contagemDosVideos, pecasDeVideo, secoesNoAr,
+  MAXIMO_POR_SECAO, MELHORES, PECA_EM_DESTAQUE, contagemDosVideos, pecasDeVideo, secoesNoAr,
   type PaginaDoVideo, type PecaDeVideo, type SecaoDeVideo,
 } from './criativo'
 import type { PaginaMontada } from './paginas'
@@ -71,7 +71,24 @@ const ESTILO_DO_INDICE = `  :root { --fundo: #14161a; --texto: #f2efe8; --linha:
   .destaque .peca-linha { font-size: 1.05rem; max-width: 46ch; }
   .destaque .assistir { padding: 10px 24px; min-height: 48px; border-radius: 999px; background: var(--azul); color: #0d0f14; text-decoration: none; }
   .destaque .acoes { margin-top: 22px; align-items: center; }
-  .destaque + nav { margin-top: 12px; }
+  .melhores { margin-top: 22px; }
+  .vitrine { display: flex; flex-wrap: wrap; gap: 14px; }
+  .melhor { position: relative; display: block; padding: 0; border: 0; border-radius: 18px; overflow: hidden; background: #191c22; }
+  .melhor-deitado { flex: 1.7778 1 520px; }
+  .melhor-em-pe { flex: .5625 1 165px; }
+  .melhor .capa { border-radius: 18px; height: 100%; }
+  .melhor .capa img { height: 100%; transition: transform .35s; }
+  .melhor-deitado .capa img { aspect-ratio: 16 / 9; }
+  .melhor .capa:hover img { transform: scale(1.03); }
+  .melhor-nome { position: absolute; left: 0; right: 0; bottom: 0; padding: 46px 16px 14px; pointer-events: none;
+    background: linear-gradient(180deg, transparent, rgba(12,14,18,.92)); display: flex; flex-direction: column; }
+  .melhor-nome b { font-family: "Anton", Impact, sans-serif; font-weight: 400; text-transform: lowercase; font-size: 1.3rem; line-height: 1.1; }
+  .melhor-nome span { font-size: .8rem; color: #c9ccd3; }
+  .melhor.tocando { flex: 1 1 100%; background: none; }
+  .melhor.tocando .melhor-nome { position: static; background: none; padding: 12px 2px 4px; text-align: center; }
+  .escolha { margin-top: 56px; }
+  .escolha + nav .atalhos { margin-top: 18px; }
+  @media (max-width: 640px) { .vitrine { gap: 10px; } .melhor-deitado { flex-basis: 260px; } .melhor-em-pe { flex-basis: 96px; } .melhor-nome { padding: 34px 9px 9px; } .melhor-em-pe .melhor-nome b { font-size: 1rem; } .melhor-em-pe .melhor-nome span { display: none; } }
   @media (max-width: 640px) { .destaque { grid-template-columns: 1fr; } .destaque .capa { width: min(100%, 300px); justify-self: center; } }
   .marca { font-size: .78rem; letter-spacing: .02em; color: #a5a8b3; }
   .selo { display: inline-block; margin-right: 6px; padding: 2px 10px; border: 1.5px solid var(--linha); border-radius: 999px;
@@ -169,6 +186,27 @@ export function montarDestaque(): string {
   </article>`
 }
 
+/**
+ * A vitrine dos melhores: só a capa com o nome por cima, para o cliente bater o olho. O toque abre o vídeo na largura toda.
+ *
+ * @returns a `<section>` da vitrine, sem id nos cartões, porque a âncora é a do cartão da seção.
+ */
+export function montarMelhores(): string {
+  const cartoes = MELHORES.map((slug) => {
+    const p = pecasDeVideo().find((x) => x.slug === slug)
+    if (!p) throw new Error(`criativo: ${slug} está entre os melhores, mas não está no mapa`)
+    return `      <article class="peca melhor ${p.formato === '16:9' ? 'melhor-deitado' : 'melhor-em-pe'}">
+        <a class="capa" href="${p.slug}/" ${dadosDoVideo(p)} aria-label="${esc(`Assistir: ${p.nome}`)}"><img src="${p.slug}/poster.jpg" alt="${esc(p.alt)}" width="${p.poster[0]}" height="${p.poster[1]}" decoding="async"></a>
+        <p class="melhor-nome"><b>${esc(p.nome)}</b><span>${esc(p.ramo.split(' · ')[0])}</span></p>
+      </article>`
+  })
+  return `  <section class="melhores" aria-label="Os melhores vídeos">
+    <div class="vitrine">
+${cartoes.join('\n')}
+    </div>
+  </section>`
+}
+
 /** Frase com os links para peças de outra seção, ou nada. */
 function vejaTambem(s: SecaoDeVideo): string {
   const pecas = (s.vejaTambem ?? []).map((slug) => {
@@ -242,9 +280,11 @@ ${ESTILO_DO_INDICE}
 <main>
   ${AVISO}
   <p class="abre">anúncio, arte e vídeo</p>
-  <h1>escolha o tipo <br>de vídeo que você quer</h1>
+  <h1>vídeos que explicam <br>e vendem</h1>
   <p class="abre-texto">Cada peça leva um selo: <b>cliente</b> é trabalho feito para a marca que aparece no vídeo, <b>exemplo</b> é peça feita por minha conta para mostrar o formato. Toque na capa para assistir.</p>
 ${montarDestaque()}
+${montarMelhores()}
+  <h2 class="titulo-grade escolha">ou escolha pelo tipo de vídeo</h2>
   <nav aria-label="Tipos de vídeo">
     <ul class="atalhos">
 ${secoes.map((s) => `      <li><a href="#${s.id}">${esc(s.atalho)}</a></li>`).join('\n')}

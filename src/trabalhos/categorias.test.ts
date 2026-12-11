@@ -137,8 +137,8 @@ describe('/trabalhos/ é a página de portas', () => {
     })
   })
   it('a porta de vídeo e arte conta o que a página de criativo mostra', () => {
-    // O destaque do topo repete uma peça que já tem cartão na seção: ele não entra na conta.
-    const criativo = readFileSync('public/trabalhos/criativo/index.html', 'utf8').replace(/<article class="peca destaque">[\s\S]*?<\/article>/, '')
+    // O destaque e a vitrine do topo repetem peças que já têm cartão na seção: não entram na conta.
+    const criativo = readFileSync('public/trabalhos/criativo/index.html', 'utf8').replace(/<article class="peca destaque">[\s\S]*?<\/article>/, '').replace(/<section class="melhores"[\s\S]*?<\/section>/, '')
     const conta = (trecho: RegExp) => (criativo.match(trecho) ?? []).length
     const video = CATEGORIAS.find((c) => c.id === 'video')
     expect(video?.contagem).toBe(`${conta(/<article class="peca[ "]/g)} vídeos, ${conta(/class="selo selo-cliente"/g)} de cliente`)

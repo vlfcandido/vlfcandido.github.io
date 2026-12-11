@@ -63,7 +63,24 @@
   .destaque .peca-linha { font-size: 1.05rem; max-width: 46ch; }
   .destaque .assistir { padding: 10px 24px; min-height: 48px; border-radius: 999px; background: var(--azul); color: #0d0f14; text-decoration: none; }
   .destaque .acoes { margin-top: 22px; align-items: center; }
-  .destaque + nav { margin-top: 12px; }
+  .melhores { margin-top: 22px; }
+  .vitrine { display: flex; flex-wrap: wrap; gap: 14px; }
+  .melhor { position: relative; display: block; padding: 0; border: 0; border-radius: 18px; overflow: hidden; background: #191c22; }
+  .melhor-deitado { flex: 1.7778 1 520px; }
+  .melhor-em-pe { flex: .5625 1 165px; }
+  .melhor .capa { border-radius: 18px; height: 100%; }
+  .melhor .capa img { height: 100%; transition: transform .35s; }
+  .melhor-deitado .capa img { aspect-ratio: 16 / 9; }
+  .melhor .capa:hover img { transform: scale(1.03); }
+  .melhor-nome { position: absolute; left: 0; right: 0; bottom: 0; padding: 46px 16px 14px; pointer-events: none;
+    background: linear-gradient(180deg, transparent, rgba(12,14,18,.92)); display: flex; flex-direction: column; }
+  .melhor-nome b { font-family: "Anton", Impact, sans-serif; font-weight: 400; text-transform: lowercase; font-size: 1.3rem; line-height: 1.1; }
+  .melhor-nome span { font-size: .8rem; color: #c9ccd3; }
+  .melhor.tocando { flex: 1 1 100%; background: none; }
+  .melhor.tocando .melhor-nome { position: static; background: none; padding: 12px 2px 4px; text-align: center; }
+  .escolha { margin-top: 56px; }
+  .escolha + nav .atalhos { margin-top: 18px; }
+  @media (max-width: 640px) { .vitrine { gap: 10px; } .melhor-deitado { flex-basis: 260px; } .melhor-em-pe { flex-basis: 96px; } .melhor-nome { padding: 34px 9px 9px; } .melhor-em-pe .melhor-nome b { font-size: 1rem; } .melhor-em-pe .melhor-nome span { display: none; } }
   @media (max-width: 640px) { .destaque { grid-template-columns: 1fr; } .destaque .capa { width: min(100%, 300px); justify-self: center; } }
   .marca { font-size: .78rem; letter-spacing: .02em; color: #a5a8b3; }
   .selo { display: inline-block; margin-right: 6px; padding: 2px 10px; border: 1.5px solid var(--linha); border-radius: 999px;
@@ -97,7 +114,7 @@
 <main>
   <!-- Página montada por src/trabalhos/criativo-paginas.ts (npm run trabalhos). Não edite à mão: mude criativo.ts. -->
   <p class="abre">anúncio, arte e vídeo</p>
-  <h1>escolha o tipo <br>de vídeo que você quer</h1>
+  <h1>vídeos que explicam <br>e vendem</h1>
   <p class="abre-texto">Cada peça leva um selo: <b>cliente</b> é trabalho feito para a marca que aparece no vídeo, <b>exemplo</b> é peça feita por minha conta para mostrar o formato. Toque na capa para assistir.</p>
   <article class="peca destaque">
     <a class="capa" href="imob-global/" data-video="imob-global/video.mp4" data-formato="em-pe" data-titulo="Vídeo: IMOB GLOBAL" aria-label="Assistir: IMOB GLOBAL"><img src="imob-global/poster.jpg" alt="Anúncio do IMOB GLOBAL: o celular recebe o aviso de uma casa à venda perto de quem passa na rua" width="720" height="1280" fetchpriority="high" decoding="async"></a>
@@ -109,6 +126,31 @@
       <p class="acoes"><a class="assistir" href="imob-global/" data-video="imob-global/video.mp4" data-formato="em-pe" data-titulo="Vídeo: IMOB GLOBAL">Assistir agora</a><a href="imob-global/" aria-label="Como foi feito: IMOB GLOBAL">Como foi feito</a></p>
     </div>
   </article>
+  <section class="melhores" aria-label="Os melhores vídeos">
+    <div class="vitrine">
+      <article class="peca melhor melhor-deitado">
+        <a class="capa" href="viveras-residencia/" data-video="viveras-residencia/video.mp4" data-formato="deitado" data-titulo="Vídeo: Viveras Life, a residência" aria-label="Assistir: Viveras Life, a residência"><img src="viveras-residencia/poster.jpg" alt="Vídeo da Viveras Life: o quarto da residência universitária com a cama, a mesa de estudo e a legenda em italiano" width="1280" height="720" decoding="async"></a>
+        <p class="melhor-nome"><b>Viveras Life, a residência</b><span>residência universitária</span></p>
+      </article>
+      <article class="peca melhor melhor-em-pe">
+        <a class="capa" href="anuncio-app-lembrina/" data-video="anuncio-app-lembrina/video.mp4" data-formato="em-pe" data-titulo="Vídeo: Lembrina" aria-label="Assistir: Lembrina"><img src="anuncio-app-lembrina/poster.jpg" alt="Anúncio do aplicativo Lembrina: a mãe que perdeu a reunião da escola olha o celular" width="720" height="1280" decoding="async"></a>
+        <p class="melhor-nome"><b>Lembrina</b><span>aplicativo</span></p>
+      </article>
+      <article class="peca melhor melhor-em-pe">
+        <a class="capa" href="reel-sainte-chapelle/" data-video="reel-sainte-chapelle/video.mp4" data-formato="em-pe" data-titulo="Vídeo: Sainte Chapelle" aria-label="Assistir: Sainte Chapelle"><img src="reel-sainte-chapelle/poster.jpg" alt="Reel com o apresentador em frente à Sainte Chapelle e legenda queimada" width="720" height="1280" decoding="async"></a>
+        <p class="melhor-nome"><b>Sainte Chapelle</b><span>viagem</span></p>
+      </article>
+      <article class="peca melhor melhor-em-pe">
+        <a class="capa" href="tm-engenharia/" data-video="tm-engenharia/video.mp4" data-formato="em-pe" data-titulo="Vídeo: TM Engenharia" aria-label="Assistir: TM Engenharia"><img src="tm-engenharia/poster.jpg" alt="Fecho do reel da TM Engenharia com a placa do logo e o maquinário no canteiro" width="720" height="1280" decoding="async"></a>
+        <p class="melhor-nome"><b>TM Engenharia</b><span>engenharia e terraplenagem</span></p>
+      </article>
+      <article class="peca melhor melhor-deitado">
+        <a class="capa" href="tutorial-petshop/" data-video="tutorial-petshop/video.mp4" data-formato="deitado" data-titulo="Vídeo: Pelo Solto em 30 segundos" aria-label="Assistir: Pelo Solto em 30 segundos"><img src="tutorial-petshop/poster.jpg" alt="Painel do pet shop de exemplo dentro do tutorial, com zoom e cursor" width="1280" height="720" decoding="async"></a>
+        <p class="melhor-nome"><b>Pelo Solto em 30 segundos</b><span>pet shop</span></p>
+      </article>
+    </div>
+  </section>
+  <h2 class="titulo-grade escolha">ou escolha pelo tipo de vídeo</h2>
   <nav aria-label="Tipos de vídeo">
     <ul class="atalhos">
       <li><a href="#ugc">UGC</a></li>

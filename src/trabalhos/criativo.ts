@@ -72,6 +72,9 @@ export interface SecaoDeVideo {
 /** A peça que abre a página, grande, antes dos atalhos. Ela continua no cartão da seção dela. */
 export const PECA_EM_DESTAQUE = 'imob-global'
 
+/** A vitrine dos melhores, escolhida pelo dono em 10/12/2026 e na ordem da tela. Cada uma continua no cartão da seção dela. */
+export const MELHORES: readonly string[] = ['viveras-residencia', 'anuncio-app-lembrina', 'reel-sainte-chapelle', 'tm-engenharia', 'tutorial-petshop']
+
 /** Quantos cartões a seção mostra antes do "Ver mais". */
 export const MAXIMO_POR_SECAO = 4
 

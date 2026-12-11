@@ -4,7 +4,7 @@ import { existsSync, readFileSync, statSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { lerCabeca } from '../../scripts/seo/jsonld.ts'
 import { encontrarTermosProibidos } from '../lib/termos-proibidos'
-import { MAXIMO_POR_SECAO, PECA_EM_DESTAQUE, SECOES_DE_VIDEO, contagemDosVideos, pecasDeVideo, secoesNoAr, type SecaoDeVideo } from './criativo'
+import { MAXIMO_POR_SECAO, MELHORES, PECA_EM_DESTAQUE, SECOES_DE_VIDEO, contagemDosVideos, pecasDeVideo, secoesNoAr, type SecaoDeVideo } from './criativo'
 import { montarPaginasDeVideo, montarSecao } from './criativo-paginas'
 
 const PASTA = 'public/trabalhos/criativo'
@@ -93,6 +93,15 @@ describe('página /trabalhos/criativo/', () => {
     expect(cartao).toContain(`data-video="${PECA_EM_DESTAQUE}/video.mp4"`)
     expect(cartao).not.toContain(' id=')
     expect(indice.split(`id="${PECA_EM_DESTAQUE}"`)).toHaveLength(2)
+  })
+  it('a vitrine dos melhores vem depois do destaque e antes dos atalhos, na ordem escolhida', () => {
+    const ini = indice.indexOf('<section class="melhores"')
+    expect(ini).toBeGreaterThan(indice.indexOf('<article class="peca destaque">'))
+    expect(ini).toBeLessThan(indice.indexOf('<ul class="atalhos">'))
+    const vitrine = indice.slice(ini, indice.indexOf('</section>', ini))
+    expect([...vitrine.matchAll(/data-video="([^"/]+)\/video\.mp4"/g)].map((m) => m[1])).toEqual(MELHORES)
+    expect(MELHORES).not.toContain(PECA_EM_DESTAQUE)
+    expect(vitrine).not.toContain('<article id=')
   })
   it('nenhum vídeo carrega antes do toque', () => {
     expect(indice).not.toMatch(/<video\b/)
