@@ -9,6 +9,7 @@ import {
   type PaginaDoVideo, type PecaDeVideo, type SecaoDeVideo,
 } from './criativo'
 import { montarPaginasDeIlustracao } from './ilustracao'
+import { montarPaginasDaApresentacao } from './apresentacao'
 import { montarPaginasDoPlanner } from './planner'
 import type { PaginaMontada } from './paginas'
 
@@ -489,5 +490,6 @@ export function montarPaginasDeVideo(): PaginaMontada[] {
       : [])),
     ...montarPaginasDeIlustracao(),
     ...montarPaginasDoPlanner(),
+    ...montarPaginasDaApresentacao(),
   ]
 }

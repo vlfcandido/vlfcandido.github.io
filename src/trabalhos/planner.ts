@@ -68,7 +68,8 @@ export function montarPaginaDoPlanner(): string {
   .paginas { list-style: none; margin-top: 34px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(26px, 4vw, 48px) clamp(16px, 2.6vw, 32px); }
   .paginas h3 { font-size: 1.6rem; margin-top: 16px; }
   .paginas p { margin-top: 4px; color: var(--suave); font-size: 1rem; }
-  .paginas li:last-child:nth-child(3n + 1) { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: clamp(16px, 2.6vw, 32px); align-items: end; }
+  /* Sete folhas: três em cima e quatro embaixo, sem folha sozinha. */
+  @media (min-width: 761px) { .paginas { grid-template-columns: repeat(12, minmax(0, 1fr)); } .paginas li { grid-column: span 3; } .paginas li:nth-child(-n + 3) { grid-column: span 4; } }
   .volta { display: inline-flex; align-items: center; min-height: 48px; margin-top: 18px; font-weight: 600; text-underline-offset: 5px; }
   @media (max-width: 760px) {
     body { padding-left: 20px; } body::before { width: 20px; background-size: 15px 100%, 7px 100%, auto; }

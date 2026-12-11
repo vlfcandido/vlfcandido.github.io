@@ -364,9 +364,9 @@ export const CATEGORIAS: readonly Categoria[] = [
   {
     // 11/12/2026, dono: porta própria para o que é imagem parada. Peça nova entra com `tipo`; com o segundo tipo, o
     // filtro aparece sozinho. As imagens são geradas com IA, e a página não diz nem sugere que foram feitas à mão.
-    id: 'arte', nome: 'Arte e design', href: '/trabalhos/arte/', contagem: '3 ilustrações e 1 planner',
+    id: 'arte', nome: 'Arte e design', href: '/trabalhos/arte/', contagem: 'Ilustração, planner e slides',
     resolve: 'A imagem que dá cara ao seu livro, à sua marca e ao seu material.',
-    descricao: 'Arte e design de Vinicius Candido: ilustração de livro com o mesmo personagem em várias cenas e planner em PDF para imprimir ou usar na tela. Veja as peças grandes.',
+    descricao: 'Arte e design de Vinicius Candido: ilustração de livro com o mesmo personagem em várias cenas, planner em PDF para imprimir e apresentação em PowerPoint para editar.',
     miniaturas: ['vigia-na-ronda', 'vigia-na-cripta', 'cidade-do-vigia'],
     avaliacoes: [],
     trabalhos: [
@@ -393,6 +393,12 @@ export const CATEGORIAS: readonly Categoria[] = [
         href: '/trabalhos/arte/planner-casa-em-obra/', botao: 'Folhear o planner', foco: 'centro',
         linha: 'Oito páginas para organizar a reforma, com as abas da trena funcionando como links.',
         alt: 'Três páginas do planner Casa em Obra: a capa com a planta, o dinheiro e a ordem dos serviços',
+      },
+      {
+        slug: 'apresentacao-mare-fria', nome: 'Maré Fria', origem: 'exemplo', ramo: 'Apresentação em PowerPoint', tipo: 'Apresentação',
+        href: '/trabalhos/arte/apresentacao-mare-fria/', botao: 'Ver os 8 slides', foco: 'centro',
+        linha: 'Oito slides editáveis para pedir investimento, ligados por uma linha de maré que não quebra.',
+        alt: 'Três slides da apresentação Maré Fria: a capa com o mar, a comparação de custo e o gráfico de temperatura',
       },
     ],
   },
