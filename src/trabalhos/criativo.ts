@@ -88,9 +88,9 @@ export const SECOES_DE_VIDEO: readonly SecaoDeVideo[] = [
     linha: 'O produto na mão, a frase que prende e o motivo para comprar.',
     pecas: [
       {
-        slug: 'suporte-grudo', nome: 'Grudô', origem: 'exemplo', ramo: 'acessório de carro · feito com IA', formato: '9:16', poster: EM_PE,
-        linha: 'Criadora virtual mostra o suporte de celular dentro do carro, fala português e fecha com uma piscada. Marca e apresentadora foram criadas com IA.',
-        etiquetas: ['9:16', '11 s', 'criadora por IA', 'legenda no ritmo da fala'],
+        slug: 'suporte-grudo', nome: 'Grudô', origem: 'exemplo', ramo: 'acessório de carro', formato: '9:16', poster: EM_PE,
+        linha: 'Criadora virtual mostra o suporte de celular dentro do carro, fala português e fecha com uma piscada. Marca e apresentadora são inventadas.',
+        etiquetas: ['9:16', '11 s', 'criadora virtual', 'legenda no ritmo da fala'],
         alt: 'Vídeo do suporte Grudô: a criadora virtual segura o suporte de celular dentro do carro e fala com a câmera',
         pagina: {
           descricao: 'Vídeo vertical de 11 segundos para TikTok Shop: uma criadora virtual apresenta um suporte de celular, com fala em português, legenda e trilha.',
@@ -98,21 +98,21 @@ export const SECOES_DE_VIDEO: readonly SecaoDeVideo[] = [
           titulo: ['produto na mão,', 'fala em português'],
           desafio: 'Loja com muitos produtos precisa de vídeo toda semana, e nem sempre há alguém para gravar.',
           ideia: 'Uma criadora virtual no lugar onde o produto é usado: dentro do carro, com luz de dia e cara de celular. Ela diz o que importa em duas frases curtas.',
-          feito: 'Roteiro, criadora e produto criados com IA, fala em português com a boca no tempo certo, legenda no ritmo, trilha e cartão da marca.',
+          feito: 'Roteiro, criadora virtual, produto, fala em português com a boca no tempo certo, legenda no ritmo, trilha e cartão da marca.',
           roteiro: [
             ['0 a 4 s', 'Ela mostra o suporte e diz que ele não cai nem na lombada.'],
             ['4 a 9 s', 'Chega o produto perto da câmera, conta que gruda com ímã e solta com uma mão só.'],
             ['9 a 11 s', 'A marca e a promessa em uma linha.'],
           ],
-          ficha: ['vertical 1080 x 1920', '11 segundos', 'criadora por IA', 'fala em português', 'legenda'],
+          ficha: ['vertical 1080 x 1920', '11 segundos', 'criadora virtual', 'fala em português', 'legenda'],
           legenda: 'Marca, produto e pessoa inventados para demonstração.',
           rodape: 'Com o seu produto, o vídeo parte das suas fotos, para a peça sair igual à que você vende.',
           cores: { fundo: '#f4f9e2', tinta: '#16200a', marca: '#4f7a00' },
         },
       },
       {
-        slug: 'chips-croqui', nome: 'Croqui', origem: 'exemplo', ramo: 'snack de batata-doce · feito com IA', formato: '9:16', poster: EM_PE,
-        linha: 'O pacote ganha vida, estoura e reaparece igual na mão de quem morde, com o som do croc. Marca, embalagem e ator foram criados com IA.',
+        slug: 'chips-croqui', nome: 'Croqui', origem: 'exemplo', ramo: 'snack de batata-doce', formato: '9:16', poster: EM_PE,
+        linha: 'O pacote ganha vida, estoura e reaparece igual na mão de quem morde, com o som do croc. Marca, embalagem e ator são inventados.',
         etiquetas: ['9:16', '11 s', 'embalagem que se mexe', 'som de verdade'],
         alt: 'Vídeo dos chips Croqui: o pacote pula na mesa e os chips de batata-doce saltam para fora',
         pagina: {
@@ -121,7 +121,7 @@ export const SECOES_DE_VIDEO: readonly SecaoDeVideo[] = [
           titulo: ['o pacote', 'não para quieto'],
           desafio: 'Mostrar a crocância de um snack em poucos segundos e manter a embalagem igual de uma cena para a outra.',
           ideia: 'Começar pelo inesperado, com o pacote pulando sozinho, e terminar no gesto que dá vontade: a mordida, com o som na frente da música.',
-          feito: 'Embalagem criada com IA e usada como referência nas duas cenas, animação do pacote, ator virtual, efeito sonoro, trilha e cartão da marca.',
+          feito: 'Embalagem inventada e usada como referência nas duas cenas, animação do pacote, ator virtual, efeito sonoro, trilha e cartão da marca.',
           roteiro: [
             ['0 a 4 s', 'O pacote balança, pula e estoura chips pela mesa.'],
             ['4 a 9 s', 'A mordida, o croc e a embalagem mostrada para a câmera.'],
@@ -141,15 +141,15 @@ export const SECOES_DE_VIDEO: readonly SecaoDeVideo[] = [
     linha: 'Alguém falando com a câmera, como quem indica para um amigo.',
     pecas: [
       {
-        slug: 'ugc-lume-skin', nome: 'Lumê Skin', origem: 'exemplo', ramo: 'skincare · feito com IA', formato: '9:16', poster: EM_PE,
+        slug: 'ugc-lume-skin', nome: 'Lumê Skin', origem: 'exemplo', ramo: 'skincare', formato: '9:16', poster: EM_PE,
         linha: 'Depoimento de 15 segundos para uma marca inventada de skincare: a pele opaca de manhã, a ordem certa dos produtos e o viço no fim.',
-        etiquetas: ['9:16', '15 s', 'apresentadora por IA'],
-        alt: 'Vídeo UGC da Lumê Skin: a apresentadora gerada por IA aplica o sérum antes do hidratante',
+        etiquetas: ['9:16', '15 s', 'apresentadora virtual'],
+        alt: 'Vídeo UGC da Lumê Skin: a apresentadora aplica o sérum antes do hidratante',
       },
       {
-        slug: 'anuncio-app-lembrina', nome: 'Lembrina', origem: 'exemplo', ramo: 'aplicativo · feito com IA', formato: '9:16', poster: EM_PE,
+        slug: 'anuncio-app-lembrina', nome: 'Lembrina', origem: 'exemplo', ramo: 'aplicativo', formato: '9:16', poster: EM_PE,
         linha: 'Anúncio de app da agenda da casa, para uma marca inventada: a reunião da escola que passou, o aviso na tela de bloqueio e a semana organizada.',
-        etiquetas: ['9:16', '30 s', 'narração + atriz por IA'],
+        etiquetas: ['9:16', '30 s', 'narração + atriz'],
         alt: 'Anúncio do aplicativo Lembrina: a mãe que perdeu a reunião da escola olha o celular',
       },
     ],
@@ -210,7 +210,7 @@ export const SECOES_DE_VIDEO: readonly SecaoDeVideo[] = [
         },
       },
       {
-        slug: 'casa-norte', nome: 'Casa Norte', origem: 'exemplo', ramo: 'atacado de construção · feito com IA', formato: '16:9', poster: DEITADO,
+        slug: 'casa-norte', nome: 'Casa Norte', origem: 'exemplo', ramo: 'atacado de construção', formato: '16:9', poster: DEITADO,
         linha: 'Marca inventada, três produtos na tela: o painel com o pedido faturado, o WhatsApp respondendo com o estoque e a loja vendendo do mesmo estoque.',
         etiquetas: ['16:9 e 9:16', '40 s', 'telas gravadas + narração'], temVertical: true,
         alt: 'Painel do sistema da Casa Norte com o pedido 2148 faturado',
@@ -352,9 +352,9 @@ export const SECOES_DE_VIDEO: readonly SecaoDeVideo[] = [
     linha: 'Um assunto contado com narração, imagem e trilha.',
     pecas: [
       {
-        slug: 'documentario-rio-saara', nome: 'O rio sob o Saara', origem: 'exemplo', ramo: 'mini documentário · espanhol · feito com IA', formato: '16:9', poster: DEITADO,
+        slug: 'documentario-rio-saara', nome: 'O rio sob o Saara', origem: 'exemplo', ramo: 'mini documentário · espanhol', formato: '16:9', poster: DEITADO,
         linha: 'Mini documentário narrado em espanhol sobre o rio artificial da Líbia: da duna vazia à água chegando à cidade.',
-        etiquetas: ['16:9', '26 s', 'narração + cenas por IA'],
+        etiquetas: ['16:9', '26 s', 'narração + cenas'],
         alt: 'Homem caminha ao lado de tubos gigantes de concreto no deserto do Saara',
       },
     ],

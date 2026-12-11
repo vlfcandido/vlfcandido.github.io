@@ -341,7 +341,7 @@ ${secoes.map(montarSecao).join('\n')}
   <p class="veja">Procura ilustração? <a href="/trabalhos/arte/">Ver Arte e design</a></p>
   <footer class="nota">
     <p><b>Cliente:</b> vídeo feito para a marca que aparece nele.</p>
-    <p><b>Exemplo:</b> marca inventada, produto meu ou prévia para mostrar uma ideia. Nas marcas inventadas, os horários, os preços e as pessoas são de exemplo, e as pessoas dos vídeos feitos com IA foram geradas.</p>
+    <p><b>Exemplo:</b> marca inventada, produto meu ou prévia para mostrar uma ideia. Nas marcas inventadas, os horários, os preços e as pessoas são de exemplo, e as pessoas dos vídeos não são reais.</p>
   </footer>
 </main>
 <script>

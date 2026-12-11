@@ -356,7 +356,7 @@ export const CATEGORIAS: readonly Categoria[] = [
       }),
       video('documentario-rio-saara', {
         nome: 'O rio sob o Saara', origem: 'exemplo', ramo: 'Mini documentário', botao: 'Ver o vídeo de 26 s',
-        linha: 'Um fato grande em 26 segundos, com narração em espanhol e cenas feitas com IA, sem filmagem.',
+        linha: 'Um fato grande em 26 segundos, com narração em espanhol.',
         alt: 'Tubos gigantes de concreto no deserto do Saara',
       }),
     ],
