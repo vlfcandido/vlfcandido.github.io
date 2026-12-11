@@ -85,8 +85,56 @@ const EM_PE = [720, 1280] as const
 export const SECOES_DE_VIDEO: readonly SecaoDeVideo[] = [
   {
     id: 'tiktok-shop', nome: 'Produto e TikTok Shop', atalho: 'TikTok Shop',
-    linha: 'O produto na mão, o preço na tela e o caminho para comprar.',
-    pecas: [],
+    linha: 'O produto na mão, a frase que prende e o motivo para comprar.',
+    pecas: [
+      {
+        slug: 'suporte-grudo', nome: 'Grudô', origem: 'exemplo', ramo: 'acessório de carro · feito com IA', formato: '9:16', poster: EM_PE,
+        linha: 'Criadora virtual mostra o suporte de celular dentro do carro, fala português e fecha com uma piscada. Marca e apresentadora foram criadas com IA.',
+        etiquetas: ['9:16', '11 s', 'criadora por IA', 'legenda no ritmo da fala'],
+        alt: 'Vídeo do suporte Grudô: a criadora virtual segura o suporte de celular dentro do carro e fala com a câmera',
+        pagina: {
+          descricao: 'Vídeo vertical de 11 segundos para TikTok Shop: uma criadora virtual apresenta um suporte de celular, com fala em português, legenda e trilha.',
+          sobre: 'grudô · marca inventada',
+          titulo: ['produto na mão,', 'fala em português'],
+          desafio: 'Loja com muitos produtos precisa de vídeo toda semana, e nem sempre há alguém para gravar.',
+          ideia: 'Uma criadora virtual no lugar onde o produto é usado: dentro do carro, com luz de dia e cara de celular. Ela diz o que importa em duas frases curtas.',
+          feito: 'Roteiro, criadora e produto criados com IA, fala em português com a boca no tempo certo, legenda no ritmo, trilha e cartão da marca.',
+          roteiro: [
+            ['0 a 4 s', 'Ela mostra o suporte e diz que ele não cai nem na lombada.'],
+            ['4 a 9 s', 'Chega o produto perto da câmera, conta que gruda com ímã e solta com uma mão só.'],
+            ['9 a 11 s', 'A marca e a promessa em uma linha.'],
+          ],
+          ficha: ['vertical 1080 x 1920', '11 segundos', 'criadora por IA', 'fala em português', 'legenda'],
+          legenda: 'Marca, produto e pessoa inventados para demonstração.',
+          rodape: 'Com o seu produto, o vídeo parte das suas fotos, para a peça sair igual à que você vende.',
+          cores: { fundo: '#f4f9e2', tinta: '#16200a', marca: '#4f7a00' },
+        },
+      },
+      {
+        slug: 'chips-croqui', nome: 'Croqui', origem: 'exemplo', ramo: 'snack de batata-doce · feito com IA', formato: '9:16', poster: EM_PE,
+        linha: 'O pacote ganha vida, estoura e reaparece igual na mão de quem morde, com o som do croc. Marca, embalagem e ator foram criados com IA.',
+        etiquetas: ['9:16', '11 s', 'embalagem que se mexe', 'som de verdade'],
+        alt: 'Vídeo dos chips Croqui: o pacote pula na mesa e os chips de batata-doce saltam para fora',
+        pagina: {
+          descricao: 'Vídeo vertical de 11 segundos para uma marca inventada de chips: o pacote ganha vida, e a mesma embalagem aparece na mão de quem come.',
+          sobre: 'croqui · marca inventada',
+          titulo: ['o pacote', 'não para quieto'],
+          desafio: 'Mostrar a crocância de um snack em poucos segundos e manter a embalagem igual de uma cena para a outra.',
+          ideia: 'Começar pelo inesperado, com o pacote pulando sozinho, e terminar no gesto que dá vontade: a mordida, com o som na frente da música.',
+          feito: 'Embalagem criada com IA e usada como referência nas duas cenas, animação do pacote, ator virtual, efeito sonoro, trilha e cartão da marca.',
+          roteiro: [
+            ['0 a 4 s', 'O pacote balança, pula e estoura chips pela mesa.'],
+            ['4 a 9 s', 'A mordida, o croc e a embalagem mostrada para a câmera.'],
+            ['9 a 11 s', 'A marca e a promessa em uma linha.'],
+          ],
+          ficha: ['vertical 1080 x 1920', '11 segundos', 'embalagem consistente', 'efeito sonoro', 'trilha'],
+          legenda: 'Marca, embalagem e pessoa inventadas para demonstração.',
+          rodape: 'Com a sua embalagem, o vídeo parte das suas fotos, para logo, cor e texto ficarem como são.',
+          cores: { fundo: '#fff3e6', tinta: '#2a1608', marca: '#c64a06' },
+        },
+      },
+    ],
+    vejaTambem: ['ugc-lume-skin'],
   },
   {
     id: 'ugc', nome: 'UGC e reels', atalho: 'UGC',
