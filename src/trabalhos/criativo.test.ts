@@ -56,9 +56,9 @@ describe('página /trabalhos/criativo/', () => {
   })
   it('mostra só as seções com peça, na ordem, e um atalho para cada uma', () => {
     const noAr = secoesNoAr().map((s) => s.id)
-    expect([...indice.matchAll(/<section class="tipo" id="([^"]+)">/g)].map((m) => m[1])).toEqual([...noAr, 'ilustracao'])
+    expect([...indice.matchAll(/<section class="tipo" id="([^"]+)">/g)].map((m) => m[1])).toEqual(noAr)
     const atalhos = indice.slice(indice.indexOf('<ul class="atalhos">'), indice.indexOf('</nav>'))
-    expect([...atalhos.matchAll(/href="#([^"]+)"/g)].map((m) => m[1])).toEqual([...noAr, 'ilustracao'])
+    expect([...atalhos.matchAll(/href="#([^"]+)"/g)].map((m) => m[1])).toEqual([...noAr, 'tudo'])
     for (const s of SECOES_DE_VIDEO.filter((v) => !v.pecas.length)) expect(indice, s.id).not.toContain(`"#${s.id}"`)
   })
   it('a primeira peça basta para a seção vazia entrar no ar', () => {
@@ -107,7 +107,7 @@ describe('página /trabalhos/criativo/', () => {
     expect(indice).not.toMatch(/<video\b/)
     expect(indice).toContain("v.preload='none'")
     expect(indice).toContain('v.controls=true')
-    expect((indice.match(/<img [^>]*loading="lazy"/g) ?? []).length).toBe(pecas.length + 1) // os vídeos e a ilustração
+    expect((indice.match(/<img [^>]*loading="lazy"/g) ?? []).length).toBe(pecas.length + secoesNoAr().length) // os cartões e um quadro por tipo
     for (const { arquivo, html } of montarPaginasDeVideo().slice(1)) {
       for (const [tag] of html.matchAll(/<video\b[^>]*>/g)) {
         expect(tag, arquivo).toContain('preload="none"')

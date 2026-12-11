@@ -29,6 +29,8 @@ export interface Trabalho {
   alt: string
   /** Ponto do print que fica à vista quando a miniatura é cortada (padrão: o canto de cima, à esquerda). */
   foco?: 'centro'
+  /** Tipo de arte ("Ilustração", "Apresentação"). Com dois tipos ou mais, a página da categoria ganha o filtro. */
+  tipo?: string
   /**
    * Quando o protótipo foi feito (`AAAA-MM-DDTHH:MM`, horário de Brasília). Só os exemplos que vieram de protótipo
    * têm: é o que ordena a faixa "Protótipos recentes" da home (`prototiposRecentes`).
@@ -46,7 +48,7 @@ export interface AvaliacaoDaCategoria {
 
 /** Uma porta de /trabalhos/. */
 export interface Categoria {
-  id: 'ia' | 'loja' | 'sistema' | 'site' | 'ux' | 'video'
+  id: 'ia' | 'loja' | 'sistema' | 'site' | 'ux' | 'video' | 'arte'
   nome: string
   /** Uma linha do que a categoria resolve, na língua de quem compra. */
   resolve: string
@@ -101,7 +103,7 @@ function video(slug: string, dados: Omit<Trabalho, 'slug' | 'href'>): Trabalho {
 }
 
 /**
- * As seis portas, na ordem da página. Cada trabalho aparece em uma categoria só.
+ * As sete portas, na ordem da página. Cada trabalho aparece em uma categoria só.
  * O mapa comentado, com o que ainda falta entrar, está em docs/categorias.md.
  */
 export const CATEGORIAS: readonly Categoria[] = [
@@ -321,7 +323,8 @@ export const CATEGORIAS: readonly Categoria[] = [
   {
     // A página de vídeo e arte já existe (/trabalhos/criativo/) e mostra todos os vídeos, inclusive os de sistema.
     // Aqui ficam só os que não entram em outra categoria; a porta conta o que a página mostra (o teste confere).
-    id: 'video', nome: 'Vídeo e arte', href: '/trabalhos/criativo/', contagem: contagemDosVideos(),
+    // 11/12/2026, dono: a ilustração ficava escondida no fim de 20 vídeos. Antes: uma porta só, 'Vídeo e arte'.
+    id: 'video', nome: 'Vídeo', href: '/trabalhos/criativo/', contagem: contagemDosVideos(),
     resolve: 'Anúncio, reel e vídeo do seu produto, do roteiro ao arquivo final.',
     miniaturas: ['reel-sainte-chapelle', 'casa-norte', 'assinatura-padaria'],
     avaliacoes: [],
@@ -358,9 +361,38 @@ export const CATEGORIAS: readonly Categoria[] = [
       }),
     ],
   },
+  {
+    // 11/12/2026, dono: porta própria para o que é imagem parada. Peça nova entra com `tipo`; com o segundo tipo, o
+    // filtro aparece sozinho. As imagens são geradas com IA, e a página não diz nem sugere que foram feitas à mão.
+    id: 'arte', nome: 'Arte e design', href: '/trabalhos/arte/', contagem: '3 ilustrações',
+    resolve: 'A imagem que dá cara ao seu livro, à sua marca e ao seu material.',
+    descricao: 'Arte e design de Vinicius Candido: ilustração de livro com o mesmo personagem em várias cenas, mantendo rosto, roupa e luz. Veja as peças em tamanho grande.',
+    miniaturas: ['vigia-na-ronda', 'vigia-na-cripta', 'cidade-do-vigia'],
+    avaliacoes: [],
+    trabalhos: [
+      {
+        slug: 'vigia-na-ronda', nome: 'O vigia, na ronda', origem: 'exemplo', ramo: 'Personagem de livro', tipo: 'Ilustração',
+        href: '/trabalhos/criativo/vigia-da-noite/', botao: 'Ver as ilustrações', foco: 'centro',
+        linha: 'O personagem de referência: rosto, roupa, chaves e lanterna que se repetem no livro inteiro.',
+        alt: 'O vigia com gibão azul e capuz escuro, erguendo a lanterna na rua de pedra',
+      },
+      {
+        slug: 'vigia-na-cripta', nome: 'O vigia, na cripta', origem: 'exemplo', ramo: 'Cena de livro', tipo: 'Ilustração',
+        href: '/trabalhos/criativo/vigia-da-noite/', botao: 'Comparar as duas cenas', foco: 'centro',
+        linha: 'O mesmo homem em outra pose e outra luz, com a mesma cicatriz na testa.',
+        alt: 'O mesmo vigia ajoelhado na beira da escada da cripta, com a lanterna no chão',
+      },
+      {
+        slug: 'cidade-do-vigia', nome: 'A cidade do vigia', origem: 'exemplo', ramo: 'Cenário de livro', tipo: 'Ilustração',
+        href: '/trabalhos/criativo/vigia-da-noite/', botao: 'Ver o cenário inteiro', foco: 'centro',
+        linha: 'Uma cidade de 1430 antes do amanhecer: história nas casas e na torre, fantasia no céu.',
+        alt: 'Cidade murada à beira do rio, com a torre em obra e uma única janela acesa',
+      },
+    ],
+  },
 ]
 
-/** As categorias cuja página este módulo monta (a de vídeo e arte é /trabalhos/criativo/, que já existia). */
+/** As categorias cuja página este módulo monta (a de vídeo é /trabalhos/criativo/, que já existia). */
 export const CATEGORIAS_COM_PAGINA: readonly Categoria[] = CATEGORIAS.filter((c) => c.id !== 'video')
 
 /** Rótulo do selo de origem no cartão. */

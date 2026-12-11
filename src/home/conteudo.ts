@@ -392,7 +392,7 @@ export function conteudoHome() {
       // Antes: 'Abrir e testar as dez'.
       verTodas: 'Ver trabalhos por categoria',
       // 09/11/2026: as peças de criativo (vídeo e arte) moram em /trabalhos/criativo/ e entram por aqui.
-      verCriativo: 'Vídeo e arte',
+      verCriativo: 'Vídeo',
     },
     prototipo: {
       titulo: 'Veja o seu sistema funcionando antes de fechar.',

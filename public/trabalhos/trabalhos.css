@@ -129,8 +129,10 @@ img{display:block;max-width:100%}
   .portas>li:last-child:nth-child(odd){grid-column:1/-1}
 }
 @media(min-width:1100px){
-  .portas{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  /* 11/12/2026: sete portas. Quatro em cima e três embaixo, com Arte e design em dobro de largura. Antes: três por linha. */
+  .portas{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
   .portas>li:last-child:nth-child(odd){grid-column:auto}
+  .portas>li.larga:last-child:nth-child(odd){grid-column:span 2}
   .porta{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;min-height:452px;padding:20px 20px 0}
   .porta-texto{gap:8px}
   .porta-resolve{min-height:5.6em}
@@ -139,6 +141,12 @@ img{display:block;max-width:100%}
   .porta-pilha img{width:176px;height:110px;border-radius:10px}
   .porta-pilha img:nth-child(2){left:12px;top:56px}
   .porta-pilha img:nth-child(3){left:24px;top:112px}
+  .larga .porta{grid-template-columns:minmax(0,200px) minmax(0,1fr);grid-template-rows:minmax(0,1fr);column-gap:20px;padding:20px}
+  .larga .porta-pilha{height:auto;margin:-20px -20px -20px 0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px;overflow:hidden}
+  .larga .porta-pilha img,.larga .porta-pilha img:nth-child(n){position:static;width:100%;height:100%;min-height:452px;border-radius:0;box-shadow:none;object-position:43% 50%}
+  .larga .porta-pilha img:nth-child(2){object-position:41% 50%}
+  .larga .porta-pilha img:nth-child(3){object-position:54% 50%}
+  .larga .porta:hover .porta-pilha img:nth-child(n){transform:scale(1.03)}
 }
 .duvida{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-block:16px 40px;padding:14px 16px 14px 20px;border-radius:18px;background:var(--raso)}
 .duvida p{max-width:60ch;line-height:1.45}
@@ -250,3 +258,12 @@ img{display:block;max-width:100%}
   .cartao-img img{object-fit:cover;object-position:center}
   .cartao-corpo{padding:16px 18px 18px}
 }
+/* 11/12/2026, Arte e design: a imagem vai grande em cima, e o filtro por tipo fica logo antes da grade. */
+.cartoes-arte .cartao{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;min-height:0}
+.cartoes-arte .cartao-img{aspect-ratio:16/10;border-right:0;border-bottom:1px solid var(--linha)}
+.cartoes-arte .cartao-img img{object-position:center}
+.cartoes li[hidden]{display:none}
+.filtro ul{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.filtro a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--linha);background:var(--alto);color:var(--tinta);font-weight:600;font-size:.95rem;text-decoration:none}
+.filtro a[aria-current]{background:var(--sol);border-color:transparent;color:var(--on-sol)}
+.filtro a:focus-visible{outline:3px solid var(--sol);outline-offset:3px}

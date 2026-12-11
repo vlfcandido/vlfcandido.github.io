@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vídeo e arte · Vinicius Candido</title>
+<title>Vídeo · Vinicius Candido</title>
 <meta name="description" content="Vídeos separados por tipo de pedido: UGC, serviço local, institucional, app e sistema, documentário, tutorial e edição. São 20 vídeos, 8 de cliente, e os outros são exemplos feitos do zero.">
 <link rel="canonical" href="https://vlfcandido.github.io/trabalhos/criativo/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Vídeo e arte · Vinicius Candido">
+<meta property="og:title" content="Vídeo · Vinicius Candido">
 <meta property="og:description" content="Vídeos por tipo de pedido: trabalhos de cliente e exemplos feitos do zero, do roteiro ao arquivo final.">
 <meta property="og:image" content="https://vlfcandido.github.io/trabalhos/criativo/imob-global/poster.jpg">
 <meta name="theme-color" content="#14161a">
@@ -30,7 +30,27 @@
   h1 { font-family: "Anton", Impact, sans-serif; font-weight: 400; text-transform: lowercase; font-size: clamp(2.6rem, 7vw, 4.6rem);
     line-height: .92; margin-top: 12px; letter-spacing: -.01em; }
   .abre-texto { margin-top: 22px; max-width: 62ch; color: #c9ccd3; font-size: 1.02rem; }
-  .atalhos { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px; list-style: none; }
+  /* Os tipos: quadros com foto enquanto ninguém escolheu; depois da escolha, viram uma linha de botões. */
+  .atalhos { margin-top: 28px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; list-style: none; }
+  .atalhos img { display: none; }
+  html:not(.com-tipo) .atalhos .quadro { position: relative; display: block; padding: 0; border-radius: 18px; overflow: hidden; aspect-ratio: 1; }
+  html:not(.com-tipo) .atalhos .quadro img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; transition: transform .35s; }
+  html:not(.com-tipo) .atalhos .em-pe img { object-position: 50% 17%; }
+  html:not(.com-tipo) .atalhos [href="#servico-local"] img { object-position: 50% 82%; }
+  html:not(.com-tipo) .atalhos [href="#app"] img { object-position: 50% 8%; }
+  html:not(.com-tipo) .atalhos .quadro:hover img { transform: scale(1.04); }
+  html:not(.com-tipo) .atalhos .quadro span { position: absolute; left: 0; right: 0; bottom: 0; padding: 56px 16px 13px; background: linear-gradient(180deg, transparent, rgba(12,14,18,.93) 62%); line-height: 1.2; font-size: 1.05rem; }
+  .atalhos .quadro small { display: block; margin-top: 2px; font-size: .82rem; font-weight: 400; color: #c9ccd3; }
+  html:not(.com-tipo) .atalhos .tudo { grid-column: 1 / -1; justify-self: start; }
+  .com-tipo .atalhos { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 0; }
+  .com-tipo .atalhos small { display: none; }
+  .com-tipo .atalhos a[aria-current] { background: #f2efe8; border-color: #f2efe8; color: #14161a; }
+  .com-filtro .tipo { display: none; }
+  .com-filtro .tipo.aberto { display: block; }
+  .com-tipo .destaque, .com-tipo .melhores, .com-tipo .escolha, .com-tipo .abre-texto { display: none; }
+  .com-tipo nav { margin-top: 30px; }
+  .com-tipo .tipo { margin-top: 44px; }
+  @media (max-width: 860px) { .atalhos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
   .atalhos a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px; border: 2px solid var(--linha);
     border-radius: 999px; background: #191c22; text-decoration: none; font-weight: 600; font-size: .92rem; transition: border-color .2s; }
   .atalhos a:hover { border-color: var(--azul); }
@@ -93,12 +113,6 @@
   .acoes { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 0 20px; font-size: .88rem; font-weight: 600; }
   .acoes a { display: inline-flex; align-items: center; min-height: 40px; text-decoration-color: var(--azul); text-decoration-thickness: 2px; text-underline-offset: 4px; }
   .mais { margin-top: 26px; }
-  .arte { margin-top: 24px; display: grid; grid-template-columns: minmax(0, 1.35fr) 1fr; gap: clamp(20px, 3.5vw, 40px); align-items: center; padding: 20px;
-    border: 2px solid var(--linha); border-radius: 22px; background: #191c22; transition: border-color .2s; }
-  .arte:hover { border-color: var(--azul); }
-  .arte img { width: 100%; height: auto; display: block; border-radius: 12px; }
-  .arte h3 { font-family: "Anton", Impact, sans-serif; font-weight: 400; text-transform: lowercase; font-size: 1.9rem; line-height: 1.05; margin-top: 10px; }
-  @media (max-width: 640px) { .arte { grid-template-columns: 1fr; padding: 16px; } }
   .mais summary { display: inline-flex; align-items: center; min-height: 48px; padding: 10px 22px; border: 2px solid var(--linha);
     border-radius: 999px; font-weight: 600; font-size: .95rem; cursor: pointer; list-style: none; transition: border-color .2s; }
   .mais summary::-webkit-details-marker { display: none; }
@@ -113,13 +127,14 @@
 </style>
 </head>
 <body>
+<script>document.documentElement.classList.add('com-filtro')</script>
 <header class="topo">
   <a href="/trabalhos/">← Trabalhos</a>
-  <span>criativo e vídeo</span>
+  <span>vídeo</span>
 </header>
 <main>
   <!-- Página montada por src/trabalhos/criativo-paginas.ts (npm run trabalhos). Não edite à mão: mude criativo.ts. -->
-  <p class="abre">anúncio, arte e vídeo</p>
+  <p class="abre">anúncio, reel e vídeo de produto</p>
   <h1>vídeos que explicam <br>e vendem</h1>
   <p class="abre-texto">Cada peça leva um selo: <b>cliente</b> é trabalho feito para a marca que aparece no vídeo, <b>exemplo</b> é peça feita por minha conta para mostrar o formato. Toque na capa para assistir.</p>
   <article class="peca destaque">
@@ -159,15 +174,15 @@
   <h2 class="titulo-grade escolha">ou escolha pelo tipo de vídeo</h2>
   <nav aria-label="Tipos de vídeo">
     <ul class="atalhos">
-      <li><a href="#tiktok-shop">TikTok Shop</a></li>
-      <li><a href="#ugc">UGC</a></li>
-      <li><a href="#servico-local">Serviço local</a></li>
-      <li><a href="#institucional">Institucional</a></li>
-      <li><a href="#app">App e sistema</a></li>
-      <li><a href="#documentario">Documentário</a></li>
-      <li><a href="#tutorial">Tutorial</a></li>
-      <li><a href="#edicao">Edição</a></li>
-      <li><a href="#ilustracao">Ilustração</a></li>
+      <li><a class="quadro em-pe" href="#tiktok-shop"><img src="suporte-grudo/poster.jpg" alt="" width="720" height="1280" loading="lazy" decoding="async"><span>TikTok Shop<small>2 vídeos</small></span></a></li>
+      <li><a class="quadro em-pe" href="#ugc"><img src="ugc-lume-skin/poster.jpg" alt="" width="720" height="1280" loading="lazy" decoding="async"><span>UGC<small>2 vídeos</small></span></a></li>
+      <li><a class="quadro em-pe" href="#servico-local"><img src="tm-engenharia/poster.jpg" alt="" width="720" height="1280" loading="lazy" decoding="async"><span>Serviço local<small>3 vídeos</small></span></a></li>
+      <li><a class="quadro" href="#institucional"><img src="viveras-residencia/poster.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async"><span>Institucional<small>2 vídeos</small></span></a></li>
+      <li><a class="quadro em-pe" href="#app"><img src="imob-global/poster.jpg" alt="" width="720" height="1280" loading="lazy" decoding="async"><span>App e sistema<small>7 vídeos</small></span></a></li>
+      <li><a class="quadro" href="#documentario"><img src="documentario-rio-saara/poster.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async"><span>Documentário<small>1 vídeo</small></span></a></li>
+      <li><a class="quadro" href="#tutorial"><img src="acervo-da-familia/poster.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async"><span>Tutorial<small>2 vídeos</small></span></a></li>
+      <li><a class="quadro em-pe" href="#edicao"><img src="reel-sainte-chapelle/poster.jpg" alt="" width="720" height="1280" loading="lazy" decoding="async"><span>Edição<small>1 vídeo</small></span></a></li>
+      <li class="tudo"><a href="#tudo">Ver os 20 vídeos</a></li>
     </ul>
   </nav>
   <section class="tipo" id="tiktok-shop">
@@ -427,19 +442,7 @@
     </div>
     <p class="veja">Veja também: <a href="#tm-engenharia">TM Engenharia</a></p>
   </section>
-  <section class="tipo" id="ilustracao">
-    <h2 class="titulo-grade">Ilustração de livro</h2>
-    <p class="tipo-linha">Personagem que continua o mesmo de uma página para a outra.</p>
-    <article class="arte" id="vigia-da-noite">
-      <a href="vigia-da-noite/" aria-label="Ver as ilustrações: O vigia da noite"><img src="vigia-da-noite/poster.jpg" alt="Cidade medieval antes do amanhecer, com uma janela acesa e um vigia de lanterna na ponte" width="1280" height="720" loading="lazy" decoding="async"></a>
-      <div>
-        <p class="marca"><span class="selo selo-exemplo">exemplo</span> ficção histórica · fantasia sombria</p>
-        <h3>O vigia da noite</h3>
-        <p class="peca-linha">Um personagem, duas cenas e a cidade dele, por volta de 1430, com o mesmo traço, a mesma paleta e a mesma luz.</p>
-        <p class="acoes"><a href="vigia-da-noite/">Ver as ilustrações</a></p>
-      </div>
-    </article>
-  </section>
+  <p class="veja">Procura ilustração? <a href="/trabalhos/arte/">Ver Arte e design</a></p>
   <footer class="nota">
     <p><b>Cliente:</b> vídeo feito para a marca que aparece nele.</p>
     <p><b>Exemplo:</b> marca inventada, produto meu ou prévia para mostrar uma ideia. Nas marcas inventadas, os horários, os preços e as pessoas são de exemplo, e as pessoas dos vídeos feitos com IA foram geradas.</p>
@@ -467,6 +470,19 @@
   });
   // Um vídeo por vez, também quando a pessoa volta a um que já tinha aberto.
   document.addEventListener('play',function(e){document.querySelectorAll('.tela video').forEach(function(v){if(v!==e.target)v.pause()})},true);
+  // Os tipos: sem escolha, a página mostra os quadros; com #ugc, só a seção de UGC; com #<peça>, a seção dela; com #tudo, todas.
+  var raiz=document.documentElement,secoes=[].slice.call(document.querySelectorAll('.tipo')),atalhos=[].slice.call(document.querySelectorAll('.atalhos a'));
+  function escolher(){
+    var h=decodeURIComponent(location.hash.slice(1));
+    if(h==='ilustracao'){location.replace('/trabalhos/arte/');return}
+    var alvo=h&&document.getElementById(h),tipo=alvo&&alvo.closest('.tipo'),id=h==='tudo'?'tudo':tipo?tipo.id:'';
+    raiz.classList.toggle('com-tipo',!!id);
+    secoes.forEach(function(s){s.classList.toggle('aberto',id==='tudo'||s.id===id)});
+    atalhos.forEach(function(a){a.hash==='#'+id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')});
+    document.querySelectorAll('.tela video').forEach(function(v){v.pause()});
+    if(id&&(h==='tudo'||h===id))scrollTo(0,0);else if(alvo)alvo.scrollIntoView();
+  }
+  addEventListener('hashchange',escolher);escolher();
   // Link para uma peça que está dentro do "Ver mais": abre o bloco antes de ir até ela.
   function abrirAlvo(){var a=location.hash.length>1&&document.getElementById(decodeURIComponent(location.hash.slice(1))),m=a&&a.closest('details');if(m&&!m.open){m.open=true;a.scrollIntoView()}}
   addEventListener('hashchange',abrirAlvo);abrirAlvo();

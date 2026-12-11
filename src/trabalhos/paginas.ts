@@ -185,12 +185,14 @@ const NOTA = `<section class="nota">
   </section>`
 
 /** Fundo de cada porta, na ordem: tinta, papel e sol, como as capas do mural da home. */
-const FUNDO_DA_PORTA: Record<Categoria['id'], 'tinta' | 'papel' | 'sol'> = { ia: 'tinta', loja: 'papel', sistema: 'sol', site: 'papel', ux: 'tinta', video: 'sol' }
+const FUNDO_DA_PORTA: Record<Categoria['id'], 'tinta' | 'papel' | 'sol'> = { ia: 'tinta', loja: 'papel', sistema: 'sol', site: 'papel', ux: 'tinta', video: 'sol', arte: 'papel' }
 
 /** Uma porta: o link inteiro, com nome, linha, contagem e a pilha de três telas. */
 function porta(c: Categoria): string {
-  const pilha = c.miniaturas.map((m) => `<img src="/trabalhos/img/mini/${m}.webp" width="480" height="300" alt="" decoding="async">`).join('')
-  return `      <li><a class="porta porta-${FUNDO_DA_PORTA[c.id]}" href="${c.href}">
+  // A de arte é larga e mostra a imagem alta: pede a capa grande nas telas que precisam.
+  const grande = (m: string) => (c.id === 'arte' ? ` srcset="/trabalhos/img/mini/${m}.webp 480w, /trabalhos/img/${m}.jpg 1000w" sizes="(min-width:1100px) 720px, 104px"` : '')
+  const pilha = c.miniaturas.map((m) => `<img src="/trabalhos/img/mini/${m}.webp"${grande(m)} width="480" height="300" alt="" decoding="async">`).join('')
+  return `      <li${c.id === 'arte' ? ' class="larga"' : ''}><a class="porta porta-${FUNDO_DA_PORTA[c.id]}" href="${c.href}">
         <div class="porta-texto">
           <h2 class="porta-nome"><span>${esc(c.nome)}</span></h2>
           <p class="porta-resolve">${esc(c.resolve)}</p>
@@ -217,7 +219,7 @@ export function montarPortas(): string {
     descricao: `Trabalhos de Vinicius Candido por categoria: ${listaDeCategorias()}. Em cada uma, trabalhos feitos para clientes e exemplos para abrir e testar.`,
     caminho: '/trabalhos/',
     imagem: '/trabalhos/og.png',
-    altDaImagem: 'As seis categorias de trabalho de Vinicius Candido, cada uma com três telas de exemplo',
+    altDaImagem: 'As categorias de trabalho de Vinicius Candido, com telas de exemplo',
   })}
 <body>
 ${cabecalho('./', 'page')}
@@ -225,7 +227,7 @@ ${cabecalho('./', 'page')}
   <!-- Página montada por src/trabalhos/paginas.ts (npm run trabalhos). Não edite à mão: mude categorias.ts. -->
   <section class="topo">
     <h1>Escolha o que você precisa</h1>
-    <p class="topo-lede">Seis tipos de trabalho. Em cada um, o que já fiz para cliente e exemplos para você abrir e testar.</p>
+    <p class="topo-lede">Sete tipos de trabalho. Em cada um, o que já fiz para cliente e exemplos para você abrir e testar.</p>
   </section>
   <nav aria-label="Trabalhos por categoria">
     <ul class="portas">
@@ -251,18 +253,43 @@ ${medicao('trabalhos')}
 `
 }
 
+/** Âncora de um tipo de arte: "Apresentação" vira "apresentacao". É o link que a conversa manda. */
+export function ancoraDoTipo(tipo: string): string {
+  return tipo.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+}
+
+/**
+ * O filtro por tipo, para categoria com dois tipos ou mais. Sem script, os links não fazem nada e tudo fica à vista.
+ *
+ * @param trabalhos os trabalhos da categoria.
+ * @returns o `<nav>` com "Tudo" e um link por tipo, ou nada quando só há um tipo.
+ */
+export function filtroPorTipo(trabalhos: readonly Trabalho[]): string {
+  const tipos = [...new Set(trabalhos.map((t) => t.tipo).filter((t) => t !== undefined))]
+  if (tipos.length < 2) return ''
+  return `<nav class="filtro" aria-label="Tipos de arte"><ul><li><a href="#tudo" aria-current="true">Tudo</a></li>${tipos.map((t) => `<li><a href="#${ancoraDoTipo(t)}">${esc(t)}</a></li>`).join('')}</ul></nav>
+    `
+}
+
+/** Mostra só o tipo do endereço (#ilustracao); sem tipo conhecido, mostra tudo. Vale para o link direto e para o "voltar". */
+const SCRIPT_DO_FILTRO = `(function(){var f=document.querySelector('.filtro');if(!f)return;var ls=[].slice.call(f.querySelectorAll('a')),cs=[].slice.call(document.querySelectorAll('li[data-tipo]'));
+function aplicar(){var h=location.hash.slice(1),tem=cs.some(function(c){return c.dataset.tipo===h});ls.forEach(function(a){(a.hash.slice(1)===(tem?h:'tudo'))?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')});
+cs.forEach(function(c){c.hidden=tem&&c.dataset.tipo!==h});var m=document.querySelector('.mais');if(m&&tem)m.open=true}
+addEventListener('hashchange',aplicar);aplicar()})();
+`
+
 /**
  * Um cartão baixo: miniatura, selo de origem, nome, a linha do problema e o botão que abre o cartão inteiro.
  * 08/12/2026, dono: no celular a versão alta numa coluna de 112 px deixava o aparelho "comprido". Agora o cartão
  * empilha e a miniatura de 480 x 300 vai inteira em cima do texto, igual no PC. Antes (07/12): `<source>` com a
  * versão alta (`<slug>-alto.webp`) até 899 px.
  */
-function cartao(t: Trabalho): string {
+function cartao(t: Trabalho, grande = false): string {
   const externo = !t.href.startsWith('/')
   const alvo = externo ? ' target="_blank" rel="noopener"' : ''
   const foco = t.foco === 'centro' ? ' class="foco-centro"' : ''
-  return `      <li><article class="cartao" id="${t.slug}">
-        <div class="cartao-img"><picture><img src="/trabalhos/img/mini/${t.slug}.webp" width="480" height="300" alt="${esc(t.alt)}" decoding="async"${foco}></picture></div>
+  return `      <li${t.tipo ? ` data-tipo="${ancoraDoTipo(t.tipo)}"` : ''}><article class="cartao" id="${t.slug}">
+        <div class="cartao-img"><picture><img src="/trabalhos/img/mini/${t.slug}.webp"${grande ? ` srcset="/trabalhos/img/mini/${t.slug}.webp 480w, /trabalhos/img/${t.slug}.jpg 1000w" sizes="(min-width:900px) 600px, 94vw"` : ''} width="480" height="300" alt="${esc(t.alt)}" decoding="async"${foco}></picture></div>
         <div class="cartao-corpo">
           <p class="origem"><span class="selo selo-${t.origem}">${ROTULO_DA_ORIGEM[t.origem]}</span> ${esc(t.ramo)}</p>
           <h2>${esc(t.nome)}</h2>
@@ -319,7 +346,7 @@ export function montarCategoria(c: Categoria): string {
     <details class="mais">
       <summary><span class="btn btn-borda">Ver todos os ${c.trabalhos.length} trabalhos</span></summary>
       <ul class="cartoes" aria-label="Mais trabalhos de ${esc(nome)}">
-${resto.map(cartao).join('\n')}
+${resto.map((t) => cartao(t, c.id === 'arte')).join('\n')}
       </ul>
     </details>`
     : ''
@@ -343,8 +370,8 @@ ${cabecalho('../', 'true')}
       ${botaoFalar(mensagem, 'btn', 'data-fala')}
     </section>
     <div class="cat-cartoes">
-    <ul class="cartoes" aria-label="Trabalhos de ${esc(nome)}">
-${aVista.map(cartao).join('\n')}${emQuadro ? `\n      <li>${convite}</li>` : ''}
+    ${filtroPorTipo(c.trabalhos)}<ul class="cartoes${c.id === 'arte' ? ' cartoes-arte' : ''}" aria-label="Trabalhos de ${esc(nome)}">
+${aVista.map((t) => cartao(t, c.id === 'arte')).join('\n')}${emQuadro ? `\n      <li>${convite}</li>` : ''}
     </ul>${verTodos}${emQuadro ? '' : `\n      ${convite}`}
     </div>${avaliacoes(c)}
   </div>
@@ -359,7 +386,7 @@ ${SCRIPT_MENU}</script>
 (function(){var f=document.querySelector('.fala-fixa'),a=document.querySelectorAll('[data-fala]');if(!f||!('IntersectionObserver' in window))return;
 var v=new Set(),o=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?v.add(e.target):v.delete(e.target)});f.dataset.some=v.size?'true':'false'},{threshold:.5});
 a.forEach(function(e){o.observe(e)})})();
-</script>
+${filtroPorTipo(c.trabalhos) ? SCRIPT_DO_FILTRO : ''}</script>
 ${medicao(`trabalhos-${c.id}`)}
 </body>
 </html>

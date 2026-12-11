@@ -8,7 +8,7 @@ import {
   MAXIMO_POR_SECAO, MELHORES, PECA_EM_DESTAQUE, contagemDosVideos, pecasDeVideo, secoesNoAr,
   type PaginaDoVideo, type PecaDeVideo, type SecaoDeVideo,
 } from './criativo'
-import { CSS_DA_ILUSTRACAO, montarIlustracao, montarPaginasDeIlustracao } from './ilustracao'
+import { montarPaginasDeIlustracao } from './ilustracao'
 import type { PaginaMontada } from './paginas'
 
 /** Pasta das peças, no endereço do site. */
@@ -39,7 +39,27 @@ const ESTILO_DO_INDICE = `  :root { --fundo: #14161a; --texto: #f2efe8; --linha:
   h1 { font-family: "Anton", Impact, sans-serif; font-weight: 400; text-transform: lowercase; font-size: clamp(2.6rem, 7vw, 4.6rem);
     line-height: .92; margin-top: 12px; letter-spacing: -.01em; }
   .abre-texto { margin-top: 22px; max-width: 62ch; color: #c9ccd3; font-size: 1.02rem; }
-  .atalhos { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px; list-style: none; }
+  /* Os tipos: quadros com foto enquanto ninguém escolheu; depois da escolha, viram uma linha de botões. */
+  .atalhos { margin-top: 28px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; list-style: none; }
+  .atalhos img { display: none; }
+  html:not(.com-tipo) .atalhos .quadro { position: relative; display: block; padding: 0; border-radius: 18px; overflow: hidden; aspect-ratio: 1; }
+  html:not(.com-tipo) .atalhos .quadro img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; transition: transform .35s; }
+  html:not(.com-tipo) .atalhos .em-pe img { object-position: 50% 17%; }
+  html:not(.com-tipo) .atalhos [href="#servico-local"] img { object-position: 50% 82%; }
+  html:not(.com-tipo) .atalhos [href="#app"] img { object-position: 50% 8%; }
+  html:not(.com-tipo) .atalhos .quadro:hover img { transform: scale(1.04); }
+  html:not(.com-tipo) .atalhos .quadro span { position: absolute; left: 0; right: 0; bottom: 0; padding: 56px 16px 13px; background: linear-gradient(180deg, transparent, rgba(12,14,18,.93) 62%); line-height: 1.2; font-size: 1.05rem; }
+  .atalhos .quadro small { display: block; margin-top: 2px; font-size: .82rem; font-weight: 400; color: #c9ccd3; }
+  html:not(.com-tipo) .atalhos .tudo { grid-column: 1 / -1; justify-self: start; }
+  .com-tipo .atalhos { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 0; }
+  .com-tipo .atalhos small { display: none; }
+  .com-tipo .atalhos a[aria-current] { background: #f2efe8; border-color: #f2efe8; color: #14161a; }
+  .com-filtro .tipo { display: none; }
+  .com-filtro .tipo.aberto { display: block; }
+  .com-tipo .destaque, .com-tipo .melhores, .com-tipo .escolha, .com-tipo .abre-texto { display: none; }
+  .com-tipo nav { margin-top: 30px; }
+  .com-tipo .tipo { margin-top: 44px; }
+  @media (max-width: 860px) { .atalhos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
   .atalhos a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px; border: 2px solid var(--linha);
     border-radius: 999px; background: #191c22; text-decoration: none; font-weight: 600; font-size: .92rem; transition: border-color .2s; }
   .atalhos a:hover { border-color: var(--azul); }
@@ -102,7 +122,7 @@ const ESTILO_DO_INDICE = `  :root { --fundo: #14161a; --texto: #f2efe8; --linha:
   .acoes { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 0 20px; font-size: .88rem; font-weight: 600; }
   .acoes a { display: inline-flex; align-items: center; min-height: 40px; text-decoration-color: var(--azul); text-decoration-thickness: 2px; text-underline-offset: 4px; }
   .mais { margin-top: 26px; }
-${CSS_DA_ILUSTRACAO}  .mais summary { display: inline-flex; align-items: center; min-height: 48px; padding: 10px 22px; border: 2px solid var(--linha);
+  .mais summary { display: inline-flex; align-items: center; min-height: 48px; padding: 10px 22px; border: 2px solid var(--linha);
     border-radius: 999px; font-weight: 600; font-size: .95rem; cursor: pointer; list-style: none; transition: border-color .2s; }
   .mais summary::-webkit-details-marker { display: none; }
   .mais summary:hover { border-color: var(--azul); }
@@ -136,6 +156,19 @@ const SCRIPT_DO_VIDEO = `// O vídeo só existe na página depois do toque: até
   });
   // Um vídeo por vez, também quando a pessoa volta a um que já tinha aberto.
   document.addEventListener('play',function(e){document.querySelectorAll('.tela video').forEach(function(v){if(v!==e.target)v.pause()})},true);
+  // Os tipos: sem escolha, a página mostra os quadros; com #ugc, só a seção de UGC; com #<peça>, a seção dela; com #tudo, todas.
+  var raiz=document.documentElement,secoes=[].slice.call(document.querySelectorAll('.tipo')),atalhos=[].slice.call(document.querySelectorAll('.atalhos a'));
+  function escolher(){
+    var h=decodeURIComponent(location.hash.slice(1));
+    if(h==='ilustracao'){location.replace('/trabalhos/arte/');return}
+    var alvo=h&&document.getElementById(h),tipo=alvo&&alvo.closest('.tipo'),id=h==='tudo'?'tudo':tipo?tipo.id:'';
+    raiz.classList.toggle('com-tipo',!!id);
+    secoes.forEach(function(s){s.classList.toggle('aberto',id==='tudo'||s.id===id)});
+    atalhos.forEach(function(a){a.hash==='#'+id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')});
+    document.querySelectorAll('.tela video').forEach(function(v){v.pause()});
+    if(id&&(h==='tudo'||h===id))scrollTo(0,0);else if(alvo)alvo.scrollIntoView();
+  }
+  addEventListener('hashchange',escolher);escolher();
   // Link para uma peça que está dentro do "Ver mais": abre o bloco antes de ir até ela.
   function abrirAlvo(){var a=location.hash.length>1&&document.getElementById(decodeURIComponent(location.hash.slice(1))),m=a&&a.closest('details');if(m&&!m.open){m.open=true;a.scrollIntoView()}}
   addEventListener('hashchange',abrirAlvo);abrirAlvo();
@@ -246,6 +279,15 @@ ${s.pecas.slice(0, MAXIMO_POR_SECAO).map(cartao).join('\n')}
 }
 
 /**
+ * O quadro de um tipo: a capa da primeira peça, o nome e quantos vídeos há. É um link com âncora, então serve para
+ * mandar na conversa e funciona sem script.
+ */
+function quadroDoTipo(s: SecaoDeVideo): string {
+  const p = s.pecas[0]
+  return `      <li><a class="quadro${p.formato === '9:16' ? ' em-pe' : ''}" href="#${s.id}"><img src="${p.slug}/poster.jpg" alt="" width="${p.poster[0]}" height="${p.poster[1]}" loading="lazy" decoding="async"><span>${esc(s.atalho)}<small>${s.pecas.length} ${s.pecas.length === 1 ? 'vídeo' : 'vídeos'}</small></span></a></li>`
+}
+
+/**
  * Monta o índice /trabalhos/criativo/: os atalhos e uma seção por tipo de pedido que já tem peça.
  *
  * @returns o HTML inteiro da página.
@@ -257,11 +299,11 @@ export function montarIndiceDeVideo(): string {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vídeo e arte · Vinicius Candido</title>
+<title>Vídeo · Vinicius Candido</title>
 <meta name="description" content="Vídeos separados por tipo de pedido: UGC, serviço local, institucional, app e sistema, documentário, tutorial e edição. São ${contagemDosVideos()}, e os outros são exemplos feitos do zero.">
 <link rel="canonical" href="${ORIGEM}${BASE}">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Vídeo e arte · Vinicius Candido">
+<meta property="og:title" content="Vídeo · Vinicius Candido">
 <meta property="og:description" content="Vídeos por tipo de pedido: trabalhos de cliente e exemplos feitos do zero, do roteiro ao arquivo final.">
 <meta property="og:image" content="${ORIGEM}${BASE}${PECA_EM_DESTAQUE}/poster.jpg">
 <meta name="theme-color" content="#14161a">
@@ -274,13 +316,14 @@ ${ESTILO_DO_INDICE}
 </style>
 </head>
 <body>
+<script>document.documentElement.classList.add('com-filtro')</script>
 <header class="topo">
   <a href="/trabalhos/">← Trabalhos</a>
-  <span>criativo e vídeo</span>
+  <span>vídeo</span>
 </header>
 <main>
   ${AVISO}
-  <p class="abre">anúncio, arte e vídeo</p>
+  <p class="abre">anúncio, reel e vídeo de produto</p>
   <h1>vídeos que explicam <br>e vendem</h1>
   <p class="abre-texto">Cada peça leva um selo: <b>cliente</b> é trabalho feito para a marca que aparece no vídeo, <b>exemplo</b> é peça feita por minha conta para mostrar o formato. Toque na capa para assistir.</p>
 ${montarDestaque()}
@@ -288,12 +331,12 @@ ${montarMelhores()}
   <h2 class="titulo-grade escolha">ou escolha pelo tipo de vídeo</h2>
   <nav aria-label="Tipos de vídeo">
     <ul class="atalhos">
-${secoes.map((s) => `      <li><a href="#${s.id}">${esc(s.atalho)}</a></li>`).join('\n')}
-      <li><a href="#ilustracao">Ilustração</a></li>
+${secoes.map(quadroDoTipo).join('\n')}
+      <li class="tudo"><a href="#tudo">Ver os ${pecasDeVideo().length} vídeos</a></li>
     </ul>
   </nav>
 ${secoes.map(montarSecao).join('\n')}
-${montarIlustracao()}
+  <p class="veja">Procura ilustração? <a href="/trabalhos/arte/">Ver Arte e design</a></p>
   <footer class="nota">
     <p><b>Cliente:</b> vídeo feito para a marca que aparece nele.</p>
     <p><b>Exemplo:</b> marca inventada, produto meu ou prévia para mostrar uma ideia. Nas marcas inventadas, os horários, os preços e as pessoas são de exemplo, e as pessoas dos vídeos feitos com IA foram geradas.</p>

@@ -12,6 +12,7 @@ const ICONES: Record<string, { cor: string; desenho: string }> = {
   site: { cor: 'coral', desenho: 'M3.5 5h17v14h-17zM3.5 9h17M6 7h.01M8 7h.01M7 12.5h6M7 15.5h4M15.5 12.5h2v3h-2z' },
   ux: { cor: 'lilas', desenho: 'M8 3h8a1.5 1.5 0 0 1 1.5 1.5v15A1.5 1.5 0 0 1 16 21H8a1.5 1.5 0 0 1-1.5-1.5v-15A1.5 1.5 0 0 1 8 3zM9.5 7h5M9.5 10h3M10 14.5l2 4 1-2 2-1z' },
   video: { cor: 'coral', desenho: 'M3.5 6h12v12h-12zM15.5 10.5l5-3v9l-5-3zM8 9.5v5l4-2.5z' },
+  arte: { cor: 'lilas', desenho: 'M4 5h16v14H4zM4 16l4.5-4.5 3.5 3.5 3-3 5 5M15.5 9.5h.01' },
 }
 
 /** Categorias da capa: um cartão por porta, na ordem de `CATEGORIAS`, a mesma fonte da página /trabalhos/. */

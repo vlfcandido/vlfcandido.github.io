@@ -1,4 +1,4 @@
-// A ilustração de livro em /trabalhos/criativo/: o cartão que entra no índice e a página do estudo "O vigia da noite".
+// A página do estudo de ilustração "O vigia da noite". Os cartões dela ficam em categorias.ts, na porta Arte e design.
 // É estudo próprio: nunca apresentar como trabalho de cliente. As imagens são geradas com IA; por ordem do dono (11/12/2026) a página não
 // cita isso, e por isso também não pode dizer nem sugerir que foi desenhado ou pintado à mão. Se perguntarem, a resposta é a verdade.
 import type { PaginaMontada } from './paginas'
@@ -14,36 +14,6 @@ const DETALHES = [
 ] as const
 
 const CENAS = [{ id: 'ronda', nome: 'Na ronda' }, { id: 'cripta', nome: 'Na cripta' }] as const
-
-/** CSS do cartão de ilustração no índice de vídeo e arte. */
-export const CSS_DA_ILUSTRACAO = `  .arte { margin-top: 24px; display: grid; grid-template-columns: minmax(0, 1.35fr) 1fr; gap: clamp(20px, 3.5vw, 40px); align-items: center; padding: 20px;
-    border: 2px solid var(--linha); border-radius: 22px; background: #191c22; transition: border-color .2s; }
-  .arte:hover { border-color: var(--azul); }
-  .arte img { width: 100%; height: auto; display: block; border-radius: 12px; }
-  .arte h3 { font-family: "Anton", Impact, sans-serif; font-weight: 400; text-transform: lowercase; font-size: 1.9rem; line-height: 1.05; margin-top: 10px; }
-  @media (max-width: 640px) { .arte { grid-template-columns: 1fr; padding: 16px; } }
-`
-
-/**
- * Monta a seção de ilustração do índice, com o estudo em um cartão.
- *
- * @returns o HTML da seção.
- */
-export function montarIlustracao(): string {
-  return `  <section class="tipo" id="ilustracao">
-    <h2 class="titulo-grade">Ilustração de livro</h2>
-    <p class="tipo-linha">Personagem que continua o mesmo de uma página para a outra.</p>
-    <article class="arte" id="vigia-da-noite">
-      <a href="vigia-da-noite/" aria-label="Ver as ilustrações: O vigia da noite"><img src="vigia-da-noite/poster.jpg" alt="Cidade medieval antes do amanhecer, com uma janela acesa e um vigia de lanterna na ponte" width="1280" height="720" loading="lazy" decoding="async"></a>
-      <div>
-        <p class="marca"><span class="selo selo-exemplo">exemplo</span> ficção histórica · fantasia sombria</p>
-        <h3>O vigia da noite</h3>
-        <p class="peca-linha">Um personagem, duas cenas e a cidade dele, por volta de 1430, com o mesmo traço, a mesma paleta e a mesma luz.</p>
-        <p class="acoes"><a href="vigia-da-noite/">Ver as ilustrações</a></p>
-      </div>
-    </article>
-  </section>`
-}
 
 /**
  * Monta a página do estudo de ilustração.
@@ -124,7 +94,7 @@ export function montarPaginaDoVigia(): string {
 <body>
 <!-- Página montada por src/trabalhos/ilustracao.ts (npm run trabalhos). Não edite à mão. -->
 <header class="topo">
-  <a href="/trabalhos/criativo/#ilustracao">← Vídeo e arte</a>
+  <a href="/trabalhos/arte/">← Arte e design</a>
   <span>exemplo</span>
 </header>
 <main>
@@ -181,7 +151,7 @@ ${CENAS.map((c) => `        <p><img src="${d.id}-${c.id}.webp" width="520" heigh
   <section class="fim">
     <h2>Com o seu livro</h2>
     <p class="texto">Primeiro acertamos a época, o lugar, as cores e a luz. Depois você aprova o personagem de referência. Só então vêm as cenas, e todas partem dele.</p>
-    <a class="volta" href="/trabalhos/criativo/">Ver as outras peças</a>
+    <a class="volta" href="/trabalhos/arte/">Ver Arte e design</a>
   </section>
 </main>
 </body>
