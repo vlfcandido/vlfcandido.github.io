@@ -163,7 +163,7 @@ function rodape(paraHome: string): string {
       </ul>
     </div>
     <div class="rod-nota">
-      <p>Vinicius Candido, 2026. Marcas e logos são das próprias empresas. Os exemplos usam dados fictícios. Ilustrações geradas com IA e editadas por Vinicius Candido.</p>
+      <p>Vinicius Candido, 2026. Marcas e logos são das próprias empresas. Os exemplos usam dados fictícios.</p>
       <p>Visitas medidas de forma anônima, sem gravar o que é digitado.</p>
     </div>
   </div>

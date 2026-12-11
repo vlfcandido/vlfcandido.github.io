@@ -68,7 +68,7 @@ export function Rodape() {
               hidratação acusaria diferença. Com `suppressHydrationWarning` o texto do build fica até o próximo deploy. */}
           <p suppressHydrationWarning>
             {perfil.nome}, {new Date().getFullYear()}. Marcas e logos são das próprias empresas. Os exemplos usam
-            dados fictícios. Ilustrações geradas com IA e editadas por Vinicius Candido.
+            dados fictícios.
           </p>
           <p>{AVISO_MEDICAO}</p>
         </div>
