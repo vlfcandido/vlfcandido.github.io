@@ -69,6 +69,9 @@ export interface SecaoDeVideo {
   vejaTambem?: readonly string[]
 }
 
+/** A peça que abre a página, grande, antes dos atalhos. Ela continua no cartão da seção dela. */
+export const PECA_EM_DESTAQUE = 'imob-global'
+
 /** Quantos cartões a seção mostra antes do "Ver mais". */
 export const MAXIMO_POR_SECAO = 4
 
@@ -173,6 +176,32 @@ export const SECOES_DE_VIDEO: readonly SecaoDeVideo[] = [
     id: 'app', nome: 'App, loja e sistema', atalho: 'App e sistema',
     linha: 'O produto na tela e o que ele faz, em poucos segundos.',
     pecas: [
+      {
+        slug: 'imob-global', nome: 'IMOB GLOBAL', origem: 'cliente', ramo: 'aplicativo de imóveis · pré-lançamento', formato: '9:16', poster: EM_PE,
+        linha: 'Anúncio de 1 minuto para apresentar um aplicativo antes do lançamento: o corretor fala, o cadastro se preenche, o anúncio sai com a marca dele e a vistoria vira laudo.',
+        etiquetas: ['9:16', '1 min', 'telas do app animadas', 'narração'],
+        alt: 'Anúncio do IMOB GLOBAL: o celular recebe o aviso de uma casa à venda perto de quem passa na rua',
+        pagina: {
+          descricao: 'Anúncio de 1 minuto do IMOB GLOBAL, um aplicativo de imóveis em pré-lançamento: cadastro por voz, anúncio com a marca do corretor, vistoria e parceria, com as telas do app animadas.',
+          sobre: 'imob global · anúncio de pré-lançamento',
+          titulo: ['o app explica', 'sozinho como ajuda'],
+          desafio: 'Apresentar a corretores e imobiliárias um aplicativo que ainda não foi lançado, com muitas funções, em um minuto e de um jeito que quem nunca viu entenda.',
+          ideia: 'Um celular só, do começo ao fim. A câmera fica quieta e o que se mexe é o aplicativo: cada cena mostra o gesto da pessoa, o que o app faz com ele e o que ela ganha.',
+          feito: 'Roteiro com a cliente, telas do protótipo fotografadas em alta e animadas por dentro, narração com legenda em cada frase, trilha, efeitos e um corte curto para impulsionar.',
+          roteiro: [
+            ['0 a 8 s', 'Um cliente anda no mapa, passa na frente de uma casa à venda e o celular avisa na hora.'],
+            ['8 a 15 s', 'O corretor descreve o imóvel falando, e as palavras voam para os campos do cadastro.'],
+            ['15 a 21 s', 'A foto melhora, o anúncio se monta com a marca dele e troca de modelo com um toque.'],
+            ['21 a 28 s', 'A vistoria é feita pela câmera, item por item, e vira um laudo pronto para assinar.'],
+            ['28 a 36 s', 'O cliente quer um imóvel que o corretor não tem; um parceiro tem, e a parte de cada um fica combinada.'],
+            ['36 a 60 s', 'Três cidades acendem no mapa, se ligam, o mapa abre até virar o globo da marca, e entra o convite.'],
+          ],
+          ficha: ['9:16', '1 min', 'roteiro', 'animação das telas', 'narração', 'legenda', 'trilha e efeitos'],
+          legenda: 'anúncio de pré-lançamento, para Instagram e WhatsApp',
+          rodape: 'Vídeo feito para o IMOB GLOBAL. Os imóveis, nomes, telefones e valores que aparecem nele são de exemplo.',
+          cores: { fundo: '#efece4', tinta: '#0b192d', marca: '#8a6420' },
+        },
+      },
       {
         slug: 'limey', nome: 'Limey Atacado', origem: 'cliente', ramo: 'loja de roupa no atacado', formato: '16:9', poster: DEITADO,
         linha: 'A loja nova em 35 segundos: a vitrine, o fechamento do pedido, a venda que cai no WhatsApp da vendedora da vez e o que roda sozinho por trás.',

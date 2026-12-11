@@ -4,7 +4,7 @@ import { existsSync, readFileSync, statSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { lerCabeca } from '../../scripts/seo/jsonld.ts'
 import { encontrarTermosProibidos } from '../lib/termos-proibidos'
-import { MAXIMO_POR_SECAO, SECOES_DE_VIDEO, contagemDosVideos, pecasDeVideo, secoesNoAr, type SecaoDeVideo } from './criativo'
+import { MAXIMO_POR_SECAO, PECA_EM_DESTAQUE, SECOES_DE_VIDEO, contagemDosVideos, pecasDeVideo, secoesNoAr, type SecaoDeVideo } from './criativo'
 import { montarPaginasDeVideo, montarSecao } from './criativo-paginas'
 
 const PASTA = 'public/trabalhos/criativo'
@@ -84,6 +84,15 @@ describe('página /trabalhos/criativo/', () => {
     const nota = indice.slice(indice.indexOf('class="nota"'))
     expect(nota).toContain('Cliente:')
     expect(nota).toContain('Exemplo:')
+  })
+  it('a peça em destaque abre a página, antes dos atalhos, e continua no cartão da seção', () => {
+    const destaque = indice.indexOf('<article class="peca destaque">')
+    expect(destaque).toBeGreaterThan(-1)
+    expect(destaque).toBeLessThan(indice.indexOf('<ul class="atalhos">'))
+    const cartao = indice.slice(destaque, indice.indexOf('</article>', destaque))
+    expect(cartao).toContain(`data-video="${PECA_EM_DESTAQUE}/video.mp4"`)
+    expect(cartao).not.toContain(' id=')
+    expect(indice.split(`id="${PECA_EM_DESTAQUE}"`)).toHaveLength(2)
   })
   it('nenhum vídeo carrega antes do toque', () => {
     expect(indice).not.toMatch(/<video\b/)

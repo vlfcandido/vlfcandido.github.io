@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vídeo e arte · Vinicius Candido</title>
-<meta name="description" content="Vídeos separados por tipo de pedido: UGC, serviço local, institucional, app e sistema, documentário, tutorial e edição. São 17 vídeos, 7 de cliente, e os outros são exemplos feitos do zero.">
+<meta name="description" content="Vídeos separados por tipo de pedido: UGC, serviço local, institucional, app e sistema, documentário, tutorial e edição. São 18 vídeos, 8 de cliente, e os outros são exemplos feitos do zero.">
 <link rel="canonical" href="https://vlfcandido.github.io/trabalhos/criativo/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Vídeo e arte · Vinicius Candido">
 <meta property="og:description" content="Vídeos por tipo de pedido: trabalhos de cliente e exemplos feitos do zero, do roteiro ao arquivo final.">
-<meta property="og:image" content="https://vlfcandido.github.io/trabalhos/criativo/assinatura-padaria/poster.jpg">
+<meta property="og:image" content="https://vlfcandido.github.io/trabalhos/criativo/imob-global/poster.jpg">
 <meta name="theme-color" content="#14161a">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -57,6 +57,14 @@
   .tela .deitado { width: 100%; aspect-ratio: 16 / 9; }
   .tela .em-pe { width: min(100%, 45vh); min-width: min(100%, 260px); aspect-ratio: 9 / 16; }
   @media (max-width: 640px) { .peca { grid-template-columns: 112px 1fr; gap: 16px; padding: 16px; } .peca-larga { grid-template-columns: 1fr; } }
+  .destaque { margin-top: 34px; grid-template-columns: minmax(0, 300px) 1fr; gap: clamp(22px, 4vw, 48px); align-items: center; padding: clamp(18px, 3vw, 30px); }
+  .destaque .capa { align-self: center; border-radius: 18px; }
+  .destaque h2 { font-family: "Anton", Impact, sans-serif; font-weight: 400; text-transform: lowercase; font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1; margin-top: 14px; }
+  .destaque .peca-linha { font-size: 1.05rem; max-width: 46ch; }
+  .destaque .assistir { padding: 10px 24px; min-height: 48px; border-radius: 999px; background: var(--azul); color: #0d0f14; text-decoration: none; }
+  .destaque .acoes { margin-top: 22px; align-items: center; }
+  .destaque + nav { margin-top: 12px; }
+  @media (max-width: 640px) { .destaque { grid-template-columns: 1fr; } .destaque .capa { width: min(100%, 300px); justify-self: center; } }
   .marca { font-size: .78rem; letter-spacing: .02em; color: #a5a8b3; }
   .selo { display: inline-block; margin-right: 6px; padding: 2px 10px; border: 1.5px solid var(--linha); border-radius: 999px;
     font-size: .74rem; font-weight: 600; color: #f2efe8; }
@@ -91,6 +99,16 @@
   <p class="abre">anúncio, arte e vídeo</p>
   <h1>escolha o tipo <br>de vídeo que você quer</h1>
   <p class="abre-texto">Cada peça leva um selo: <b>cliente</b> é trabalho feito para a marca que aparece no vídeo, <b>exemplo</b> é peça feita por minha conta para mostrar o formato. Toque na capa para assistir.</p>
+  <article class="peca destaque">
+    <a class="capa" href="imob-global/" data-video="imob-global/video.mp4" data-formato="em-pe" data-titulo="Vídeo: IMOB GLOBAL" aria-label="Assistir: IMOB GLOBAL"><img src="imob-global/poster.jpg" alt="Anúncio do IMOB GLOBAL: o celular recebe o aviso de uma casa à venda perto de quem passa na rua" width="720" height="1280" fetchpriority="high" decoding="async"></a>
+    <div>
+      <p class="marca"><span class="selo selo-cliente">cliente</span> aplicativo de imóveis · pré-lançamento</p>
+      <h2>IMOB GLOBAL</h2>
+      <p class="peca-linha">Anúncio de 1 minuto para apresentar um aplicativo antes do lançamento: o corretor fala, o cadastro se preenche, o anúncio sai com a marca dele e a vistoria vira laudo.</p>
+      <ul><li>9:16</li><li>1 min</li><li>telas do app animadas</li><li>narração</li></ul>
+      <p class="acoes"><a class="assistir" href="imob-global/" data-video="imob-global/video.mp4" data-formato="em-pe" data-titulo="Vídeo: IMOB GLOBAL">Assistir agora</a><a href="imob-global/" aria-label="Como foi feito: IMOB GLOBAL">Como foi feito</a></p>
+    </div>
+  </article>
   <nav aria-label="Tipos de vídeo">
     <ul class="atalhos">
       <li><a href="#ugc">UGC</a></li>
@@ -196,6 +214,16 @@
     <h2 class="titulo-grade">App, loja e sistema</h2>
     <p class="tipo-linha">O produto na tela e o que ele faz, em poucos segundos.</p>
     <div class="grade">
+      <article class="peca" id="imob-global">
+        <a class="capa" href="imob-global/" data-video="imob-global/video.mp4" data-formato="em-pe" data-titulo="Vídeo: IMOB GLOBAL" aria-label="Assistir: IMOB GLOBAL"><img src="imob-global/poster.jpg" alt="Anúncio do IMOB GLOBAL: o celular recebe o aviso de uma casa à venda perto de quem passa na rua" width="720" height="1280" loading="lazy" decoding="async"></a>
+        <div>
+          <p class="marca"><span class="selo selo-cliente">cliente</span> aplicativo de imóveis · pré-lançamento</p>
+          <h3>IMOB GLOBAL</h3>
+          <p class="peca-linha">Anúncio de 1 minuto para apresentar um aplicativo antes do lançamento: o corretor fala, o cadastro se preenche, o anúncio sai com a marca dele e a vistoria vira laudo.</p>
+          <ul><li>9:16</li><li>1 min</li><li>telas do app animadas</li><li>narração</li></ul>
+          <p class="acoes"><a href="imob-global/" aria-label="Como foi feito: IMOB GLOBAL">Como foi feito</a></p>
+        </div>
+      </article>
       <article class="peca peca-larga" id="limey">
         <a class="capa" href="limey/" data-video="limey/video.mp4" data-formato="deitado" data-titulo="Vídeo: Limey Atacado" aria-label="Assistir: Limey Atacado"><img src="limey/poster.jpg" alt="Vídeo da loja Limey: o pedido pago vai para o WhatsApp de uma das vendedoras, em rodízio" width="1280" height="720" loading="lazy" decoding="async"></a>
         <div>
@@ -226,6 +254,10 @@
           <p class="acoes"><a href="zion-protege/" aria-label="Como foi feito: Zion Protege">Como foi feito</a></p>
         </div>
       </article>
+    </div>
+    <details class="mais">
+      <summary><span class="fechado">Ver mais 3 vídeos</span><span class="aberto">Mostrar menos</span></summary>
+      <div class="grade">
       <article class="peca" id="anuncio-temagente">
         <a class="capa" href="anuncio-temagente/" data-video="anuncio-temagente/video.mp4" data-formato="em-pe" data-titulo="Vídeo: Tem Agente" aria-label="Assistir: Tem Agente"><img src="anuncio-temagente/poster.jpg" alt="Anúncio do Tem Agente: a conversa no WhatsApp respondida em 3 segundos" width="720" height="1280" loading="lazy" decoding="async"></a>
         <div>
@@ -236,10 +268,6 @@
           <p class="acoes"><a href="anuncio-temagente/" aria-label="Como foi feito: Tem Agente">Como foi feito</a></p>
         </div>
       </article>
-    </div>
-    <details class="mais">
-      <summary><span class="fechado">Ver mais 2 vídeos</span><span class="aberto">Mostrar menos</span></summary>
-      <div class="grade">
       <article class="peca peca-larga" id="viveras-life">
         <a class="capa" href="viveras-life/" data-video="viveras-life/video.mp4" data-formato="deitado" data-titulo="Vídeo: Viveras Life" aria-label="Assistir: Viveras Life"><img src="viveras-life/poster.jpg" alt="Viveras Life: simulador de preço com o apartamento em 3D" width="1280" height="720" loading="lazy" decoding="async"></a>
         <div>

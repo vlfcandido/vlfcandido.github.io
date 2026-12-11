@@ -5,7 +5,7 @@
 // Só funções puras: nada roda ao importar.
 import { SITE } from '../lib/site'
 import {
-  MAXIMO_POR_SECAO, contagemDosVideos, pecasDeVideo, secoesNoAr,
+  MAXIMO_POR_SECAO, PECA_EM_DESTAQUE, contagemDosVideos, pecasDeVideo, secoesNoAr,
   type PaginaDoVideo, type PecaDeVideo, type SecaoDeVideo,
 } from './criativo'
 import type { PaginaMontada } from './paginas'
@@ -65,6 +65,14 @@ const ESTILO_DO_INDICE = `  :root { --fundo: #14161a; --texto: #f2efe8; --linha:
   .tela .deitado { width: 100%; aspect-ratio: 16 / 9; }
   .tela .em-pe { width: min(100%, 45vh); min-width: min(100%, 260px); aspect-ratio: 9 / 16; }
   @media (max-width: 640px) { .peca { grid-template-columns: 112px 1fr; gap: 16px; padding: 16px; } .peca-larga { grid-template-columns: 1fr; } }
+  .destaque { margin-top: 34px; grid-template-columns: minmax(0, 300px) 1fr; gap: clamp(22px, 4vw, 48px); align-items: center; padding: clamp(18px, 3vw, 30px); }
+  .destaque .capa { align-self: center; border-radius: 18px; }
+  .destaque h2 { font-family: "Anton", Impact, sans-serif; font-weight: 400; text-transform: lowercase; font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1; margin-top: 14px; }
+  .destaque .peca-linha { font-size: 1.05rem; max-width: 46ch; }
+  .destaque .assistir { padding: 10px 24px; min-height: 48px; border-radius: 999px; background: var(--azul); color: #0d0f14; text-decoration: none; }
+  .destaque .acoes { margin-top: 22px; align-items: center; }
+  .destaque + nav { margin-top: 12px; }
+  @media (max-width: 640px) { .destaque { grid-template-columns: 1fr; } .destaque .capa { width: min(100%, 300px); justify-self: center; } }
   .marca { font-size: .78rem; letter-spacing: .02em; color: #a5a8b3; }
   .selo { display: inline-block; margin-right: 6px; padding: 2px 10px; border: 1.5px solid var(--linha); border-radius: 999px;
     font-size: .74rem; font-weight: 600; color: #f2efe8; }
@@ -141,6 +149,26 @@ function cartao(p: PecaDeVideo): string {
       </article>`
 }
 
+/**
+ * O vídeo que abre a página: capa grande, na primeira dobra, que toca ali mesmo.
+ *
+ * @returns o cartão da peça em destaque, sem id, porque a âncora é a do cartão da seção.
+ */
+export function montarDestaque(): string {
+  const p = pecasDeVideo().find((x) => x.slug === PECA_EM_DESTAQUE)
+  if (!p) throw new Error(`criativo: ${PECA_EM_DESTAQUE} está em destaque, mas não está no mapa`)
+  return `  <article class="peca destaque">
+    <a class="capa" href="${p.slug}/" ${dadosDoVideo(p)} aria-label="${esc(`Assistir: ${p.nome}`)}"><img src="${p.slug}/poster.jpg" alt="${esc(p.alt)}" width="${p.poster[0]}" height="${p.poster[1]}" fetchpriority="high" decoding="async"></a>
+    <div>
+      <p class="marca"><span class="selo selo-${p.origem}">${p.origem}</span> ${esc(p.ramo)}</p>
+      <h2>${esc(p.nome)}</h2>
+      <p class="peca-linha">${esc(p.linha)}</p>
+      <ul>${p.etiquetas.map((e) => `<li>${esc(e)}</li>`).join('')}</ul>
+      <p class="acoes"><a class="assistir" href="${p.slug}/" ${dadosDoVideo(p)}>Assistir agora</a><a href="${p.slug}/" aria-label="${esc(`Como foi feito: ${p.nome}`)}">Como foi feito</a></p>
+    </div>
+  </article>`
+}
+
 /** Frase com os links para peças de outra seção, ou nada. */
 function vejaTambem(s: SecaoDeVideo): string {
   const pecas = (s.vejaTambem ?? []).map((slug) => {
@@ -196,7 +224,7 @@ export function montarIndiceDeVideo(): string {
 <meta property="og:type" content="website">
 <meta property="og:title" content="Vídeo e arte · Vinicius Candido">
 <meta property="og:description" content="Vídeos por tipo de pedido: trabalhos de cliente e exemplos feitos do zero, do roteiro ao arquivo final.">
-<meta property="og:image" content="${ORIGEM}${BASE}assinatura-padaria/poster.jpg">
+<meta property="og:image" content="${ORIGEM}${BASE}${PECA_EM_DESTAQUE}/poster.jpg">
 <meta name="theme-color" content="#14161a">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -216,6 +244,7 @@ ${ESTILO_DO_INDICE}
   <p class="abre">anúncio, arte e vídeo</p>
   <h1>escolha o tipo <br>de vídeo que você quer</h1>
   <p class="abre-texto">Cada peça leva um selo: <b>cliente</b> é trabalho feito para a marca que aparece no vídeo, <b>exemplo</b> é peça feita por minha conta para mostrar o formato. Toque na capa para assistir.</p>
+${montarDestaque()}
   <nav aria-label="Tipos de vídeo">
     <ul class="atalhos">
 ${secoes.map((s) => `      <li><a href="#${s.id}">${esc(s.atalho)}</a></li>`).join('\n')}
