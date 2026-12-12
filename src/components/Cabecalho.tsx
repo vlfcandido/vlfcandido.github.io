@@ -10,6 +10,7 @@ import { HASH_PROJETOS, type Rota } from '../lib/rota'
 import { SITE } from '../lib/site'
 import { BotaoTema } from './BotaoTema'
 import { AcaoPrincipal } from '../home/AcaoPrincipal'
+import { ContatosTopo } from './ContatosTopo'
 
 /**
  * Âncoras da home, na ordem de leitura. 18/10/2026: "IA e agentes" entrou logo depois de Projetos, porque é a
@@ -102,7 +103,7 @@ function mesmaAncora(e: MouseEvent<HTMLAnchorElement>, id: string) {
 
 /**
  * Cabeçalho: o nome em Fraunces com o endereço do site, "Trabalhos", "Projetos", as âncoras da home,
- * o tema e o WhatsApp. No celular é estático (nada fixo por cima da página) e a navegação fica num menu recolhível, aberto
+ * o tema, o WhatsApp e o LinkedIn em ícone e o botão principal. No celular é estático (nada fixo por cima da página) e a navegação fica num menu recolhível, aberto
  * no próprio fluxo da página (empurra o conteúdo, nunca cobre); a partir do tablet ele acompanha a rolagem
  * (`md:sticky`) e a navegação fica sempre à vista.
  * Fix final (14/10/2026, revisor: "topo do celular pesado, menu em 2 linhas"): antes, no celular, o menu ocupava
@@ -147,7 +148,8 @@ export function Cabecalho({ rota }: { rota: Rota }) {
           <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
             <path d={aberto ? 'M5 5l10 10M15 5L5 15' : 'M3 6h14M3 10h14M3 14h14'} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
           </svg>
-          Menu
+          {/* 11/12/2026: em tela estreita o rótulo vira só para leitor de tela, para caber WhatsApp e LinkedIn. */}
+          <span className="cabecalho-menu-texto">Menu</span>
         </button>
         <nav id={idNav} aria-label="Seções" className="cabecalho-nav" data-aberto={aberto}>
           <ul ref={lista} onMouseLeave={() => setPassando(null)}>
@@ -180,8 +182,12 @@ export function Cabecalho({ rota }: { rota: Rota }) {
           </ul>
         </nav>
         <BotaoTema />
-        {/* 02/12/2026 (capa nova): o botão do topo é o mesmo da abertura, e ele sabe se o visitante veio do 99. */}
-        <AcaoPrincipal variante="linha" />
+        {/* 02/12/2026 (capa nova): o botão do topo é o mesmo da abertura, e ele sabe se o visitante veio do 99.
+            11/12/2026: WhatsApp e LinkedIn entraram ao lado dele, só com o ícone (ContatosTopo). */}
+        <div className="cabecalho-acoes">
+          <ContatosTopo />
+          <AcaoPrincipal variante="linha" />
+        </div>
       </div>
     </header>
   )

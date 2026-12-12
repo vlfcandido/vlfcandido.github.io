@@ -32,6 +32,14 @@
     .cabecalho .cta-compacta { width: 44px; padding: 0; justify-content: center; }
     .cta-compacta-texto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   }
+  /* 11/12/2026: com WhatsApp e LinkedIn na linha de cima, abaixo de 420 px o "Menu" fica só no ícone (o rótulo segue
+     para leitor de tela) e a grade perde o respiro entre os alvos, para a marca caber inteira de 360 px em diante. */
+  @media (max-width: 419px) {
+    .cabecalho-grade { column-gap: 0; }
+    .cabecalho .cabecalho-acoes { gap: 0; }
+    .cabecalho-menu { width: 44px; padding: 0; justify-content: center; }
+    .cabecalho-menu-texto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  }
   @keyframes menu-entra { from { opacity: 0; transform: translateY(-6px); } }
   .cabecalho-marca { grid-area: marca; justify-self: start; display: inline-flex; flex-direction: column; justify-content: center;
     min-height: 44px; padding-right: 8px; border-radius: var(--raio-p); }
@@ -40,6 +48,12 @@
   .cabecalho-site { font-size: 0.75rem; line-height: 1.33; color: var(--fundo-suave); letter-spacing: 0.01em; white-space: nowrap; }
   .cabecalho .botao-tema { grid-area: tema; }
   .cabecalho .cta-compacta { grid-area: whats; }
+  /* 11/12/2026: WhatsApp e LinkedIn em ícone, ao lado do botão principal, no lugar dele ("whats") da grade.
+     Mesmo desenho do botão de tema: 44 px, cor suave, fundo raso no hover. */
+  .cabecalho-acoes { grid-area: whats; display: flex; align-items: center; gap: 4px; }
+  .cabecalho-acoes .acao-linha { margin-left: 4px; }
+  .cabecalho-contato { display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--raio-pilula);
+    color: var(--fundo-suave); }
 
   /* Navegação: no celular, todos os itens à vista em até duas linhas sob a marca, com alvos de 44 px (Task 10:
      antes era uma linha rolável que cortava "Experimente ao vivo" na borda, sem o dono perceber que rolava).
@@ -75,7 +89,7 @@
   .cabecalho-nav li { animation: cab-desce 500ms cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(120ms + var(--n, 0) * 60ms); }
   .cabecalho-nav li:nth-child(2) { --n: 1; } .cabecalho-nav li:nth-child(3) { --n: 2; }
   .cabecalho-nav li:nth-child(4) { --n: 3; } .cabecalho-nav li:nth-child(5) { --n: 4; }
-  .cabecalho .botao-tema { animation: cab-desce 500ms cubic-bezier(.2,.7,.2,1) 420ms both; }
+  .cabecalho .botao-tema, .cabecalho-contato { animation: cab-desce 500ms cubic-bezier(.2,.7,.2,1) 420ms both; }
   .cabecalho .cta-compacta { position: relative; animation: cab-salta 600ms cubic-bezier(.34,1.56,.64,1) 480ms both; }
   /* Ponto de "online" no WhatsApp: pulsa devagar, como quem está disponível. */
   .cabecalho .cta-compacta::after { content: ""; position: absolute; top: 4px; right: 4px; width: 9px; height: 9px; border-radius: 50%;
@@ -98,7 +112,7 @@
   @keyframes cab-progresso { from { transform: scaleX(0); } to { transform: scaleX(1); } }
   @media (prefers-reduced-motion: reduce) {
     .cabecalho, .cabecalho::after, .cabecalho-marca, .cabecalho-nav li, .cabecalho .botao-tema, .cabecalho .cta-compacta,
-    .cabecalho .cta-compacta::after { animation: none !important; }
+    .cabecalho .cta-compacta::after, .cabecalho-contato { animation: none !important; }
     .cabecalho-nav ul::after { transition: none; }
   }
 
@@ -179,8 +193,8 @@
   @media (min-width: 768px) { .flutuante { display: none; } }
 
   @media (hover: hover) {
-    .cabecalho-nav a, .cabecalho-marca, .rodape-links a, .rodape-site, .botao-tema { transition: color var(--mov-toque) var(--mola), background-color var(--mov-toque) var(--mola); }
-    .cabecalho-nav a:hover, .rodape-links a:hover, .rodape-site:hover, .botao-tema:hover { color: var(--fundo); background: var(--raso); }
+    .cabecalho-nav a, .cabecalho-marca, .rodape-links a, .rodape-site, .botao-tema, .cabecalho-contato { transition: color var(--mov-toque) var(--mola), background-color var(--mov-toque) var(--mola); }
+    .cabecalho-nav a:hover, .rodape-links a:hover, .rodape-site:hover, .botao-tema:hover, .cabecalho-contato:hover { color: var(--fundo); background: var(--raso); }
   }
 
   @media (prefers-reduced-motion: reduce) {
