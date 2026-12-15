@@ -5,7 +5,10 @@
 @layer components {
   /* Alturas fixas: o cabeçalho nunca muda de tamanho quando a fonte chega (CLS 0), e o --cabecalho do home.css
      sai destes números. Celular: 2 linhas (marca e ações; navegação no polegar). PC: 1 linha. */
-  .cabecalho { --linha-1: 56px; --linha-nav: 48px; position: relative; z-index: 20; border-bottom: 1px solid var(--linha);
+  /* 15/12/2026, dono: "os menus não aparecem, tem que ficar ativos com a rolagem também, tá precisando subir até em
+     cima". O cabeçalho passa a acompanhar a rolagem em toda tela (antes só do tablet para cima, `md:sticky`), com o
+     menu recolhível do celular sempre no topo. */
+  .cabecalho { --linha-1: 56px; --linha-nav: 48px; position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--linha);
     background: var(--papel); }
   /* 22/10/2026: o cabeçalho deixou de ser parada do encaixe no celular. Com a animação, o topo passou de uma tela
      (1056 px em 844) e a parada no cabeçalho puxava de volta todo arrasto curto: a página não saía do topo. O #inicio
@@ -20,6 +23,8 @@
   .cabecalho-menu:active { transform: scale(.96); }
   @media (max-width: 767px) {
     .cabecalho-nav[data-aberto="false"] { display: none; }
+    /* Com o cabeçalho fixo, o menu aberto rola por dentro quando a tela é baixa (celular deitado). */
+    .cabecalho-nav[data-aberto="true"] { max-height: calc(100svh - var(--linha-1)); overflow-y: auto; }
     /* Aberto: um item por linha, no polegar, entrando com a mola curta (só opacity e transform). */
     .cabecalho-nav[data-aberto="true"] ul { flex-direction: column; align-items: stretch; padding-block: 4px 12px; }
     .cabecalho-nav[data-aberto="true"] a { width: 100%; font-size: 1.0625rem; }
@@ -99,14 +104,13 @@
   @keyframes cab-salta { from { opacity: 0; transform: scale(.8); } }
   @keyframes cab-online { 0%, 100% { box-shadow: 0 0 0 2px var(--papel), 0 0 0 2px color-mix(in srgb, var(--mata) 50%, transparent); }
     60% { box-shadow: 0 0 0 2px var(--papel), 0 0 0 8px color-mix(in srgb, var(--mata) 0%, transparent); } }
-  /* Rolando (do tablet para cima, onde o cabeçalho acompanha): ganha sombra e uma linha de marca-texto mostra quanto
-     da página já foi lida. Animação ligada à rolagem, sem JS; navegador sem suporte fica como antes. */
+  /* Rolando (em toda tela, porque o cabeçalho acompanha a rolagem desde 15/12/2026): ganha sombra e uma linha de
+     marca-texto mostra quanto da página já foi lida. Animação ligada à rolagem, sem JS; navegador sem suporte fica
+     como antes. */
   @supports (animation-timeline: scroll()) {
-    @media (min-width: 768px) {
-      .cabecalho { animation: cab-sombra linear both; animation-timeline: scroll(root); animation-range: 0 160px; }
-      .cabecalho::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--sol);
-        transform-origin: left; animation: cab-progresso linear both; animation-timeline: scroll(root); }
-    }
+    .cabecalho { animation: cab-sombra linear both; animation-timeline: scroll(root); animation-range: 0 160px; }
+    .cabecalho::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--sol);
+      transform-origin: left; animation: cab-progresso linear both; animation-timeline: scroll(root); }
   }
   @keyframes cab-sombra { to { box-shadow: 0 10px 24px -18px rgb(23 21 15 / .45); } }
   @keyframes cab-progresso { from { transform: scaleX(0); } to { transform: scaleX(1); } }
@@ -147,7 +151,7 @@
   .cta-compacta { min-height: 44px; padding: 8px 16px 8px 12px; gap: 8px; font-size: 0.9375rem; }
 
   @media (min-width: 768px) {
-    /* Só a partir do tablet o cabeçalho acompanha a rolagem (no celular ele é estático: nada fixo sobre a página). */
+    /* Do tablet para cima o cabeçalho fica translúcido com desfoque por trás; no celular ele é opaco. */
     .cabecalho { background: color-mix(in srgb, var(--papel) 88%, transparent); -webkit-backdrop-filter: saturate(1.4) blur(12px);
       backdrop-filter: saturate(1.4) blur(12px); }
     .cabecalho-nav ul { flex-wrap: nowrap; padding-bottom: 0; }

@@ -2,6 +2,7 @@
 // apresentar ele". A seção mostra o Viveras Life inteiro na capa, logo depois da abertura: o que era, o que fizemos,
 // a planta interativa de verdade (a mesma peça do case) e quatro funções desenhadas. O case completo fica a um clique.
 // O texto segue a regra de escrita do site: frase curta, sem travessão e sem dois-pontos no meio da frase.
+import { useState } from 'react'
 import { casoDe } from '../casos'
 import { OQueTemDentro } from '../components/case/OQueTemDentro'
 import { PlantaReserva } from '../components/case/pecas/PlantaReserva'
@@ -25,6 +26,10 @@ const TEMPOS = [
  * Sem o case ou o projeto cadastrados, não renderiza nada.
  */
 export function CaseEmDestaque() {
+  // 15/12/2026, dono: "nosso site no celular tá muuuuito comprido". No celular a planta e as quatro funções ficam
+  // atrás deste botão (a prévia mostra a identidade, os três tempos e o convite); no computador seguem abertas,
+  // como antes, e o botão some por CSS. O estado começa fechado: o HTML do servidor sai igual ao do cliente.
+  const [aberto, setAberto] = useState(false)
   const caso = casoDe(SLUG_DESTAQUE)
   const item = listarProjetos().find((p) => p.slug === SLUG_DESTAQUE)
   if (!caso || !item) return null
@@ -64,13 +69,21 @@ export function CaseEmDestaque() {
             </dl>
           </div>
 
-          <div className="destaque-peca">
-            <p className="destaque-dica">Toque um quarto da planta. Esta é a peça do site, feita para você testar aqui.</p>
-            <PlantaReserva item={item} caso={caso} />
-          </div>
+          <button type="button" className="destaque-testar" aria-expanded={aberto} aria-controls="destaque-planta"
+            onClick={() => setAberto((a) => !a)}>
+            {aberto ? 'Recolher a planta' : 'Testar a planta do Viveras'}
+            <span className="destaque-testar-sinal" aria-hidden="true">{aberto ? '↑' : '↓'}</span>
+          </button>
 
-          <div className="destaque-dentro">
-            <OQueTemDentro funcionalidades={funcoes} />
+          <div id="destaque-planta" className="destaque-interativo" data-aberto={aberto}>
+            <div className="destaque-peca">
+              <p className="destaque-dica">Toque um quarto da planta. Esta é a peça do site, feita para você testar aqui.</p>
+              <PlantaReserva item={item} caso={caso} />
+            </div>
+
+            <div className="destaque-dentro">
+              <OQueTemDentro funcionalidades={funcoes} />
+            </div>
           </div>
         </div>
       </div>

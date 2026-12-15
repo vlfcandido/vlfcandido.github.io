@@ -129,16 +129,50 @@ function OndeTrabalhei() {
   )
 }
 
-/** Grade de cards; cada card tem nome de transição para a grade se reorganizar animada no filtro. */
-function Grade({ itens, aoAbrir }: { itens: ItemProjeto[]; aoAbrir: (slug: string) => void }) {
+/** Quantos cartões cada seção da galeria mostra no celular antes do botão "Ver mais" (15/12/2026). */
+const LIMITE_CELULAR = 4
+
+/**
+ * Botão "Ver mais" da galeria no celular (15/12/2026, dono: "o site no celular tá muuuuito comprido"): cada
+ * seção mostra até LIMITE_CELULAR cartões e o resto fica escondido por CSS até o toque. No computador o botão
+ * não aparece e todos os cartões estão à vista, como antes.
+ */
+function Mais({ id, total, aberto, aoAlternar }: { id: string; total: number; aberto: boolean; aoAlternar: () => void }) {
+  const resto = total - LIMITE_CELULAR
+  if (resto <= 0) return null
   return (
-    <ul className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
-      {itens.map((p) => (
-        <li key={p.slug} style={{ viewTransitionName: `projeto-${p.slug}` } as CSSProperties}>
-          <Cartao item={p} aoAbrir={aoAbrir} />
-        </li>
-      ))}
-    </ul>
+    <button
+      type="button"
+      className="galeria-mais toque"
+      aria-expanded={aberto}
+      aria-controls={id}
+      aria-label={aberto ? 'Ver menos' : `Ver mais ${resto} ${resto === 1 ? 'cartão' : 'cartões'}`}
+      onClick={aoAlternar}
+    >
+      {aberto ? 'Ver menos' : `Ver mais ${resto}`}
+    </button>
+  )
+}
+
+/** Grade de cards; cada card tem nome de transição para a grade se reorganizar animada no filtro. */
+function Grade({ itens, aoAbrir, id }: { itens: ItemProjeto[]; aoAbrir: (slug: string) => void; id: string }) {
+  const [verTudo, setVerTudo] = useState(false)
+  const limitada = itens.length > LIMITE_CELULAR
+  return (
+    <>
+      <ul
+        id={id}
+        className="galeria-grade grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3"
+        {...(limitada ? { 'data-ver-tudo': verTudo } : {})}
+      >
+        {itens.map((p) => (
+          <li key={p.slug} style={{ viewTransitionName: `projeto-${p.slug}` } as CSSProperties}>
+            <Cartao item={p} aoAbrir={aoAbrir} />
+          </li>
+        ))}
+      </ul>
+      <Mais id={id} total={itens.length} aberto={verTudo} aoAlternar={() => setVerTudo((v) => !v)} />
+    </>
   )
 }
 
@@ -187,6 +221,8 @@ export function GaleriaProjetos({
 }) {
   const todos = useMemo(listarProjetos, [])
   const [filtro, setFiltro] = useState<Filtro>(filtroInicial ?? 'todos')
+  // 15/12/2026: no celular a lista de sites para testar também começa com LIMITE_CELULAR cartões.
+  const [verPecas, setVerPecas] = useState(false)
   const lista = filtrarProjetos(todos, filtro)
   const { emEmpresas, clientes, proprios, outros } = separarGaleria(lista)
   const pecasVisiveis = filtro === 'todos' ? pecas : []
@@ -235,7 +271,7 @@ export function GaleriaProjetos({
       </p>
 
       {pecasVisiveis.length > 0 && (
-        <section aria-labelledby="pecas-titulo" className="mt-12">
+        <section aria-labelledby="pecas-titulo" className="galeria-secao mt-12">
           <div className="flex flex-wrap items-baseline justify-between gap-x-10 gap-y-2">
             <h2 id="pecas-titulo" className="text-[1.9rem] leading-[1.15] font-bold tracking-[0.004em] sm:text-[2.3rem]">
               {NOME_PECAS}
@@ -247,20 +283,25 @@ export function GaleriaProjetos({
           {/* 15/10/2026 (revisor, rodada 2): com 2 peças, 2 colunas (antes sempre 3, e a 3ª ficava vazia). */}
           {/* 26/11/2026: com dez peças, três colunas deixavam uma sozinha na última fileira. Quando a conta fecha
               (duas na frente e fileiras de quatro), as duas primeiras ocupam meia largura e o resto um quarto. */}
-          <ul className={`mt-10 grid gap-x-8 gap-y-14 sm:grid-cols-2 ${doisNaFrente ? 'lg:grid-cols-12' : pecasVisiveis.length >= 3 ? 'lg:grid-cols-3' : ''}`}>
+          <ul
+            id="grade-pecas"
+            className={`galeria-grade mt-10 grid gap-x-8 gap-y-14 sm:grid-cols-2 ${doisNaFrente ? 'lg:grid-cols-12' : pecasVisiveis.length >= 3 ? 'lg:grid-cols-3' : ''}`}
+            {...(pecasVisiveis.length > LIMITE_CELULAR ? { 'data-ver-tudo': verPecas } : {})}
+          >
             {pecasVisiveis.map((p, i) => (
               <li key={p.slug} className={doisNaFrente ? (i < 2 ? 'lg:col-span-6' : 'lg:col-span-3') : undefined}>
                 <CartaoPeca peca={p} />
               </li>
             ))}
           </ul>
+          <Mais id="grade-pecas" total={pecasVisiveis.length} aberto={verPecas} aoAlternar={() => setVerPecas((v) => !v)} />
         </section>
       )}
 
       {/* Ordem trocada em 08/10/2026 (M11): "Em empresas" sobe e ganha o lugar de primeira seção; os próprios
           descem com título visível; Ecovita e Minu (só participação) ficam no fim, sem destaque. */}
       {emEmpresas.length > 0 && (
-        <section aria-labelledby="empresas-titulo" className={pecasVisiveis.length > 0 ? 'mt-24 border-t border-linha pt-14' : 'mt-12'}>
+        <section aria-labelledby="empresas-titulo" className={`galeria-secao ${pecasVisiveis.length > 0 ? 'mt-24 border-t border-linha pt-14' : 'mt-12'}`}>
           <div className="flex flex-wrap items-baseline justify-between gap-x-10 gap-y-2">
             <h2 id="empresas-titulo" className="text-[1.9rem] leading-[1.15] font-bold tracking-[0.004em] sm:text-[2.3rem]">
               {/* 14/10/2026 (fix final): antes "Em empresas"; a home tem "Onde já trabalhei" (empregos), aqui são casos. */}
@@ -270,7 +311,7 @@ export function GaleriaProjetos({
           </div>
           <OndeTrabalhei />
           <div className="mt-10">
-            <Grade itens={emEmpresas} aoAbrir={aoAbrir} />
+            <Grade id="grade-empresas" itens={emEmpresas} aoAbrir={aoAbrir} />
           </div>
         </section>
       )}
@@ -278,7 +319,7 @@ export function GaleriaProjetos({
       {/* 23/10/2026: "Para clientes" entre as empresas e os próprios: trabalho feito para cliente, por fora de
           empresa, com o mesmo card das outras seções. */}
       {clientes.length > 0 && (
-        <section aria-labelledby="clientes-titulo" className={emEmpresas.length > 0 ? 'mt-24 border-t border-linha pt-14' : 'mt-12'}>
+        <section aria-labelledby="clientes-titulo" className={`galeria-secao ${emEmpresas.length > 0 ? 'mt-24 border-t border-linha pt-14' : 'mt-12'}`}>
           <div className="flex flex-wrap items-baseline justify-between gap-x-10 gap-y-2">
             <h2 id="clientes-titulo" className="text-[1.9rem] leading-[1.15] font-bold tracking-[0.004em] sm:text-[2.3rem]">
               Para clientes
@@ -288,24 +329,24 @@ export function GaleriaProjetos({
             </p>
           </div>
           <div className="mt-10">
-            <Grade itens={clientes} aoAbrir={aoAbrir} />
+            <Grade id="grade-clientes" itens={clientes} aoAbrir={aoAbrir} />
           </div>
         </section>
       )}
 
       {proprios.length > 0 && (
-        <section aria-labelledby="proprios-titulo" className={emEmpresas.length > 0 || clientes.length > 0 ? 'mt-24 border-t border-linha pt-14' : 'mt-12'}>
+        <section aria-labelledby="proprios-titulo" className={`galeria-secao ${emEmpresas.length > 0 || clientes.length > 0 ? 'mt-24 border-t border-linha pt-14' : 'mt-12'}`}>
           <h2 id="proprios-titulo" className="text-[1.9rem] leading-[1.15] font-bold tracking-[0.004em] sm:text-[2.3rem]">
             Projetos próprios
           </h2>
           <div className="mt-10">
-            <Grade itens={proprios} aoAbrir={aoAbrir} />
+            <Grade id="grade-proprios" itens={proprios} aoAbrir={aoAbrir} />
           </div>
         </section>
       )}
 
       {outros.length > 0 && (
-        <section aria-labelledby="outros-titulo" className="mt-20 border-t border-linha pt-10">
+        <section aria-labelledby="outros-titulo" className="galeria-secao mt-20 border-t border-linha pt-10">
           <div className="flex flex-wrap items-baseline justify-between gap-x-10 gap-y-2">
             <h2 id="outros-titulo" className="text-[1.35rem] leading-[1.2] font-semibold sm:text-[1.5rem]">
               Outros projetos em empresas
@@ -313,7 +354,7 @@ export function GaleriaProjetos({
             <p className="prosa max-w-[44ch] text-[1rem] text-grafite">Projetos de que participei, sem liderar.</p>
           </div>
           <div className="mt-8">
-            <Grade itens={outros} aoAbrir={aoAbrir} />
+            <Grade id="grade-outros" itens={outros} aoAbrir={aoAbrir} />
           </div>
         </section>
       )}

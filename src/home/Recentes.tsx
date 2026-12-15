@@ -12,6 +12,7 @@ export function Recentes() {
       aria-labelledby="recentes-titulo">
       <h2 id="recentes-titulo" className="recentes-titulo">Protótipos recentes</h2>
       <p className="recentes-sub">Montados para pedidos dos últimos dias. Nomes e dados são de exemplo, e dá para clicar em tudo.</p>
+      <p className="carrossel-dica" aria-hidden="true">Arraste para o lado e veja os outros →</p>
       <ul className="recentes-lista">
         {recentes.map(({ trabalho: t, categoria }) => {
           const fora = /^https?:/.test(t.href)

@@ -21,7 +21,8 @@ img{display:block;max-width:100%}
 
 /* Cabeçalho e rodapé iguais aos do site, em CSS puro (esta página é HTML estático). */
 :root{--mola:cubic-bezier(.2,.8,.2,1);--raio-p:8px}
-.cab{position:relative;z-index:20;border-bottom:1px solid var(--linha);background:var(--papel)}
+/* 15/12/2026: o cabeçalho acompanha a rolagem em toda tela (antes só do tablet para cima), igual ao do site. */
+.cab{position:sticky;top:0;z-index:20;border-bottom:1px solid var(--linha);background:var(--papel)}
 .cab-grade{max-width:1280px;margin:0 auto;padding:0 16px;display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;grid-template-areas:"marca tema whats menu" "nav nav nav nav";grid-template-rows:56px auto;align-items:center;column-gap:4px}
 .cab-marca{grid-area:marca;justify-self:start;display:inline-flex;flex-direction:column;justify-content:center;min-height:44px;padding-right:8px;border-radius:var(--raio-p);color:var(--tinta);text-decoration:none}
 .cab-nome{font:600 1.125rem/1.2 Fraunces,Georgia,serif;font-optical-sizing:auto;letter-spacing:-.01em;white-space:nowrap}
@@ -33,6 +34,7 @@ img{display:block;max-width:100%}
 .cab-nav a::after{content:"";position:absolute;left:8px;right:8px;bottom:8px;height:3px;border-radius:999px;background:var(--sol);transform:scaleX(0);transform-origin:left;transition:transform .26s var(--mola)}
 .cab-nav a[aria-current]::after{transform:scaleX(1)}
 .cab-nav[data-aberto="false"]{display:none}
+.cab-nav[data-aberto="true"]{max-height:calc(100svh - 56px);overflow-y:auto}
 .cab-nav[data-aberto="true"] li{animation:menu-entra .26s var(--mola) both}
 @keyframes menu-entra{from{opacity:0;transform:translateY(-6px)}}
 .cab-tema{grid-area:tema;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:999px;background:none;color:var(--suave);cursor:pointer}
@@ -46,7 +48,7 @@ img{display:block;max-width:100%}
 .cab-menu:active{transform:scale(.96)}
 @media(min-width:640px){.cab-grade{padding:0 32px}}
 @media(min-width:768px){
-  .cab{position:sticky;top:0;background:color-mix(in srgb,var(--papel) 88%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px)}
+  .cab{background:color-mix(in srgb,var(--papel) 88%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px)}
   .cab-grade{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"marca tema whats" "nav nav nav";grid-template-rows:56px minmax(48px,auto);column-gap:8px}
   .cab-menu{display:none}
   .cab-nav[data-aberto="false"]{display:block}

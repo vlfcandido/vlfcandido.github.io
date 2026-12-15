@@ -1447,3 +1447,24 @@ a.rounded-full:focus-visible {
 .logo-cartao.origin-left {
   transform-origin: center;
 }
+
+/* ------------------------------------------------------------------------------------------------------------
+   Galeria de #/projetos no celular (15/12/2026, dono: "o site no celular tá muuuuito comprido"). Cada seção mostra
+   até quatro cartões e o resto fica atrás de "Ver mais" (GaleriaProjetos.tsx); os cartões ficam compactos, sem as
+   etiquetas de tecnologia e com menos espaço entre eles. No computador tudo segue como antes: o botão nem aparece.
+   ------------------------------------------------------------------------------------------------------------ */
+.galeria-mais { display: none; }
+@media (max-width: 767px) {
+  .galeria-grade[data-ver-tudo="false"] > li:nth-child(n + 5) { display: none; }
+  .galeria-grade { row-gap: 28px; column-gap: 16px; }
+  .galeria-secao { margin-top: 36px; padding-top: 24px; }
+  .galeria-secao h2 { font-size: 1.6rem; }
+  .cartao-projeto h3 { margin-top: 12px; font-size: 1.15rem; }
+  .cartao-projeto .prosa { margin-top: 4px; font-size: 0.98rem; line-height: 1.5; }
+  .cartao-projeto > ul[aria-label="Tecnologias"] { display: none; }
+  .cartao-projeto .peca-cta { margin-top: 10px; }
+  .galeria-mais { display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 48px;
+    margin-top: 24px; padding: 12px 20px; border: 1px solid var(--linha); border-radius: 999px; background: var(--folha);
+    color: var(--tinta); font: inherit; font-size: 0.98rem; font-weight: 600; cursor: pointer; }
+  .galeria-mais:active { transform: scale(.98); }
+}

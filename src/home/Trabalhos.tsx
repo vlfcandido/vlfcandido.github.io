@@ -11,6 +11,8 @@ export function Trabalhos() {
     <section id="trabalhos" data-numero="03" data-secao="o que já entreguei" className="secao trabalhos"
       aria-labelledby="trabalhos-titulo">
       <h2 id="trabalhos-titulo" className="trabalhos-titulo">Trabalhos</h2>
+      {/* 15/12/2026: no celular a faixa vira carrossel que arrasta; a dica some no computador (home.css). */}
+      <p className="carrossel-dica" aria-hidden="true">Arraste para o lado e veja os outros →</p>
       <ul className="trabalhos-lista">
         {faixa.map((t) => (
           <li key={t.id}>

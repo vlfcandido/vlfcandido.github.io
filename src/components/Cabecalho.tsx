@@ -103,9 +103,10 @@ function mesmaAncora(e: MouseEvent<HTMLAnchorElement>, id: string) {
 
 /**
  * Cabeçalho: o nome em Fraunces com o endereço do site, "Trabalhos", "Projetos", as âncoras da home,
- * o tema, o WhatsApp e o LinkedIn em ícone e o botão principal. No celular é estático (nada fixo por cima da página) e a navegação fica num menu recolhível, aberto
- * no próprio fluxo da página (empurra o conteúdo, nunca cobre); a partir do tablet ele acompanha a rolagem
- * (`md:sticky`) e a navegação fica sempre à vista.
+ * o tema, o WhatsApp e o LinkedIn em ícone e o botão principal. Acompanha a rolagem em qualquer tela (sticky, ver
+ * casca.css): 15/12/2026, dono: "os menus não aparecem, tem que ficar ativos com a rolagem também, tá precisando
+ * subir até em cima". No celular a navegação fica num menu recolhível, aberto no próprio fluxo do cabeçalho
+ * (empurra o conteúdo, nunca cobre); a partir do tablet ela fica sempre à vista.
  * Fix final (14/10/2026, revisor: "topo do celular pesado, menu em 2 linhas"): antes, no celular, o menu ocupava
  * duas linhas fixas sob a marca (≈ 153 px de cabeçalho); agora é uma linha de 56 px com o botão "Menu".
  *
@@ -132,7 +133,7 @@ export function Cabecalho({ rota }: { rota: Rota }) {
   const [passando, setPassando] = useState<string | null>(null)
   useMarcador(lista, rota === 'projetos' ? 'projetos' : secao, passando)
   return (
-    <header className="cabecalho md:sticky md:top-0">
+    <header className="cabecalho">
       <div className="cabecalho-grade mx-auto max-w-7xl px-4 sm:px-8">
         <a href="#/" className="cabecalho-marca toque">
           <span className="cabecalho-nome">{perfil.nome}</span>

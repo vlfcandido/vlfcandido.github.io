@@ -1488,3 +1488,100 @@ body:has(.home) .flutuante { display: none; }
 .recente-abrir { margin: auto 6px 0; padding-top: 8px; font-weight: 700; color: var(--capa-sol); }
 /* 11/12/2026: a sétima categoria ocupa o lugar que sobraria na segunda linha. */
 @media (min-width: 1100px) { .categorias-lista > li:last-child:nth-child(4n + 3) { grid-column: span 2; } }
+
+/* ------------------------------------------------------------------------------------------------------------
+   15/12/2026, pedido do dono: "nosso site no celular tá muuuuito comprido, e os menus não aparecem, tem que ficar
+   ativos com a rolagem também, tá precisando subir até em cima". Só o celular muda (abaixo de 768 px); o
+   computador fica igual.
+   - O cabeçalho acompanha a rolagem em toda tela (casca.css) e as âncoras param abaixo dele: --cabecalho 57 px
+     (a linha de 56 px mais a borda de 1 px).
+   - Case em destaque: a planta e as quatro funções ficam atrás do botão "Testar a planta do Viveras".
+   - Trabalhos e protótipos recentes viram carrosséis que arrastam na horizontal.
+   - Categorias em duas colunas de cartões compactos.
+   Antes: a home somava 15.661 px no celular (cerca de 18 telas e meia).
+   ------------------------------------------------------------------------------------------------------------ */
+.destaque-interativo { display: grid; gap: 32px; }
+@media (min-width: 720px) { .destaque-interativo { gap: 40px; } }
+/* O botão que abre a planta só existe no celular; no computador a planta está sempre à vista. */
+.destaque-testar { display: none; }
+/* Dica de arrastar dos carrosséis: só aparece no celular. */
+.carrossel-dica { display: none; }
+
+@media (max-width: 767px) {
+  :root { --cabecalho: 57px; }
+  /* A rolagem até o título mede o elemento antes de a entrada dele terminar: os blocos entram de baixo (8 px,
+     .vai-entrar) e o alvo sobe 8 px no fim. Os 16 px de respiro deixam o título 8 px abaixo da borda do cabeçalho
+     fixo depois que a entrada assenta. */
+  html { scroll-padding-top: calc(var(--cabecalho) + 16px); }
+  .home > .secao { padding: 44px 20px; }
+  .home :is(.trabalhos-titulo, .categorias-titulo, .quem-titulo) { margin-bottom: 20px; }
+
+  /* Case em destaque */
+  .home > .secao.destaque { padding-top: 36px; padding-bottom: 36px; }
+  .destaque { gap: 24px; }
+  .destaque-nosso { gap: 6px; }
+  .destaque-cabeca { gap: 18px; }
+  .destaque-tempos div { padding: 10px 0; }
+  .palco-corpo { gap: 20px; padding: 20px 14px 22px; }
+  .destaque-interativo { gap: 26px; }
+  .destaque-interativo[data-aberto="false"] { display: none; }
+  .destaque-testar { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%;
+    min-height: 52px; padding: 14px 16px 14px 18px; border: 0; border-radius: 12px; background: #015962; color: #ffffff;
+    font-family: var(--fonte-texto); font-size: 1.0625rem; font-weight: 700; line-height: 1.2; text-align: left; cursor: pointer;
+    transition: transform 150ms ease; }
+  .destaque-testar:active { transform: scale(.98); }
+  .destaque-testar:focus-visible { outline: 3px solid #015962; outline-offset: 3px; box-shadow: none; }
+  .destaque-testar-sinal { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+    background: rgba(255, 255, 255, .18); font-size: .9rem; line-height: 1; }
+
+  /* Dica dos carrosséis */
+  .carrossel-dica { display: block; margin: -8px 0 16px; font-size: 0.875rem; color: var(--capa-suave); }
+
+  /* Trabalhos: carrossel que arrasta, um cartão por vez com a ponta do próximo à vista. */
+  .trabalhos-lista { display: flex; gap: 12px; margin-inline: -20px; padding: 2px 20px 6px; overflow-x: auto;
+    scroll-snap-type: x mandatory; scroll-padding-inline: 20px; overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .trabalhos-lista::-webkit-scrollbar { display: none; }
+  .trabalhos-lista > li { flex: 0 0 min(84%, 360px); display: flex; scroll-snap-align: start; }
+  .trabalho { width: 100%; padding: 12px 12px 20px; }
+  .trabalho-nome { margin: 14px 4px 0; font-size: 1.25rem; }
+  .trabalho-ramo { margin: 8px 4px 0; }
+  .trabalho-tempos { margin: 14px 4px 0; gap: 12px; }
+  .trabalho-tempos dd { font-size: 0.9375rem; line-height: 1.5; }
+
+  /* Protótipos recentes: mesmo carrossel, cartões mais estreitos. */
+  .home .recentes-titulo { margin-bottom: 8px; }
+  .recentes-sub { margin-bottom: 18px; font-size: 0.9375rem; }
+  .recentes-lista { display: flex; gap: 12px; margin-inline: -20px; padding: 2px 20px 6px; overflow-x: auto;
+    scroll-snap-type: x mandatory; scroll-padding-inline: 20px; overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .recentes-lista::-webkit-scrollbar { display: none; }
+  .recentes-lista > li { flex: 0 0 min(72%, 300px); display: flex; scroll-snap-align: start; }
+  .recente { width: 100%; padding: 12px 12px 16px; }
+
+  /* Categorias: duas colunas; a sétima fecha em faixa inteira, com o ícone à esquerda. */
+  .categorias-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .categoria-link { gap: 6px; padding: 16px 14px; border-radius: 16px; }
+  .categoria-icone { width: 40px; height: 40px; margin-bottom: 2px; border-radius: 10px; }
+  .categoria-nome { font-size: 1.125rem; }
+  .categoria-resolve { font-size: 0.875rem; line-height: 1.4; }
+  .categoria-ver { display: none; }
+  .categorias-lista > li:last-child:nth-child(odd) { grid-column: span 2; }
+  .categorias-lista > li:last-child:nth-child(odd) .categoria-link { display: grid; grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 14px; align-items: center; }
+  .categorias-lista > li:last-child:nth-child(odd) .categoria-icone { grid-row: span 2; margin: 0; }
+
+  /* Depoimentos: cartões mais enxutos. */
+  .home #depoimentos-titulo { margin-bottom: 0; }
+  .home .depoimento { padding: 20px 18px 16px; gap: 12px; }
+  .home .depoimento blockquote p { font-size: 1rem; line-height: 1.55; }
+  .home .depoimento blockquote p::before { font-size: 2.4rem; height: .4em; margin-bottom: 2px; }
+  .depoimentos-grade { margin-top: 16px; gap: 12px; }
+
+  /* Quem sou: cartão com menos respiro. */
+  .home > .secao.quem-sou { margin-block: 4px 32px; padding: 28px 20px; }
+  .quem-texto { margin-top: 16px; gap: 8px; }
+  .quem-marcas { margin-top: 16px; }
+  .quem-links { margin-top: 12px; }
+  .quem-acao { margin-top: 20px; }
+}
