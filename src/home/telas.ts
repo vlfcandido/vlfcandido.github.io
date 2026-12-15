@@ -9,6 +9,8 @@ export interface TelaDaLoja {
   href: string
   legenda: string
   externo: boolean
+  /** Como a tela aparece: num navegador (padrão), só a imagem, ou a imagem com o botão de play do vídeo. */
+  quadro?: 'navegador' | 'imagem' | 'video'
 }
 
 /** Um trabalho da faixa: a tela e os três tempos do case em miniatura. */
@@ -16,7 +18,7 @@ export interface TrabalhoDaLoja extends TelaDaLoja {
   id: string
   nome: string
   ramo: string
-  origem: 'cliente'
+  origem: 'cliente' | 'exemplo'
   problema: string
   feito: string
   resultado: string
@@ -25,15 +27,29 @@ export interface TrabalhoDaLoja extends TelaDaLoja {
 /**
  * Monta o que a abertura e a faixa mostram.
  *
- * @returns os três trabalhos da faixa, na ordem de exibição. A abertura virou desenho (Bancada.tsx, 08/12/2026).
+ * @returns os seis trabalhos da faixa, na ordem de exibição. A abertura virou desenho (Bancada.tsx, 08/12/2026).
  */
 export function telasDaLoja(): { faixa: readonly TrabalhoDaLoja[] } {
   const produtosALavenda = casoDe('limey-atacado')?.regua[0]?.valor ?? '1.033'
   return {
     faixa: [
-      // 08/12/2026, dono: "viveras e style home não estão na tela inicial em trabalhos, podiam estar". A faixa passa
-      // a seis (3 x 2 no PC). Mais tarde, no mesmo dia, o Viveras virou a seção de destaque logo acima
-      // (CaseEmDestaque.tsx) e saiu daqui; o Grupo Rocha Fernandes entrou no fim para fechar os seis.
+      // 15/12/2026, dono: "veja por tela se os projetos da primeira página tão bonitos, se dá pra trocar por outros
+      // mais chamativos". A Limey abre, porque tem o resultado mais forte. Entram um vídeo e uma arte, que a capa não
+      // mostrava. Saíram o Acervo (a imagem era só um título) e o Grupo Rocha Fernandes; os dois seguem em /trabalhos/.
+      {
+        id: 'limey',
+        nome: 'Limey Atacado',
+        ramo: 'Moda atacado',
+        origem: 'cliente',
+        imagem: 'trabalhos/img/capa/limey.webp',
+        alt: 'Loja Limey Atacado com as dez categorias de moda em foto',
+        href: 'https://limeyatacado.com/',
+        externo: true,
+        problema: 'A loja estava no ar e não vinha vendendo.',
+        feito: 'Estoque ligado na empresa certa, catálogo puxado do outro site, tema próprio e frete no carrinho.',
+        resultado: `${produtosALavenda} produtos à venda, contra 11 no começo.`,
+        legenda: 'Loja de atacado no ar.',
+      },
       {
         id: 'stylehome',
         nome: 'Stylehome Impianti',
@@ -47,34 +63,6 @@ export function telasDaLoja(): { faixa: readonly TrabalhoDaLoja[] } {
         feito: 'Site com energia solar, domótica e hidráulica sob um responsável só e o orçamento a um clique.',
         resultado: 'Prévia no ar, a caminho do domínio da empresa.',
         legenda: 'Instalações e reforma, com o orçamento a um clique.',
-      },
-      {
-        id: 'limey',
-        nome: 'Limey Atacado',
-        ramo: 'Moda atacado',
-        origem: 'cliente',
-        imagem: 'trabalhos/img/capa/limey-atacado.jpg',
-        alt: 'Limey Atacado: a vitrine com as peças que mais saem',
-        href: 'https://limeyatacado.com/',
-        externo: true,
-        problema: 'A loja estava no ar e não vinha vendendo.',
-        feito: 'Estoque ligado na empresa certa, catálogo puxado do outro site, tema próprio e frete no carrinho.',
-        resultado: `${produtosALavenda} produtos à venda, contra 11 no começo.`,
-        legenda: 'Loja de atacado no ar.',
-      },
-      {
-        id: 'acervo',
-        nome: 'Acervo',
-        ramo: 'Livro de família',
-        origem: 'cliente',
-        imagem: 'trabalhos/img/capa/acervo-capitulo.jpg',
-        alt: 'Acervo: o livro da família aberto no sistema',
-        href: 'trabalhos/criativo/acervo-da-familia/',
-        externo: false,
-        problema: 'Conversas, fotos e documentos da família viviam espalhados, sem ordem e sem lugar.',
-        feito: 'Capítulos do livro com a conversa transcrita, o áudio no lugar e o documento junto.',
-        resultado: 'Tudo em um livro só, com a Didi no meio.',
-        legenda: 'Tutorial de tela em 30 segundos.',
       },
       {
         id: 'ana-penteado',
@@ -91,33 +79,50 @@ export function telasDaLoja(): { faixa: readonly TrabalhoDaLoja[] } {
         legenda: 'Psicoterapia explicada, com o agendamento a um toque.',
       },
       {
-        id: 'rocha-fernandes',
-        nome: 'Grupo Rocha Fernandes',
-        ramo: 'Advocacia',
-        origem: 'cliente',
-        imagem: 'trabalhos/img/rocha-fernandes.jpg',
-        alt: 'Site do escritório Grupo Rocha Fernandes, com as áreas de atuação e a chamada no WhatsApp',
-        href: 'https://gruporochafernandes.adv.br/',
-        externo: true,
-        problema: 'O escritório não tinha onde mostrar as áreas em que atua.',
-        feito: 'Site com as áreas de atuação e a chamada no WhatsApp na primeira tela.',
-        resultado: 'No ar em gruporochafernandes.adv.br.',
-        legenda: 'As áreas de atuação e o contato na primeira tela.',
-      },
-      {
-        // 10/12/2026: fecha os seis cartões da faixa (3 x 2 no PC). O texto segue o de categorias.ts.
+        // O texto segue o de categorias.ts.
         id: 'imob-global',
         nome: 'IMOB GLOBAL',
         ramo: 'Rede de imobiliárias',
         origem: 'cliente',
-        imagem: 'trabalhos/img/imob-global.jpg',
-        alt: 'Tela inicial do aplicativo IMOB GLOBAL, com a busca de imóveis',
+        imagem: 'trabalhos/img/capa/imob.webp',
+        alt: 'Três telas do aplicativo IMOB GLOBAL: a entrada, a busca e os imóveis',
         href: 'https://imob-global-prototipo.pages.dev/',
         externo: true,
+        quadro: 'imagem',
         problema: 'Quem procura imóvel não sabe qual corretor está autorizado a atender.',
         feito: 'Protótipo do aplicativo que junta imobiliárias e corretores da cidade, com a busca e a escolha de quem atende.',
         resultado: 'Protótipo no ar, para abrir e testar.',
         legenda: 'Imobiliárias e corretores da cidade num app só.',
+      },
+      {
+        id: 'documentario',
+        nome: 'O rio sob o Saara',
+        ramo: 'Vídeo de exemplo',
+        origem: 'exemplo',
+        imagem: 'trabalhos/img/capa/documentario.webp',
+        alt: 'Homem andando no deserto ao lado de tubos gigantes de concreto, no mini documentário O rio sob o Saara',
+        href: 'trabalhos/criativo/documentario-rio-saara/',
+        externo: false,
+        quadro: 'video',
+        problema: 'Um fato enorme para contar antes de a pessoa passar para o próximo vídeo.',
+        feito: 'Mini documentário com roteiro, narração em espanhol e trilha.',
+        resultado: '26 segundos, pronto para assistir.',
+        legenda: 'Mini documentário com narração.',
+      },
+      {
+        id: 'vigia',
+        nome: 'O vigia da noite',
+        ramo: 'Ilustração de exemplo',
+        origem: 'exemplo',
+        imagem: 'trabalhos/img/capa/vigia.webp',
+        alt: 'Vigia medieval de capuz, com a lanterna acesa numa rua de pedra à noite',
+        href: 'trabalhos/criativo/vigia-da-noite/',
+        externo: false,
+        quadro: 'imagem',
+        problema: 'O personagem do livro mudava de rosto a cada cena.',
+        feito: 'O mesmo homem em duas cenas, com a cicatriz, a roupa e a lanterna iguais, e a cidade dele.',
+        resultado: 'Três ilustrações, para abrir e comparar.',
+        legenda: 'Personagem e cenário de livro.',
       },
     ],
   }

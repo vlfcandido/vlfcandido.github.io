@@ -26,14 +26,14 @@ describe('veioDo99', () => {
 describe('acaoPrincipal', () => {
   it('para quem vem do 99, volta à proposta', () => {
     expect(acaoPrincipal(true, 'https://www.99freelas.com.br/project/x')).toEqual({
-      texto: 'Responder pela proposta no 99',
+      texto: 'Responder no chat do 99',
       href: 'https://www.99freelas.com.br/project/x',
       externo: true,
     })
   })
 
-  it('sem o endereço da proposta, volta para o 99', () => {
-    expect(acaoPrincipal(true, '').href).toBe('https://www.99freelas.com.br/')
+  it('sem o endereço da proposta, abre as mensagens do 99, e não a página inicial', () => {
+    for (const r of ['', 'https://www.99freelas.com.br/']) expect(acaoPrincipal(true, r).href).toBe('https://www.99freelas.com.br/messages/inbox')
   })
 
   it('para os outros, abre o WhatsApp', () => {

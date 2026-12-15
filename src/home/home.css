@@ -1585,3 +1585,38 @@ body:has(.home) .flutuante { display: none; }
   .quem-links { margin-top: 12px; }
   .quem-acao { margin-top: 20px; }
 }
+
+/* ------------------------------------------------------------------------------------------------------------
+   15/12/2026, pedido do dono: "impacto, qualidade, primeira vista". A prova fica logo depois do botão, as marcas dizem
+   qual é o emprego de hoje, e a tela do protótipo ocupa o cartão de ponta a ponta.
+   ------------------------------------------------------------------------------------------------------------ */
+.prova-marca { display: inline-flex; align-items: center; gap: 10px; }
+/* O play fica no canto, para não tampar a pessoa da cena. */
+.tela-play { position: absolute; left: 14px; bottom: 14px; width: 52px; height: 52px; border-radius: 50%;
+  background: var(--capa-sol); box-shadow: 0 10px 30px rgba(0, 0, 0, .45); }
+.tela-play::after { content: ""; position: absolute; left: 20px; top: 16px; border-style: solid; border-width: 10px 0 10px 16px;
+  border-color: transparent transparent transparent var(--capa-on-sol); }
+.recente { overflow: hidden; padding: 0 0 20px; }
+.recente > span:not(.recente-img) { padding-inline: 18px; }
+.recente > .recente-abrir { margin-inline: 0; }
+.recente-img { margin-bottom: 12px; border-radius: 0; }
+/* Os títulos das seções com o mesmo peso (dois saíam finos). */
+.home :is(.recentes-titulo, .destaque-chamada, .trabalhos-titulo, .categorias-titulo) { font-weight: 700; }
+.home #depoimentos-titulo { font-weight: 700; }
+.prova-numeros span { text-wrap: balance; }
+.recente-img img { transition: transform 500ms var(--mov-ease, ease); }
+@media (hover: hover) { .recente:hover .recente-img img { transform: scale(1.03); } }
+@media (prefers-reduced-motion: reduce) { .recente-img img { transition: none; } .recente:hover .recente-img img { transform: none; } }
+@media (max-width: 899px) {
+  .abertura { gap: 24px; }
+  .abertura .prova-linha { margin-top: 0; gap: 14px; }
+}
+@media (max-width: 767px) {
+  .recente { padding: 0 0 16px; }
+  .recentes-lista > li { flex-basis: min(84%, 360px); }
+  .home > .secao.abertura { padding-top: 32px; }
+  /* O emprego de hoje numa linha, os anteriores na outra. */
+  .prova-marca:first-child { flex-basis: 100%; }
+  .home .prova-marcas .logo-empresa { height: 22px; }
+  .home .prova-marcas .logo-empresa[data-slug="serasa-experian"] { height: 30px; }
+}

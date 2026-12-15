@@ -1,29 +1,25 @@
-// A faixa "Protótipos recentes" mostra os seis mais novos, do mais recente para o mais antigo.
+// A faixa de protótipos da home mostra os seis escolhidos à mão, na ordem, com a tela grande de cada um.
+import { existsSync } from 'node:fs'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
-import { CATEGORIAS, prototiposRecentes, RECENTES_NA_HOME } from '../trabalhos/categorias'
+import { PROTOTIPOS_NA_HOME, prototiposDaHome } from '../trabalhos/categorias'
 import { Recentes } from './Recentes'
 
 const html = renderToStaticMarkup(createElement(Recentes))
 
-describe('protótipos recentes na home', () => {
-  it('são seis, do mais novo para o mais antigo, só exemplos com data', () => {
-    const lista = prototiposRecentes()
-    expect(lista).toHaveLength(RECENTES_NA_HOME)
-    const datas = lista.map((r) => r.trabalho.feito!)
-    expect([...datas].sort().reverse()).toEqual(datas)
-    for (const r of lista) expect(r.trabalho.origem).toBe('exemplo')
+describe('protótipos da home', () => {
+  it('são os seis da lista, na ordem, todos de exemplo', () => {
+    expect(prototiposDaHome().map((r) => r.trabalho.slug)).toEqual([...PROTOTIPOS_NA_HOME])
+    expect(new Set(PROTOTIPOS_NA_HOME).size).toBe(6)
+    for (const r of prototiposDaHome()) expect(r.trabalho.origem).toBe('exemplo')
   })
-  it('o protótipo mais novo do portfólio abre a faixa', () => {
-    const todos = CATEGORIAS.flatMap((c) => c.trabalhos).filter((t) => t.feito)
-    const maisNovo = todos.reduce((a, b) => ((a.feito ?? '') >= (b.feito ?? '') ? a : b))
-    expect(prototiposRecentes()[0].trabalho.slug).toBe(maisNovo.slug)
-  })
-  it('cada cartão leva a miniatura, o nome e o link do protótipo', () => {
-    for (const { trabalho: t } of prototiposRecentes()) {
-      expect(html).toContain(`/trabalhos/img/mini/${t.slug}.webp`)
+  it('cada cartão leva a tela, que existe em public/, o nome e o link do protótipo', () => {
+    for (const { trabalho: t } of prototiposDaHome()) {
+      expect(html).toContain(`/trabalhos/img/capa/${t.slug}.webp`)
+      expect(existsSync(`public/trabalhos/img/capa/${t.slug}.webp`), t.slug).toBe(true)
       expect(html).toContain(`href="${t.href}"`)
+      expect(html).toContain(t.nome)
     }
     expect(html).toContain('data-numero="04"')
   })

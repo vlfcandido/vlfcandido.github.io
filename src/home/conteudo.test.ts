@@ -215,8 +215,8 @@ describe('home por demanda', () => {
   })
   it('a faixa de prova é a do 99Freelas e os anos de programação, sem número solto', () => {
     expect(c.promessa.prova.map((x) => x.valor)).toEqual(['5,0', 'Talent', '13'])
-    expect(c.promessa.prova[0].rotulo).toBe('em 12 avaliações no 99Freelas')
-    expect(c.promessa.prova[1].rotulo).toBe('selo do 99Freelas, com 14 projetos concluídos')
+    expect(c.promessa.prova[0].rotulo).toBe('em 20 avaliações no 99Freelas')
+    expect(c.promessa.prova[1].rotulo).toBe('selo do 99Freelas, com 20 projetos concluídos')
     expect(c.promessa.prova[2].rotulo).toBe('anos de programação')
     // Os dois itens do 99 levam ao perfil público; os anos não têm link.
     expect(c.promessa.prova.map((x) => x.href)).toEqual([PERFIL_99, PERFIL_99, undefined])
@@ -277,7 +277,7 @@ describe('home por demanda', () => {
       expect(d.quando, d.projeto).toMatch(/^(jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)\/20\d\d$/)
     }
     expect(new Set(DEPOIMENTOS.map((d) => d.projeto)).size).toBe(DEPOIMENTOS.length)
-    expect(c.depoimentos.nota).toBe('5,0 em 12 avaliações')
+    expect(c.depoimentos.nota).toBe('5,0 em 20 avaliações')
     expect(c.depoimentos.titulo).toContain('99Freelas')
   })
 })

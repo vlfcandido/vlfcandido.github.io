@@ -9,8 +9,8 @@ import { telasDaLoja } from './telas'
 const html = renderToStaticMarkup(createElement(Trabalhos))
 
 describe('faixa de trabalhos', () => {
-  it('mostra os três trabalhos na ordem, com os três tempos', () => {
-    const nomes = ['Stylehome Impianti', 'Limey Atacado', 'Acervo']
+  it('mostra os seis trabalhos na ordem, com os três tempos', () => {
+    const nomes = ['Limey Atacado', 'Stylehome Impianti', 'Ana Penteado', 'IMOB GLOBAL', 'O rio sob o Saara', 'O vigia da noite']
     let anterior = -1
     for (const nome of nomes) {
       const posicao = html.indexOf(nome)
@@ -20,6 +20,10 @@ describe('faixa de trabalhos', () => {
     expect(html.match(/O problema/g)).toHaveLength(6)
     expect(html.match(/O que fiz/g)).toHaveLength(6)
     expect(html.match(/O resultado/g)).toHaveLength(6)
+  })
+
+  it('o que não é de cliente diz que é exemplo', () => {
+    for (const t of telasDaLoja().faixa) if (t.origem === 'exemplo') expect(t.ramo).toMatch(/exemplo/)
   })
 
   it('cada cartão leva ao seu destino', () => {

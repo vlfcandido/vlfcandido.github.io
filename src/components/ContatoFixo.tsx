@@ -5,12 +5,14 @@ import { WHATSAPP } from '../lib/whatsapp'
 import { IconeConversa } from './IconeConversa'
 
 /**
- * Links de WhatsApp de conteúdo (o do cabeçalho, o do hero, o de #quem, o #contato-cta): enquanto um deles está de
+ * Links de WhatsApp de conteúdo (o do hero, o de #quem, o #contato-cta): enquanto um deles está de
  * fato visível, o flutuante sai, para nunca haver dois juntos. 14/10/2026 (medição da Task 9): antes observava as
  * seções inteiras (`#quem`, o rodapé) sem limiar, e o flutuante sumia quando a seção encostava 1 px na tela, muito
  * antes do botão dela aparecer; de y=2000 a 2600 a 390 px não havia nenhum WhatsApp ao alcance.
  */
-const LINKS_WHATSAPP = 'a[href*="wa.me"]:not([data-flutuante])'
+// 15/12/2026: os links do cabeçalho não contam. Com o cabeçalho fixo também no celular, o ícone de lá está sempre à
+// vista e o flutuante nunca mais aparecia em #/projetos e nos cases.
+const LINKS_WHATSAPP = 'a[href*="wa.me"]:not([data-flutuante]):not(.cabecalho a)'
 
 /** Fração do link que precisa estar na tela para contar como visível. */
 const LIMIAR = 0.5

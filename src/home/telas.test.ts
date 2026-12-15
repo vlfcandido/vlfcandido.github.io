@@ -6,9 +6,9 @@ import { casoDe } from '../casos'
 import { telasDaLoja } from './telas'
 
 describe('conteúdo da abertura e da faixa', () => {
-  it('a faixa tem seis trabalhos de cliente, na ordem do dono', () => {
-    expect(telasDaLoja().faixa.map((t) => t.nome)).toEqual(['Stylehome Impianti', 'Limey Atacado', 'Acervo', 'Ana Penteado', 'Grupo Rocha Fernandes', 'IMOB GLOBAL'])
-    expect(telasDaLoja().faixa.every((t) => t.origem === 'cliente')).toBe(true)
+  it('a faixa tem quatro trabalhos de cliente, um vídeo e uma arte de exemplo (dono, 15/12/2026)', () => {
+    expect(telasDaLoja().faixa.map((t) => t.nome)).toEqual(['Limey Atacado', 'Stylehome Impianti', 'Ana Penteado', 'IMOB GLOBAL', 'O rio sob o Saara', 'O vigia da noite'])
+    expect(telasDaLoja().faixa.map((t) => t.origem)).toEqual(['cliente', 'cliente', 'cliente', 'cliente', 'exemplo', 'exemplo'])
   })
   it('todo destino existe em public/', () => {
     for (const t of telasDaLoja().faixa) {

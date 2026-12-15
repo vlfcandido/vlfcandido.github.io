@@ -15,21 +15,23 @@ describe('Abertura', () => {
     expect(html).toContain(ABERTURA.subtitulo)
   })
 
-  it('a animação desenhada entra depois do botão e antes da prova, sem foto', () => {
+  it('a prova entra logo depois do botão e antes da animação, sem foto', () => {
     const botao = html.indexOf('abertura-acao')
     const tela = html.indexOf('bancada-svg')
     expect(html).not.toContain('tela-moldura')
     const prova = html.indexOf('prova-linha')
     expect(botao).toBeGreaterThan(-1)
-    expect(tela).toBeGreaterThan(botao)
-    expect(prova).toBeGreaterThan(tela)
+    expect(prova).toBeGreaterThan(botao)
+    expect(tela).toBeGreaterThan(prova)
   })
 
   it('a linha de prova traz a nota, os concluídos e as três marcas, sem grifo', () => {
-    expect(html).toContain(`<strong>${PROVA_99.nota}</strong><span>nota no 99Freelas</span>`)
+    expect(html).toContain(`<strong>${PROVA_99.nota}</strong><span>em ${PROVA_99.avaliacoes} avaliações no 99</span>`)
     expect(html).toContain(`<strong>${PROVA_99.concluidos}</strong><span>projetos entregues</span>`)
     for (const slug of MARCAS_TOPO) expect(html, slug).toContain(`data-slug="${slug}"`)
     expect(html).not.toContain('class="marcacao')
+    // O Sicoob é o emprego de hoje, não passado.
+    expect(html).toMatch(/Hoje no<\/span><img[^>]*data-slug="sicoob"/)
   })
 
   it('a seção é a número 01 da capa', () => {

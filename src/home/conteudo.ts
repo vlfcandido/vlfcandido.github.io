@@ -139,7 +139,8 @@ export const PERFIL_99 = 'https://www.99freelas.com.br/user/vinicius-candido-ia'
  */
 // 02/12/2026: perfil público do 99 diz 5,0 em 11 avaliações e 13 concluídos (antes 12).
 // 07/12/2026: perfil público com "5.0 - 12 avaliações" e "Projetos concluídos: 14". Antes: 11 e 13.
-export const PROVA_99 = { nota: '5,0', avaliacoes: 12, concluidos: 14, selo: 'Talent', perfil: PERFIL_99 } as const
+// 15/12/2026: print do perfil mandado pelo dono, com 20 concluídos, 20 recomendações e 20 avaliações. Antes: 12 e 14.
+export const PROVA_99 = { nota: '5,0', avaliacoes: 20, concluidos: 20, selo: 'Talent', perfil: PERFIL_99 } as const
 
 /**
  * Abertura da capa nova (02/12/2026, decisão do dono: "o problema primeiro").
@@ -150,12 +151,14 @@ export const PROVA_99 = { nota: '5,0', avaliacoes: 12, concluidos: 14, selo: 'Ta
 // 03/12/2026, escolha do dono: a frase de atendimento prendia o site a um nicho só. A nova abre pelo resultado
 // e cobre as cinco frentes (site, loja, sistema, IA e vídeo) sem prometer prazo. Cada frase é uma linha do h1, para
 // a quebra cair entre as duas e não no meio de "construo ela".
-const LINHAS_DA_ABERTURA = ['A ferramenta certa muda o seu negócio.', 'Eu construo ela, do zero ao ar.'] as const
+// 15/12/2026, pedido do dono ("impacto, qualidade, primeira vista"): a frase diz o que ele entrega, sem rodeio.
+// Antes: 'A ferramenta certa muda o seu negócio.' e 'Eu construo ela, do zero ao ar.', que serviam para qualquer um.
+const LINHAS_DA_ABERTURA = ['Eu faço o site, a loja', 'e o sistema do seu negócio.'] as const
 
 export const ABERTURA = {
   linhas: LINHAS_DA_ABERTURA,
   titulo: LINHAS_DA_ABERTURA.join(' '),
-  subtitulo: 'Site, loja, sistema, IA e vídeo, com o resultado na frente.',
+  subtitulo: 'Com IA no WhatsApp, integração e vídeo, do primeiro rascunho até estar no ar.',
 } as const
 
 /** Título do bloco das cinco portas, usado na capa e no catálogo do JSON-LD. */
@@ -353,7 +356,7 @@ export function conteudoHome() {
     ia: {
       rotulo: 'IA aplicada',
       titulo: 'IA e agentes',
-      lede: 'Agentes com Claude, chatbots no WhatsApp e IA com os documentos do seu negócio. O que a IA não resolve cai para uma regra fixa ou para uma pessoa.',
+      lede: 'Agentes de IA, chatbots no WhatsApp e IA com os documentos do seu negócio. O que a IA não resolve cai para uma regra fixa ou para uma pessoa.',
       exemplo: {
         rotulo: 'Exemplo principal',
         nome: 'Pelo Solto',
@@ -366,7 +369,7 @@ export function conteudoHome() {
         alt: 'Painel do Pelo Solto com 78% das conversas resolvidas pela IA e a fila do que passou para a equipe',
       } satisfies ExemploIa,
       frentes: [
-        { titulo: 'Agentes com Claude', texto: 'Skills, workflows e subagentes, com um revisor que confere o que a IA produz.' },
+        { titulo: 'Agentes de IA', texto: 'Skills, workflows e subagentes, com um revisor que confere o que a IA produz.' },
         { titulo: 'Chatbots e atendimento com IA', texto: 'WhatsApp pela API oficial, com passagem para o time humano.' },
         { titulo: 'Base de conhecimento e RAG', texto: 'A resposta sai dos documentos do cliente, validada antes de aparecer na tela.' },
         { titulo: 'Automação com revisão humana', texto: 'Quando a IA não tem resposta, o sistema cai para uma regra fixa ou para uma pessoa.' },

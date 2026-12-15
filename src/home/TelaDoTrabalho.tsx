@@ -21,23 +21,25 @@ export function TelaDoTrabalho({ tela, prioridade = false }: PropsTela) {
   const moldura = useRef<HTMLSpanElement>(null)
   const imagem = useRef<HTMLImageElement>(null)
   const base = import.meta.env.BASE_URL
+  // 15/12/2026: vídeo e ilustração entram sem a barra de navegador, que não é deles.
+  const quadro = tela.quadro ?? 'navegador'
 
   useEffect(() => {
-    const quadro = moldura.current
+    const caixaDaTela = moldura.current
     const foto = imagem.current
-    if (!quadro || !foto) return
+    if (!caixaDaTela || !foto) return
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       // Sem movimento, a imagem fica parada no meio: o topo do print costuma ser barra de navegador, não a tela.
-      quadro.dataset.pan = 'desligado'
+      caixaDaTela.dataset.pan = 'desligado'
       foto.style.transform = ''
       return
     }
     let pedido = 0
     const calcular = () => {
       pedido = 0
-      const sobra = foto.offsetHeight - quadro.clientHeight
+      const sobra = foto.offsetHeight - caixaDaTela.clientHeight
       if (sobra <= 0) return
-      const caixa = quadro.getBoundingClientRect()
+      const caixa = caixaDaTela.getBoundingClientRect()
       const progresso = Math.min(1, Math.max(0, (window.innerHeight - caixa.top) / (window.innerHeight + caixa.height)))
       foto.style.transform = `translateY(${(-sobra * progresso).toFixed(1)}px)`
     }
@@ -60,11 +62,13 @@ export function TelaDoTrabalho({ tela, prioridade = false }: PropsTela) {
   return (
     <a className="tela-trabalho toque" href={destino} {...externo}>
       <span className="tela-moldura" ref={moldura} data-pan="ligado">
-        <span className="tela-barra" aria-hidden="true">
-          <i />
-          <i />
-          <i />
-        </span>
+        {quadro === 'navegador' && (
+          <span className="tela-barra" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+          </span>
+        )}
         <img
           ref={imagem}
           className="tela-imagem"
@@ -73,6 +77,7 @@ export function TelaDoTrabalho({ tela, prioridade = false }: PropsTela) {
           loading={prioridade ? 'eager' : 'lazy'}
           decoding="async"
         />
+        {quadro === 'video' && <span className="tela-play" aria-hidden="true" />}
       </span>
       <span className="tela-legenda">{tela.legenda}</span>
     </a>

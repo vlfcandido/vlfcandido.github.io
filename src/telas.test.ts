@@ -43,7 +43,7 @@ describe('textos fixos das telas', () => {
     expect(meta).toBe(
       // 18/10/2026 (brief do dono): o cargo no Sicoob, os 80 chatbots e o Claude são a prova; site e sistema
       // continuam na mesma frase para não perder o outro lado do trabalho.
-      'Responsável pelo setor de IA do Sicoob, mais de 80 chatbots entregues e sistemas multiagente com Claude. Site, sistema e automação também saem daqui, com escopo e preço fechado.',
+      'Responsável pelo setor de IA do Sicoob, com mais de 80 chatbots entregues. Site, loja, sistema, IA no WhatsApp e vídeo para o seu negócio, com escopo e preço fechados.',
     )
   })
   // 14/10/2026: saiu o caso "subtítulo das provas (M9)", que lia src/components/Prova.tsx; o bloco de provas da home

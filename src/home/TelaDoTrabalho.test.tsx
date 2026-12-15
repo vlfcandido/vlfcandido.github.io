@@ -7,7 +7,7 @@ import { TelaDoTrabalho } from './TelaDoTrabalho'
 import { telasDaLoja } from './telas'
 
 // Desde 08/12/2026 a abertura é desenho; a moldura segue na faixa (o cartão da Limey abre fora do site).
-const capa = telasDaLoja().faixa.find((t) => t.id === 'acervo')!
+const capa = telasDaLoja().faixa.find((t) => t.id === 'limey')!
 const html = renderToStaticMarkup(createElement(TelaDoTrabalho, { tela: capa, prioridade: true }))
 
 describe('moldura da tela', () => {
@@ -19,6 +19,12 @@ describe('moldura da tela', () => {
     expect(html).toContain('tela-moldura')
     expect(html).toContain('tela-barra')
     expect(html).toContain(capa.legenda)
+  })
+  it('vídeo e ilustração entram sem a barra de navegador, e só o vídeo tem o play', () => {
+    const de = (id: string) => renderToStaticMarkup(createElement(TelaDoTrabalho, { tela: telasDaLoja().faixa.find((t) => t.id === id)! }))
+    for (const id of ['documentario', 'vigia']) expect(de(id)).not.toContain('tela-barra')
+    expect(de('documentario')).toContain('tela-play')
+    expect(de('vigia')).not.toContain('tela-play')
   })
   it('com prioridade, a imagem carrega sem esperar a rolagem', () => {
     expect(html).toContain('loading="eager"')

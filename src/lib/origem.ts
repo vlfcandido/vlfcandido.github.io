@@ -14,8 +14,12 @@ export interface Acao {
 /** Domínio do 99Freelas, sem `www.` e comparado ao host inteiro, nunca por trecho solto. */
 const HOST_99 = '99freelas.com.br'
 
-/** Raiz do 99Freelas, usada quando o visitante veio de lá mas o endereço da proposta não chegou no referrer. */
-const RAIZ_99 = `https://www.${HOST_99}/`
+/**
+ * Caixa de mensagens do 99Freelas, onde o cliente encontra a conversa da proposta. É o destino quando o endereço da
+ * proposta não chegou no referrer, o que é o normal: o navegador manda só `https://www.99freelas.com.br/`.
+ * 15/12/2026: antes o botão levava à página inicial do 99.
+ */
+const MENSAGENS_99 = `https://www.${HOST_99}/messages/inbox`
 
 /**
  * Lê o host de um endereço sem quebrar quando ele é vazio ou inválido.
@@ -76,10 +80,20 @@ export function veioDo99(referrer: string, url: string): boolean {
 }
 
 /**
+ * Diz se o referrer traz uma página do 99Freelas, e não só o domínio.
+ *
+ * @param referrer valor de `document.referrer`.
+ * @returns `true` quando dá para voltar à página de onde a pessoa saiu.
+ */
+function temEnderecoDaProposta(referrer: string): boolean {
+  return ehHostDo99(hostDe(referrer)) && new URL(referrer).pathname !== '/'
+}
+
+/**
  * Decide o texto e o destino do botão principal da capa.
  *
  * Para quem vem do 99, o botão volta à proposta de onde a pessoa saiu, quando o referrer traz o endereço dela; sem
- * esse endereço, volta para a página inicial do 99.
+ * esse endereço, abre as mensagens do 99.
  *
  * @param veio99 resultado de `veioDo99`.
  * @param referrer valor de `document.referrer`, usado como destino quando é do 99Freelas.
@@ -88,8 +102,8 @@ export function veioDo99(referrer: string, url: string): boolean {
 export function acaoPrincipal(veio99: boolean, referrer: string): Acao {
   if (!veio99) return { texto: 'Me conta o que está travando', href: WHATSAPP, externo: true }
   return {
-    texto: 'Responder pela proposta no 99',
-    href: ehHostDo99(hostDe(referrer)) ? referrer : RAIZ_99,
+    texto: 'Responder no chat do 99',
+    href: temEnderecoDaProposta(referrer) ? referrer : MENSAGENS_99,
     externo: true,
   }
 }

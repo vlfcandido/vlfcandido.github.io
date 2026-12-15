@@ -33,7 +33,7 @@ export interface Trabalho {
   tipo?: string
   /**
    * Quando o protótipo foi feito (`AAAA-MM-DDTHH:MM`, horário de Brasília). Só os exemplos que vieram de protótipo
-   * têm: é o que ordena a faixa "Protótipos recentes" da home (`prototiposRecentes`).
+   * têm. Serve de registro: a faixa da home é escolhida à mão desde 15/12/2026 (`PROTOTIPOS_NA_HOME`).
    */
   feito?: string
 }
@@ -460,20 +460,31 @@ export function avaliacoesDaCategoria(categoria: Categoria): (Depoimento & { not
   })
 }
 
-/** Quantos protótipos a faixa "Protótipos recentes" da home mostra (pedido do dono, 09/12/2026: "os 6 últimos"). */
-export const RECENTES_NA_HOME = 6
+/**
+ * Protótipos da faixa da home, na ordem (15/12/2026, escolha do dono: "os mais bonitos"). Antes a faixa mostrava
+ * sozinha os seis mais novos (09/12/2026); agora entra quem chama mais atenção, e trocar é mexer só nesta lista.
+ * Cada um tem a tela grande em public/trabalhos/img/capa/<slug>.webp (scripts/capturar-vitrine.py).
+ */
+export const PROTOTIPOS_NA_HOME = [
+  'pet-shop-whatsapp-ia-exemplo',
+  'atletica-associados-exemplo',
+  'portal-veiculos-exemplo',
+  'app-videos-ia-exemplo',
+  'app-motorista-exemplo',
+  'landing-nutricionista-exemplo',
+] as const
 
 /**
- * Os protótipos mais novos do portfólio, do mais recente para o mais antigo.
+ * Monta a faixa de protótipos da home a partir de `PROTOTIPOS_NA_HOME`.
  *
- * Fonte única: os trabalhos de `CATEGORIAS` com `feito`. Protótipo novo que entra numa categoria com data entra na
- * frente da faixa da home, e o mais antigo sai, sem mexer em outro lugar.
- *
- * @param quantos tamanho da faixa (padrão `RECENTES_NA_HOME`).
- * @returns os trabalhos com a categoria de cada um.
+ * @returns cada trabalho com a categoria dele, na ordem da lista.
  */
-export function prototiposRecentes(quantos = RECENTES_NA_HOME): { trabalho: Trabalho; categoria: Categoria }[] {
-  return CATEGORIAS.flatMap((categoria) => categoria.trabalhos.filter((t) => t.feito).map((trabalho) => ({ trabalho, categoria })))
-    .sort((a, b) => (b.trabalho.feito ?? '').localeCompare(a.trabalho.feito ?? ''))
-    .slice(0, quantos)
+export function prototiposDaHome(): { trabalho: Trabalho; categoria: Categoria }[] {
+  return PROTOTIPOS_NA_HOME.map((slug) => {
+    for (const categoria of CATEGORIAS) {
+      const trabalho = categoria.trabalhos.find((t) => t.slug === slug)
+      if (trabalho) return { trabalho, categoria }
+    }
+    throw new Error(`categorias: o protótipo ${slug} não está em nenhuma categoria`)
+  })
 }

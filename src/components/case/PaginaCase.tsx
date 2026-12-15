@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { casoDe } from '../../casos'
 import { empresasDiretas, gruposClientes } from '../../clientes'
+import { AcaoPrincipal } from '../../home/AcaoPrincipal'
 import { hashDoProjeto } from '../../lib/rota'
 import type { ItemProjeto } from '../../projetos'
 import { DiagramaMare } from '../DiagramaMare'
@@ -131,6 +132,17 @@ export function PaginaCase({ item, itens, aoVoltar }: Props) {
       )}
 
       <RodapeFonte item={item} fonte={item.fonte} />
+
+      {/* 15/12/2026: o case terminava sem caminho para falar comigo. O botão é o mesmo da capa, que sabe quem veio do 99. */}
+      <section aria-labelledby="case-contato" className="case-contato mt-16 rounded-2xl border border-linha bg-folha p-6 sm:flex sm:items-center sm:justify-between sm:gap-8 sm:p-9">
+        <div>
+          <h2 id="case-contato" className="text-[1.5rem] leading-[1.2] font-semibold">Quer algo assim no seu negócio?</h2>
+          <p className="prosa mt-2 max-w-[46ch] text-[1.05rem] text-grafite">Me conta o que você precisa. Respondo com o preço fechado e o prazo.</p>
+        </div>
+        <div className="mt-5 shrink-0 sm:mt-0">
+          <AcaoPrincipal />
+        </div>
+      </section>
 
       <nav aria-label="Outros projetos" className="mt-14 grid gap-3 border-t border-linha pt-8 sm:grid-cols-2">
         {anterior ? (
