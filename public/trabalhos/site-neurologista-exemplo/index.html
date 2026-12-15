@@ -1,0 +1,1000 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- KIT:head -->
+<title>Dra. Renata Viana, neurologista · protótipo</title>
+<link rel="canonical" href="https://vlfcandido.github.io/trabalhos/site-neurologista-exemplo/">
+<meta name="description" content="Landing page de neurologista para adultos e crianças: apresentação, como é o atendimento, enxaqueca, tontura, convulsões, memória, tremores e sono, autismo, TDAH, desenvolvimento, linguagem e TOD, e agendamento em destaque. Dados de exemplo.">
+<meta name="theme-color" content="#4A3FA6">
+<meta property="og:title" content="Dra. Renata Viana, neurologista · protótipo">
+<meta property="og:description" content="Landing page de neurologista para adultos e crianças: apresentação, como é o atendimento, enxaqueca, tontura, convulsões, memória, tremores e sono, autismo, TDAH, desenvolvimento, linguagem e TOD, e agendamento em destaque. Dados de exemplo.">
+<meta property="og:image" content="https://vlfcandido.github.io/trabalhos/site-neurologista-exemplo/og.png">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="https://vlfcandido.github.io/trabalhos/site-neurologista-exemplo/favicon.svg">
+<link rel="apple-touch-icon" href="https://vlfcandido.github.io/trabalhos/site-neurologista-exemplo/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Rethink+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","yvd0mxjdrs");clarity("set","prototipo","site-neurologista-exemplo");try{if(/[?&]_i=1(&|$)/.test(location.search)||localStorage.getItem("_i")==="1")clarity("set","interno","1")}catch(e){}</script>
+<!-- /KIT:head -->
+<style>
+/* KIT:tokens ===== índigo de sinapse, damasco e menta sobre papel morno ===== */
+:root{
+  --bg:#F8F6F2;--surface:#FFFFFF;--surface2:#F1EEF8;--ink:#1D1B33;--muted:#5D5A74;--line:#E4E0EC;
+  --brand:#4A3FA6;--brand-ink:#FFFFFF;--brand-soft:#ECE9FB;--accent:#EE8B5A;--accent-soft:#FDEBDF;
+  --mint:#2F8A7A;--mint-soft:#DDF1EC;--sun:#F6C453;--sun-soft:#FFF3D1;--rose:#D9617E;--rose-soft:#FBE3E9;
+  --ok:#2B8A3E;--ok-soft:#DDF3E2;--warn:#B5540B;--warn-soft:#FFEBD6;--bad:#C92A2A;--bad-soft:#FFE0E0;
+  --bar-bg:#1D1B33;--bar-ink:#FFFFFF;
+  --f-d:"Outfit",system-ui,-apple-system,"Segoe UI",sans-serif;        /* títulos */
+  --f-t:"Rethink Sans",system-ui,-apple-system,"Segoe UI",sans-serif;  /* texto */
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:40px;--s7:72px;
+  --r-s:12px;--r-m:22px;--r-l:34px;--r-p:999px;
+  --shadow:0 1px 0 rgba(29,27,51,.04),0 22px 44px -28px rgba(74,63,166,.42);
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --head:66px;
+  --barra:64px;
+  color-scheme:light;
+}
+/* /KIT:tokens */
+/* KIT:tema ===== claro/escuro: escuro automático, com botão que força (data-theme) ===== */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#14131F;--surface:#1D1B2C;--surface2:#262338;--ink:#EEEDF6;--muted:#ABA8C2;--line:#33304A;
+  --brand:#A79CF5;--brand-ink:#16142A;--brand-soft:#2B2650;--accent:#F4A27A;--accent-soft:#3A2419;
+  --mint:#7CCFBF;--mint-soft:#173530;--sun:#F6C453;--sun-soft:#3A3018;--rose:#F08FA6;--rose-soft:#3D1F28;
+  --ok:#5FD07A;--ok-soft:#173523;--warn:#FFA45C;--warn-soft:#3A2410;--bad:#FF7A7A;--bad-soft:#3F1A1A;
+  --bar-bg:#0D0C15;--shadow:0 1px 0 rgba(0,0,0,.4),0 18px 40px -20px rgba(0,0,0,.8);color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#14131F;--surface:#1D1B2C;--surface2:#262338;--ink:#EEEDF6;--muted:#ABA8C2;--line:#33304A;
+  --brand:#A79CF5;--brand-ink:#16142A;--brand-soft:#2B2650;--accent:#F4A27A;--accent-soft:#3A2419;
+  --mint:#7CCFBF;--mint-soft:#173530;--sun:#F6C453;--sun-soft:#3A3018;--rose:#F08FA6;--rose-soft:#3D1F28;
+  --ok:#5FD07A;--ok-soft:#173523;--warn:#FFA45C;--warn-soft:#3A2410;--bad:#FF7A7A;--bad-soft:#3F1A1A;
+  --bar-bg:#0D0C15;--shadow:0 1px 0 rgba(0,0,0,.4),0 18px 40px -20px rgba(0,0,0,.8);color-scheme:dark}
+/* /KIT:tema */
+/* KIT:base ===== reset e tipografia ===== */
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scrollbar-gutter:stable}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--f-t);overflow-x:hidden;padding-bottom:84px}
+h1,h2,h3{font-family:var(--f-d);font-weight:600;margin:0;line-height:1.08;letter-spacing:-.02em}
+h1{font-size:clamp(38px,5.4vw,64px)}h2{font-size:clamp(30px,3.6vw,44px)}h3{font-size:21px}
+p{margin:0}a{color:inherit}img,svg{display:block;max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+[tabindex="-1"]:focus{outline:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+@media(min-width:760px){.wrap{padding:0 32px}}
+.muted{color:var(--muted)}.small{font-size:14px}.mt{margin-top:var(--s4)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:var(--r-p);border:1px solid transparent;font-weight:700;text-decoration:none;background:var(--brand);color:var(--brand-ink);transition:transform .15s var(--ease)}
+.btn:active{transform:scale(.97)}
+.btn.g{background:transparent;color:var(--ink);border-color:var(--line)}
+.ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* /KIT:base */
+/* KIT:faixa ===== faixa do autor, cabeçalho enxuto, marca d'água ===== */
+.byline{background:var(--accent);color:#fff;font-size:13px;text-align:center;padding:6px 16px;line-height:1.3}
+.byline a{color:inherit;font-weight:700;text-underline-offset:3px}
+.top{position:sticky;top:0;z-index:50;height:var(--head);background:var(--bar-bg);color:var(--bar-ink)}
+.top .wrap{display:flex;align-items:center;gap:12px;height:100%}
+.top .logo{font:800 18px/1 var(--f-d);text-decoration:none;margin-right:auto}
+.nav{display:none;gap:4px}
+.nav a{text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:600;font-size:15px;opacity:.8}
+.nav a[aria-current="page"]{opacity:1;background:rgba(255,255,255,.14)}
+@media(min-width:900px){.nav{display:flex}}
+.tbtn{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:transparent;color:inherit;display:grid;place-items:center;flex:none}
+.wm{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:45;overflow:hidden}
+.wm span{font-family:var(--f-d);font-weight:800;font-size:clamp(34px,8.5vw,120px);letter-spacing:-.03em;white-space:nowrap;color:var(--ink);opacity:.06;transform:rotate(-26deg);user-select:none}
+/* /KIT:faixa */
+/* KIT:snap ===== folga do cabeçalho na rolagem por âncora ===== */
+html{scroll-padding-top:calc(var(--head) + 8px)}
+/* /KIT:snap */
+/* KIT:router ===== landing de rolagem única: uma tela só, sempre visível ===== */
+.tela{display:none}.tela.on{display:block}
+html.folha,html.folha body{overflow:hidden;overscroll-behavior:none}
+/* /KIT:router */
+/* KIT:barra ===== barra inferior mobile no polegar, com área segura ===== */
+.bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:55;background:var(--surface);border-top:1px solid var(--line);padding:4px 2px env(safe-area-inset-bottom);box-shadow:0 -8px 24px -16px rgba(0,0,0,.4)}
+.bar button{flex:1;min-height:calc(var(--barra) - 8px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:none;border:0;border-radius:var(--r-s);font-size:12px;font-weight:600;color:var(--muted)}
+.bar button[aria-current="page"]{color:var(--brand)}
+body{padding-bottom:calc(var(--barra) + env(safe-area-inset-bottom) + 8px)}
+@media(min-width:900px){.bar{display:none}body{padding-bottom:84px}}
+/* /KIT:barra */
+/* KIT:assinatura ===== assinatura do desenvolvedor: elemento visual + motivo próprio do projeto ===== */
+.sig{display:inline-flex;align-items:center;gap:14px;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-p);padding:8px 22px 8px 8px}
+.sig-m{width:46px;height:46px;border-radius:50%;background:var(--bar-bg);display:grid;place-items:center;flex:none;color:var(--bar-ink)}
+.sig-m span{font:800 17px/1 var(--f-d);letter-spacing:-.04em}
+.sig small{display:block;font-size:12px;color:var(--muted);line-height:1.2}
+.sig b{display:block;font:700 18px/1.2 var(--f-d)}
+.sig em{font-style:normal;font-size:13px;color:var(--brand);font-weight:700}
+/* /KIT:assinatura */
+/* KIT:whatsapp ===== botão flutuante (número fica só no href; nunca escrito em texto) ===== */
+.dev{position:fixed;isolation:isolate;right:16px;bottom:16px;z-index:60;display:flex;align-items:center;gap:10px;text-decoration:none;background:var(--ink);color:var(--bg);border-radius:var(--r-p);padding:7px 18px 7px 7px;box-shadow:0 12px 30px -10px rgba(0,0,0,.45)}
+.dev .wa-c{width:40px;height:40px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;flex:none}
+.dev .wa-c svg{width:24px;height:24px}
+.dev b{display:block;font:700 15px/1.15 var(--f-d)}
+.dev small{display:block;font-size:11.5px;opacity:.7;line-height:1.2}
+@media(max-width:899px){.dev{right:12px;bottom:calc(var(--barra) + 12px + env(safe-area-inset-bottom));padding:5px}.dev span:last-child{display:none}}
+/* /KIT:whatsapp */
+/* KIT:rodape */
+footer{padding:var(--s6) 0 var(--s6);border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
+.aviso-med{flex-basis:100%;margin:0;font-size:12px;opacity:.85}
+/* /KIT:rodape */
+/* KIT:sheet ===== bottom sheet genérico (no desktop vira modal centralizado) ===== */
+.sh-bg{position:fixed;inset:0;background:rgba(10,10,14,.5);z-index:79;opacity:0;pointer-events:none;transition:opacity .22s}
+.sh-bg.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:80;background:var(--surface);border-radius:var(--r-l) var(--r-l) 0 0;padding:12px 18px calc(22px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .28s var(--ease);max-height:86vh;overflow:auto;visibility:hidden}
+.sheet.on{transform:none;visibility:visible}
+.sheet .grip{width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 12px}
+@media(min-width:900px){.sheet{left:50%;right:auto;bottom:auto;top:50%;width:min(520px,92vw);border-radius:var(--r-l);transform:translate(-50%,-46%);opacity:0;padding:28px}.sheet.on{transform:translate(-50%,-50%);opacity:1}.sheet .grip{display:none}}
+/* /KIT:sheet */
+/* KIT:anim ===== utilitários de animação (só quando html.anim; reduced-motion desliga tudo) ===== */
+html.anim .rv{opacity:0;transform:translateY(14px);transition:opacity .5s var(--ease),transform .5s var(--ease);transition-delay:calc(var(--i,0)*70ms)}
+html.anim .rv.in{opacity:1;transform:none}
+.sucesso{width:72px;height:72px;border-radius:50%;background:var(--ok-soft);color:var(--ok);display:grid;place-items:center}
+.sucesso svg{width:38px;height:38px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+html.anim .sucesso{animation:pop .45s var(--ease)}
+html.anim .sucesso path{stroke-dasharray:30;stroke-dashoffset:30;animation:draw .45s var(--ease) .25s forwards}
+@keyframes pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+@keyframes draw{to{stroke-dashoffset:0}}
+.toast{position:fixed;left:50%;bottom:calc(var(--barra) + 76px);transform:translate(-50%,40px);opacity:0;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:var(--r-p);z-index:100;transition:.25s;font-size:15px;pointer-events:none;max-width:calc(100vw - 32px);text-align:center}
+.toast.on{transform:translate(-50%,0);opacity:1}
+/* /KIT:anim */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* PROJETO: estilos próprios abaixo desta linha */
+
+/* faixa do autor sobre o damasco: texto escuro para ter contraste */
+.byline{color:#2A1A10}
+
+/* cabeçalho claro com o neurônio */
+.top{background:color-mix(in srgb,var(--bg) 90%,transparent);color:var(--ink);border-bottom:1px solid var(--line);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.top .logo{display:flex;align-items:center;gap:11px;font:600 19px/1 var(--f-d);color:var(--ink);letter-spacing:-.01em;min-width:0}
+.top .logo>span{min-width:0}
+.top .logo small{display:block;font:500 12.5px/1.2 var(--f-t);color:var(--muted);margin-top:4px;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .logo svg{width:38px;height:38px;flex:none}
+.nav{gap:2px}
+.nav a{font-size:15px;padding:8px 12px;border-radius:var(--r-p);opacity:1;color:var(--muted);font-weight:600}
+.nav a:hover{color:var(--ink)}
+.nav a[aria-current="page"]{background:var(--brand-soft);color:var(--brand)}
+.tbtn{border-color:var(--line)}
+.top .btn{min-height:44px;padding:0 20px;font-size:15px;display:none;background:var(--accent);color:#2A1A10}
+@media(min-width:1140px){.top .btn{display:inline-flex}}
+@media(min-width:900px) and (max-width:1060px){.nav a.opc{display:none}}
+
+/* seções */
+.sec{padding:68px 0}
+@media(min-width:900px){.sec{padding:108px 0}}
+.lead{font-size:19px;color:var(--muted);max-width:56ch;margin-top:14px}
+.cab{max-width:740px;margin-bottom:40px}
+.cab .marca{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;color:var(--brand);margin-bottom:12px}
+.cab .marca svg{width:22px;height:22px}
+
+/* ===== INÍCIO ===== */
+.heroi{padding:36px 0 56px;position:relative;overflow:hidden}
+@media(min-width:900px){.heroi{padding:64px 0 96px}}
+.heroi .wrap{display:grid;gap:36px;align-items:center}
+@media(min-width:900px){.heroi .wrap{grid-template-columns:1.08fr .92fr;gap:56px}}
+.heroi h1{max-width:15ch;text-wrap:balance}
+.heroi h1 em{font-style:normal;color:var(--brand);position:relative;white-space:nowrap}
+.heroi h1 em svg{position:absolute;left:0;right:0;bottom:-10px;width:100%;height:14px;color:var(--accent)}
+.heroi .sub{font-size:19px;line-height:1.6;color:var(--muted);max-width:47ch;margin-top:24px}
+.heroi .sub b{color:var(--ink);font-weight:600}
+.acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.acoes .btn{min-height:56px;font-size:17px;padding:0 28px}
+.acoes .btn.cta{background:var(--accent);color:#2A1A10;box-shadow:0 16px 30px -16px rgba(238,139,90,.9)}
+.acoes .btn svg{width:22px;height:22px}
+.selos{display:flex;flex-wrap:wrap;gap:10px 22px;margin:32px 0 0;padding:0;list-style:none;font-size:15px;color:var(--muted)}
+.selos li{display:flex;align-items:center;gap:8px}
+.selos svg{width:18px;height:18px;color:var(--mint)}
+
+.retrato{position:relative;width:min(100%,460px);margin:0 auto;isolation:isolate}
+.retrato .arco{position:relative;aspect-ratio:4/5;border-radius:999px 999px var(--r-l) var(--r-l);overflow:hidden;background:var(--brand-soft);box-shadow:var(--shadow)}
+.retrato .arco img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.retrato .rede{position:absolute;inset:-10% -14% -6% -14%;width:128%;height:116%;max-width:none;color:var(--brand);opacity:.55;z-index:-1}
+.flut{position:absolute;display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:10px 16px 10px 10px;box-shadow:var(--shadow);font-size:14px;line-height:1.3}
+.flut b{display:block;font:600 15px/1.2 var(--f-d)}
+.flut .bol{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none}
+.flut .bol svg{width:20px;height:20px}
+.flut.f1{left:-6%;bottom:12%}
+.flut.f1 .bol{background:var(--mint-soft);color:var(--mint)}
+.flut.f2{right:-4%;top:9%}
+.flut.f2 .bol{background:var(--accent-soft);color:var(--accent)}
+.pulso{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--mint);margin-right:6px;vertical-align:middle}
+html.anim .pulso{animation:pulso 1.8s ease-in-out infinite}
+@keyframes pulso{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--mint) 55%,transparent)}50%{box-shadow:0 0 0 7px transparent}}
+@media(max-width:899px){
+  .retrato{width:min(64%,270px);order:-1;margin-top:6px}
+  .flut{font-size:13px;padding:8px 12px 8px 8px}.flut .bol{width:32px;height:32px}
+  .flut.f1{left:-22%;bottom:6%}.flut.f2{right:-24%;top:4%}
+  .heroi .sub{font-size:18px}
+}
+html.anim .retrato .arco{animation:subir .9s var(--ease) both}
+html.anim .retrato .rede path{stroke-dasharray:260;stroke-dashoffset:260;animation:tracar 2.2s var(--ease) .2s forwards}
+html.anim .flut{animation:subir .7s var(--ease) both}
+html.anim .flut.f1{animation-delay:.45s}html.anim .flut.f2{animation-delay:.6s}
+@keyframes subir{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes tracar{to{stroke-dashoffset:0}}
+
+/* duas portas: adulto e infância */
+.heroi .wrap.portas-w{display:block;margin-top:44px}
+@media(min-width:900px){.heroi .wrap.portas-w{margin-top:64px}}
+.portas{display:grid;gap:14px;margin-top:8px}
+@media(min-width:760px){.portas{grid-template-columns:1fr 1fr;gap:20px}}
+.porta{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;text-decoration:none;padding:22px 22px;border-radius:var(--r-m);transition:transform .2s var(--ease)}
+.porta:hover{transform:translateY(-2px)}
+.porta .ic{width:56px;height:56px;border-radius:18px;display:grid;place-items:center}
+.porta .ic svg{width:30px;height:30px}
+.porta b{display:block;font:600 21px/1.15 var(--f-d)}
+.porta span.t{display:block;font-size:15px;margin-top:4px;opacity:.85}
+.porta .seta{width:24px;height:24px}
+.porta.ad{background:var(--brand);color:var(--brand-ink)}
+.porta.ad .ic{background:rgba(255,255,255,.16)}
+.porta.inf{background:var(--sun-soft);color:var(--ink);border:2px dashed color-mix(in srgb,var(--accent) 60%,transparent)}
+.porta.inf .ic{background:var(--accent);color:#2A1A10;border-radius:50%}
+
+/* ===== SOBRE ===== */
+.sobre .wrap{display:grid;gap:44px}
+@media(min-width:900px){.sobre .wrap{grid-template-columns:1fr 1fr;gap:72px;align-items:start}}
+.sobre .txt p+p{margin-top:16px}
+.sobre .txt p{max-width:58ch}
+.carta{margin-top:30px;padding:22px 24px;border-radius:var(--r-m);background:var(--surface2);position:relative}
+.carta p{font:500 20px/1.45 var(--f-d);letter-spacing:-.01em;color:var(--ink)}
+.carta small{display:block;margin-top:10px;color:var(--muted);font-size:14px}
+.carta::before{content:"";position:absolute;left:24px;top:-10px;width:20px;height:20px;background:var(--surface2);transform:rotate(45deg);border-radius:3px}
+.linha-t{list-style:none;margin:0;padding:0;position:relative}
+.linha-t::before{content:"";position:absolute;left:9px;top:10px;bottom:10px;width:2px;background:linear-gradient(var(--brand),var(--accent))}
+.linha-t li{position:relative;padding:0 0 24px 40px}
+.linha-t li:last-child{padding-bottom:0}
+.linha-t li::before{content:"";position:absolute;left:2px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--surface);border:3px solid var(--brand)}
+.linha-t li:last-child::before{border-color:var(--accent)}
+.linha-t .ano{font:600 14px/1 var(--f-d);color:var(--brand);letter-spacing:.02em}
+.linha-t b{display:block;font-weight:600;margin-top:6px}
+.linha-t span{display:block;color:var(--muted);font-size:15px}
+.reg{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.reg span{font-size:14px;font-weight:600;padding:6px 12px;border-radius:var(--r-p);background:var(--brand-soft);color:var(--brand)}
+
+/* ===== ATENDIMENTO ===== */
+.atend{background:var(--surface);border-block:1px solid var(--line)}
+.modos{display:grid;gap:18px}
+@media(min-width:900px){.modos{grid-template-columns:1.1fr 1fr 1fr;gap:22px}}
+.modo{border-radius:var(--r-m);padding:26px;border:1px solid var(--line);background:var(--bg);display:flex;flex-direction:column;gap:12px}
+.modo .topo{display:flex;align-items:center;gap:12px}
+.modo .topo svg{width:26px;height:26px;color:var(--brand)}
+.modo h3{font-size:22px}
+.modo p{color:var(--muted)}
+.modo .val{margin-top:auto;padding-top:14px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:15px}
+.modo .val b{font:600 22px/1 var(--f-d);color:var(--ink);font-variant-numeric:tabular-nums}
+.modo.foto{padding:0;overflow:hidden;position:relative;min-height:360px;border:0}
+.modo.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.modo.foto .leg{position:absolute;left:14px;right:14px;bottom:14px;background:color-mix(in srgb,var(--surface) 92%,transparent);border-radius:16px;padding:14px 16px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.modo.foto .leg b{display:block;font:600 18px/1.2 var(--f-d)}
+.modo.foto .leg span{font-size:14px;color:var(--muted)}
+.trilha{list-style:none;margin:48px 0 0;padding:0;display:grid;gap:0;counter-reset:t}
+.trilha li{position:relative;padding:0 0 30px 64px}
+.trilha li::before{counter-increment:t;content:counter(t);position:absolute;left:0;top:-2px;width:44px;height:44px;border-radius:14px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font:600 20px/1 var(--f-d)}
+.trilha li::after{content:"";position:absolute;left:21px;top:48px;bottom:6px;width:2px;background:var(--line)}
+.trilha li:last-child::after{display:none}
+.trilha h3{font-size:20px}
+.trilha p{color:var(--muted);margin-top:4px;max-width:46ch;font-size:16px}
+@media(min-width:900px){
+  .trilha{grid-template-columns:repeat(4,1fr);gap:26px}
+  .trilha li{padding:62px 0 0}
+  .trilha li::after{left:56px;right:-16px;top:21px;bottom:auto;width:auto;height:2px}
+  .trilha li:last-child::before{background:var(--accent);color:#2A1A10}
+}
+.levar{margin-top:20px;display:grid;gap:14px;padding:22px 24px;border-radius:var(--r-m);background:var(--mint-soft)}
+@media(min-width:900px){.levar{grid-template-columns:auto 1fr 1fr;gap:28px;align-items:start}}
+.levar h3{font-size:19px;display:flex;gap:10px;align-items:center;color:var(--mint)}
+.levar h3 svg{width:24px;height:24px}
+.levar ul{margin:0;padding:0 0 0 18px;font-size:15.5px}
+.levar li+li{margin-top:4px}
+.levar b{display:block;font-size:14px;color:var(--mint);margin-bottom:4px}
+
+/* ===== ADULTO ===== */
+.adulto{background:linear-gradient(180deg,var(--surface2),var(--bg))}
+.adulto .grade{display:grid;gap:32px}
+@media(min-width:980px){.adulto .grade{grid-template-columns:.82fr 1.18fr;gap:48px;align-items:start}}
+.adulto .lado{position:relative}
+@media(min-width:980px){.adulto .lado{position:sticky;top:calc(var(--head) + 28px)}}
+.adulto .lado figure{margin:0;border-radius:var(--r-l) var(--r-l) var(--r-l) 8px;overflow:hidden;aspect-ratio:4/3;background:var(--brand-soft)}
+.adulto .lado img{width:100%;height:100%;object-fit:cover}
+.adulto .lado .nota-f{margin-top:14px;font-size:14px;color:var(--muted)}
+@media(max-width:979px){.adulto .lado figure{aspect-ratio:16/9}}
+.temas{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.tema{background:var(--surface);border-radius:20px;border:1px solid var(--line);overflow:hidden}
+.tema summary{list-style:none;display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;padding:18px 18px;cursor:pointer}
+.tema summary::-webkit-details-marker{display:none}
+.tema .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand)}
+.tema .ic svg{width:28px;height:28px;stroke-width:1.7}
+.tema h3{font-size:20px}
+.tema summary p{color:var(--muted);font-size:15px;margin-top:3px;line-height:1.45}
+.tema .mais{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:transform .25s var(--ease),background .2s}
+.tema .mais svg{width:16px;height:16px}
+.tema[open] .mais{transform:rotate(45deg);background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.tema[open]{border-color:color-mix(in srgb,var(--brand) 40%,var(--line));box-shadow:var(--shadow)}
+.tema .corpo{padding:0 18px 20px 86px;display:grid;gap:14px}
+@media(max-width:599px){.tema .corpo{padding:0 18px 20px 18px}.tema summary{gap:12px;padding:16px 14px}.tema .ic{width:46px;height:46px}}
+.tema .corpo div b{display:block;font-size:14px;font-weight:700;color:var(--brand);margin-bottom:4px}
+.tema .corpo ul{margin:0;padding-left:18px;font-size:15.5px}
+.tema .corpo p{font-size:15.5px}
+.tema .corpo .lk{justify-self:start;font-weight:700;color:var(--brand);text-underline-offset:4px;background:none;border:0;padding:6px 0;min-height:44px}
+.tema:nth-child(2) .ic{background:var(--mint-soft);color:var(--mint)}
+.tema:nth-child(3) .ic{background:var(--accent-soft);color:var(--accent)}
+.tema:nth-child(5) .ic{background:var(--rose-soft);color:var(--rose)}
+.tema:nth-child(6) .ic{background:var(--sun-soft);color:#A7770B}
+:root[data-theme="dark"] .tema:nth-child(6) .ic{color:var(--sun)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tema:nth-child(6) .ic{color:var(--sun)}}
+
+/* ===== INFÂNCIA ===== */
+.infancia{background:var(--sun-soft);position:relative;overflow:hidden}
+.infancia .bolhas{position:absolute;inset:0;pointer-events:none;color:var(--accent);opacity:.22}
+.infancia .wrap{position:relative}
+.infancia .cab .marca{color:#B65A2B}
+:root[data-theme="dark"] .infancia .cab .marca{color:var(--accent)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .infancia .cab .marca{color:var(--accent)}}
+.inf-g{display:grid;gap:28px}
+@media(min-width:980px){.inf-g{grid-template-columns:1.2fr .8fr;gap:44px;align-items:start}}
+.abas{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px;padding:0}
+.aba{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px 0 8px;border-radius:var(--r-p);border:2px solid transparent;background:var(--surface);font-weight:700;font-size:15.5px;color:var(--ink);box-shadow:0 6px 14px -10px rgba(0,0,0,.35)}
+.aba .b{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff}
+.aba .b svg{width:18px;height:18px;stroke-width:2.1}
+.aba[aria-selected="true"]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.aba:nth-child(1) .b{background:#5B6CE0}.aba:nth-child(2) .b{background:#E0703F}.aba:nth-child(3) .b{background:#2F8A7A}.aba:nth-child(4) .b{background:#C9568F}.aba:nth-child(5) .b{background:#C6962A}
+.painel{background:var(--surface);border-radius:28px 28px 28px 10px;padding:28px;box-shadow:var(--shadow)}
+.painel[hidden]{display:none}
+.painel h3{font-size:clamp(24px,2.6vw,30px)}
+.painel>p{color:var(--muted);margin-top:10px;max-width:58ch}
+.painel .cols{display:grid;gap:18px;margin-top:22px}
+@media(min-width:700px){.painel .cols{grid-template-columns:1fr 1fr;gap:28px}}
+.painel .cols b{display:block;font:600 16px/1.3 var(--f-d);margin-bottom:8px}
+.painel ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:15.5px}
+.painel li{display:flex;gap:10px;align-items:flex-start}
+.painel li svg{width:18px;height:18px;margin-top:4px;color:var(--mint)}
+.painel .equipe{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.painel .equipe span{font-size:13.5px;font-weight:600;padding:5px 12px;border-radius:var(--r-p);background:var(--accent-soft);color:#9A4A1F}
+:root[data-theme="dark"] .painel .equipe span{color:var(--accent)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .painel .equipe span{color:var(--accent)}}
+.painel .lk{display:inline-flex;margin-top:22px;font-weight:700;color:var(--brand);text-underline-offset:4px;background:none;border:0;padding:0;min-height:44px;align-items:center}
+.inf-foto{margin:0;border-radius:50% 50% var(--r-l) var(--r-l)/38% 38% var(--r-l) var(--r-l);overflow:hidden;aspect-ratio:1;background:var(--accent-soft)}
+.inf-foto img{width:100%;height:100%;object-fit:cover}
+.marcos{margin-top:20px;background:var(--surface);border-radius:var(--r-m);padding:22px}
+.marcos h3{font-size:19px}
+.marcos>p{font-size:14.5px;color:var(--muted);margin-top:4px}
+.marcos ol{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px}
+.marcos li{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:baseline;font-size:15px;padding-top:12px;border-top:1px solid var(--line)}
+.marcos li b{font:600 15px/1.2 var(--f-d);color:#B65A2B}
+:root[data-theme="dark"] .marcos li b{color:var(--accent)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .marcos li b{color:var(--accent)}}
+
+/* ===== AGENDAR ===== */
+.agendar{background:var(--bar-bg);color:#F4F2FB}
+.agendar .wrap{display:grid;gap:28px;grid-template-areas:"txt" "agenda" "extra"}
+.ag-txt{grid-area:txt}.agenda{grid-area:agenda}.ag-extra{grid-area:extra}
+.agendar .wrap>*,.inf-g>*,.adulto .grade>*{min-width:0}
+@media(min-width:980px){.agendar .wrap{grid-template-columns:.85fr 1.15fr;grid-template-areas:"txt agenda" "extra agenda";grid-template-rows:auto 1fr;gap:0 56px;align-items:start}}
+.agendar h2{color:#fff}
+.agendar .lead{color:#C6C2DE}
+.agendar .diretos{display:grid;gap:12px;margin-top:8px}
+@media(min-width:980px){.agendar .diretos{margin-top:28px}}
+.agendar .diretos .btn{justify-content:flex-start;background:#25D366;color:#0D2A17;min-height:56px;font-size:17px}
+.agendar .diretos .btn.g{background:transparent;color:#fff;border-color:rgba(255,255,255,.25)}
+.agendar .diretos svg{width:22px;height:22px}
+.agendar .info{margin-top:28px;display:grid;gap:14px;font-size:15px;color:#C6C2DE}
+.agendar .info div{display:flex;gap:12px;align-items:flex-start}
+.agendar .info svg{width:20px;height:20px;color:var(--accent);margin-top:2px}
+.agendar .info b{color:#fff;font-weight:600}
+.agenda{background:var(--surface);color:var(--ink);border-radius:var(--r-l);padding:24px 20px;box-shadow:0 40px 70px -40px rgba(0,0,0,.7)}
+@media(min-width:600px){.agenda{padding:30px}}
+.agenda h3{font-size:22px;display:flex;align-items:center;gap:10px}
+.agenda h3 svg{width:24px;height:24px;color:var(--accent)}
+.agenda fieldset{border:0;margin:20px 0 0;padding:0;min-width:0}
+.agenda legend{font-weight:700;font-size:15px;margin-bottom:10px;padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--surface2);padding:5px;border-radius:16px}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:12px;font-weight:600;font-size:15px;text-align:center;line-height:1.2;padding:4px 8px;cursor:pointer;color:var(--muted)}
+.seg span svg{width:18px;height:18px}
+.seg input:checked+span{background:var(--surface);color:var(--brand);box-shadow:0 4px 12px -6px rgba(0,0,0,.3)}
+.seg input:focus-visible+span{outline:3px solid var(--accent);outline-offset:1px}
+.dias{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.dia{flex:none;width:66px;min-height:74px;border-radius:16px;border:1.5px solid var(--line);background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;scroll-snap-align:start}
+.dia small{font-size:12.5px;color:var(--muted);font-weight:600;text-transform:lowercase}
+.dia b{font:600 22px/1 var(--f-d)}
+.dia em{font-style:normal;font-size:11.5px;color:var(--mint);font-weight:700}
+.dia[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.dia[aria-pressed="true"] small,.dia[aria-pressed="true"] em{color:inherit;opacity:.85}
+.horas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+@media(min-width:600px){.horas{grid-template-columns:repeat(4,1fr)}}
+.hora{min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font-weight:700;font-variant-numeric:tabular-nums}
+.hora:disabled{opacity:.45;text-decoration:line-through;cursor:not-allowed}
+.hora[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#2A1A10}
+.agenda select{width:100%;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:0 12px}
+.resumo{margin-top:22px;padding-top:18px;border-top:2px dashed var(--line);display:grid;gap:14px}
+.resumo p{font-size:15px;color:var(--muted);min-height:3em}
+.resumo p b{color:var(--ink)}
+.resumo .btn{background:#25D366;color:#0D2A17;min-height:56px;font-size:17px;width:100%}
+.resumo .btn[aria-disabled="true"]{background:var(--surface2);color:var(--muted)}
+.resumo .btn svg{width:22px;height:22px}
+
+/* ===== DEPOIMENTOS ===== */
+.depo .grade{display:grid;gap:18px}
+@media(min-width:900px){.depo .grade{grid-template-columns:repeat(3,1fr);gap:22px;align-items:start}}
+.dep{margin:0;padding:26px;border-radius:var(--r-m);background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column;gap:18px}
+.dep blockquote{margin:0;font-size:17px;line-height:1.6}
+.dep figcaption{display:flex;align-items:center;gap:12px}
+.dep .ini{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:600 18px/1 var(--f-d);flex:none}
+.dep figcaption b{display:block;font-weight:700}
+.dep figcaption small{display:block;color:var(--muted);font-size:14px}
+.dep:nth-child(1) .ini{background:var(--brand-soft);color:var(--brand)}
+.dep:nth-child(2){background:var(--sun-soft);border-color:transparent}
+@media(min-width:900px){.dep:nth-child(2){margin-top:40px}}
+.dep:nth-child(2) .ini{background:var(--accent);color:#2A1A10;border-radius:50%}
+.dep:nth-child(3) .ini{background:var(--mint-soft);color:var(--mint)}
+.dep .tipo{font-size:13px;font-weight:700;color:var(--muted)}
+.nota{margin-top:26px;font-size:14px;color:var(--muted);display:flex;gap:8px;align-items:center}
+.nota svg{width:18px;height:18px;color:var(--mint)}
+
+/* ===== DÚVIDAS ===== */
+.duv{background:var(--surface);border-top:1px solid var(--line)}
+.duv .wrap{display:grid;gap:30px}
+@media(min-width:900px){.duv .wrap{grid-template-columns:.8fr 1.2fr;gap:72px;align-items:start}.duv .cab{position:sticky;top:calc(var(--head) + 32px)}}
+.duv .cab a{color:var(--brand);font-weight:600;text-underline-offset:4px}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 2px;cursor:pointer;font-weight:600;font-size:17.5px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .mais{width:32px;height:32px;border-radius:10px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;flex:none;transition:transform .25s var(--ease)}
+.faq summary .mais svg{width:16px;height:16px}
+.faq details[open] summary .mais{transform:rotate(45deg)}
+.faq details p{padding:0 44px 22px 2px;color:var(--muted);max-width:62ch}
+
+/* ===== ONDE ===== */
+.onde .grade{display:grid;gap:24px}
+@media(min-width:900px){.onde .grade{grid-template-columns:1fr 1fr;gap:40px;align-items:center}}
+.mapa{border-radius:var(--r-l);overflow:hidden;background:var(--surface2);aspect-ratio:16/11;position:relative}
+.mapa svg{width:100%;height:100%}
+.onde dl{margin:24px 0 0;display:grid;gap:18px}
+.onde dl div{display:grid;grid-template-columns:28px 1fr;gap:12px}
+.onde dl svg{width:22px;height:22px;color:var(--brand);margin-top:2px}
+.onde dt{font-weight:700}
+.onde dd{margin:0;color:var(--muted)}
+.onde .btn{margin-top:26px}
+
+/* assinatura com o motivo do neurônio */
+.sig-m{background:var(--brand)}
+.sig-m svg{width:30px;height:30px}
+
+/* barra inferior: agendar em destaque */
+.bar button.ag{color:var(--ink)}
+.bar button.ag .ico{width:42px;height:42px;padding:10px;border-radius:50%;background:var(--accent);color:#2A1A10;margin-top:-18px;box-shadow:0 8px 16px -8px rgba(238,139,90,.9);stroke-width:2}
+</style>
+</head>
+<body>
+<!-- KIT:faixa-html -->
+<div class="byline">Protótipo de Vinicius Candido · <a href="https://vlfcandido.github.io" target="_blank" rel="noopener">ver portfólio</a></div>
+<div class="wm" aria-hidden="true"><span>PROTÓTIPO · Vinicius Candido</span></div>
+<!-- /KIT:faixa-html -->
+<!-- KIT:whatsapp-html -->
+<a class="dev" href="https://wa.me/5545936180413?text=Oi%2C%20Vinicius%21%20Vi%20o%20prot%C3%B3tipo%20de%20landing%20page%20para%20neurologista%20e%20quero%20conversar." target="_blank" rel="noopener" aria-label="Falar com o Vinicius, desenvolvedor do protótipo, pelo WhatsApp"><span class="wa-c"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.4 4.8 5-1.3A9.8 9.8 0 1 0 12 2.2zm0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.8 2c0 1.2.9 2.3 1 2.5.1.2 1.7 2.6 4.2 3.6 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3z"/></svg></span><span><b>Falar com o Vinicius</b><small>quem fez este protótipo</small></span></a>
+<!-- /KIT:whatsapp-html -->
+<!-- KIT:cabecalho -->
+<header class="top" role="banner"><div class="wrap">
+  <a class="logo" href="#inicio" data-tela="inicio"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="var(--brand)"/><g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M32 32 L18 16 M18 16 L12 17 M18 16 L17 10"/><path d="M32 32 L48 18 M48 18 L54 20 M48 18 L47 11"/><path d="M32 32 L20 50 M20 50 L13 52"/><path d="M32 32 L44 50 M44 50 L52 51 M44 50 L45 57"/></g><circle cx="32" cy="32" r="9" fill="#EE8B5A"/><circle cx="32" cy="32" r="3.6" fill="#FFF4EC"/></svg><span>Dra. Renata Viana<small>Neurologia adulta e infantil</small></span></a>
+  <nav class="nav" aria-label="Principal"><a href="#sobre" data-tela="sobre">Sobre</a><a href="#atendimento" data-tela="atendimento">Atendimento</a><a href="#adultos" data-tela="adultos">Adultos</a><a href="#criancas" data-tela="criancas">Crianças</a><a href="#depoimentos" data-tela="depoimentos" class="opc">Depoimentos</a><a href="#duvidas" data-tela="duvidas" class="opc">Dúvidas</a></nav>
+  <button class="tbtn" id="tema" type="button" aria-label="Alternar tema claro e escuro"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+  <a class="btn" href="#agendar" data-tela="agendar">Agendar consulta</a>
+</div></header>
+<!-- /KIT:cabecalho -->
+
+<main id="view">
+<div class="tela on" data-tela="inicio" data-titulo="Início">
+
+<!-- 1. INÍCIO -->
+<section class="heroi" id="inicio" aria-labelledby="t-inicio"><div class="wrap">
+  <div>
+    <h1 id="t-inicio">Neurologia para adultos e crianças, com <em>tempo para ouvir<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C 40 2, 80 13, 120 6 S 180 4, 198 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></em>.</h1>
+    <p class="sub">Sou a <b>Dra. Renata Viana</b>, neurologista. Cuido de dor de cabeça, tontura, crises, memória, tremores e sono. E acompanho crianças com dúvidas no desenvolvimento, na fala e no comportamento.</p>
+    <div class="acoes">
+      <a class="btn cta" href="#agendar" data-tela="agendar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17M9 14.5l2 2 4-4"/></svg>Agendar consulta</a>
+      <a class="btn g" href="https://wa.me/?text=Ol%C3%A1%21%20Quero%20agendar%20uma%20consulta%20com%20a%20Dra.%20Renata." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#25D366" d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.4 4.8 5-1.3A9.8 9.8 0 1 0 12 2.2zm0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.8 2c0 1.2.9 2.3 1 2.5.1.2 1.7 2.6 4.2 3.6 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3z"/></svg>WhatsApp</a>
+    </div>
+    <ul class="selos">
+      <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Consultório no Centro</li>
+      <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Teleconsulta</li>
+      <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Retorno em 30 dias incluso</li>
+    </ul>
+  </div>
+
+  <div class="retrato">
+    <svg class="rede" viewBox="0 0 400 420" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M40 60 C 90 80, 110 40, 160 70 S 230 30, 270 60"/><path d="M20 210 C 60 190, 70 250, 110 240 S 150 300, 120 360"/><path d="M380 120 C 340 150, 360 210, 320 230 S 300 300, 350 340"/><path d="M60 400 C 120 380, 170 410, 220 390 S 300 410, 360 380"/><path d="M270 60 C 300 40, 340 60, 360 30"/></g><g fill="currentColor"><circle cx="40" cy="60" r="5"/><circle cx="160" cy="70" r="4"/><circle cx="270" cy="60" r="5"/><circle cx="20" cy="210" r="4"/><circle cx="120" cy="360" r="5"/><circle cx="380" cy="120" r="4"/><circle cx="350" cy="340" r="5"/><circle cx="220" cy="390" r="4"/><circle cx="360" cy="30" r="3"/></g></svg>
+    <div class="arco"><img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=900&q=70" alt="Médica sorridente de jaleco branco, foto de exemplo no lugar do retrato da doutora" width="900" height="1125" fetchpriority="high"></div>
+    <div class="flut f1"><span class="bol"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg></span><span><b><span class="pulso" aria-hidden="true"></span>Próximo horário</b><span id="prox">quinta, 14h</span></span></div>
+    <div class="flut f2"><span class="bol"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="3"/><circle cx="17" cy="10" r="2.2"/><path d="M3.5 20c0-3.3 2.5-6 5.5-6s5.5 2.7 5.5 6M14.5 20c.2-2.6 1.3-4.5 2.5-4.5 1.6 0 3 1.9 3 4.5"/></svg></span><span><b>Adultos e crianças</b>a partir de 1 ano</span></div>
+  </div>
+</div>
+
+<div class="wrap portas-w">
+  <nav class="portas" aria-label="Escolha quem vai ser atendido">
+    <a class="porta ad" href="#adultos" data-tela="adultos"><span class="ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a3 3 0 0 0-5.6 1.5A3 3 0 0 0 4 10a3 3 0 0 0 1 5 3 3 0 0 0 4 3.5A3 3 0 0 0 12 20zM12 5a3 3 0 0 1 5.6 1.5A3 3 0 0 1 20 10a3 3 0 0 1-1 5 3 3 0 0 1-4 3.5A3 3 0 0 1 12 20"/></svg></span><span><b>A consulta é para mim</b><span class="t">Enxaqueca, tontura, crises, memória, tremores e sono</span></span><svg class="ico seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="porta inf" href="#criancas" data-tela="criancas"><span class="ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M6 21v-2a6 6 0 0 1 12 0v2M9.5 7.5h.01M14.5 7.5h.01"/></svg></span><span><b>A consulta é para meu filho</b><span class="t">Autismo, TDAH, desenvolvimento, linguagem e TOD</span></span><svg class="ico seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </nav>
+</div>
+</section>
+
+<!-- 2. SOBRE -->
+<section class="sec sobre" id="sobre" aria-labelledby="t-sobre"><div class="wrap">
+  <div class="txt">
+    <h2 id="t-sobre">Prazer, sou a Renata</h2>
+    <p class="lead">Atendo em consultório há 12 anos, metade do tempo com adultos e metade com crianças e suas famílias.</p>
+    <p class="mt">A primeira consulta é longa de propósito. Quero entender o que você sente, desde quando, o que já tentou e como isso pesa no trabalho, na escola e em casa.</p>
+    <p>Peço exame quando ele muda a conduta, e explico o resultado com calma. No fim, você leva por escrito o que conversamos e o próximo passo.</p>
+    <div class="carta"><p>Muita gente chega depois de anos ouvindo que “é só estresse”. Meu trabalho é olhar com cuidado antes de concluir.</p><small>Dra. Renata Viana</small></div>
+  </div>
+  <div>
+    <ol class="linha-t" aria-label="Formação">
+      <li><span class="ano">2008</span><b>Medicina</b><span>Universidade Exemplo</span></li>
+      <li><span class="ano">2013</span><b>Residência em Neurologia</b><span>Hospital das Clínicas de Exemplo</span></li>
+      <li><span class="ano">2015</span><b>Neurologia Infantil e Neurodesenvolvimento</b><span>Especialização em Hospital Infantil de Exemplo</span></li>
+      <li><span class="ano">2019</span><b>Cefaleia e distúrbios do sono</b><span>Aperfeiçoamento em Centro de Referência de Exemplo</span></li>
+      <li><span class="ano">Hoje</span><b>Consultório próprio e teleconsulta</b><span>Atendimento particular, com recibo para reembolso</span></li>
+    </ol>
+    <div class="reg"><span>CRM-UF 000000</span><span>RQE 00000</span><span>Membro da Academia de Neurologia de Exemplo</span></div>
+  </div>
+</div></section>
+
+<!-- 3. ATENDIMENTO -->
+<section class="sec atend" id="atendimento" aria-labelledby="t-atend"><div class="wrap">
+  <div class="cab">
+    <h2 id="t-atend">Como é o atendimento</h2>
+    <p class="lead">Presencial ou por vídeo, com o mesmo tempo de consulta. Os valores abaixo são de exemplo.</p>
+  </div>
+  <div class="modos">
+    <article class="modo foto rv"><img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=900&q=70" alt="Mãos de médica no notebook, com estetoscópio sobre a mesa, foto de exemplo" loading="lazy"><div class="leg"><b>Consulta sem pressa</b><span>A primeira dura até 1h30, e o plano sai por escrito no mesmo dia.</span></div></article>
+    <article class="modo rv" style="--i:1">
+      <div class="topo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V9l8-5 8 5v12"/><path d="M9 21v-6h6v6"/></svg><h3>Presencial</h3></div>
+      <p>No consultório, com exame neurológico completo. Sala de espera com cantinho de brinquedos para as crianças.</p>
+      <p class="small">Adultos: 1 hora · Crianças: até 1h30 com os pais.</p>
+      <div class="val"><span>Consulta adulto</span><b>R$ 480</b></div>
+      <div class="val" style="margin-top:0;border:0;padding-top:0"><span>Avaliação infantil</span><b>R$ 620</b></div>
+    </article>
+    <article class="modo rv" style="--i:2">
+      <div class="topo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="13" height="12" rx="2.5"/><path d="M16 9.5l5-3v10l-5-3"/></svg><h3>Teleconsulta</h3></div>
+      <p>Por vídeo, para retornos e para quem mora em outra cidade. O link chega pelo WhatsApp no dia.</p>
+      <p class="small">Receita e pedidos de exame enviados com assinatura digital.</p>
+      <div class="val"><span>Consulta ou retorno</span><b>R$ 420</b></div>
+    </article>
+  </div>
+
+  <ol class="trilha" aria-label="Passo a passo da consulta">
+    <li class="rv"><h3>Você agenda</h3><p>Pelo calendário desta página ou pelo WhatsApp. A secretária confirma no mesmo dia.</p></li>
+    <li class="rv" style="--i:1"><h3>Recebe um roteiro</h3><p>Um questionário curto e a lista do que levar. Para crianças, vai também um formulário para a escola.</p></li>
+    <li class="rv" style="--i:2"><h3>Consulta</h3><p>Conversa, exame neurológico e, se precisar, pedido de exames. Tudo explicado na hora.</p></li>
+    <li class="rv" style="--i:3"><h3>Plano por escrito</h3><p>Você leva o plano de tratamento. O retorno em até 30 dias já está incluso.</p></li>
+  </ol>
+
+  <div class="levar">
+    <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v3H9z"/><path d="M8 5.5H6.5a2 2 0 0 0-2 2V19a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7.5a2 2 0 0 0-2-2H16"/><path d="M8.5 13l2 2 4-4"/></svg>O que levar</h3>
+    <div><b>Adultos</b><ul><li>Exames de imagem e de sangue que já tiver</li><li>Lista dos remédios em uso, com a dose</li><li>Diário da dor ou do sono, se fizer</li></ul></div>
+    <div><b>Crianças</b><ul><li>Caderneta de saúde da criança</li><li>Relatórios da escola, da fono ou da terapia</li><li>Vídeos curtos de comportamentos que preocupam</li></ul></div>
+  </div>
+</div></section>
+
+<!-- 4. ADULTOS -->
+<section class="sec adulto" id="adultos" aria-labelledby="t-adultos"><div class="wrap">
+  <div class="grade">
+    <div class="lado">
+      <div class="cab" style="margin-bottom:24px">
+        <span class="marca"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a3 3 0 0 0-5.6 1.5A3 3 0 0 0 4 10a3 3 0 0 0 1 5 3 3 0 0 0 4 3.5A3 3 0 0 0 12 20zM12 5a3 3 0 0 1 5.6 1.5A3 3 0 0 1 20 10a3 3 0 0 1-1 5 3 3 0 0 1-4 3.5A3 3 0 0 1 12 20"/></svg>Neurologia do adulto</span>
+        <h2 id="t-adultos">Quando o corpo dá sinais que não dá para ignorar</h2>
+        <p class="lead">Toque em cada tema para ver quando vale procurar a neurologista e como é a avaliação.</p>
+      </div>
+      <figure><img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=900&q=70" alt="Modelo anatômico do cérebro em corte, foto de exemplo" loading="lazy"></figure>
+      <p class="nota-f">Eletroencefalograma, ressonância e polissonografia são pedidos só quando ajudam a decidir o tratamento.</p>
+    </div>
+
+    <div class="temas">
+      <details class="tema rv">
+        <summary><span class="ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 21v-3.2A6.5 6.5 0 0 1 5 12a7 7 0 0 1 7.5-7A6.6 6.6 0 0 1 19 11.5l1.5 3h-2V17a1.8 1.8 0 0 1-1.8 1.8H14.5V21"/><path d="M12.5 7.5l-2 3h3l-2 3"/></svg></span><span><h3>Enxaqueca e dor de cabeça</h3><p>Dor que volta, piora com luz e barulho e tira você do dia.</p></span><span class="mais" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <div class="corpo">
+          <div><b>Quando procurar</b><ul><li>Crises mais de quatro vezes por mês</li><li>Analgésico quase todo dia</li><li>Dor que mudou de jeito ou acorda você à noite</li></ul></div>
+          <div><b>Como avalio</b><p>Histórico, diário de dor e exame neurológico. O plano trata a crise e, quando precisa, previne as próximas.</p></div>
+          <button class="lk" type="button" aria-label="Agendar por Enxaqueca e dor de cabeça" data-motivo="Enxaqueca e dor de cabeça">Agendar por este motivo →</button>
+        </div>
+      </details>
+      <details class="tema rv" style="--i:1">
+        <summary><span class="ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12.5a1.5 1.5 0 1 1 1.5-1.5 3 3 0 0 1-3 3 4.5 4.5 0 0 1-4.5-4.5A6 6 0 0 1 12 3.5a7.5 7.5 0 0 1 7.5 7.5A9 9 0 0 1 10.5 20"/></svg></span><span><h3>Tontura e vertigem</h3><p>Sensação de girar, desequilíbrio ou cabeça leve.</p></span><span class="mais" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <div class="corpo">
+          <div><b>Quando procurar</b><ul><li>Tontura que volta ao virar a cabeça ou deitar</li><li>Desequilíbrio ao andar</li><li>Tontura com zumbido ou perda de audição</li></ul></div>
+          <div><b>Como avalio</b><p>Separo o que vem do ouvido interno, da circulação ou do sistema nervoso. Algumas causas se resolvem com manobras no próprio consultório.</p></div>
+          <button class="lk" type="button" aria-label="Agendar por Tontura e vertigem" data-motivo="Tontura e vertigem">Agendar por este motivo →</button>
+        </div>
+      </details>
+      <details class="tema rv" style="--i:2">
+        <summary><span class="ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h4l2-5 3 10 2.5-7 2 4H22"/></svg></span><span><h3>Convulsões e epilepsia</h3><p>Crises, ausências ou desmaios sem explicação.</p></span><span class="mais" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <div class="corpo">
+          <div><b>Quando procurar</b><ul><li>Primeira crise, mesmo que tenha passado rápido</li><li>“Brancos” de segundos que outras pessoas notam</li><li>Crises que continuam mesmo com o remédio</li></ul></div>
+          <div><b>Como avalio</b><p>O relato de quem viu ajuda muito, e um vídeo do celular vale ouro. Com o eletroencefalograma, ajusto o tratamento e oriento sobre trabalho, direção e gravidez.</p></div>
+          <button class="lk" type="button" aria-label="Agendar por Convulsões e epilepsia" data-motivo="Convulsões e epilepsia">Agendar por este motivo →</button>
+        </div>
+      </details>
+      <details class="tema rv" style="--i:3">
+        <summary><span class="ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a3 3 0 0 0-5.6 1.5A3 3 0 0 0 4 10a3 3 0 0 0 1 5 3 3 0 0 0 4 3.5A3 3 0 0 0 12 20zM12 5a3 3 0 0 1 5.6 1.5A3 3 0 0 1 20 10a3 3 0 0 1-1 5 3 3 0 0 1-4 3.5A3 3 0 0 1 12 20"/><path d="M8.5 10.5h2M13.5 13.5h2"/></svg></span><span><h3>Memória e atenção</h3><p>Esquecimentos que começaram a atrapalhar a rotina.</p></span><span class="mais" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <div class="corpo">
+          <div><b>Quando procurar</b><ul><li>Repetir a mesma pergunta no mesmo dia</li><li>Se perder em caminhos conhecidos</li><li>A família percebeu antes da própria pessoa</li></ul></div>
+          <div><b>Como avalio</b><p>Testes de memória no consultório e exames para causas tratáveis, como tireoide, vitamina B12, sono e humor. A família participa do plano.</p></div>
+          <button class="lk" type="button" aria-label="Agendar por Memória e atenção" data-motivo="Memória e atenção">Agendar por este motivo →</button>
+        </div>
+      </details>
+      <details class="tema rv" style="--i:4">
+        <summary><span class="ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7c1.5-1.6 3 1.6 4.5 0S10.5 5.4 12 7s3 1.6 4.5 0 3-1.6 4.5 0M3 12c1.5-1.6 3 1.6 4.5 0s3-1.6 4.5 0 3 1.6 4.5 0 3-1.6 4.5 0M3 17c1.5-1.6 3 1.6 4.5 0s3-1.6 4.5 0 3 1.6 4.5 0 3-1.6 4.5 0"/></svg></span><span><h3>Tremores</h3><p>Mãos que tremem ao segurar o copo ou em repouso.</p></span><span class="mais" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <div class="corpo">
+          <div><b>Quando procurar</b><ul><li>Tremor que atrapalha escrever, comer ou se vestir</li><li>Tremor em repouso, de um lado só</li><li>Lentidão ou rigidez junto com o tremor</li></ul></div>
+          <div><b>Como avalio</b><p>Diferencio tremor essencial, Parkinson e efeito de remédio. Cada um tem tratamento próprio e ajustes simples no dia a dia.</p></div>
+          <button class="lk" type="button" aria-label="Agendar por Tremores" data-motivo="Tremores">Agendar por este motivo →</button>
+        </div>
+      </details>
+      <details class="tema rv" style="--i:5">
+        <summary><span class="ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10z"/><path d="M15 3.5h3.5L15 7.5h3.5"/></svg></span><span><h3>Sono</h3><p>Insônia, ronco com pausas, pernas inquietas, sono que não descansa.</p></span><span class="mais" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <div class="corpo">
+          <div><b>Quando procurar</b><ul><li>Mais de um mês dormindo mal</li><li>Sonolência forte durante o dia</li><li>Alguém notou que você para de respirar dormindo</li></ul></div>
+          <div><b>Como avalio</b><p>Diário do sono por duas semanas e, quando faz diferença, polissonografia. O tratamento vai além do remédio para dormir.</p></div>
+          <button class="lk" type="button" aria-label="Agendar por Sono" data-motivo="Sono">Agendar por este motivo →</button>
+        </div>
+      </details>
+    </div>
+  </div>
+</div></section>
+
+<!-- 5. CRIANÇAS -->
+<section class="sec infancia" id="criancas" aria-labelledby="t-criancas">
+  <svg class="bolhas" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="currentColor"><circle cx="1120" cy="90" r="60"/><circle cx="1040" cy="170" r="18"/><circle cx="70" cy="700" r="80"/><circle cx="180" cy="760" r="22"/><circle cx="1150" cy="620" r="30"/></g><path d="M880 40 q 30 -30 60 0 t 60 0 t 60 0" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/></svg>
+  <div class="wrap">
+  <div class="cab">
+    <span class="marca"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M6 21v-2a6 6 0 0 1 12 0v2M9.5 7.5h.01M14.5 7.5h.01"/></svg>Neurodesenvolvimento infantil</span>
+    <h2 id="t-criancas">Para cada criança, um jeito de crescer</h2>
+    <p class="lead">Avalio com os pais, ouço a escola e trabalho junto com fono, terapeuta ocupacional e psicólogo. Escolha o assunto.</p>
+  </div>
+
+  <div class="inf-g">
+    <div>
+      <div class="abas" role="tablist" aria-label="Temas da infância">
+        <button class="aba" role="tab" id="ab-tea" aria-controls="pn-tea" aria-selected="true" type="button"><span class="b"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9a3 3 0 1 0 0 6c2.5 0 7.5-6 10-6a3 3 0 1 1 0 6c-2.5 0-7.5-6-10-6z"/></svg></span>Autismo</button>
+        <button class="aba" role="tab" id="ab-tdah" aria-controls="pn-tdah" aria-selected="false" tabindex="-1" type="button"><span class="b"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg></span>TDAH</button>
+        <button class="aba" role="tab" id="ab-des" aria-controls="pn-des" aria-selected="false" tabindex="-1" type="button"><span class="b"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4v-4h4v-4h4V8h4"/></svg></span>Desenvolvimento</button>
+        <button class="aba" role="tab" id="ab-lin" aria-controls="pn-lin" aria-selected="false" tabindex="-1" type="button"><span class="b"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1-4.2A8 8 0 1 1 20 12z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/></svg></span>Linguagem</button>
+        <button class="aba" role="tab" id="ab-tod" aria-controls="pn-tod" aria-selected="false" tabindex="-1" type="button"><span class="b"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17.5a4.5 4.5 0 1 1 .9-8.9A5.5 5.5 0 0 1 18.5 10a3.8 3.8 0 0 1-.5 7.5z"/><path d="M12.5 13l-1.5 2.5h2.5L12 18"/></svg></span>TOD</button>
+      </div>
+
+      <article class="painel" role="tabpanel" id="pn-tea" aria-labelledby="ab-tea">
+        <h3>Autismo (TEA)</h3>
+        <p>Quanto antes a avaliação, mais cedo começa a estimulação. E o diagnóstico não é rótulo: é o mapa para a criança ter o apoio certo.</p>
+        <div class="cols">
+          <div><b>Sinais que pedem atenção</b><ul><li><svg class="ico" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Pouco contato visual ou não atende pelo nome</li><li><svg class="ico" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Brinca sempre sozinho, do mesmo jeito</li><li><svg class="ico" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Incômodo forte com barulho, roupa ou textura</li></ul></div>
+          <div><b>Como é a avaliação</b><ul><li><svg class="ico" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Conversa longa com os pais</li><li><svg class="ico" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Observação da criança brincando</li><li><svg class="ico" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Escalas padronizadas e relatório para escola e plano de saúde</li></ul></div>
+        </div>
+        <div class="equipe"><span>Fonoaudiologia</span><span>Terapia ocupacional</span><span>Psicologia</span></div>
+        <button class="lk" type="button" data-motivo="Avaliação de autismo (TEA)" data-quem="crianca">Agendar avaliação de autismo →</button>
+      </article>
+      <article class="painel" role="tabpanel" id="pn-tdah" aria-labelledby="ab-tdah" hidden>
+        <h3>TDAH</h3>
+        <p>Desatenção, agitação e impulsividade que aparecem em casa e na escola, por mais de seis meses, e atrapalham de verdade.</p>
+        <div class="cols">
+          <div><b>Sinais que pedem atenção</b><ul><li><svg class="ico" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Não termina tarefas e perde objetos toda semana</li><li><svg class="ico" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Não consegue esperar a vez</li><li><svg class="ico" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Notas caindo apesar do esforço</li></ul></div>
+          <div><b>Como é a avaliação</b><ul><li><svg class="ico" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Questionários para pais e professores</li><li><svg class="ico" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Descartar sono ruim, audição e visão</li><li><svg class="ico" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Plano com rotina, escola e, se preciso, remédio</li></ul></div>
+        </div>
+        <div class="equipe"><span>Psicopedagogia</span><span>Psicologia</span><span>Escola</span></div>
+        <button class="lk" type="button" data-motivo="Avaliação de TDAH" data-quem="crianca">Agendar avaliação de TDAH →</button>
+      </article>
+      <article class="painel" role="tabpanel" id="pn-des" aria-labelledby="ab-des" hidden>
+        <h3>Desenvolvimento</h3>
+        <p>Cada criança tem seu tempo, mas alguns atrasos merecem uma olhada de perto. Perder algo que já sabia fazer é motivo para consultar logo.</p>
+        <div class="cols">
+          <div><b>Sinais que pedem atenção</b><ul><li><svg class="ico" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Demora para sentar, engatinhar ou andar</li><li><svg class="ico" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Corpo muito mole ou muito duro</li><li><svg class="ico" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Parou de fazer algo que já fazia</li></ul></div>
+          <div><b>Como é a avaliação</b><ul><li><svg class="ico" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Marcos de cada idade, com a caderneta</li><li><svg class="ico" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Exame neurológico com brincadeiras</li><li><svg class="ico" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Exames só quando mudam a conduta</li></ul></div>
+        </div>
+        <div class="equipe"><span>Fisioterapia</span><span>Terapia ocupacional</span><span>Pediatra</span></div>
+        <button class="lk" type="button" data-motivo="Atraso no desenvolvimento" data-quem="crianca">Agendar avaliação do desenvolvimento →</button>
+      </article>
+      <article class="painel" role="tabpanel" id="pn-lin" aria-labelledby="ab-lin" hidden>
+        <h3>Linguagem</h3>
+        <p>Fala que demora a chegar, que ninguém entende ou que trava. O primeiro passo é conferir a audição.</p>
+        <div class="cols">
+          <div><b>Sinais que pedem atenção</b><ul><li><svg class="ico" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Aos 2 anos, ainda não junta duas palavras</li><li><svg class="ico" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Aponta e puxa a mão no lugar de falar</li><li><svg class="ico" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Gagueira que piora ou dura meses</li></ul></div>
+          <div><b>Como é a avaliação</b><ul><li><svg class="ico" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Audição antes de tudo</li><li><svg class="ico" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Separar atraso de fala de outros quadros</li><li><svg class="ico" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Encaminhamento e conversa com a fono</li></ul></div>
+        </div>
+        <div class="equipe"><span>Fonoaudiologia</span><span>Otorrino</span></div>
+        <button class="lk" type="button" data-motivo="Atraso de linguagem" data-quem="crianca">Agendar avaliação de linguagem →</button>
+      </article>
+      <article class="painel" role="tabpanel" id="pn-tod" aria-labelledby="ab-tod" hidden>
+        <h3>TOD (transtorno opositor desafiador)</h3>
+        <p>Birra que não passa com a idade, irritação quase diária e desafio constante às regras. A família sai da consulta com estratégias para casa.</p>
+        <div class="cols">
+          <div><b>Sinais que pedem atenção</b><ul><li><svg class="ico" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Discussões fortes quase todo dia</li><li><svg class="ico" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Culpa os outros pelos próprios erros</li><li><svg class="ico" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Escola reclamando do comportamento</li></ul></div>
+          <div><b>Como é a avaliação</b><ul><li><svg class="ico" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Entender rotina, sono e contexto da família</li><li><svg class="ico" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Investigar TDAH e ansiedade junto</li><li><svg class="ico" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Orientação aos pais e terapia</li></ul></div>
+        </div>
+        <div class="equipe"><span>Psicologia</span><span>Orientação parental</span><span>Escola</span></div>
+        <button class="lk" type="button" data-motivo="Comportamento opositor (TOD)" data-quem="crianca">Agendar avaliação de comportamento →</button>
+      </article>
+    </div>
+
+    <div>
+      <figure class="inf-foto"><img src="https://images.unsplash.com/photo-1516627145497-ae6968895b74?w=800&q=70" alt="Criança pequena brincando com uma câmera de brinquedo numa sala colorida, foto de exemplo" loading="lazy"></figure>
+      <div class="marcos">
+        <h3>Vale marcar uma conversa se…</h3>
+        <p>Não é diagnóstico. São sinais que pedem um olhar de perto.</p>
+        <ol>
+          <li><b>12 meses</b><span>não aponta, não dá tchau ou não atende pelo nome</span></li>
+          <li><b>18 meses</b><span>não fala nenhuma palavra com sentido</span></li>
+          <li><b>2 anos</b><span>não junta duas palavras, como “dá água”</span></li>
+          <li><b>3 anos</b><span>pessoas de fora não entendem a fala</span></li>
+          <li><b>Qualquer idade</b><span>perdeu uma habilidade que já tinha</span></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 6. AGENDAR -->
+<section class="sec agendar" id="agendar" aria-labelledby="t-agendar"><div class="wrap">
+  <div class="ag-txt">
+    <h2 id="t-agendar">Agende sua consulta</h2>
+    <p class="lead">Escolha o dia e o horário na agenda. O pedido chega pronto no WhatsApp da secretária, que confirma em até 2 horas no horário comercial.</p>
+  </div>
+  <div class="ag-extra">
+    <div class="diretos">
+      <a class="btn" href="https://wa.me/?text=Ol%C3%A1%21%20Quero%20agendar%20uma%20consulta%20com%20a%20Dra.%20Renata." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.4 4.8 5-1.3A9.8 9.8 0 1 0 12 2.2zm0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.8 2c0 1.2.9 2.3 1 2.5.1.2 1.7 2.6 4.2 3.6 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3z"/></svg>Prefiro conversar pelo WhatsApp</a>
+      <a class="btn g" href="tel:+550000000000"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3.5l1.5 4-2 1.5a11 11 0 0 0 6.5 6.5L16 14l4 1.5V19a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Ligar para o consultório</a>
+    </div>
+    <div class="info">
+      <div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b>Segunda a sexta, 8h às 18h.</b> Sábado pela manhã, uma vez por mês.</span></div>
+      <div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h4"/></svg><span><b>Particular.</b> Pix ou cartão em até 3 vezes. Recibo para pedir reembolso ao convênio.</span></div>
+      <div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v4h4"/></svg><span><b>Remarcar é grátis</b> com até 24 horas de antecedência.</span></div>
+    </div>
+  </div>
+
+  <form class="agenda" id="agenda" aria-labelledby="t-agenda" novalidate>
+    <h3 id="t-agenda"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>Horários livres</h3>
+    <fieldset><legend>Para quem é a consulta?</legend>
+      <div class="seg"><label><input type="radio" name="quem" value="adulto" checked><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 21v-1a7 7 0 0 1 14 0v1"/></svg>Para mim</span></label><label><input type="radio" name="quem" value="crianca"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="3"/><path d="M7 21v-1.5a5 5 0 0 1 10 0V21"/></svg>Para meu filho</span></label></div>
+    </fieldset>
+    <fieldset><legend>Como prefere?</legend>
+      <div class="seg"><label><input type="radio" name="modo" value="presencial" checked><span>No consultório</span></label><label><input type="radio" name="modo" value="online"><span>Por vídeo</span></label></div>
+    </fieldset>
+    <fieldset><legend>Dia</legend><div class="dias" id="dias"></div></fieldset>
+    <fieldset><legend>Horário</legend><div class="horas" id="horas"></div></fieldset>
+    <fieldset><legend><label for="motivo">Motivo principal (opcional)</label></legend>
+      <select id="motivo" name="motivo">
+        <option value="">Prefiro contar na consulta</option>
+        <optgroup label="Adultos"><option>Enxaqueca e dor de cabeça</option><option>Tontura e vertigem</option><option>Convulsões e epilepsia</option><option>Memória e atenção</option><option>Tremores</option><option>Sono</option></optgroup>
+        <optgroup label="Crianças"><option>Avaliação de autismo (TEA)</option><option>Avaliação de TDAH</option><option>Atraso no desenvolvimento</option><option>Atraso de linguagem</option><option>Comportamento opositor (TOD)</option></optgroup>
+      </select>
+    </fieldset>
+    <div class="resumo">
+      <p id="resumo" aria-live="polite">Escolha um horário para montar o pedido.</p>
+      <a class="btn" id="enviar" href="https://wa.me/?text=Ol%C3%A1%21%20Quero%20agendar%20uma%20consulta%20com%20a%20Dra.%20Renata." target="_blank" rel="noopener" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.4 4.8 5-1.3A9.8 9.8 0 1 0 12 2.2zm0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.8 2c0 1.2.9 2.3 1 2.5.1.2 1.7 2.6 4.2 3.6 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3z"/></svg>Pedir este horário</a>
+    </div>
+  </form>
+</div></section>
+
+<!-- 7. DEPOIMENTOS -->
+<section class="sec depo" id="depoimentos" aria-labelledby="t-depo"><div class="wrap">
+  <div class="cab">
+    <h2 id="t-depo">O que dizem os pacientes e as famílias</h2>
+  </div>
+  <div class="grade">
+    <figure class="dep rv">
+      <span class="tipo">Enxaqueca</span>
+      <blockquote>Eu tinha crise toda semana e já tinha passado por três médicos. Ela me fez anotar as dores por um mês e mudou o tratamento. Hoje é uma crise a cada dois meses.</blockquote>
+      <figcaption><span class="ini" aria-hidden="true">C</span><span><b>Camila R.</b><small>Paciente desde 2022</small></span></figcaption>
+    </figure>
+    <figure class="dep rv" style="--i:1">
+      <span class="tipo">Avaliação de autismo</span>
+      <blockquote>A Dra. Renata brincou com o Theo no chão da sala, sem pressa. Saímos com o relatório pronto para a escola e com a fono indicada.</blockquote>
+      <figcaption><span class="ini" aria-hidden="true">P</span><span><b>Patrícia L.</b><small>Mãe do Theo, 3 anos</small></span></figcaption>
+    </figure>
+    <figure class="dep rv" style="--i:2">
+      <span class="tipo">Memória</span>
+      <blockquote>Levei meu pai achando que era Alzheimer. Era falta de vitamina B12 e sono ruim. Ela explicou tudo para ele, com calma, e para mim também.</blockquote>
+      <figcaption><span class="ini" aria-hidden="true">E</span><span><b>Eduardo M.</b><small>Filho de paciente</small></span></figcaption>
+    </figure>
+  </div>
+  <p class="nota"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Relatos publicados com autorização. Resultados variam de pessoa para pessoa.</p>
+</div></section>
+
+<!-- 8. DÚVIDAS -->
+<section class="sec duv" id="duvidas" aria-labelledby="t-duv"><div class="wrap">
+  <div class="cab">
+    <h2 id="t-duv">Dúvidas frequentes</h2>
+    <p class="lead">Não achou a sua? <a href="https://wa.me/?text=Ol%C3%A1%21%20Tenho%20uma%20d%C3%BAvida%20sobre%20a%20consulta%20com%20a%20Dra.%20Renata." target="_blank" rel="noopener">Pergunte pelo WhatsApp</a>.</p>
+  </div>
+  <div class="faq">
+    <details><summary>Preciso de encaminhamento do clínico ou do pediatra?<span class="mais" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Não. Você pode agendar direto. Se tiver uma carta do outro médico, traga, porque ajuda a entender o histórico.</p></details>
+    <details><summary>Atende convênio?<span class="mais" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>O atendimento é particular. Emito recibo e relatório para você pedir reembolso ao seu plano. Muitos planos devolvem parte do valor.</p></details>
+    <details><summary>A avaliação de autismo ou TDAH sai na primeira consulta?<span class="mais" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Normalmente leva duas ou três consultas, com questionários da escola e, às vezes, avaliação de outros profissionais. Já na primeira você sai com orientações para começar.</p></details>
+    <details><summary>A primeira consulta pode ser por vídeo?<span class="mais" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Para adultos, sim, na maioria dos casos. Para crianças, a primeira é presencial, porque o exame com brincadeiras faz parte da avaliação.</p></details>
+    <details><summary>Vocês emitem relatório para escola e terapias?<span class="mais" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Sim. O relatório sai junto com o plano, com as orientações para a escola e o pedido das terapias indicadas.</p></details>
+    <details><summary>E se for uma emergência?<span class="mais" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Crise convulsiva longa, fraqueza súbita de um lado do corpo, fala enrolada ou a pior dor de cabeça da vida pedem pronto-socorro na hora. Ligue 192.</p></details>
+  </div>
+</div></section>
+
+<!-- 9. ONDE -->
+<section class="sec onde" id="onde" aria-labelledby="t-onde"><div class="wrap">
+  <div class="grade">
+    <div class="mapa" role="img" aria-label="Mapa ilustrado com a localização do consultório no Centro">
+      <svg viewBox="0 0 480 330" aria-hidden="true">
+        <rect width="480" height="330" fill="var(--surface2)"/>
+        <g fill="var(--surface)"><rect x="20" y="20" width="120" height="80" rx="10"/><rect x="160" y="20" width="150" height="80" rx="10"/><rect x="330" y="20" width="130" height="80" rx="10"/><rect x="20" y="130" width="90" height="80" rx="10"/><rect x="130" y="130" width="180" height="80" rx="10"/><rect x="330" y="130" width="130" height="80" rx="10"/><rect x="20" y="240" width="180" height="70" rx="10"/><rect x="220" y="240" width="240" height="70" rx="10"/></g>
+        <rect x="330" y="130" width="130" height="80" rx="10" fill="var(--mint-soft)"/>
+        <path d="M0 115 H480 M0 225 H480 M150 0 V330 M320 0 V330" stroke="var(--line)" stroke-width="10"/>
+        <path d="M60 330 C 90 290, 130 250, 180 232 S 236 210, 240 186" fill="none" stroke="var(--brand)" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round"/>
+        <text x="352" y="160" font-family="Rethink Sans, sans-serif" font-size="12" fill="var(--mint)" font-weight="700">Praça</text>
+        <g transform="translate(240 168)"><circle r="26" fill="var(--accent)" opacity=".25"/><path d="M0 12 C-12 0 -14 -6 -14 -12 A14 14 0 0 1 14 -12 C14 -6 12 0 0 12Z" transform="translate(0 -14)" fill="var(--accent)"/><circle cy="-26" r="5" fill="#fff"/></g>
+      </svg>
+    </div>
+    <div>
+      <h2 id="t-onde">Onde fica o consultório</h2>
+      <dl>
+        <div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span><dt>Endereço</dt><dd>Rua Exemplo, 000, sala 804, Centro, Sua Cidade</dd></span></div>
+        <div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 11h6M9 15h3"/></svg><span><dt>Acesso</dt><dd>Elevador, rampa na entrada e estacionamento conveniado no prédio</dd></span></div>
+        <div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><dt>Horários</dt><dd>Segunda a sexta, das 8h às 18h</dd></span></div>
+      </dl>
+      <a class="btn" href="#agendar" data-tela="agendar">Ver horários livres</a>
+    </div>
+  </div>
+</div></section>
+
+</div>
+</main>
+
+<!-- KIT:bottomsheet-html ===== abrir com abrirSheet('<h3>..</h3>...'); fechar com [data-fecha] ===== -->
+<div class="sh-bg" id="sh-bg" data-fecha></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t" hidden><div class="grip"></div><div id="sh-c"></div></div>
+<!-- /KIT:bottomsheet-html -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- KIT:barra-html ===== âncoras da landing; 5 itens, agendar no centro ===== -->
+<nav class="bar" aria-label="Navegação inferior">
+  <button type="button" data-tela="inicio"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/></svg>Início</button>
+  <button type="button" data-tela="adultos"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a3 3 0 0 0-5.6 1.5A3 3 0 0 0 4 10a3 3 0 0 0 1 5 3 3 0 0 0 4 3.5A3 3 0 0 0 12 20zM12 5a3 3 0 0 1 5.6 1.5A3 3 0 0 1 20 10a3 3 0 0 1-1 5 3 3 0 0 1-4 3.5A3 3 0 0 1 12 20"/></svg>Adultos</button>
+  <button type="button" data-tela="agendar" class="ag"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>Agendar</button>
+  <button type="button" data-tela="criancas"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M6 21v-2a6 6 0 0 1 12 0v2"/></svg>Crianças</button>
+  <button type="button" data-tela="duvidas"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7M12 17h.01"/></svg>Dúvidas</button>
+</nav>
+<!-- /KIT:barra-html -->
+
+<!-- KIT:rodape-html -->
+<footer><div class="wrap">
+  <a class="sig" href="https://vlfcandido.github.io" target="_blank" rel="noopener" aria-label="Protótipo feito por Vinicius Candido, vlfcandido.github.io"><span class="sig-m"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"><path d="M32 32 L18 16 M18 16 L12 17"/><path d="M32 32 L48 18 M48 18 L54 20"/><path d="M32 32 L20 50"/><path d="M32 32 L44 50 M44 50 L52 51"/></g><circle cx="32" cy="32" r="9" fill="#EE8B5A"/></svg></span><span><small>Protótipo feito por</small><b>Vinicius Candido</b><em>vlfcandido.github.io</em></span></a>
+  <span class="small">Dra. Renata Viana é uma profissional fictícia. Nome, registro, valores, fotos e depoimentos são de exemplo. Responsável técnica: CRM-UF 000000 · RQE 00000.</span>
+  <p class="aviso-med">Visitas medidas de forma anônima, sem gravar o que é digitado.</p>
+</div></footer>
+<!-- /KIT:rodape-html -->
+
+<script>
+/* KIT:js ===== tema, navegação por âncora com foco no título, sheet, toast. Sem trabalho no carregamento além de ligar ouvintes. ===== */
+(function(){
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const html=document.documentElement;
+const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!REDUCED)html.classList.add('anim');
+
+/* tema */
+const darkAgora=()=>html.dataset.theme?html.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+try{const t=localStorage.getItem('tema');if(t)html.dataset.theme=t}catch(e){}
+$('#tema').addEventListener('click',()=>{const n=darkAgora()?'light':'dark';html.dataset.theme=n;try{localStorage.setItem('tema',n)}catch(e){}});
+
+/* landing de rolagem única: cabeçalho e barra levam à seção; o foco vai para o título dela */
+const marca=id=>$$('.nav [data-tela],.bar [data-tela]').forEach(b=>{if(b.dataset.tela===id)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+function rolarPara(id){
+  const s=document.getElementById(id);if(!s)return;
+  s.scrollIntoView({behavior:REDUCED?'auto':'smooth',block:'start'});
+  const t=s.querySelector('h1,h2');if(t){t.setAttribute('tabindex','-1');try{t.focus({preventScroll:true})}catch(e){}}
+  try{history.replaceState(null,'','#'+id)}catch(e){}
+  marca(id);
+}
+window.ir=rolarPara;
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-tela],a[data-tela]');if(!b)return;e.preventDefault();rolarPara(b.dataset.tela)});
+
+/* seção visível acende o item do menu */
+const SECAO_MENU={sobre:'sobre',atendimento:'atendimento',adultos:'adultos',criancas:'criancas',agendar:'agendar',depoimentos:'depoimentos',duvidas:'duvidas',onde:'duvidas',inicio:'inicio'};
+if('IntersectionObserver' in window){
+  const vis=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)marca(SECAO_MENU[x.target.id]||x.target.id)}),{rootMargin:'-45% 0px -50% 0px'});
+  $$('main section[id]').forEach(s=>vis.observe(s));
+}
+
+/* entrada ao rolar (.rv) */
+if('IntersectionObserver' in window&&!REDUCED){
+  const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.15});
+  $$('.rv').forEach(el=>io.observe(el));
+}else $$('.rv').forEach(el=>el.classList.add('in'));
+
+/* bottom sheet */
+let sheetFoco=null;
+window.abrirSheet=function(conteudoHtml){const s=$('#sheet');$('#sh-c').innerHTML=conteudoHtml;sheetFoco=document.activeElement;s.hidden=false;html.classList.add('folha');requestAnimationFrame(()=>{s.classList.add('on');$('#sh-bg').classList.add('on');const h=$('#sh-c h3,#sh-c h2');if(h){h.id='sh-t';h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}})};
+window.fecharSheet=function(){const s=$('#sheet');s.classList.remove('on');$('#sh-bg').classList.remove('on');html.classList.remove('folha');setTimeout(()=>{s.hidden=true},REDUCED?0:280);if(sheetFoco&&sheetFoco.focus)sheetFoco.focus()};
+document.addEventListener('click',e=>{if(e.target.closest('[data-fecha]'))fecharSheet()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#sheet.on'))fecharSheet()});
+
+/* toast */
+window.toast=function(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600)};
+window.sucessoHtml=()=>'<div class="sucesso" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>';
+
+/* abas da infância: setas do teclado trocam de aba */
+const abas=$$('.aba');
+function abrirAba(b,foco){abas.forEach(a=>{const on=a===b;a.setAttribute('aria-selected',on);a.tabIndex=on?0:-1;$('#'+a.getAttribute('aria-controls')).hidden=!on});if(foco)b.focus()}
+abas.forEach((b,i)=>{
+  b.addEventListener('click',()=>abrirAba(b));
+  b.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;e.preventDefault();abrirAba(abas[(i+d+abas.length)%abas.length],true)});
+});
+
+/* ===== agenda: dias úteis seguintes, horários de exemplo e pedido pronto para o WhatsApp ===== */
+const DS=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+const HORAS_SEMANA=['08:00','09:00','10:30','11:30','14:00','15:00','16:30','17:30'];
+const HORAS_SABADO=['08:00','09:00','10:30'];
+const est={quem:'adulto',modo:'presencial',dia:null,hora:null};
+const fmtDia=d=>d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'});
+const fmtHora=h=>h.endsWith(':00')?h.slice(0,2).replace(/^0/,'')+'h':h.replace(':','h').replace(/^0/,'');
+/* horário ocupado de exemplo: fixo por dia, para a agenda parecer real sem mudar a cada toque */
+const ocupado=(d,i)=>((d.getDate()*3+i*5)%7)<3;
+function proximosDias(n){const out=[],d=new Date();d.setHours(0,0,0,0);while(out.length<n){d.setDate(d.getDate()+1);const w=d.getDay();if(w===0)continue;if(w===6&&d.getDate()>7)continue;out.push(new Date(d))}return out}
+function horasDo(d){return (d.getDay()===6?HORAS_SABADO:HORAS_SEMANA).map((h,i)=>({h,livre:!ocupado(d,i)}))}
+function livresNo(d){return horasDo(d).filter(x=>x.livre).length}
+let DIAS=[];
+function montarDias(){
+  DIAS=proximosDias(10);
+  $('#dias').innerHTML=DIAS.map((d,i)=>`<button type="button" class="dia" data-i="${i}" aria-pressed="false" aria-label="${DS[d.getDay()]}, ${fmtDia(d)}, ${livresNo(d)} horários livres"><small>${DS[d.getDay()].slice(0,3)}</small><b>${d.getDate()}</b><em>${livresNo(d)} livres</em></button>`).join('');
+  escolherDia(0);
+}
+function escolherDia(i){
+  est.dia=DIAS[i];est.hora=null;
+  $$('.dia').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i));
+  $('#horas').innerHTML=horasDo(est.dia).map(x=>`<button type="button" class="hora" data-h="${x.h}" aria-pressed="false" ${x.livre?'':'disabled aria-label="'+x.h+', ocupado"'}>${x.h}</button>`).join('');
+  atualizar();
+}
+function mensagem(){
+  const m=$('#motivo').value;
+  const quem=est.quem==='crianca'?'para meu filho(a)':'para mim';
+  const modo=est.modo==='online'?'por vídeo':'no consultório';
+  /* criança por vídeo é retorno: a primeira avaliação infantil é presencial (ver dúvidas) */
+  const tipo=(est.quem==='crianca'&&est.modo==='online')?'um retorno':'uma consulta';
+  return `Olá! Gostaria de agendar ${tipo} ${quem}, ${modo}, na ${DS[est.dia.getDay()]} ${fmtDia(est.dia)} às ${fmtHora(est.hora)}.`+(m?` Motivo: ${m}.`:'');
+}
+function atualizar(){
+  const a=$('#enviar'),r=$('#resumo');
+  if(!est.hora){r.textContent='Escolha um horário para montar o pedido.';a.setAttribute('aria-disabled','true');return}
+  const quem=est.quem==='crianca'?'Consulta infantil':'Consulta adulto';
+  const modo=est.modo==='online'?'por vídeo':'no consultório';
+  r.innerHTML=`<b>${quem}, ${modo}</b><br>${DS[est.dia.getDay()]}, ${fmtDia(est.dia)}, às ${fmtHora(est.hora)}`+($('#motivo').value?` · ${$('#motivo').value}`:'')+(est.quem==='crianca'&&est.modo==='online'?'<br><small>Por vídeo vale para retorno. A primeira avaliação infantil é no consultório.</small>':'');
+  a.removeAttribute('aria-disabled');
+  a.href='https://wa.me/?text='+encodeURIComponent(mensagem());
+}
+$('#dias').addEventListener('click',e=>{const b=e.target.closest('.dia');if(b)escolherDia(+b.dataset.i)});
+$('#horas').addEventListener('click',e=>{const b=e.target.closest('.hora');if(!b||b.disabled)return;est.hora=b.dataset.h;$$('.hora').forEach(x=>x.setAttribute('aria-pressed',x===b));atualizar()});
+$('#agenda').addEventListener('change',e=>{if(e.target.name==='quem')est.quem=e.target.value;if(e.target.name==='modo')est.modo=e.target.value;atualizar()});
+$('#agenda').addEventListener('submit',e=>e.preventDefault());
+$('#enviar').addEventListener('click',e=>{
+  if(!est.hora){e.preventDefault();toast('Escolha um horário livre primeiro');$('#horas').scrollIntoView({behavior:REDUCED?'auto':'smooth',block:'center'});return}
+  e.preventDefault();$('#toast').classList.remove('on');
+  const href=$('#enviar').href;
+  abrirSheet(`<div style="display:grid;justify-items:center;text-align:center;gap:14px;padding:6px 0 4px">${sucessoHtml()}<h3 style="font-size:24px">Pedido pronto</h3><p class="muted" style="max-width:36ch">${$('#resumo').innerHTML}</p><p class="small muted">A mensagem abre no WhatsApp já escrita. É só tocar em enviar.</p><a class="btn" style="background:#25D366;color:#0D2A17;width:100%" href="${href}" target="_blank" rel="noopener" data-fecha>Abrir o WhatsApp</a><button class="btn g" type="button" style="width:100%" data-fecha>Trocar o horário</button></div>`);
+});
+/* "agendar por este motivo": preenche a agenda e rola até ela */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-motivo]');if(!b)return;
+  $('#motivo').value=b.dataset.motivo;
+  const quem=b.dataset.quem||'adulto';est.quem=quem;$(`input[name="quem"][value="${quem}"]`).checked=true;
+  atualizar();rolarPara('agendar');toast('Motivo preenchido. Agora escolha o horário.')});
+
+/* próximo horário livre no selo do topo */
+function proximoLivre(){for(const d of DIAS){const x=horasDo(d).find(y=>y.livre);if(x)return `${DS[d.getDay()]}, ${fmtDia(d)} às ${fmtHora(x.h)}`}return ''}
+
+/* partida: abre na seção do link, se houver */
+function partida(){
+  montarDias();$('#prox').textContent=proximoLivre();
+  const id=location.hash.slice(1);if(id&&document.getElementById(id))document.getElementById(id).scrollIntoView({block:'start'});marca(id||'inicio');
+}
+if(document.readyState==='loading')addEventListener('DOMContentLoaded',partida);else partida();
+})();
+/* /KIT:js */
+</script>
+<!-- KIT:beacon ===== telemetria própria (sem IP, sem user-agent); ?_i=1 desliga. ===== -->
+<!-- /KIT:beacon -->
+</body>
+</html>

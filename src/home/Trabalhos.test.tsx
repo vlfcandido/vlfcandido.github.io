@@ -10,7 +10,7 @@ const html = renderToStaticMarkup(createElement(Trabalhos))
 
 describe('faixa de trabalhos', () => {
   it('mostra os seis trabalhos na ordem, com os três tempos', () => {
-    const nomes = ['Limey Atacado', 'Stylehome Impianti', 'Ana Penteado', 'IMOB GLOBAL', 'O rio sob o Saara', 'O vigia da noite']
+    const nomes = ['Limey Atacado', 'Stylehome Impianti', 'Ana Penteado', 'IMOB GLOBAL', 'Brasa Baixa', 'Cardume']
     let anterior = -1
     for (const nome of nomes) {
       const posicao = html.indexOf(nome)

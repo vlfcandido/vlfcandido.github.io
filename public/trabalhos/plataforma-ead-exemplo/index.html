@@ -1,0 +1,1039 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- KIT:head -->
+<title>Trajeto, plataforma EAD · protótipo</title>
+<link rel="canonical" href="https://vlfcandido.github.io/trabalhos/plataforma-ead-exemplo/">
+<meta name="description" content="Plataforma EAD navegável: catálogo, página do curso, aula, painel do aluno, acesso e gestão, com identidade própria. Dados de exemplo.">
+<meta name="theme-color" content="#14478F">
+<meta property="og:title" content="Trajeto, plataforma EAD · protótipo">
+<meta property="og:description" content="Plataforma EAD navegável: catálogo, página do curso, aula, painel do aluno, acesso e gestão, com identidade própria. Dados de exemplo.">
+<meta property="og:image" content="https://vlfcandido.github.io/trabalhos/plataforma-ead-exemplo/og.png">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="https://vlfcandido.github.io/trabalhos/plataforma-ead-exemplo/favicon.svg">
+<link rel="apple-touch-icon" href="https://vlfcandido.github.io/trabalhos/plataforma-ead-exemplo/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&family=Schibsted+Grotesk:wght@700;800&display=swap" rel="stylesheet">
+<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","yvd0mxjdrs");clarity("set","prototipo","plataforma-ead-exemplo");try{if(/[?&]_i=1(&|$)/.test(location.search)||localStorage.getItem("_i")==="1")clarity("set","interno","1")}catch(e){}</script>
+<!-- /KIT:head -->
+<style>
+/* KIT:tokens ===== TROCAR POR PROJETO: cores, fontes, espaço, raio, sombra. Não reaproveite a paleta de outro cliente. ===== */
+:root{
+  --bg:#EDF1F5;--surface:#FFFFFF;--surface2:#E2E8EF;--ink:#12263F;--muted:#4E6077;--line:#CBD5E0;
+  --marca:#14478F;--brand:var(--marca);--brand-ink:#FFFFFF;--brand-soft:color-mix(in srgb,var(--marca) 12%,#fff);--accent:#FFC21A;
+  --trilho:#74869B;--anel:#12263F;--btn-bd:transparent;
+  --l-gestao:#DB3F2B;--l-tec:#1B74DB;--l-design:#9447BE;--l-saude:#12875A;
+  --ok:#137347;--ok-soft:#D8F0E3;--warn:#8F4700;--warn-soft:#FFE9CC;--bad:#BC2626;--bad-soft:#FFE1DE;
+  --bar-bg:#12263F;--bar-ink:#FFFFFF;
+  --f-d:"Schibsted Grotesk",system-ui,sans-serif;   /* títulos */
+  --f-t:"Atkinson Hyperlegible Next",system-ui,sans-serif;   /* texto */
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:40px;--s7:72px;
+  --r-s:8px;--r-m:16px;--r-l:24px;--r-p:999px;
+  --shadow:0 1px 0 rgba(0,0,0,.05),0 10px 28px -14px rgba(0,0,0,.28);
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --head:68px;     /* altura do cabeçalho (usada no scroll-padding) */
+  --barra:60px;    /* altura da barra inferior mobile */
+  color-scheme:light;
+}
+/* /KIT:tokens */
+/* KIT:tema ===== claro/escuro: escuro automático, com botão que força (data-theme) ===== */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0D1928;--surface:#16273B;--surface2:#21354C;--ink:#EEF3F8;--muted:#A9B8C9;--line:#34495F;
+  --brand:color-mix(in srgb,var(--marca) 42%,#fff);--brand-ink:#0D1928;--brand-soft:#26405E;--accent:#FFC21A;
+  --l-gestao:#F0604C;--l-tec:#4C9BF5;--l-design:#BE7FE2;--l-saude:#34B57F;
+  --ok:#6BD6A0;--ok-soft:#17402F;--warn:#FFBE70;--warn-soft:#452E12;--bad:#FF928A;--bad-soft:#4A2022;
+  --trilho:#6F87A0;--anel:#FFFFFF;--btn-bd:#A9B8C9;
+  --bar-bg:#0D1928;--shadow:none;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0D1928;--surface:#16273B;--surface2:#21354C;--ink:#EEF3F8;--muted:#A9B8C9;--line:#34495F;
+  --brand:color-mix(in srgb,var(--marca) 42%,#fff);--brand-ink:#0D1928;--brand-soft:#26405E;--accent:#FFC21A;
+  --l-gestao:#F0604C;--l-tec:#4C9BF5;--l-design:#BE7FE2;--l-saude:#34B57F;
+  --ok:#6BD6A0;--ok-soft:#17402F;--warn:#FFBE70;--warn-soft:#452E12;--bad:#FF928A;--bad-soft:#4A2022;
+  --trilho:#6F87A0;--anel:#FFFFFF;--btn-bd:#A9B8C9;
+  --bar-bg:#0D1928;--shadow:none;color-scheme:dark}
+/* /KIT:tema */
+/* KIT:base ===== reset e tipografia ===== */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scrollbar-gutter:stable}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 var(--f-t);overflow-x:hidden}
+h1,h2,h3{font-family:var(--f-d);margin:0;line-height:1.1;letter-spacing:-.01em}
+h1{font-size:clamp(32px,6vw,56px)}h2{font-size:clamp(26px,4vw,38px)}h3{font-size:20px}
+p{margin:0}a{color:inherit}img,svg{display:block;max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:4px}
+[tabindex="-1"]:focus{outline:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 16px}
+@media(min-width:760px){.wrap{padding:0 32px}}
+.muted{color:var(--muted)}.small{font-size:14px}.mt{margin-top:var(--s4)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);padding:var(--s5);box-shadow:var(--shadow)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:var(--r-p);border:1px solid var(--btn-bd);font-weight:700;text-decoration:none;background:var(--marca);color:#fff;transition:transform .15s var(--ease)}
+.btn:active{transform:scale(.97)}
+.btn.g{background:transparent;color:var(--ink);border-color:var(--line)}
+.ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* /KIT:base */
+/* KIT:faixa ===== faixa do autor, cabeçalho enxuto, marca d'água ===== */
+.byline{background:var(--accent);color:#fff;font-size:13px;text-align:center;padding:6px 16px;line-height:1.3}
+.byline a{color:inherit;font-weight:700;text-underline-offset:3px}
+.top{position:sticky;top:0;z-index:50;height:var(--head);background:var(--bar-bg);color:var(--bar-ink)}
+.top .wrap{display:flex;align-items:center;gap:12px;height:100%}
+.top .logo{font:800 18px/1 var(--f-d);text-decoration:none;margin-right:auto}
+.nav{display:none;gap:4px}
+.nav a{text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:600;font-size:15px;opacity:.8}
+.nav a[aria-current="page"]{opacity:1;background:rgba(255,255,255,.14)}
+@media(min-width:900px){.nav{display:flex}}
+.tbtn{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:transparent;color:inherit;display:grid;place-items:center}
+.wm{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:45;overflow:hidden}
+.wm span{font-family:var(--f-d);font-weight:800;font-size:clamp(34px,8.5vw,120px);letter-spacing:-.03em;white-space:nowrap;color:var(--ink);opacity:.06;transform:rotate(-26deg);user-select:none}
+/* /KIT:faixa */
+/* KIT:snap ===== scroll snap suave (proximity) com folga do cabeçalho ===== */
+html{scroll-padding-top:calc(var(--head) + 8px)}
+@media(max-width:899px){
+  .snap{scroll-snap-align:start;scroll-snap-stop:normal}
+}
+/* /KIT:snap */
+/* KIT:router ===== telas e troca travada ===== */
+.tela{display:none}.tela.on{display:block}
+.tela>section{padding:var(--s6) 0}
+html.trocando,html.trocando body,html.folha,html.folha body{overflow:hidden;overscroll-behavior:none}
+html.trocando body{touch-action:none;pointer-events:none}
+#view{transition:opacity .14s ease-in}
+#view.sai{opacity:0}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}
+/* /KIT:router */
+/* KIT:barra ===== barra inferior mobile no polegar, com área segura ===== */
+.bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:55;background:var(--surface);border-top:1px solid var(--line);padding:4px 2px env(safe-area-inset-bottom);box-shadow:0 -8px 24px -16px rgba(0,0,0,.4)}
+.bar button{flex:1;min-height:calc(var(--barra) - 8px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:none;border:0;border-radius:var(--r-s);font-size:12px;font-weight:600;color:var(--muted)}
+.bar button[aria-current="page"]{color:var(--brand)}
+body{padding-bottom:0}
+@media(min-width:900px){.bar{display:none}}
+/* /KIT:barra */
+/* KIT:assinatura ===== assinatura do desenvolvedor: elemento visual + motivo próprio do projeto ===== */
+.sig{display:inline-flex;align-items:center;gap:14px;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-p);padding:8px 22px 8px 8px}
+.sig-m{width:46px;height:46px;border-radius:50%;background:var(--bar-bg);display:grid;place-items:center;flex:none;color:var(--bar-ink)}
+.sig-m span{font:800 17px/1 var(--f-d);letter-spacing:-.04em}
+.sig small{display:block;font-size:12px;color:var(--muted);line-height:1.2}
+.sig b{display:block;font:700 18px/1.2 var(--f-d)}
+.sig em{font-style:normal;font-size:13px;color:var(--brand);font-weight:700}
+/* /KIT:assinatura */
+/* KIT:whatsapp ===== botão flutuante (número fica só no href; nunca escrito em texto) ===== */
+.dev{position:fixed;isolation:isolate;right:16px;bottom:16px;z-index:60;display:flex;align-items:center;gap:10px;text-decoration:none;background:var(--ink);color:var(--bg);border-radius:var(--r-p);padding:7px 18px 7px 7px;box-shadow:0 12px 30px -10px rgba(0,0,0,.45)}
+.dev .wa-c{width:40px;height:40px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;flex:none}
+.dev .wa-c svg{width:24px;height:24px}
+.dev b{display:block;font:700 15px/1.15 var(--f-d)}
+.dev small{display:block;font-size:11.5px;opacity:.7;line-height:1.2}
+@media(max-width:899px){.dev{right:12px;bottom:calc(var(--barra) + 12px + env(safe-area-inset-bottom));padding:5px}}
+@media(max-width:1699px){.dev{padding:7px;transition:transform .22s var(--ease),opacity .22s}.dev span:last-child{display:none}}
+@media(max-width:1299px){html.desce .dev:not(:focus-visible){transform:translateY(24px);opacity:0;pointer-events:none}}
+/* /KIT:whatsapp */
+/* KIT:rodape */
+footer{padding:var(--s6) 0 var(--s6);border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
+.aviso-med{flex-basis:100%;margin:0;font-size:12px;opacity:.85}
+/* /KIT:rodape */
+/* KIT:sheet ===== bottom sheet genérico (no desktop vira modal centralizado) ===== */
+.sh-bg{position:fixed;inset:0;background:rgba(10,10,14,.5);z-index:79;opacity:0;pointer-events:none;transition:opacity .22s}
+.sh-bg.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:80;background:var(--surface);border-radius:var(--r-l) var(--r-l) 0 0;padding:12px 16px calc(20px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .28s var(--ease);max-height:86vh;overflow:auto;visibility:hidden}
+.sheet.on{transform:none;visibility:visible}
+.sheet .grip{width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 12px}
+@media(min-width:900px){.sheet{left:50%;right:auto;bottom:auto;top:50%;width:min(560px,92vw);border-radius:var(--r-l);padding:28px;transform:translate(-50%,-46%);opacity:0}.sheet.on{transform:translate(-50%,-50%);opacity:1}.sheet .grip{display:none}}
+/* /KIT:sheet */
+/* KIT:anim ===== utilitários de animação (só quando html.anim; reduced-motion desliga tudo) ===== */
+html.anim .rv{opacity:0;transform:translateY(14px);transition:opacity .5s var(--ease),transform .5s var(--ease);transition-delay:calc(var(--i,0)*70ms)}
+html.anim .rv.in{opacity:1;transform:none}
+.barra-g{height:10px;border-radius:5px;background:var(--surface2);overflow:hidden}
+.barra-g i{display:block;height:100%;width:var(--w,50%);background:var(--brand);border-radius:5px}
+html.anim .barra-g i{width:0;transition:width .9s var(--ease) .1s}
+html.anim .rv.in .barra-g i,html.anim .barra-g.in i{width:var(--w,50%)}
+.sucesso{width:72px;height:72px;border-radius:50%;background:var(--ok-soft);color:var(--ok);display:grid;place-items:center}
+.sucesso svg{width:38px;height:38px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+html.anim .sucesso{animation:pop .45s var(--ease)}
+html.anim .sucesso path{stroke-dasharray:30;stroke-dashoffset:30;animation:draw .45s var(--ease) .25s forwards}
+@keyframes pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+@keyframes draw{to{stroke-dashoffset:0}}
+.toast{position:fixed;left:50%;bottom:calc(var(--barra) + 76px);transform:translate(-50%,40px);opacity:0;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:var(--r-p);z-index:100;transition:.25s;font-size:15px;pointer-events:none}
+.toast.on{transform:translate(-50%,0);opacity:1}
+/* /KIT:anim */
+/* KIT:skeleton */
+.sk{display:block;border-radius:var(--r-s);background:linear-gradient(90deg,var(--surface2) 25%,var(--line) 37%,var(--surface2) 63%);background-size:400% 100%;animation:sk 1.3s ease infinite;min-height:1em}
+@keyframes sk{0%{background-position:100% 50%}100%{background-position:0 50%}}
+/* /KIT:skeleton */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* faixa e cabeçalho: placa de sinalização, com as quatro linhas correndo embaixo */
+.byline{position:relative;z-index:51;color:#12263F}
+.byline a{color:#12263F;display:inline-flex;align-items:center;min-height:44px;margin:-14px 0}
+::placeholder{color:var(--muted);opacity:1}
+h1,h2,h3{text-wrap:balance;letter-spacing:-.025em;font-weight:800}
+h1{font-size:clamp(36px,5.4vw,64px);line-height:1.02}
+h2{font-size:clamp(27px,3.4vw,42px);line-height:1.08}
+h3{font-size:19px;line-height:1.2;letter-spacing:-.015em}
+p{text-wrap:pretty}
+.top{background:var(--surface);color:var(--ink)}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,var(--l-gestao) 0 25%,var(--l-tec) 0 50%,var(--l-design) 0 75%,var(--l-saude) 0)}
+.top .logo{display:flex;align-items:center;gap:10px;min-height:44px;font:800 22px/1 var(--f-d);letter-spacing:-.03em;min-width:0}
+.top .logo span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-bottom:3px}
+.top .logo svg{width:36px;height:36px;flex:none}
+.nav a{opacity:1;color:var(--muted);border-radius:6px;display:inline-flex;align-items:center;min-height:44px}
+.nav a:hover{color:var(--ink)}
+.nav a[aria-current="page"]{background:var(--brand-soft);color:var(--ink)}
+.tbtn{border-color:var(--line);flex:none}
+.conta{min-height:44px;padding:0 16px;border-radius:8px;border:2px solid var(--ink);background:transparent;font-weight:700;font-size:15px;flex:none;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.conta:hover{background:var(--ink);color:var(--surface)}
+.testar{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:8px;border:2px solid #12263F;background:#FFC21A;color:#12263F;font-weight:700;font-size:15px;flex:none;white-space:nowrap}
+.top .testar{display:none}
+@media(min-width:900px){.top .testar{display:inline-flex}.heroi .testar{display:none}}
+@media(min-width:900px) and (max-width:1039px){.nav{gap:0}.nav a{padding:8px 9px;font-size:14px}.top .wrap{gap:8px;padding:0 20px}.top .logo span{max-width:110px}}
+.btn{border-radius:8px;min-height:48px;border-width:2px;text-align:center;line-height:1.2;transition:transform .15s var(--ease),opacity .15s}
+.btn:hover{opacity:.9}
+.btn.g{border-color:var(--ink)}
+.btn.g:hover{background:var(--surface2);opacity:1}
+.btn.cheio{width:100%}
+.btn.p{min-height:44px;padding:0 14px;font-size:15px}
+.btn:disabled{opacity:.45;cursor:default}
+.lk{background:none;border:0;padding:0 2px;min-height:44px;font-weight:700;color:var(--brand);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.tela>section{padding:48px 0}
+@media(min-width:900px){.tela>section{padding:80px 0}}
+.tela>section.curta{padding:28px 0 48px}
+@media(min-width:900px){.tela>section.curta{padding:44px 0 72px}}
+.cab{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between;margin-bottom:28px}
+.cab p{color:var(--muted);max-width:52ch;margin-top:10px;font-size:18px}
+
+/* a linha e as estações: componente que se repete em toda a plataforma */
+.lin{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px}
+.lin::before{content:"";width:20px;height:20px;border-radius:50%;border:4px solid var(--c);background:var(--surface);flex:none}
+.trk{display:flex;align-items:center;width:100%;isolation:isolate}
+.trk i{position:relative;flex:1;height:18px}
+.trk i:first-child{flex:0 0 18px}
+.trk i::before{content:"";position:absolute;left:-9px;right:9px;top:6.5px;height:5px;background:var(--trilho)}
+.trk i:first-child::before{display:none}
+.trk i::after{content:"";position:absolute;z-index:1;right:1px;top:1px;width:16px;height:16px;border-radius:50%;background:var(--surface);border:3px solid var(--trilho)}
+.trk i.ok::before,.trk i.ag::before{background:var(--c)}
+.trk i.ok::after{border-color:var(--c);background:var(--c)}
+.trk i.ag::after{right:-3px;top:-3px;width:24px;height:24px;border:4px solid var(--anel);background:var(--accent)}
+
+/* ===== início ===== */
+.heroi{background:var(--marca);color:#fff;overflow:hidden;transition:background-color .25s}
+.heroi :focus-visible{outline-color:#FFC21A}
+.tela>section.heroi{padding:32px 0 40px}
+.heroi .wrap{display:grid;gap:24px;grid-template-areas:"t" "c" "m" "s" "a"}
+.heroi .h-t{grid-area:t}.heroi .sub{grid-area:s}.heroi .troca{grid-area:c}.heroi .acoes{grid-area:a}.heroi .mapa{grid-area:m}
+.heroi .sub{font-size:19px;color:#fff;max-width:44ch}
+.acoes{display:flex;flex-wrap:wrap;gap:12px}
+.heroi .btn{background:#FFC21A;color:#12263F;border-color:#FFC21A}
+.heroi .btn.g{background:transparent;color:#fff;border-color:#fff}
+.troca{display:grid;gap:12px;max-width:440px}
+.troca label span{display:block;font-weight:700;margin-bottom:6px}
+.troca input{width:100%;min-height:48px;border:2px solid #fff;border-radius:8px;background:#fff;color:#12263F;padding:8px 14px;font-weight:700}
+.troca .cores button{width:44px;height:44px;border:3px solid #fff;box-shadow:none}
+.troca .cores button[aria-pressed="true"]{box-shadow:0 0 0 3px #12263F,0 0 0 6px #FFC21A}
+@media(min-width:900px){.tela>section.heroi{padding:44px 0 52px}.heroi .wrap{grid-template-columns:.86fr 1.14fr;grid-template-rows:1fr auto auto 1fr;grid-template-areas:"t m" "s m" "c m" "a m";gap:22px 48px}.heroi .h-t{align-self:end}.heroi .acoes{align-self:start}.heroi h1{font-size:clamp(36px,4vw,52px)}.heroi .mapa{align-self:center}}
+.mapa{width:100%;height:auto;overflow:visible}
+.mapa .cas .via{stroke:#fff;stroke-width:15}
+.mapa .via{fill:none;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.mapa text{font-family:var(--f-t);font-size:12.5px;fill:#fff}
+.mapa .nl{font-family:var(--f-d);font-weight:800;font-size:14.5px}
+.mapa .est{cursor:pointer}
+.mapa .est circle{fill:#fff;stroke:#12263F;stroke-width:3.5;transition:fill .2s}
+.mapa .est:hover circle,.mapa .est:focus-visible circle{fill:var(--accent)}
+.mapa .est:hover text{text-decoration:underline}
+.mapa .aqui{font-weight:700}
+html.anim .tela.on .mapa .via{stroke-dasharray:1;stroke-dashoffset:1;animation:tracar .9s cubic-bezier(.5,0,.2,1) forwards}
+html.anim .tela.on .mapa .via:nth-of-type(2){animation-delay:.08s}
+html.anim .tela.on .mapa .via:nth-of-type(3){animation-delay:.16s}
+html.anim .tela.on .mapa .via:nth-of-type(4){animation-delay:.24s}
+html.anim .tela.on .mapa .est,html.anim .tela.on .mapa .fim{opacity:0;animation:surge .4s var(--ease) .45s forwards}
+html.anim .tela.on .mapa .fim{animation-delay:.9s}
+@keyframes tracar{to{stroke-dashoffset:0}}
+@keyframes surge{to{opacity:1}}
+
+.filtros{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:4px 16px}
+.filtros::-webkit-scrollbar{display:none}
+.filtros button{flex:none;min-height:44px;padding:0 16px;border:2px solid var(--line);border-radius:999px;background:var(--surface);font-weight:700;font-size:15px;display:inline-flex;align-items:center}
+.filtros .lin::before{width:14px;height:14px}
+.filtros button[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+@media(min-width:760px){.filtros{margin:0;padding:4px 0;flex-wrap:wrap}}
+.grade{display:grid;gap:28px 20px}
+@media(min-width:600px){.grade{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.grade{grid-template-columns:repeat(4,1fr)}}
+.cur{display:flex;flex-direction:column;text-align:left;background:none;border:0;padding:0;width:100%;height:100%}
+.cur .ft{position:relative;width:100%;aspect-ratio:3/2;border-radius:10px 10px 0 0;overflow:hidden;background:var(--surface2)}
+.cur .ft img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.cur:hover .ft img{transform:scale(1.04)}
+.cur .fx{display:block;position:relative;width:100%;height:8px;background:var(--c);margin-bottom:22px}
+.cur .fx::after{content:"";position:absolute;left:14px;top:-7px;width:22px;height:22px;border-radius:50%;background:var(--surface);border:5px solid var(--ink)}
+.cur h3{font-size:21px}
+.cur:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.cur .re{color:var(--muted);margin:8px 0 14px;font-size:16px}
+.cur .pe{margin-top:auto;width:100%;display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:15px;color:var(--muted)}
+.cur .pe b{font:800 20px/1 var(--f-d);color:var(--ink)}
+
+.passos{list-style:none;margin:0;padding:0;display:grid}
+.passos li{position:relative;padding:0 0 32px 52px}
+.passos li::before{content:"";position:absolute;left:12px;top:8px;bottom:-8px;width:8px;background:var(--brand)}
+.passos li:last-child{padding-bottom:0}
+.passos li:last-child::before{display:none}
+.passos li::after{content:"";position:absolute;left:1px;top:0;width:30px;height:30px;border-radius:50%;background:var(--surface);border:7px solid var(--brand)}
+.passos li:last-child::after{background:var(--accent)}
+.passos p{color:var(--muted);margin-top:6px;max-width:34ch}
+@media(min-width:900px){.passos{grid-template-columns:repeat(4,1fr)}.passos li{padding:54px 28px 0 0}.passos li::before{left:8px;right:-8px;top:11px;bottom:auto;width:auto;height:8px}}
+.faixa{background:var(--surface)}
+.vozes{display:grid;gap:32px}
+@media(min-width:900px){.vozes{grid-template-columns:1.3fr 1fr;gap:64px}}
+.voz{margin:0}
+.voz blockquote{margin:0 0 16px;font-size:18px}
+.voz.gr blockquote{font:700 clamp(23px,2.7vw,34px)/1.22 var(--f-d);letter-spacing:-.02em}
+.voz figcaption{color:var(--muted);font-size:15px}
+.voz figcaption b{color:var(--ink);display:block;font-size:16px}
+.vozes .col{display:grid;gap:28px;align-content:start}
+.vozes .col .voz{border-left:6px solid var(--c);padding-left:20px}
+.duas{display:grid;gap:28px}
+@media(min-width:900px){.duas{grid-template-columns:.7fr 1.3fr;gap:64px}}
+.faq details{border-top:2px solid var(--line)}
+.faq details:last-child{border-bottom:2px solid var(--line)}
+.faq summary{list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:18px 0;font-weight:700;font-size:18px;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary .ico{transition:transform .25s var(--ease)}
+details[open]>summary .ico{transform:rotate(180deg)}
+.faq p{color:var(--muted);padding:0 36px 20px 0;max-width:64ch}
+
+/* ===== catálogo ===== */
+.busca{display:flex;align-items:center;gap:10px;background:var(--surface);border:2px solid var(--ink);border-radius:8px;padding:0 14px;min-height:52px;width:100%;max-width:420px}
+.busca:focus-within{outline:3px solid var(--brand);outline-offset:2px}
+.busca input{border:0;background:none;flex:1;min-width:0;min-height:48px;outline:0;font-size:17px}
+.vazio{grid-column:1/-1;padding:36px 24px;background:var(--surface);border-radius:10px;display:grid;gap:12px;justify-items:start}
+.vazio p{color:var(--muted)}
+
+/* ===== curso ===== */
+.volta{display:inline-flex;align-items:center;gap:6px;background:none;border:0;min-height:44px;padding:0;font-weight:700;color:var(--muted)}
+.volta:hover{color:var(--ink)}
+.cgrid{display:grid;gap:32px;margin-top:8px}
+.cgrid{grid-template-areas:"t" "c" "r"}.cgrid>*{min-width:0}.c-topo{grid-area:t}.c-resto{grid-area:r}.compra{grid-area:c}
+.c-resto h2:first-child{margin-top:0}
+@media(min-width:960px){.cgrid{grid-template-columns:1fr 360px;grid-template-rows:auto 1fr;grid-template-areas:"t c" "r c";gap:44px 56px;align-items:start}.compra{position:sticky;top:calc(var(--head) + 20px)}}
+.cgrid h1{font-size:clamp(34px,4.6vw,56px);margin:14px 0 16px}
+.cgrid .lead{font-size:19px;color:var(--muted);max-width:56ch}
+.cgrid h2{font-size:clamp(24px,2.6vw,32px);margin:44px 0 18px}
+.fatos{display:flex;flex-wrap:wrap;gap:8px 24px;margin:22px 0 0;padding:0;list-style:none}
+.fatos li{display:flex;gap:8px;align-items:center;font-weight:700}
+.fatos .ico{color:var(--muted)}
+.compra{background:var(--surface);border-radius:12px;overflow:hidden;border-bottom:8px solid var(--c)}
+.compra img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.compra>div{padding:22px}
+@media(max-width:599px){.cgrid{gap:22px}.compra img{aspect-ratio:3/1}.compra>div{padding:18px}}
+@media(min-width:600px) and (max-width:959px){.compra{display:grid;grid-template-columns:1fr 1.1fr}.compra img{height:100%;aspect-ratio:auto}}
+.preco{font:800 42px/1 var(--f-d);letter-spacing:-.04em}
+.compra ul{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+.compra li,.apr li{display:flex;gap:10px;align-items:flex-start}
+.compra li .ico,.apr li .ico{color:var(--ok);margin-top:2px}
+.apr{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+@media(min-width:600px){.apr{grid-template-columns:1fr 1fr;gap:14px 28px}}
+
+.mods{position:relative}
+.mod{position:relative;padding-left:44px;border:0}
+.mod::before{content:"";position:absolute;left:11px;top:26px;bottom:-26px;width:8px;background:var(--c)}
+.mod:last-child::before{display:none}
+.mod::after{content:"";position:absolute;left:2px;top:17px;width:26px;height:26px;border-radius:50%;background:var(--surface);border:6px solid var(--c)}
+.mod summary{list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:60px;cursor:pointer}
+.mod summary small{display:block;font:400 15px/1.3 var(--f-t);color:var(--muted);letter-spacing:0;margin-top:3px}
+.mod p.ds{color:var(--muted);margin-bottom:6px}
+.aus{list-style:none;margin:0 0 14px;padding:0}
+.aus li{display:flex;gap:12px;align-items:center;min-height:46px;border-top:1px solid var(--line)}
+.aus li span:nth-child(2){flex:1}
+.aus li small{color:var(--muted);font-size:15px;white-space:nowrap}
+.aus .ico{color:var(--muted)}
+.prof{display:flex;gap:18px;align-items:center}
+.prof img{width:88px;height:88px;border-radius:50%;object-fit:cover;flex:none}
+.prof p{color:var(--muted);margin-top:4px}
+.ex{display:inline-block;font-size:14px;font-weight:700;color:var(--muted);border:1px solid var(--trilho);border-radius:5px;padding:1px 8px;margin-bottom:6px}
+
+/* ===== aula ===== */
+.agrid{display:grid;gap:24px}
+@media(min-width:1000px){.agrid{grid-template-columns:1fr 350px;gap:36px;align-items:start}}
+.agrid>*{min-width:0}
+.player{position:relative;aspect-ratio:16/9;background:#0B1728;border-radius:12px;overflow:hidden;color:#fff}
+.player>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;transition:opacity .4s}
+.player.toca>img{opacity:.85}
+.pl{position:absolute;left:50%;top:46%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;border:0;background:var(--accent);color:#12263F;display:grid;place-items:center;transition:transform .2s var(--ease),opacity .2s}
+.pl:hover{transform:scale(1.06)}
+.pl svg{width:32px;height:32px;fill:currentColor}
+.player.toca .pl{opacity:0}
+.player.toca:hover .pl,.player.toca .pl:focus-visible{opacity:1}
+.cont{position:absolute;left:50%;top:calc(46% + 48px);transform:translateX(-50%);min-height:44px;padding:0 16px;border:0;border-radius:8px;background:#0B1728;color:#fff;font-weight:700;font-size:15px;white-space:nowrap}
+.player.toca .cont{display:none}
+.sel{position:absolute;left:12px;top:12px;background:#0B1728;border-radius:6px;padding:5px 10px;font-size:13px;font-weight:700}
+.ctl{position:absolute;left:0;right:0;bottom:0;padding:20px 14px 8px;display:flex;align-items:center;gap:12px;background:linear-gradient(transparent,rgba(5,12,22,.85));font-size:14px;font-variant-numeric:tabular-nums}
+.ctl input{flex:1;min-width:0;accent-color:#FFC21A;height:44px;margin:0}
+.ctl button{background:none;border:0;color:#fff;font-weight:700;min-width:44px;min-height:44px}
+.atit{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;margin:20px 0 4px}
+.atit h1{font-size:clamp(26px,3.2vw,38px);line-height:1.1}
+.atit p{color:var(--muted);margin-top:4px}
+.abtn{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:599px){.abtn{width:100%}.abtn .btn{flex:1 1 auto}}
+.abas{display:flex;gap:22px;border-bottom:2px solid var(--line);margin:22px 0 20px;overflow-x:auto;scrollbar-width:none}
+.abas button{flex:none;background:none;border:0;border-bottom:4px solid transparent;margin-bottom:-2px;padding:0;min-height:48px;font-weight:700;color:var(--muted)}
+.abas button[aria-selected="true"]{color:var(--ink);border-color:var(--brand)}
+.pan p+p{margin-top:12px}
+.pan{max-width:72ch}
+.lst{list-style:none;margin:0;padding:0}
+.lst>li{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:14px 0;border-top:1px solid var(--line)}
+.lst>li:first-child{border-top:0}
+.lst>li>div{min-width:0}
+.lst small{display:block;color:var(--muted);font-size:15px}
+.roteiro{background:var(--surface);border-radius:12px;padding:20px}
+.roteiro h2{font-size:21px}
+.roteiro h3{font-size:16px;margin:20px 0 6px}
+.rt{list-style:none;margin:0;padding:0}
+.rt button{position:relative;display:flex;width:100%;gap:14px;align-items:center;text-align:left;min-height:46px;background:none;border:0;border-radius:6px;padding:6px 8px 6px 38px;line-height:1.25;font-size:16px}
+.rt button:hover{background:var(--surface2)}
+.rt button span{flex:1}
+.rt button small{color:var(--muted);font-size:14px;white-space:nowrap}
+.rt button::before{content:"";position:absolute;left:14px;top:0;bottom:0;width:5px;background:var(--trilho)}
+.rt li:first-child button::before{top:50%}.rt li:last-child button::before{bottom:50%}
+.rt button.ok::before{background:var(--c)}
+.rt button::after{content:"";position:absolute;left:8px;top:50%;width:17px;height:17px;margin-top:-8.5px;border-radius:50%;border:3.5px solid var(--trilho);background:var(--surface)}
+.rt button.ok::after{border-color:var(--c);background:var(--c)}
+.rt button[aria-current]{background:var(--brand-soft);font-weight:700}
+.rt button[aria-current]::after{background:var(--accent);border-color:var(--anel)}
+.so-pc{display:none}
+@media(min-width:1000px){.so-pc{display:block}.so-cel{display:none!important}}
+.leitura{background:var(--surface);border-radius:12px;padding:28px 24px;border-top:8px solid var(--c)}
+.leitura p{max-width:64ch;margin-top:14px;font-size:18px;line-height:1.65}
+fieldset{border:0;margin:0 0 24px;padding:0;min-width:0}
+legend{font-weight:700;font-size:18px;margin-bottom:10px;padding:0}
+.op{display:flex;gap:12px;align-items:center;min-height:50px;padding:8px 14px;border:2px solid var(--line);border-radius:8px;margin-bottom:8px;cursor:pointer}
+.op:hover{border-color:var(--muted)}
+.op:has(input:checked){border-color:var(--brand);background:var(--brand-soft)}
+.op input{width:20px;height:20px;accent-color:var(--brand);flex:none;margin:0}
+.op>span{flex:1}
+.op.certa,.op.certa:has(input:checked){border-color:var(--ok);background:var(--ok-soft)}
+.op.errada,.op.errada:has(input:checked){border-color:var(--bad);background:var(--bad-soft)}
+.op .mk{font-style:normal;font-weight:700;font-size:14px;color:var(--ok);text-align:right}
+.op.errada .mk{color:var(--bad)}
+.op:has(input:disabled){cursor:default}
+.res{display:flex;gap:16px;align-items:center;margin-bottom:22px}
+.resp{background:var(--brand-soft);border-radius:8px;padding:12px 14px;margin-top:10px}
+
+/* ===== painel do aluno e gestão ===== */
+.pgrid{display:grid;gap:20px}
+.pgrid>*{min-width:0}
+.lat{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:4px 16px}
+.lat button{flex:none;display:flex;gap:10px;align-items:center;min-height:44px;padding:0 14px;border-radius:8px;border:0;background:none;font-weight:700;color:var(--muted);text-align:left}
+.lat button:hover{color:var(--ink)}
+.lat button[aria-selected="true"]{background:var(--ink);color:var(--surface)}
+@media(min-width:960px){.pgrid{grid-template-columns:210px 1fr;gap:44px}.lat{flex-direction:column;margin:0;padding:0;position:sticky;top:calc(var(--head) + 24px);align-self:start}}
+.quem{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:15px;margin-bottom:10px}
+.lst .li-r{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:none}
+@media(min-width:600px){.lst .li-r{flex-direction:row;align-items:center;gap:16px}}
+.pgrid h1{font-size:clamp(30px,3.8vw,46px)}
+.pgrid h2{font-size:24px;margin:40px 0 14px}
+.seg{background:var(--surface);border-radius:12px;border-left:10px solid var(--c);padding:24px;margin-top:22px;display:grid;gap:18px}
+.seg h2{margin:6px 0 0;font-size:clamp(24px,2.8vw,32px)}
+.seg .li2{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
+.dois{display:grid;gap:0 40px}
+@media(min-width:760px){.dois{grid-template-columns:1.1fr 1fr}}
+.dois>*{min-width:0}
+.sem{display:flex;align-items:flex-end;gap:10px;height:170px}
+.sem div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;height:100%;font-size:14px;color:var(--muted)}
+.sem b{font-size:14px;color:var(--ink)}
+.sem i{display:block;width:100%;max-width:46px;height:calc(var(--h)*1.1px);min-height:4px;background:var(--brand);border-radius:4px 4px 0 0;transform-origin:bottom}
+.sem .hj i{background:var(--accent)}
+html.anim .tela.on .sem i{animation:crescer .7s var(--ease) both}
+@keyframes crescer{from{transform:scaleY(0)}}
+.mc{display:grid;gap:12px;padding:20px 0;border-top:2px solid var(--line)}
+.mc .li2{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.mc h3{margin-top:4px}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:20px 24px;margin:26px 0 0}
+.nums dt{color:var(--muted);font-size:15px}
+.nums dd{margin:0;font:800 clamp(28px,3.4vw,40px)/1.1 var(--f-d);letter-spacing:-.03em}
+.nums small{display:block;font:400 14px/1.3 var(--f-t);color:var(--muted);letter-spacing:0;margin-top:4px}
+@media(min-width:760px){.nums{grid-template-columns:repeat(4,1fr)}}
+.tb{width:100%;border-collapse:collapse}
+.tb th{text-align:left;font-size:15px;color:var(--muted);font-weight:400;padding:8px 12px 8px 0;border-bottom:2px solid var(--ink)}
+.tb td{padding:13px 12px 13px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.tb td small{display:block;color:var(--muted);font-size:14px}
+@media(max-width:699px){.tb thead{display:none}.tb tr{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}.tb td{border:0;padding:0}.tb td[data-r]::before{content:attr(data-r) " ";color:var(--muted)}.tb td:first-child{grid-column:1/-1}.tb td.td-sw{grid-column:1/-1;display:flex;justify-content:flex-end;align-items:center;gap:12px}}
+.st{display:inline-block;font-size:14px;font-weight:700;padding:3px 10px;border-radius:5px;background:var(--ok-soft);color:var(--ok)}
+.st.w{background:var(--warn-soft);color:var(--warn)}
+.sw{position:relative;width:52px;height:44px;border:0;padding:0;background:none;flex:none}
+.sw::before{content:"";position:absolute;left:0;top:7px;width:52px;height:30px;border-radius:15px;background:var(--muted)}
+.sw::after{content:"";position:absolute;left:4px;top:11px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s var(--ease)}
+.sw[aria-checked="true"]::before{background:var(--ok)}
+.sw[aria-checked="true"]::after{transform:translateX(22px)}
+.cores{display:flex;flex-wrap:wrap;gap:10px}
+.cores button{width:52px;height:52px;border-radius:50%;border:4px solid var(--surface);background:var(--x);box-shadow:0 0 0 2px var(--line)}
+.cores button[aria-pressed="true"]{box-shadow:0 0 0 4px var(--ink)}
+.apar{background:var(--surface);border-radius:12px;padding:24px;display:grid;gap:22px;margin-top:20px}
+
+/* ===== acesso ===== */
+.acesso{display:grid;max-width:980px;margin:0 auto;background:var(--surface);border-radius:14px;overflow:hidden}
+.acesso .fm{padding:28px 22px 32px}
+.acesso h1{font-size:clamp(30px,3.6vw,42px)}
+.acesso .arte{display:none;background:#12263F}
+.acesso .arte svg{width:100%;height:100%;min-height:560px}
+@media(min-width:860px){.acesso{grid-template-columns:1fr 1fr}.acesso .fm{padding:56px 52px}.acesso .arte{display:block}}
+.cp{display:block;margin-top:18px}
+.cp>span,.rot{display:block;font-weight:700;margin-bottom:6px}
+.cp input,.cp textarea{width:100%;min-height:50px;border:2px solid var(--muted);border-radius:8px;background:var(--bg);padding:10px 14px}
+.cp textarea{min-height:96px;resize:vertical}
+.cp .err{display:none;color:var(--bad);font-size:15px;margin-top:6px;font-weight:700}
+.cp.ruim input{border-color:var(--bad)}
+.cp.ruim .err{display:block}
+.snh{position:relative;display:block}
+.snh input{padding-right:92px}
+.snh button{position:absolute;right:4px;top:3px;min-height:44px;background:none;border:0;font-weight:700;font-size:15px;color:var(--brand);padding:0 10px}
+.acesso .btn{margin-top:22px}
+.contas{display:grid;gap:10px;margin-top:18px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.contas .btn{margin-top:0}
+.av{background:var(--brand-soft);border-radius:8px;padding:12px 14px;margin-top:16px;font-weight:700}
+.av:empty{display:none}
+.nt{font-size:15px;color:var(--muted);margin-top:14px}
+.forca{display:flex;gap:6px;margin-top:8px}
+.forca i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.sheet .btn{margin-top:18px}
+.guia{list-style:none;counter-reset:g;margin:14px 0 0;padding:0}
+.guia li{counter-increment:g;display:flex;gap:14px;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line)}
+.guia li::before{content:counter(g);flex:none;width:30px;height:30px;border-radius:50%;border:4px solid var(--brand);display:grid;place-items:center;font:800 13px/1 var(--f-d)}
+.guia li>div{flex:1;min-width:0}.guia small{display:block;color:var(--muted);font-size:15px;line-height:1.35}
+.guia .btn{margin:0;flex:none}
+.sheet h4{font:800 21px/1.2 var(--f-d);margin:26px 0 4px}
+.lado{margin:0}.lado dt{font-weight:700;margin-top:12px}.lado dd{margin:2px 0 0;color:var(--muted)}
+.sheet h3{font-size:26px}
+.cert text:not([font-weight]){font-family:var(--f-t)}
+.cert{width:100%;height:auto;border-radius:6px;border:2px solid #12263F;margin-top:14px}
+footer{background:var(--surface);border-top:0;padding-bottom:calc(var(--barra) + 80px + env(safe-area-inset-bottom))}
+@media(min-width:900px){footer{padding-bottom:84px}}
+@media(max-width:899px){.aviso-med{padding-right:72px}}
+footer .rl{flex-basis:100%;display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center}
+footer .rl b{font:800 20px/1 var(--f-d);color:var(--ink);margin-right:auto}
+footer .rl a{min-height:44px;display:inline-flex;align-items:center;font-weight:700}
+.sig{border-radius:10px}.sig-m{border-radius:8px;background:none}
+.dev{border-radius:999px}
+@media(max-width:380px){.conta{padding:0 10px}}
+.atit+.trk{margin-top:18px}
+@media(max-width:599px){
+  .tela>section.heroi{padding:10px 0 32px}
+  .heroi .wrap{gap:12px}
+  .heroi h1{font-size:30px;margin-top:10px}
+  .heroi .sub{font-size:17px}
+  .heroi .troca{gap:10px}
+  .troca .cores{gap:8px;justify-content:space-between;max-width:340px}
+  .mapa text{font-size:15.5px}.mapa .nl{font-size:16.5px}
+  .acoes{flex-wrap:nowrap;gap:10px}
+  .acoes .btn{flex:1;padding:0 8px;font-size:16px}
+  .lat:not(.fim){-webkit-mask:linear-gradient(90deg,#000 88%,transparent);mask:linear-gradient(90deg,#000 88%,transparent)}
+}
+</style>
+</head>
+<body>
+<!-- KIT:faixa-html -->
+<div class="byline">Modelo para testar · dados fictícios · Protótipo de Vinicius Candido · <a href="https://vlfcandido.github.io" target="_blank" rel="noopener">ver portfólio</a></div>
+<div class="wm" aria-hidden="true"><span>PROTÓTIPO · Vinicius Candido</span></div>
+<!-- /KIT:faixa-html -->
+<!-- KIT:whatsapp-html -->
+<a class="dev" href="https://wa.me/5545936180413?text=Oi%2C%20Vinicius%21%20Vi%20o%20prot%C3%B3tipo%20de%20plataforma%20EAD%20em%20WordPress%20e%20quero%20conversar." target="_blank" rel="noopener" aria-label="Falar com o Vinicius, desenvolvedor do protótipo, pelo WhatsApp"><span class="wa-c"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.4 4.8 5-1.3A9.8 9.8 0 1 0 12 2.2zm0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.8 2c0 1.2.9 2.3 1 2.5.1.2 1.7 2.6 4.2 3.6 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3z"/></svg></span><span><b>Falar com o Vinicius</b><small>quem fez este protótipo</small></span></a>
+<!-- /KIT:whatsapp-html -->
+<!-- KIT:cabecalho -->
+<header class="top" role="banner"><div class="wrap">
+  <a class="logo" href="#inicio" data-tela="inicio"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="var(--marca,#14478F)"/><path d="M7 12h10l9 9v13" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><circle cx="26" cy="23" r="6" fill="#FFC21A" stroke="#12263F" stroke-width="3"/></svg><span data-marca>Trajeto</span></a>
+  <nav class="nav" aria-label="Principal"><a href="#inicio" data-tela="inicio">Início</a><a href="#cursos" data-tela="cursos">Cursos</a><a href="#aula" data-tela="aula">Aula</a><a href="#aluno" data-tela="aluno">Painel do aluno</a><a href="#gestao" data-tela="gestao">Gestão</a></nav>
+  <button class="testar" type="button" data-guia>Como testar</button>
+  <button class="tbtn" id="tema" type="button" aria-label="Alternar tema claro e escuro"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+  <button class="conta" id="conta" type="button" data-tela="entrar">Entrar</button>
+</div></header>
+<!-- /KIT:cabecalho -->
+
+<main id="view">
+<!-- KIT:telas ===== uma <div class="tela" data-tela="id" data-titulo="..."> por tela; a primeira leva class="on" ===== -->
+<div class="tela on" data-tela="inicio" data-titulo="Início">
+  <section class="heroi"><div class="wrap">
+    <div class="h-t"><button class="testar" type="button" data-guia>Como testar</button><h1>Sua escola online com a sua cara, no Tutor LMS</h1></div>
+    <p class="sub">Escreva o nome da sua escola, escolha uma cor e veja a página mudar na hora. O Tutor LMS cuida dos cursos e o visual fica no seu tema.</p>
+    <div class="troca"><label><span>Nome da escola</span><input data-i-marca maxlength="24" autocomplete="off"></label><div class="cores" role="group" aria-label="Cor principal" data-cores></div></div>
+    <div class="acoes"><button class="btn" type="button" data-tela="cursos">Ver os cursos</button><button class="btn g" type="button" data-como="gestor" data-tg-ir="aparencia" data-vai="gestao">Telas no Tutor LMS</button></div>
+    <svg class="mapa" viewBox="6 22 412 376" role="group" aria-label="Mapa dos cursos: quatro linhas que terminam no certificado">
+      <g class="cas"><path class="via" pathLength="1" d="M20 50H200L320 170H366"/><path class="via" pathLength="1" d="M20 135H205L260 190H366"/><path class="via" pathLength="1" d="M20 265H205L260 210H366"/><path class="via" pathLength="1" d="M20 350H200L320 230H366"/></g>
+      <path class="via" pathLength="1" d="M20 50H200L320 170H366" stroke="var(--l-gestao)"/>
+      <path class="via" pathLength="1" d="M20 135H205L260 190H366" stroke="var(--l-tec)"/>
+      <path class="via" pathLength="1" d="M20 265H205L260 210H366" stroke="var(--l-design)"/>
+      <path class="via" pathLength="1" d="M20 350H200L320 230H366" stroke="var(--l-saude)"/>
+      <text class="nl" x="14" y="36">Gestão</text><text class="nl" x="14" y="121">Tecnologia</text><text class="nl" x="14" y="251">Design</text><text class="nl" x="14" y="336">Saúde</text>
+      <g id="estacoes"></g>
+      <g class="fim"><rect x="358" y="156" width="28" height="88" rx="14" fill="#fff" stroke="#12263F" stroke-width="4"/><path d="M366 200l5 5 8-10" fill="none" stroke="#12263F" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><text x="372" y="264" text-anchor="middle" style="font-weight:700">Certificado</text><g id="trem"></g></g>
+    </svg>
+  </div></section>
+  <section><div class="wrap">
+    <div class="cab"><div><h2>Cursos mais procurados</h2><p>Cada cor é uma área. Filtre pela sua ou abra um curso para ver o programa inteiro.</p></div><button class="lk" type="button" data-tela="cursos">Abrir o catálogo</button></div>
+    <div class="filtros" data-filtros style="margin-bottom:24px"></div>
+    <div class="grade" id="g-inicio"></div>
+  </div></section>
+  <section class="faixa"><div class="wrap">
+    <div class="cab"><h2>Da matrícula ao certificado</h2></div>
+    <ol class="passos">
+      <li><h3>Matricule-se</h3><p>Pague por Pix ou cartão e entre no curso na mesma hora.</p></li>
+      <li><h3>Assista no seu ritmo</h3><p>Aulas de 5 a 20 minutos. A plataforma guarda o ponto em que você parou.</p></li>
+      <li><h3>Teste o que aprendeu</h3><p>Cada curso fecha com um quiz, com correção na hora.</p></li>
+      <li><h3>Baixe o certificado</h3><p>Ele é liberado quando a última aula é concluída.</p></li>
+    </ol>
+  </div></section>
+  <section><div class="wrap"><div class="cab"><h2>Depoimentos de exemplo</h2></div><div class="vozes">
+    <figure class="voz gr"><blockquote>Eu estudava no ônibus, dez minutos por vez. Abria o celular e a aula estava exatamente onde eu tinha deixado.</blockquote><figcaption><b>Caio Bittencourt</b>Concluiu Gestão de projetos na prática</figcaption></figure>
+    <div class="col">
+      <figure class="voz" style="--c:var(--l-tec)"><blockquote>Montei o painel de vendas da loja na mesma semana do curso.</blockquote><figcaption><b>Lívia Sampaio</b>Painéis de indicadores</figcaption></figure>
+      <figure class="voz" style="--c:var(--l-saude)"><blockquote>Mandei uma dúvida no meio da aula e o professor respondeu no mesmo dia, ali embaixo do vídeo.</blockquote><figcaption><b>Joana Teles</b>Escuta e acolhimento</figcaption></figure>
+    </div>
+  </div></div></section>
+  <section class="faixa"><div class="wrap duas">
+    <div><h2>Antes de começar</h2></div>
+    <div class="faq" id="faq"></div>
+  </div></section>
+</div>
+
+<div class="tela" data-tela="cursos" data-titulo="Cursos">
+  <section class="curta"><div class="wrap">
+    <div class="cab"><div><h1>Cursos</h1><p id="n-cursos" aria-live="polite"></p></div>
+      <label class="busca"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="q" type="search" placeholder="Buscar por tema ou professor" aria-label="Buscar cursos"></label></div>
+    <div class="filtros" data-filtros style="margin-bottom:28px"></div>
+    <div class="grade" id="g-cursos"></div>
+  </div></section>
+</div>
+
+<div class="tela" data-tela="curso" data-titulo="Curso"><section class="curta"><div class="wrap" id="v-curso"></div></section></div>
+<div class="tela" data-tela="aula" data-titulo="Aula"><section class="curta"><div class="wrap" id="v-aula"></div></section></div>
+<div class="tela" data-tela="aluno" data-titulo="Painel do aluno"><section class="curta"><div class="wrap pgrid"><div class="lat" role="tablist" aria-label="Painel do aluno" id="l-aluno"></div><div id="v-aluno"></div></div></section></div>
+<div class="tela" data-tela="gestao" data-titulo="Gestão"><section class="curta"><div class="wrap pgrid"><div class="lat" role="tablist" aria-label="Gestão da escola" id="l-gestao"></div><div id="v-gestao"></div></div></section></div>
+
+<div class="tela" data-tela="entrar" data-titulo="Entrar"><section class="curta"><div class="wrap"><div class="acesso"><form class="fm" id="f-entrar" novalidate>
+  <h1>Entre e continue de onde parou</h1>
+  <p class="av" id="av-ent" role="status"></p>
+  <div class="contas"><button class="btn" type="button" data-como="aluno">Entrar como aluna de exemplo</button><button class="btn g" type="button" data-como="gestor">Entrar como gestor de exemplo</button></div>
+  <label class="cp"><span>E-mail</span><input name="email" type="email" autocomplete="off" placeholder="voce@email.com"><span class="err">Digite um e-mail completo, como voce@email.com.</span></label>
+  <label class="cp"><span>Senha</span><span class="snh"><input name="senha" type="password" autocomplete="off"><button type="button" data-olho>Mostrar</button></span><span class="err">A senha tem pelo menos 6 caracteres.</span></label>
+  <button class="lk" type="button" data-tela="recuperar" style="margin-top:6px">Esqueci minha senha</button>
+  <button class="btn cheio" type="submit" style="margin-top:12px">Entrar</button>
+  <p class="nt">Ainda não tem conta? <button class="lk" type="button" data-tela="cadastro">Criar conta</button></p>
+  <p class="nt">Acesso simulado nesta prévia. Qualquer e-mail e senha abrem a conta de exemplo, e a conta que você criar abre com o e-mail dela.</p>
+</form><div class="arte" data-arte></div></div></div></section></div>
+
+<div class="tela" data-tela="cadastro" data-titulo="Criar conta"><section class="curta"><div class="wrap"><div class="acesso"><form class="fm" id="f-cadastro" novalidate>
+  <h1>Crie sua conta</h1>
+  <label class="cp"><span>Nome completo</span><input name="nome" autocomplete="off" maxlength="60"><span class="err">Escreva seu nome. Ele sai assim no certificado.</span></label>
+  <label class="cp"><span>E-mail</span><input name="email" type="email" autocomplete="off" placeholder="voce@email.com"><span class="err">Digite um e-mail completo, como voce@email.com.</span></label>
+  <label class="cp"><span>Crie uma senha</span><span class="snh"><input name="senha" type="password" autocomplete="new-password"><button type="button" data-olho>Mostrar</button></span><span class="forca" aria-hidden="true"><i></i><i></i><i></i></span><span class="err">Use pelo menos 6 caracteres.</span></label>
+  <button class="btn cheio" type="submit">Criar conta</button>
+  <p class="nt">Já tem conta? <button class="lk" type="button" data-tela="entrar">Entrar</button></p>
+  <p class="nt">Cadastro simulado nesta prévia. Nada do que você digitar é enviado.</p>
+</form><div class="arte" data-arte></div></div></div></section></div>
+
+<div class="tela" data-tela="recuperar" data-titulo="Recuperar senha"><section class="curta"><div class="wrap"><div class="acesso"><div class="fm" id="v-rec"></div><div class="arte" data-arte></div></div></div></section></div>
+<!-- /KIT:telas -->
+</main>
+
+<!-- KIT:bottomsheet-html ===== abrir com abrirSheet('<h3>..</h3>...'); fechar com [data-fecha] ===== -->
+<div class="sh-bg" id="sh-bg" data-fecha></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t" hidden><div class="grip"></div><div id="sh-c"></div></div>
+<!-- /KIT:bottomsheet-html -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- KIT:barra-html ===== mesmos destinos do cabeçalho; 3 a 5 itens ===== -->
+<nav class="bar" aria-label="Navegação inferior">
+  <button type="button" data-tela="inicio"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/></svg>Início</button>
+  <button type="button" data-tela="cursos"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h6l8 8h4"/><circle cx="9" cy="7" r="2.4"/><circle cx="17" cy="15" r="2.4"/></svg>Cursos</button>
+  <button type="button" data-tela="aula"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10.5 9v6l4.5-3z"/></svg>Aula</button>
+  <button type="button" data-tela="aluno"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c.6-4 3.700-6 7.500-6s6.900 2 7.500 6"/></svg>Painel</button>
+  <button type="button" data-tela="gestao"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V5M19 20v-10"/></svg>Gestão</button>
+</nav>
+<!-- /KIT:barra-html -->
+
+<!-- KIT:rodape-html -->
+<footer><div class="wrap">
+  <div class="rl"><b data-marca>Trajeto</b><a href="#cursos" data-tela="cursos">Cursos</a><a href="#aluno" data-tela="aluno">Painel do aluno</a><a href="#gestao" data-tela="gestao">Gestão da escola</a></div>
+  <a class="sig" href="https://vlfcandido.github.io" target="_blank" rel="noopener" aria-label="Protótipo feito por Vinicius Candido, vlfcandido.github.io"><span class="sig-m"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="var(--marca,#14478F)"/><path d="M7 12h10l9 9v13" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><circle cx="26" cy="23" r="6" fill="#FFC21A" stroke="#12263F" stroke-width="3"/></svg></span><span><small>Protótipo feito por</small><b>Vinicius Candido</b><em>vlfcandido.github.io</em></span></a>
+  <p class="aviso-med">Visitas medidas de forma anônima, sem gravar o que é digitado.</p>
+</div></footer>
+<!-- /KIT:rodape-html -->
+
+<script>
+/* KIT:js ===== tema, roteador com troca travada, sheet, animações. Sem trabalho no carregamento além de ligar ouvintes. ===== */
+(function(){
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const html=document.documentElement,view=$('#view');
+const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!REDUCED)html.classList.add('anim');
+
+/* tema */
+const SOL='<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.500M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300L7 7M17 17l1.700 1.700M5.300 18.700L7 17M17 7l1.700-1.700"/>',LUA='<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>';
+const darkAgora=()=>html.dataset.theme?html.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+try{const t=localStorage.getItem('tema');if(t)html.dataset.theme=t}catch(e){}
+const icTema=()=>{$('#tema svg').innerHTML=darkAgora()?SOL:LUA};icTema();
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',icTema);
+$('#tema').addEventListener('click',()=>{const n=darkAgora()?'light':'dark';html.dataset.theme=n;icTema();try{localStorage.setItem('tema',n)}catch(e){}});
+
+/* troca travada: trava rolagem e toque até a animação acabar; volta ao topo; foco no título */
+const TROCA={on:false};
+const topo=()=>{html.style.scrollBehavior='auto';scrollTo(0,0);html.style.scrollBehavior=''};
+const focaTitulo=()=>{const t=$('.tela.on h1,.tela.on h2');if(!t)return;t.setAttribute('tabindex','-1');try{t.focus({preventScroll:true})}catch(e){}};
+const travar=()=>{TROCA.on=true;html.classList.add('trocando')},soltar=()=>{TROCA.on=false;html.classList.remove('trocando')};
+['touchmove','wheel'].forEach(ev=>addEventListener(ev,e=>{if(TROCA.on)e.preventDefault()},{passive:false}));
+document.addEventListener('click',e=>{if(TROCA.on){e.preventDefault();e.stopPropagation()}},true);
+function trocar(f){
+  if(TROCA.on)return;
+  if(REDUCED){f();topo();focaTitulo();return}
+  travar();const t=setTimeout(soltar,1200),fim=()=>{clearTimeout(t);soltar()};
+  if(document.startViewTransition){const v=document.startViewTransition(()=>{f();topo()});v.updateCallbackDone.then(focaTitulo,focaTitulo);v.finished.then(fim,fim)}
+  else{view.classList.add('sai');setTimeout(()=>{f();topo();view.classList.remove('sai');focaTitulo();setTimeout(fim,320)},140)}
+}
+
+/* roteador por hash: #tela, #curso/id e #aula/curso/numero. window.rota confere sessão e endereço e devolve a rota final. */
+const resolve=r=>window.rota?rota(r):r;
+function mostrar(pedida){
+  const r=resolve(pedida),id=r.split('/')[0];if(r!==pedida)history.replaceState(null,'','#'+r);
+  const alvo=$(`.tela[data-tela="${id}"]`)||$('.tela');if(!alvo)return;
+  $$('.tela').forEach(t=>t.classList.toggle('on',t===alvo));
+  $$('[data-tela]').forEach(b=>{if(!b.classList.contains('tela')){if(b.dataset.tela===alvo.dataset.tela)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}});
+  document.title=(alvo.dataset.titulo?alvo.dataset.titulo+' · ':'')+$('[data-marca]').textContent+', plataforma EAD · protótipo';
+  if(window.aoMostrar)aoMostrar(alvo.dataset.tela);
+  observa();
+}
+window.mostrar=mostrar;
+window.ir=function(id){fecharSheet();const r=resolve(id);if(location.hash==='#'+r){if(r==='entrar')mostrar(r);return}trocar(()=>{history.pushState(null,'','#'+r);mostrar(r)})};
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-tela],a[data-tela]');if(!b)return;e.preventDefault();ir(b.dataset.tela)});
+function voltar(){if(TROCA.on){setTimeout(voltar,60);return}fecharSheet();trocar(()=>mostrar(location.hash.slice(1)||'inicio'))}
+addEventListener('popstate',voltar);
+
+/* bottom sheet */
+let sheetFoco=null,sheetAberta=false,sheetT=0;
+window.abrirSheet=function(conteudoHtml){const s=$('#sheet');clearTimeout(sheetT);$('#sh-c').innerHTML=conteudoHtml;if(!sheetAberta)sheetFoco=document.activeElement;sheetAberta=true;s.scrollTop=0;s.hidden=false;html.classList.add('folha');requestAnimationFrame(()=>{if(!sheetAberta)return;s.classList.add('on');$('#sh-bg').classList.add('on');const h=$('#sh-c h3,#sh-c h2');if(h){h.id='sh-t';h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}})};
+window.fecharSheet=function(){if(!sheetAberta)return;sheetAberta=false;const s=$('#sheet');s.classList.remove('on');$('#sh-bg').classList.remove('on');html.classList.remove('folha');sheetT=setTimeout(()=>{s.hidden=true},REDUCED?0:280);if(sheetFoco&&sheetFoco.focus)sheetFoco.focus()};
+document.addEventListener('click',e=>{if(e.target.closest('[data-fecha]'))fecharSheet()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#sheet.on'))fecharSheet()});
+
+/* toast */
+window.toast=function(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600)};
+
+/* animações: entrada ao rolar (.rv), números contando ([data-conta]), barras (.barra-g dentro de .rv) */
+function conta(el){const alvo=parseFloat(el.dataset.conta),dec=+(el.dataset.dec||0),pre=el.dataset.pre||'',suf=el.dataset.suf||'';
+  const fmt=v=>pre+v.toLocaleString('pt-BR',{minimumFractionDigits:dec,maximumFractionDigits:dec})+suf;
+  if(REDUCED){el.textContent=fmt(alvo);return}
+  const t0=performance.now(),dur=900;(function passo(t){const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);el.textContent=fmt(alvo*e);if(p<1)requestAnimationFrame(passo)})(t0)}
+let io=null;window.observar=()=>observa();
+function observa(){
+  const els=$$('.tela.on .rv:not(.in),.tela.on [data-conta]:not([data-ok]),.tela.on .barra-g:not(.in)');
+  if(!('IntersectionObserver' in window)||REDUCED){els.forEach(el=>{el.classList.add('in');if(el.dataset.conta){el.dataset.ok=1;conta(el)}});return}
+  io=io||new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;const el=x.target;el.classList.add('in');if(el.dataset.conta&&!el.dataset.ok){el.dataset.ok=1;conta(el)}io.unobserve(el)}),{threshold:.2});
+  els.forEach(el=>io.observe(el));
+}
+/* microanimação de sucesso: sucessoHtml() devolve o selo para colocar numa tela de confirmação */
+window.sucessoHtml=()=>'<div class="sucesso" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>';
+
+/* partida: só liga o que já existe na página */
+addEventListener('DOMContentLoaded',()=>mostrar(location.hash.slice(1)||$('.tela').dataset.tela));
+})();
+/* /KIT:js */
+</script>
+<script>
+/* PROJETO: dados de exemplo e telas da plataforma. Tudo fica nesta aba do navegador e some ao reiniciar a demonstração. */
+(function(){
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const brl=v=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2});
+const foto=(id,w,h,x='')=>`https://images.unsplash.com/photo-${id}?w=${w}&h=${h}&fit=crop&q=70&auto=format${x}`;
+const ic=d=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+const I={ok:ic('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),video:ic('<circle cx="12" cy="12" r="8.5"/><path d="M10 8.7v6.6l5.2-3.3z"/>'),texto:ic('<path d="M6 3.5h9l4 4v13H6zM9.5 11h6M9.5 15h6"/>'),quiz:ic('<circle cx="12" cy="12" r="8.5"/><path d="M9.7 9.6a2.4 2.4 0 1 1 3.4 2.3c-.8.4-1.1.8-1.1 1.6M12 16.6v.1"/>'),tempo:ic('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'),gente:ic('<circle cx="9" cy="8.5" r="3.5"/><path d="M3 19.5c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M16 5.5a3.5 3.5 0 0 1 0 6M18 14.6c1.8.8 3 2.5 3 4.9"/>'),baixo:ic('<path d="M6 9.5l6 6 6-6"/>'),volta:ic('<path d="M14.5 6l-6 6 6 6"/>')};
+const AREA={gestao:['Gestão','var(--l-gestao)'],tec:['Tecnologia','var(--l-tec)'],design:['Design','var(--l-design)'],saude:['Saúde','var(--l-saude)']};
+const PROF={
+ renata:['Renata Moura','1580489944761-15a19d654956','Gerente de projetos há 14 anos, passou por construção, varejo e software.'],
+ ivan:['Ivan Siqueira','1507003211169-0a1dd7228f2d','Analista de dados e professor de turmas iniciantes desde 2017.'],
+ paula:['Paula Arantes','1573496359142-b8d87734a5a2','Diretora de arte, atende pequenas marcas de alimentos e moda.'],
+ otavio:['Otávio Reis','1560250097-0b93528c311a','Administrador de clínicas, formou equipes de recepção em seis cidades.']};
+/* módulo: "título|descrição|aula~min|..." ; # = leitura, ? = quiz */
+const C=[
+ {id:'projetos',a:'gestao',p:'renata',f:'1552664730-d307ca884978',v:297,n:412,t:'Gestão de projetos na prática',r:'Planeje, acompanhe e entregue um projeto real do começo ao fim.',k:['Escrever o escopo em uma página','Montar um cronograma que aguenta atraso','Conduzir reunião de 15 minutos','Fechar o projeto com lições registradas'],
+  m:['Antes de começar|O que precisa estar combinado antes da primeira tarefa.|O que é um projeto~8|Quem decide e quem executa~11|#O escopo em uma página~6','Planejamento|Prazo, custo e risco em um plano que a equipe entende.|Quebrar a entrega em tarefas~14|Estimar prazo sem chutar~16|Mapa de riscos~12','No dia a dia|Como saber se o projeto anda sem perseguir ninguém.|Quadro de tarefas~13|Reunião de 15 minutos~9|Quando o escopo muda~15','Encerramento|Entregar, medir e guardar o que foi aprendido.|Aceite do cliente~10|#Modelo de relatório final~7|?Quiz final~10'],
+  q:[['O que entra primeiro no escopo?',['O resultado que o projeto entrega','A lista de ferramentas','O nome da equipe'],0],['O cliente pediu algo novo no meio do projeto. Qual é o primeiro passo?',['Aceitar e ajustar depois','Medir o impacto em prazo e custo','Recusar o pedido'],1],['Para que serve a reunião de 15 minutos?',['Apresentar resultados à diretoria','Refazer o cronograma','Destravar o que está parado'],2]]},
+ {id:'financas',a:'gestao',p:'renata',f:'1554224155-6726b3ff858f',v:197,n:286,t:'Finanças do pequeno negócio',r:'Separe as contas, forme preço e saiba quanto sobra no fim do mês.',k:['Separar conta pessoal e da empresa','Montar o fluxo de caixa','Calcular preço com margem','Planejar três meses à frente'],
+  m:['Arrumar a casa|De onde vem e para onde vai o dinheiro.|Conta pessoal e conta da empresa~9|Fluxo de caixa simples~14|#Planilha comentada~6','Preço e margem|O valor que paga os custos e ainda deixa lucro.|Custo fixo e variável~12|Formar o preço~17|?Quiz final~8'],
+  q:[['O aluguel da loja é um custo:',['Fixo','Variável','Eventual'],0],['Margem é:',['O total vendido','O que sobra depois dos custos','O valor do imposto'],1]]},
+ {id:'paineis',a:'tec',p:'ivan',f:'1460925895917-afdab827c52f',v:247,n:351,t:'Painéis de indicadores',r:'Transforme planilhas soltas em um painel que responde perguntas.',k:['Limpar dados antes de usar','Escolher o gráfico certo','Montar um painel de vendas','Publicar e atualizar sozinho'],
+  m:['Dados em ordem|Sem base limpa, nenhum gráfico ajuda.|Tabelas que funcionam~12|Limpeza em cinco passos~15','Do número ao gráfico|A pergunta vem antes do desenho.|Que pergunta responder~8|Barras, linhas e tabelas~13|Painel de vendas completo~20','Publicação|Para a equipe abrir e entender sem você.|Atualização automática~11|?Quiz final~8'],
+  q:[['Para comparar vendas de cinco lojas, o melhor é:',['Barras','Pizza','Mapa'],0],['O que vem antes de escolher o gráfico?',['A cor','A pergunta','O título'],1]]},
+ {id:'codigo',a:'tec',p:'ivan',f:'1555949963-aa79dcee981c',v:277,n:198,t:'Primeiros passos em programação',r:'Lógica, variáveis e o seu primeiro programa funcionando.',k:['Pensar em passos','Ler mensagens de erro','Escrever funções','Publicar um projeto pequeno'],
+  m:['Pensar em passos|A lógica antes do código.|O que é um algoritmo~10|Variáveis e decisões~14|Repetições~13','Seu primeiro programa|Uma calculadora de gorjeta, do zero.|Preparar o computador~9|Escrever e testar~18|#Como ler um erro~5|?Quiz final~8'],
+  q:[['Uma repetição serve para:',['Guardar um texto','Executar o mesmo passo várias vezes','Encerrar o programa'],1],['Apareceu um erro. O que fazer primeiro?',['Ler a mensagem e a linha','Apagar tudo','Reiniciar o computador'],0]]},
+ {id:'cores',a:'design',p:'paula',f:'1561070791-2526d30994b5',v:227,n:173,t:'Cores e identidade de marca',r:'Monte uma paleta com motivo e aplique em todos os materiais.',k:['Montar paleta a partir do público','Garantir leitura e contraste','Aplicar em papel e em tela','Escrever um guia de uma página'],
+  m:['Fundamentos|Como a cor muda o que a pessoa entende.|Matiz, brilho e saturação~11|Contraste que se lê~9|#Paletas comentadas~7','Paleta da marca|Do público à escolha final.|Pesquisa de referências~13|Cor principal e de apoio~16|Teste em preto e branco~8','Aplicação|A paleta funcionando fora da apresentação.|Papel, tela e fachada~12|Guia de uma página~14|?Quiz final~8'],
+  q:[['Contraste serve principalmente para:',['Enfeitar','Garantir a leitura','Gastar menos tinta'],1],['Testar em preto e branco mostra se:',['A marca funciona sem depender da cor','O papel é bom','A fonte é moderna'],0]]},
+ {id:'foto',a:'design',p:'paula',f:'1526170375885-4d8ecf77b99f',v:187,n:224,t:'Fotografia de produto',r:'Fotos limpas para loja e catálogo com luz de janela e celular.',k:['Usar a luz da janela','Montar fundo em casa','Enquadrar para catálogo','Tratar no celular'],
+  m:['Luz e fundo|O cenário que cabe em uma mesa.|Luz de janela~10|Fundo infinito com papel~8|Rebatedor caseiro~6','Foto pronta|Do clique ao arquivo da loja.|Ângulos de catálogo~12|Tratamento no celular~15|?Quiz final~7'],
+  q:[['O rebatedor serve para:',['Clarear as sombras','Segurar o produto','Aumentar o zoom'],0],['A luz de janela fica melhor:',['De lado para o produto','Atrás da câmera à noite','Com flash ligado'],0]]},
+ {id:'clinica',a:'saude',p:'otavio',f:'1576091160550-2173dba999ef',v:217,n:139,t:'Rotina de clínica sem atraso',r:'Agenda, recepção e prontuário organizados para a equipe toda.',k:['Reduzir faltas na agenda','Organizar a recepção','Cuidar dos dados do paciente','Medir o tempo de espera'],
+  m:['Agenda|Menos buracos e menos espera.|Blocos de horário~11|Confirmação de consulta~9|#Textos prontos de confirmação~5','Recepção e prontuário|Do primeiro contato à saída.|Primeiro atendimento~12|Dados do paciente e LGPD~16|?Quiz final~8'],
+  q:[['Dado de saúde, pela LGPD, é um dado:',['Público','Sensível','Opcional'],1],['Confirmar a consulta na véspera ajuda a:',['Reduzir faltas','Aumentar o preço','Encurtar o exame'],0]]},
+ {id:'escuta',a:'saude',p:'otavio',f:'1584515933487-779824d29309',v:167,n:167,t:'Escuta e acolhimento',r:'Como receber quem chega com medo, dor ou pressa.',k:['Ouvir sem interromper','Dar notícia difícil com clareza','Lidar com reclamação','Cuidar de quem cuida'],
+  m:['Ouvir|A primeira parte do atendimento.|Presença e postura~9|Perguntas abertas~10','Responder|Clareza em momentos difíceis.|Notícia difícil~14|Reclamação na recepção~12|?Quiz final~7'],
+  q:[['Pergunta aberta é a que:',['Aceita só sim ou não','Deixa a pessoa contar','Já traz a resposta'],1],['Diante de uma reclamação, comece por:',['Ouvir até o fim','Explicar a regra','Chamar o gerente'],0]]}];
+C.forEach(c=>{c.pub=true;c.c=AREA[c.a][1];let i=0;c.mods=c.m.map(s=>{const[t,d,...as]=s.split('|');return{t,d,as:as.map(x=>{let[n,m]=x.split('~'),k='video';if(n[0]==='#'){k='texto';n=n.slice(1)}if(n[0]==='?'){k='quiz';n=n.slice(1)}return{n,m:+m,k,i:i++}})}});c.as=c.mods.flatMap(m=>m.as);c.min=c.as.reduce((s,a)=>s+a.m,0)});
+const c_=id=>C.find(c=>c.id===id);
+const dur=m=>m<60?m+' min':Math.floor(m/60)+'h'+(m%60?String(m%60).padStart(2,'0'):'');
+const faz=(n)=>new Set([...Array(n).keys()]);
+const N0=C.map(c=>c.n);
+/* contas: cada aluno tem a própria vida; sem sessão vale a conta vazia do visitante */
+const novaConta=(nome,email)=>({nome,email,done:{},notas:[],pedidos:[],quiz:{},pos:{},sem:[0,0,0,0,0,0,0]});
+const exemplo=()=>Object.assign(novaConta('Marina Duarte','marina@exemplo.com'),{done:{projetos:faz(7),cores:faz(3),escuta:faz(5)},notas:[{c:'escuta',n:100,d:'28/11/2026'}],quiz:{escuta:{n:100,r:[1,0]}},sem:[24,52,0,31,46,18,27],
+ pedidos:[['cores','02/12/2026','Cartão'],['projetos','12/11/2026','Pix'],['escuta','03/11/2026','Pix']]});
+const VISITA=novaConta('','');
+const inicial=()=>({area:'',q:'',curso:'projetos',aulaC:'projetos',aula:7,aba:'sobre',papel:'',quem:'aluna',contas:{aluna:exemplo(),nova:null},marca:'Trajeto',dez:162,lembrete:false,
+ perg:[{c:'projetos',a:7,q:'Caio Bittencourt',x:'A reunião de 15 minutos funciona com a equipe em turnos diferentes?',r:'Funciona. Faça duas rodadas curtas e deixe o resumo no quadro de tarefas.'},{c:'projetos',a:7,q:'Bianca Furtado',x:'Quem deve conduzir quando o gerente está de férias?',r:''},{c:'paineis',a:4,q:'Rafael Nunes',x:'O painel aceita duas planilhas com datas em formatos diferentes?',r:''}],
+ tAluno:'painel',tGestao:'visao',cor:'#14478F'});
+const S={...inicial(),get logado(){return this.papel==='aluno'},get eu(){return this.papel==='aluno'?this.contas[this.quem]:VISITA},get done(){return this.eu.done},get notas(){return this.eu.notas},get pedidos(){return this.eu.pedidos}};
+Object.defineProperty(S,'nome',{get(){return this.papel==='gestor'?'Gestor de exemplo':this.eu.nome},set(v){if(this.papel==='aluno')this.eu.nome=v}});
+const CAMPOS=Object.keys(inicial()),GUARDA='escola-exemplo-1';
+let destino='',querMatricula='';
+const feitas=id=>S.done[id]?S.done[id].size:0,pct=c=>Math.round(feitas(c.id)/c.as.length*100);
+/* curso em andamento: o mesmo no painel e no mapa do início */
+const atual=()=>{const l=Object.keys(S.done).map(c_).filter(c=>pct(c)<100);return l.find(c=>c.id===S.aulaC)||l[0]};
+const prox=c=>{const a=c.as.find(a=>!S.done[c.id].has(a.i));return a?a.i:0};
+const trk=(c,at=-1)=>`<div class="trk" style="--c:${c.c}" role="img" aria-label="${feitas(c.id)} de ${c.as.length} aulas concluídas">${c.as.map(a=>`<i class="${a.i===at?'ag':S.done[c.id].has(a.i)?'ok':''}"></i>`).join('')}</div>`;
+const lin=c=>`<span class="lin" style="--c:${c.c}">${AREA[c.a][0]}</span>`;
+const rotaDe=id=>id==='curso'?'curso/'+S.curso:id==='aula'?`aula/${S.aulaC}/${S.aula+1}`:id;
+const vai=id=>{if($('.tela.on').dataset.tela===id){fecharSheet();history.replaceState(null,'','#'+rotaDe(id));render(id);scrollTo(0,0)}else ir(rotaDe(id))};
+/* vai para uma rota mesmo que ela já esteja aberta (a sessão pode ter mudado) */
+const abre=r=>{fecharSheet();if(location.hash==='#'+r){mostrar(r);scrollTo(0,0)}else ir(r)};
+/* confere sessão e endereço antes de mostrar a tela */
+window.rota=r=>{const[id,a,b]=r.split('/');
+ if(!$(`.tela[data-tela="${id}"]`))return'inicio';
+ if(id==='curso'){if(c_(a))S.curso=a;return rotaDe('curso')}
+ if(id==='gestao'&&S.papel!=='gestor'||(id==='aluno'||id==='aula')&&!S.logado){destino=r;querMatricula='';return'entrar'}
+ if(id==='aula'){const c=c_(a);if(c&&!S.done[a]){S.curso=a;return rotaDe('curso')}
+  if(c){S.aulaC=a;S.aula=b>=1&&b<=c.as.length?b-1:prox(c)}
+  else if(!S.done[S.aulaC]){const k=atual()||c_(Object.keys(S.done)[0]);if(!k){S.tAluno='painel';return'aluno'}S.aulaC=k.id;S.aula=prox(k)}
+  return rotaDe('aula')}
+ return id};
+const entra=(papel,quem='aluna')=>{S.papel=papel;S.quem=quem;S.tAluno='painel'};
+/* depois do login: termina a matrícula, volta para a tela pedida ou abre a tela do papel */
+const segue=()=>{const d=destino,m=querMatricula;destino=querMatricula='';
+ if(m&&S.logado){abre('curso/'+m);if(!S.done[m])setTimeout(()=>matricula(m),500);return}
+ abre(d&&(d==='gestao')===(S.papel==='gestor')?d:S.papel==='gestor'?'gestao':'aluno')};
+
+/* ===== catálogo ===== */
+const cartao=c=>`<button class="cur" type="button" data-curso="${c.id}" style="--c:${c.c}"><span class="ft"><img src="${foto(c.f,480,320)}" srcset="${foto(c.f,480,320)} 480w, ${foto(c.f,840,560)} 840w" sizes="(min-width:1000px) 280px, (min-width:600px) 46vw, 92vw" alt="" loading="lazy"></span><span class="fx"></span><h3>${c.t}</h3><span class="re">${c.r}</span><span class="pe"><span>${c.as.length} aulas, ${dur(c.min)}</span><b>${S.done[c.id]?'Matriculado':brl(c.v)}</b></span></button>`;
+const sa=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const LINHA={gestao:[[20,50],[200,50],[320,170],[366,170]],tec:[[20,135],[205,135],[260,190],[366,190]],design:[[20,265],[205,265],[260,210],[366,210]],saude:[[20,350],[200,350],[320,230],[366,230]]};
+const ESTACAO=[['projetos',48,50,'Gestão de','projetos'],['financas',148,50,'Finanças','do negócio'],['paineis',48,135,'Painéis de','indicadores'],['codigo',148,135,'Primeiros','códigos'],['cores',48,265,'Cores e','identidade'],['foto',148,265,'Foto de','produto'],['clinica',48,350,'Rotina','de clínica'],['escuta',148,350,'Escuta e','acolhimento']];
+/* ponto e ângulo do trem: sai depois da última estação e chega ao certificado com 100% */
+function ponto(a,p){const l=LINHA[a],seg=l.slice(1).map((q,i)=>[l[i],q,Math.hypot(q[0]-l[i][0],q[1]-l[i][1])]),tot=seg.reduce((s,x)=>s+x[2],0),ini=seg[0][2];let d=ini+(tot-ini-22)*p;
+ for(const[u,v,n]of seg){if(d<=n)return[u[0]+(v[0]-u[0])*d/n,u[1]+(v[1]-u[1])*d/n,Math.atan2(v[1]-u[1],v[0]-u[0])*180/Math.PI];d-=n}return[...l[3],0]}
+function mapa(){
+ $('#estacoes').innerHTML=ESTACAO.filter(s=>c_(s[0]).pub).map(s=>`<g class="est" role="button" tabindex="0" data-curso="${s[0]}" aria-label="Abrir o curso ${c_(s[0]).t}"><rect x="${s[1]-14}" y="${s[2]-14}" width="96" height="54" fill="transparent"/><circle cx="${s[1]}" cy="${s[2]}" r="8.5"/><text x="${s[1]-8}" y="${s[2]+24}">${s[3]}<tspan x="${s[1]-8}" dy="1.12em">${s[4]}</tspan></text></g>`).join('');
+ const c=S.logado?atual():c_('projetos'),fim=S.logado&&!c&&Object.keys(S.done).length;let area,p,l1,l2,l3='';
+ if(!S.logado){area='gestao';p=7/12;l1='Você está aqui';l2='aula 8 de 12';l3='exemplo'}
+ else if(c){area=c.a;p=feitas(c.id)/c.as.length;l1='Você está aqui';l2=`aula ${prox(c)+1} de ${c.as.length}`}
+ else if(fim){const u=c_(S.aulaC);area=S.done[u.id]?u.a:c_(Object.keys(S.done)[0]).a;p=1;l1='Você chegou';l2='curso concluído'}
+ else{$('#trem').innerHTML='';return}
+ const[x,y,g]=ponto(area,p),trem=(a,b,r,k)=>`<g transform="translate(${a.toFixed(1)} ${b.toFixed(1)}) rotate(${r.toFixed(1)}) scale(${k})"><rect x="-21" y="-11" width="42" height="22" rx="7" fill="#FFC21A" stroke="#12263F" stroke-width="3"/><path d="M-12-3h7M-1-3h7M10-3h3" stroke="#12263F" stroke-width="5"/></g>`;
+ /* na linha de cima o texto fica ao lado do trem; nas outras vai para o canto livre, com o mesmo trem como legenda */
+ const junto=area==='gestao',lx=junto?Math.min(x+32,302):294,ly=junto?(p<.7?y-(l3?32:24):y-56):area==='tec'?60:346;
+ const sub=n=>`<tspan x="${lx.toFixed(0)}" dy="1.25em" style="font-weight:400;fill:#fff">${n}</tspan>`;
+ $('#trem').innerHTML=trem(x,y,g,1)+(junto?'':trem(274,ly-4,0,.6))+`<text class="aqui" x="${lx.toFixed(0)}" y="${ly.toFixed(0)}">${l1}${sub(l2)}${l3?sub(l3):''}</text>`;
+}
+function lista(){
+ mapa();
+ $$('[data-filtros]').forEach(f=>f.innerHTML=[['','Todas as áreas'],...Object.entries(AREA).map(([k,v])=>[k,v[0]])].map(([k,n])=>`<button type="button" data-area="${k}" aria-pressed="${S.area===k}">${k?`<span class="lin" style="--c:${AREA[k][1]}">${n}</span>`:n}</button>`).join(''));
+ const base=C.filter(c=>c.pub&&(!S.area||c.a===S.area)),q=sa(S.q.trim());
+ $('#g-inicio').innerHTML=[...base].sort((x,y)=>y.n-x.n).slice(0,4).map(cartao).join('');
+ const r=base.filter(c=>!q||sa([c.t,c.r,PROF[c.p][0],AREA[c.a][0]].join(' ')).includes(q));
+ $('#n-cursos').textContent=r.length===1?'1 curso disponível':r.length+' cursos disponíveis';
+ $('#g-cursos').innerHTML=r.length?r.map(cartao).join(''):`<div class="vazio"><h3>Nenhum curso com esse termo</h3><p>Tente uma palavra mais curta ou veja todas as áreas.</p><button class="btn p" type="button" data-limpa>Limpar a busca</button></div>`;
+}
+/* ===== página do curso ===== */
+function curso(){
+ const c=c_(S.curso),p=PROF[c.p],m=!!S.done[c.id];
+ $('#v-curso').innerHTML=`<button class="volta" type="button" data-tela="cursos">${I.volta}Todos os cursos</button><div class="cgrid" style="--c:${c.c}"><div class="c-topo">${lin(c)}<h1>${c.t}</h1><p class="lead">${c.r}</p>
+ <ul class="fatos"><li>${I.video}${c.as.length} aulas</li><li>${I.tempo}${dur(c.min)}</li><li>${I.gente}${c.n} alunos</li></ul></div>
+ <div class="c-resto"><h2>O que você vai saber fazer</h2><ul class="apr">${c.k.map(x=>`<li>${I.ok}<span>${x}</span></li>`).join('')}</ul>
+ <h2>Programa</h2><div class="mods">${c.mods.map((d,i)=>`<details class="mod" ${i?'':'open'}><summary><h3>${d.t}<small>${d.as.length} aulas, ${dur(d.as.reduce((s,a)=>s+a.m,0))}</small></h3>${I.baixo}</summary><p class="ds">${d.d}</p><ul class="aus">${d.as.map(a=>`<li>${I[a.k]}<span>${a.n}</span><small>${a.m} min</small></li>`).join('')}</ul></details>`).join('')}</div>
+ <h2>Quem ensina</h2><div class="prof"><img src="${foto(p[1],200,200,'&crop=faces')}" alt="Retrato de ${p[0]}" loading="lazy"><div><span class="ex">Professor de exemplo</span><h3>${p[0]}</h3><p>${p[2]}</p></div></div></div>
+ <aside class="compra"><img src="${foto(c.f,760,475)}" alt="Imagem do curso ${c.t}"><div>${m?`<b>Você está matriculado</b><div style="margin:14px 0 18px">${trk(c,pct(c)<100?prox(c):-1)}</div><button class="btn cheio" type="button" data-aula="${c.id}">${pct(c)===100?'Rever as aulas':'Continuar o curso'}</button>`:!c.pub?`<h3>Fora do catálogo</h3><p class="muted" style="margin:6px 0 18px">Este curso não recebe novas matrículas.</p><button class="btn cheio" type="button" data-tela="cursos">Ver outros cursos</button>`:`<div class="preco">${brl(c.v)}</div><p class="muted" style="margin:6px 0 18px">ou 10x de ${brl(c.v/10)}</p><button class="btn cheio" type="button" data-matricula="${c.id}">Matricular agora</button>`}<ul><li>${I.ok}Acesso por 12 meses</li><li>${I.ok}Dúvidas respondidas pelo professor</li><li>${I.ok}Certificado ao concluir</li></ul></div></aside></div>`;
+}
+/* ===== aula ===== */
+let tic=null,seg=0;
+const mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const para=()=>{clearInterval(tic);tic=null;const p=$('.player');if(p)p.classList.remove('toca')};
+const roteiro=c=>`<h2>${c.t}</h2><p class="muted" style="margin:4px 0 12px">${feitas(c.id)} de ${c.as.length} aulas concluídas</p>${c.mods.map(d=>`<h3>${d.t}</h3><ol class="rt" style="--c:${c.c}">${d.as.map(a=>`<li><button type="button" data-ir-aula="${a.i}" class="${S.done[c.id].has(a.i)?'ok':''}" ${a.i===S.aula?'aria-current="true"':''}><span>${a.n}</span><small>${a.m} min</small></button></li>`).join('')}</ol>`).join('')}`;
+const marcas=(q,g,i,j)=>{if(!g)return['',''];const m=g.r[i]===j,ok=q[2]===j;return[ok?'certa':m?'errada':'',m||ok?`<em class="mk">${[m?'Sua resposta':'',ok?'Resposta certa':''].filter(Boolean).join(' · ')}</em>`:'']};
+/* quiz: g é a última correção do aluno; com 100 as respostas travam até ele pedir para refazer */
+function quiz(c){const g=S.eu.quiz[c.id],passou=g&&g.n>=60,ac=g?c.q.filter((q,i)=>g.r[i]===q[2]).length:0,faltam=c.as.length-feitas(c.id)-(S.done[c.id].has(S.aula)?0:1);
+ return`<form class="leitura" id="quiz" style="--c:${c.c}">${c.q.map((q,i)=>`<fieldset><legend>${q[0]}</legend>${q[1].map((o,j)=>{const[k,t]=marcas(q,g,i,j);return`<label class="op ${k}"><input type="radio" name="q${i}" value="${j}" required ${g&&g.r[i]===j?'checked':''} ${g&&g.n===100?'disabled':''}><span>${o}</span>${t}</label>`}).join('')}</fieldset>`).join('')}<div id="q-res" aria-live="polite">${g?`<div class="res">${passou?sucessoHtml():''}<div><h3 tabindex="-1">${passou?'Aprovado':'Ainda não foi dessa vez'}: nota ${g.n}</h3><p class="muted" style="margin-top:4px">${ac} de ${c.q.length} respostas certas.${passou?'':' Veja a resposta certa em verde e tente de novo.'}</p></div></div>`:''}</div><div class="abtn">${passou?`${S.done[c.id].has(S.aula)?'':`<button class="btn" type="button" data-conclui>${faltam?'Concluir o quiz':'Concluir o curso'}</button>`}<button class="btn g" type="button" data-refaz>Refazer o quiz</button>`:`<button class="btn" type="submit">${g?'Corrigir de novo':'Corrigir respostas'}</button>`}</div></form>`}
+const guardaPos=()=>{S.eu.pos[S.aulaC+':'+S.aula]=Math.floor(seg)};
+function aula(){
+ para();const c=c_(S.aulaC),a=c.as[S.aula],d=c.mods.find(m=>m.as.includes(a)),ok=S.done[c.id].has(a.i),ult=a.i===c.as.length-1;seg=S.eu.pos[c.id+':'+a.i]||0;if(seg>=a.m*60)seg=0;
+ const cx=a.k==='video'?`<div class="player"><img src="${foto(c.f,1200,675)}" alt=""><span class="sel">Vídeo de exemplo</span><button class="pl" type="button" data-play aria-label="Reproduzir ou pausar a aula"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>${seg?`<button class="cont" type="button" data-play>Continuar de ${mmss(seg)}</button>`:''}<div class="ctl"><span id="t1">${mmss(seg)}</span><input id="tr" type="range" min="0" max="${a.m*60}" value="${seg}" aria-label="Posição do vídeo"><span>${mmss(a.m*60)}</span><button type="button" data-vel aria-label="Velocidade do vídeo">1x</button></div></div>`
+ :a.k==='texto'?`<article class="leitura" style="--c:${c.c}"><h2>${a.n}</h2><p>${d.d} Esta leitura resume o módulo em um material curto, para consultar sempre que precisar.</p><p>Comece pelo que você já tem em mãos. Anote o objetivo em uma frase, liste quem participa e marque o que ainda está em aberto.</p><p>Depois compare com as aulas em vídeo e ajuste o que ficou vago. Guarde a versão final junto com os seus materiais.</p></article>`
+ :quiz(c);
+ $('#v-aula').innerHTML=`<div class="agrid"><div><button class="volta" type="button" data-tela="aluno">${I.volta}Meu painel</button>${cx}
+ <div class="atit"><div><h1>${a.n}</h1><p>${d.t}, aula ${a.i+1} de ${c.as.length}</p></div><div class="abtn"><button class="btn g so-cel" type="button" data-roteiro>Ver aulas</button>${a.k==='quiz'&&!ok?'':`<button class="btn" type="button" data-conclui>${ok?(ult?'Ver meu painel':'Próxima aula'):'Concluir e avançar'}</button>`}</div></div>
+ ${trk(c,a.i)}
+ <div class="abas" role="tablist">${[['sobre','Sobre a aula'],['mat','Materiais'],['duv','Perguntas']].map(([k,n])=>`<button type="button" role="tab" data-aba="${k}" aria-selected="${S.aba===k}">${n}</button>`).join('')}</div><div class="pan" id="pan"></div></div>
+ <aside class="roteiro so-pc">${roteiro(c)}</aside></div>`;aba();
+}
+function aba(){
+ const c=c_(S.aulaC),a=c.as[S.aula],d=c.mods.find(m=>m.as.includes(a));$$('[data-aba]').forEach(b=>b.setAttribute('aria-selected',b.dataset.aba===S.aba));
+ $('#pan').innerHTML=S.aba==='sobre'?`<p>${d.d}</p><p>Ao terminar, você avança em <b>${c.k[Math.min(c.mods.indexOf(d),c.k.length-1)].toLowerCase()}</b>. Separe um exemplo do seu trabalho para aplicar durante a aula.</p><div class="prof" style="margin-top:24px"><img src="${foto(PROF[c.p][1],200,200,'&crop=faces')}" alt="Retrato de ${PROF[c.p][0]}" style="width:60px;height:60px" loading="lazy"><div><span class="ex">Professor de exemplo</span><h3>${PROF[c.p][0]}</h3><p>Responde as perguntas deste curso</p></div></div>`
+ :S.aba==='mat'?`<ul class="lst">${[['Resumo da aula','PDF, 4 páginas'],['Modelo para preencher','Planilha, 2 abas'],['Transcrição completa','Texto']].map(x=>`<li><div><b>${x[0]}</b><small>${x[1]}</small></div><button class="btn g p" type="button" data-baixa>Baixar</button></li>`).join('')}</ul>`
+ :`<form id="f-perg"><label class="cp" style="margin-top:0"><span>Sua pergunta</span><textarea name="x" maxlength="300" placeholder="Escreva sua dúvida sobre esta aula"></textarea></label><button class="btn p" type="submit" style="margin:10px 0 18px">Enviar pergunta</button></form><ul class="lst">${S.perg.filter(p=>p.c===c.id&&p.a===a.i).map(p=>`<li><div><b>${esc(p.q)}</b><p>${esc(p.x)}</p>${p.r?`<div class="resp"><b>${PROF[c.p][0]}</b><p>${esc(p.r)}</p></div>`:'<small>Aguardando resposta do professor</small>'}</div></li>`).join('')||'<li><small>Nenhuma pergunta nesta aula. Envie a primeira.</small></li>'}</ul>`;
+}
+function conclui(){const c=c_(S.aulaC),era=S.done[c.id].has(S.aula);S.done[c.id].add(S.aula);if(!era)S.eu.sem[6]+=c.as[S.aula].m;const ult=S.aula===c.as.length-1;
+ if(pct(c)===100&&!era){certificado(c.id,true);aula();return}
+ if(ult){vai('aluno');return}S.aula++;S.aba='sobre';vai('aula');if(!era)toast('Aula concluída')}
+function certificado(id,novo){const c=c_(id);abrirSheet(`${novo?sucessoHtml():''}<h3 style="${novo?'margin-top:14px':''}">${novo?'Curso concluído':'Seu certificado'}</h3>
+ <svg class="cert" viewBox="0 0 480 320" role="img" aria-label="Certificado de ${esc(S.nome)}"><rect width="480" height="320" fill="#fff"/><path d="M0 300H300L340 260H480" fill="none" stroke="${getComputedStyle(document.documentElement).getPropertyValue(c.c.slice(4,-1))}" stroke-width="12"/><circle cx="420" cy="260" r="20" fill="#FFC21A" stroke="#12263F" stroke-width="7"/><g fill="#12263F" font-family="Schibsted Grotesk,sans-serif"><text x="36" y="56" font-size="20" font-weight="800">${esc(S.marca)}</text><text x="36" y="118" font-size="14">Certificamos que</text><text x="36" y="152" font-size="${S.nome.length>24?20:29}" font-weight="800">${esc(S.nome)}</text><text x="36" y="184" font-size="14">concluiu o curso</text><text x="36" y="210" font-size="19" font-weight="700">${c.t}</text><text x="36" y="236" font-size="14">Carga horária: ${dur(c.min)}</text></g></svg><button class="btn cheio" type="button" data-baixa data-fecha>Baixar certificado</button><p class="nt">Certificado de exemplo, sem validade.</p>`)}
+
+/* ===== painel do aluno ===== */
+const abas=(el,itens,at,attr)=>{const l=$(el);l.innerHTML=itens.map(([k,n])=>`<button type="button" role="tab" ${attr}="${k}" aria-selected="${k===at}">${n}</button>`).join('');
+ const b=$('[aria-selected="true"]',l);l.scrollLeft=b.offsetLeft-l.offsetLeft-(l.clientWidth-b.offsetWidth)/2;l.onscroll=()=>l.classList.toggle('fim',l.scrollLeft+l.clientWidth>=l.scrollWidth-4);l.onscroll()};
+const quem=n=>`<div class="quem"><span>${n}</span><button class="lk" type="button" data-sair>Sair</button></div>`;
+function aluno(){
+ abas('#l-aluno',[['painel','Painel'],['meus','Meus cursos'],['notas','Notas dos quizzes'],['cert','Certificados'],['pedidos','Pedidos'],['perfil','Meu perfil']],S.tAluno,'data-ta');
+ const mt=Object.keys(S.done).map(c_),and=mt.filter(c=>pct(c)<100),fim=mt.filter(c=>pct(c)===100),at=atual(),pn=esc(S.nome.split(' ')[0]);
+ const linha=c=>`<div class="mc"><div class="li2"><div>${lin(c)}<h3>${c.t}</h3></div><button class="btn g p" type="button" data-aula="${c.id}">${pct(c)===100?'Rever':feitas(c.id)?'Continuar':'Começar'}</button></div>${trk(c,pct(c)<100?prox(c):-1)}<small class="muted">${feitas(c.id)} de ${c.as.length} aulas, ${pct(c)}% do curso</small></div>`;
+ const primeiro=`<div class="vazio" style="margin-top:22px"><h3>Escolha seu primeiro curso</h3><p>Suas aulas, notas e certificados aparecem aqui depois da matrícula.</p><button class="btn p" type="button" data-tela="cursos">Ver os cursos</button></div>`;
+ const V={
+ painel:()=>{const sem=['Sex','Sáb','Dom','Seg','Ter','Qua','Hoje'].map((d,i)=>[d,S.eu.sem[i]]),teto=Math.max(52,...S.eu.sem);if(!mt.length)return`<h1>Olá, ${pn}</h1>${primeiro}`;return`<h1>Olá, ${pn}</h1>${at?`<div class="seg" style="--c:${at.c}"><div>${lin(at)}<h2>${at.t}</h2></div>${trk(at,prox(at))}<div class="li2"><div><b>Próxima aula: ${at.as[prox(at)].n}</b><p class="muted">${at.as[prox(at)].m} minutos. Você concluiu ${feitas(at.id)} de ${at.as.length}.</p></div><button class="btn" type="button" data-aula="${at.id}">Continuar a aula</button></div></div>`:`<div class="vazio" style="margin-top:20px"><h3>Você concluiu tudo</h3><p>Escolha a próxima linha para seguir estudando.</p><button class="btn p" type="button" data-tela="cursos">Ver cursos</button></div>`}
+ <div class="dois"><div><h2>Seus últimos 7 dias</h2><p class="muted" style="margin:-6px 0 12px">${dur(sem.reduce((s,d)=>s+d[1],0))} de estudo, em minutos por dia</p><div class="sem" role="img" aria-label="Minutos de estudo por dia">${sem.map(d=>`<div class="${d[0]==='Hoje'?'hj':''}"><b>${d[1]}</b><i style="--h:${d[1]/teto*94}"></i>${d[0]}</div>`).join('')}</div></div>
+ <div><h2>Para esta semana</h2><ul class="lst">${and.slice(0,2).map((c,i)=>`<li><div><b>${c.as[prox(c)].n}</b><small>${c.t}</small></div><span class="st w">${i?'até domingo':'até sábado'}</span></li>`).join('')}${fim.slice(0,1).map(c=>`<li><div><b>Certificado liberado</b><small>${c.t}</small></div><button class="btn g p" type="button" data-cert="${c.id}">Abrir</button></li>`).join('')}</ul></div></div>
+ ${mt.some(c=>c!==at)?`<h2>Outros cursos seus</h2>${mt.filter(c=>c!==at).map(linha).join('')}`:''}`},
+ meus:()=>!mt.length?`<h1>Meus cursos</h1>${primeiro}`:`<h1>Meus cursos</h1><p class="muted" style="margin:8px 0 22px">${and.length} em andamento e ${fim.length} concluído${fim.length===1?'':'s'}</p>${mt.map(linha).join('')}`,
+ notas:()=>!S.notas.length?`<h1>Notas dos quizzes</h1><div class="vazio" style="margin-top:22px"><h3>Nenhuma nota ainda</h3><p>A nota aparece aqui assim que você corrigir o primeiro quiz.</p><button class="btn p" type="button" data-tela="${mt.length?'aula':'cursos'}">${mt.length?'Ir para a aula':'Ver os cursos'}</button></div>`:`<h1>Notas dos quizzes</h1><table class="tb" style="margin-top:22px"><thead><tr><th>Curso</th><th>Data</th><th>Nota</th><th>Resultado</th></tr></thead><tbody>${S.notas.map(n=>`<tr><td><b>${c_(n.c).t}</b></td><td>${n.d}</td><td data-r="Nota">${n.n}</td><td><span class="st ${n.n<60?'w':''}">${n.n<60?'Refazer':'Aprovado'}</span></td></tr>`).join('')}</tbody></table><p class="nt">O quiz é aprovado a partir de 60 pontos e pode ser refeito.</p>`,
+ cert:()=>`<h1>Certificados</h1><ul class="lst" style="margin-top:20px">${fim.map(c=>`<li><div>${lin(c)}<h3>${c.t}</h3></div><button class="btn p" type="button" data-cert="${c.id}">Abrir</button></li>`).join('')||'<li><small>O primeiro certificado aparece aqui quando você concluir um curso.</small></li>'}${and.map(c=>`<li><div><b>${c.t}</b><small>Faltam ${c.as.length-feitas(c.id)} aulas para liberar</small></div></li>`).join('')}</ul>`,
+ pedidos:()=>!S.pedidos.length?`<h1>Pedidos</h1>${primeiro}`:`<h1>Pedidos</h1><table class="tb" style="margin-top:22px"><thead><tr><th>Curso</th><th>Data</th><th>Pagamento</th><th>Valor</th></tr></thead><tbody>${S.pedidos.map(p=>`<tr><td><b>${c_(p[0]).t}</b></td><td>${p[1]}</td><td>${p[2]}</td><td>${brl(c_(p[0]).v)}</td></tr>`).join('')}</tbody></table>`,
+ perfil:()=>`<h1>Meu perfil</h1><form id="f-perfil" style="max-width:460px"><label class="cp"><span>Nome no certificado</span><input name="nome" value="${esc(S.nome)}" maxlength="60" autocomplete="off"><span class="err">Escreva o nome que sai no certificado.</span></label><button class="btn" type="submit" style="margin-top:18px">Salvar perfil</button></form>`};
+ $('#v-aluno').innerHTML=quem(esc(S.nome)+(S.quem==='aluna'?', aluna de exemplo':''))+V[S.tAluno]();
+}
+/* ===== gestão ===== */
+const CORES=[['#14478F','Azul'],['#0B6A50','Verde'],['#8B2048','Vinho'],['#B2400F','Laranja'],['#5B3A9B','Violeta'],['#26323F','Grafite']];
+const bolas=()=>CORES.map(x=>`<button type="button" data-cor="${x[0]}" style="--x:${x[0]}" aria-label="${x[1]}" aria-pressed="${S.cor===x[0]}"></button>`).join('');
+/* nome e cor valem para a página inteira; os dois campos de nome ficam iguais */
+function identidade(){document.documentElement.style.setProperty('--marca',S.cor);$$('[data-marca]').forEach(x=>x.textContent=S.marca);$$('[data-cor]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.cor===S.cor));$$('[data-i-marca]').forEach(i=>{if(i!==document.activeElement)i.value=S.marca});const t=$('.tela.on').dataset.titulo;document.title=(t?t+' · ':'')+S.marca+', plataforma EAD · protótipo'}
+const pctDe=(conta,id)=>Math.round((conta.done[id]?conta.done[id].size:0)/c_(id).as.length*100);
+const PARADO={q:'Davi Lacerda',c:'foto',p:17,d:'21/11'};
+const stParado=()=>S.lembrete?'<span class="st">lembrete enviado</span>':`<span class="st w">parado desde ${PARADO.d}</span>`;
+const btParado=()=>S.lembrete?'':'<button class="btn p" type="button" data-chama>Chamar de volta</button>';
+function gestao(){
+ abas('#l-gestao',[['visao','Visão geral'],['cursos','Cursos'],['alunos','Alunos'],['aparencia','Aparência']],S.tGestao,'data-tg');
+ const tot=C.reduce((s,c)=>s+c.n,0),pend=S.perg.filter(p=>!p.r),mes=[['Jul',241],['Ago',268],['Set',302],['Out',287],['Nov',345],['Dez',S.dez]],topo=Math.max(...mes.map(m=>m[1]));
+ const V={
+ visao:()=>`<h1>Visão geral</h1><dl class="nums"><div><dt>Matrículas no total</dt><dd data-conta="${tot}">${tot}</dd></div><div><dt>Matrículas em dezembro</dt><dd data-conta="${S.dez}">${S.dez}</dd><small>até o dia 10</small></div><div><dt>Conclusão média</dt><dd data-conta="68" data-suf="%">68%</dd></div><div><dt>Cursos publicados</dt><dd>${C.filter(c=>c.pub).length}</dd></div></dl>
+ <h2>Alunos parados</h2><ul class="lst"><li><div><b>${PARADO.q}</b><small>${c_(PARADO.c).t}, ${PARADO.p}% concluído</small></div><div class="li-r">${stParado()}${btParado()}</div></li></ul>
+ <div class="dois"><div><h2>Matrículas por mês</h2><div class="sem" role="img" aria-label="Matrículas por mês, de julho a dezembro">${mes.map(d=>`<div class="${d[0]==='Dez'?'hj':''}"><b>${d[1]}</b><i style="--h:${d[1]/topo*104}"></i>${d[0]}</div>`).join('')}</div></div>
+ <div><h2>Perguntas sem resposta</h2><ul class="lst">${pend.map(p=>`<li><div><b>${esc(p.q)}</b><p>${esc(p.x)}</p><small>${c_(p.c).t}</small></div><button class="btn p" type="button" data-resp="${S.perg.indexOf(p)}">Responder</button></li>`).join('')||'<li><small>Tudo respondido. As próximas perguntas aparecem aqui.</small></li>'}</ul></div></div>`,
+ cursos:()=>`<h1>Cursos</h1><p class="muted" style="margin:8px 0 20px">Desligue um curso para tirar do catálogo. Quem já é aluno continua com acesso.</p><table class="tb"><thead><tr><th>Curso</th><th>Alunos</th><th>Preço</th><th>No catálogo</th></tr></thead><tbody>${C.map(c=>`<tr><td><b>${c.t}</b><small>${AREA[c.a][0]}, ${PROF[c.p][0]}</small></td><td data-r="Alunos">${c.n}</td><td>${brl(c.v)}</td><td class="td-sw" data-r="No catálogo"><button class="sw" type="button" role="switch" aria-checked="${c.pub}" aria-label="${c.t} no catálogo" data-pub="${c.id}"></button></td></tr>`).join('')}</tbody></table>`,
+ alunos:()=>`<h1>Alunos</h1><table class="tb" style="margin-top:20px"><thead><tr><th>Aluno</th><th>Progresso</th><th>Último acesso</th></tr></thead><tbody>${[...Object.values(S.contas).filter(x=>x&&Object.keys(x.done).length).map(x=>{const id=x.done.projetos?'projetos':Object.keys(x.done)[0];return[x.nome,id,pctDe(x,id),'hoje']}),['Bianca Furtado','projetos',58,'hoje'],['Rafael Nunes','paineis',71,'ontem'],['Joana Teles','escuta',100,'08/12'],['Lívia Sampaio','paineis',100,'06/12'],[PARADO.q,PARADO.c,PARADO.p,PARADO.d]].map(a=>`<tr><td><b>${esc(a[0])}</b><small>${c_(a[1]).t}</small></td><td data-r="Progresso">${a[2]}%</td><td>${a[0]===PARADO.q?`<div class="li-r" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">${stParado()}${btParado()}</div>`:a[3]}</td></tr>`).join('')}</tbody></table>`,
+ aparencia:()=>`<h1>Aparência</h1><p class="muted" style="margin-top:8px">Troque o nome e a cor. A plataforma inteira muda na hora.</p><div class="apar"><label class="cp" style="margin:0;max-width:420px"><span>Nome da escola</span><input data-i-marca value="${esc(S.marca)}" maxlength="24" autocomplete="off"></label><div><span class="rot">Cor principal</span><div class="cores">${bolas()}</div></div><div><button class="btn" type="button" data-tela="inicio">Ver na página inicial</button></div></div>
+ <h2>Telas do tema ligadas ao Tutor LMS</h2><p class="muted" style="margin:-4px 0 6px">O layout destas telas fica no tema filho. Cursos, alunos e progresso vêm do plugin.</p><ul class="lst">${[['Catálogo','Lista de cursos, categorias e preços','cursos'],['Página do curso','Programa, professor e matrícula','curso'],['Aula','Vídeo, materiais, perguntas e quiz','aula','aluno'],['Painel do aluno','Progresso, notas, certificados e pedidos','aluno','aluno'],['Acesso','Login, cadastro e recuperação de senha','entrar']].map(t=>`<li><div><b>${t[0]}</b><small>${t[1]}</small></div><button class="btn g p" type="button" ${t[3]?`data-como="${t[3]}" data-vai="${t[2]}"`:`data-tela="${t[2]}"`} aria-label="Abrir ${t[0]}">Abrir</button></li>`).join('')}</ul>
+ <h2>O que conferir antes de ligar</h2><ul class="lst">${[['Certificado','Depende da licença do Tutor LMS que a escola tiver.','conferir na licença'],['Pagamento por Pix','Precisa de um meio de pagamento que aceite Pix.','conferir no pagamento'],['Retomar o vídeo no segundo exato','Depende de onde os vídeos ficam hospedados.','conferir no vídeo'],['Minutos por dia, prazos da semana e aviso ao aluno parado','Entram como desenvolvimento à parte.','sob medida']].map(t=>`<li><div><b>${t[0]}</b><small>${t[1]}</small></div><span class="st w" style="flex:none">${t[2]}</span></li>`).join('')}</ul><p class="nt">Ligação simulada nesta prévia.</p>`};
+ $('#v-gestao').innerHTML=quem('Gestor de exemplo')+V[S.tGestao]();
+}
+/* ===== acesso ===== */
+let rec=0,recMail='';
+function recuperar(){$('#v-rec').innerHTML=[`<form id="f-rec" novalidate><h1>Recupere sua senha</h1><p class="muted mt">Digite o e-mail da sua conta para receber um link.</p><label class="cp"><span>E-mail</span><input name="email" type="email" autocomplete="off" placeholder="voce@email.com"><span class="err">Digite um e-mail completo, como voce@email.com.</span></label><button class="btn cheio" type="submit">Enviar link</button><p class="nt"><button class="lk" type="button" data-tela="entrar">Voltar para o login</button></p></form>`,
+ `<h1>Enviamos um link</h1><p class="muted mt">Abra o e-mail que chegou em <b style="overflow-wrap:anywhere">${esc(recMail)}</b> e toque no link para criar a nova senha.</p><button class="btn cheio" type="button" data-rec>Abrir link de exemplo</button><p class="nt">Envio simulado nesta prévia. Nenhum e-mail sai daqui.</p>`,
+ `<form id="f-rec" novalidate><h1>Crie a nova senha</h1><label class="cp"><span>Nova senha</span><span class="snh"><input name="senha" type="password" autocomplete="new-password"><button type="button" data-olho>Mostrar</button></span><span class="err">Use pelo menos 6 caracteres.</span></label><button class="btn cheio" type="submit">Salvar nova senha</button></form>`,
+ `${sucessoHtml()}<h1 style="margin-top:18px">Senha trocada</h1><p class="muted mt">Entre com a nova senha para continuar estudando.</p><button class="btn cheio" type="button" data-tela="entrar">Ir para o login</button>`][rec]}
+const passoRec=()=>{rec++;recuperar();const h=$('#v-rec h1');h.tabIndex=-1;h.focus()};
+function entrar(){$('#av-ent').textContent=querMatricula?`Entre ou crie sua conta para se matricular em ${c_(querMatricula).t}.`:destino==='gestao'?'A gestão é da equipe da escola. Entre como gestor para abrir.':destino?'Esta tela é do aluno. Entre para abrir.':''}
+const valida=f=>{let ok=true;[['email',v=>/^\S+@\S+\.\S+$/.test(v)],['senha',v=>v.length>=6],['nome',v=>v.trim().length>1]].forEach(([n,t])=>{const i=f.elements[n];if(!i)return;const b=t(i.value);i.closest('.cp').classList.toggle('ruim',!b);i.setAttribute('aria-invalid',!b);if(!b&&ok){i.focus();ok=false}});return ok};
+const sessao=()=>{const b=$('#conta');b.textContent=S.papel?S.nome.split(' ')[0]:'Entrar';b.dataset.tela=S.logado?'aluno':S.papel?'gestao':'entrar'};
+
+/* ===== matrícula ===== */
+function matricula(id){const c=c_(id);if(!c.pub)return;if(!S.logado){querMatricula=id;destino='';ir('entrar');return}abrirSheet(`<h3>Finalizar matrícula</h3><p class="muted" style="margin:6px 0 16px">${c.t}, ${brl(c.v)}</p><form id="f-pag" data-id="${id}"><label class="op"><input type="radio" name="pg" value="Pix" checked><span><b>Pix</b><br>Acesso liberado na hora</span></label><label class="op"><input type="radio" name="pg" value="Cartão"><span><b>Cartão</b><br>Até 10x de ${brl(c.v/10)}</span></label><button class="btn cheio" type="submit">Pagar ${brl(c.v)}</button><p class="nt">Pagamento simulado nesta prévia. Nada é cobrado.</p></form>`)}
+
+/* ===== como testar ===== */
+const PASSOS=[['Troque o nome e a cor','A página inteira muda enquanto você digita.','data-vai="inicio"'],
+ ['Filtre e busque um curso','Tente "gestao" sem acento ou escolha uma área.','data-vai="cursos"'],
+ ['Abra um curso e matricule','O pagamento é simulado e o curso cai no painel.','data-como="aluno" data-vai="curso/foto"'],
+ ['Conclua uma aula','O progresso anda no painel, na aula e no mapa do início.','data-como="aluno" data-vai="aula/projetos/8"'],
+ ['Erre e acerte o quiz','A correção mostra a sua resposta e a certa.','data-como="aluno" data-vai="aula/projetos/12"'],
+ ['Abra o certificado','Ele sai com o nome do aluno e a carga horária.','data-como="aluno" data-ta-ir="cert" data-vai="aluno" data-cert-ir="escuta"'],
+ ['Crie conta, entre e recupere a senha','A conta nova começa vazia. O link da senha fica na tela de login.','data-como="" data-vai="cadastro"'],
+ ['Responda uma pergunta na gestão','Ali também dá para chamar de volta um aluno parado.','data-como="gestor" data-tg-ir="visao" data-vai="gestao"'],
+ ['Veja no celular','No computador abre uma janela estreita, do tamanho de um celular.','data-celular']];
+function guia(){abrirSheet(`<h3>Como testar</h3><p class="muted" style="margin-top:6px">Os dados são fictícios. Pode clicar à vontade.</p><ol class="guia">${PASSOS.map(p=>`<li><div><b>${p[0]}</b><small>${p[1]}</small></div><button class="btn g p" type="button" ${p[2]} aria-label="Abrir: ${p[0]}">Abrir</button></li>`).join('')}</ol>
+ <button class="btn g cheio" type="button" data-reinicia>Reiniciar demonstração</button>
+ <button class="btn cheio" type="button" data-fecha>Fechar</button>`)}
+/* estado da demonstração: guardado só nesta aba, para recarregar sem perder o ponto */
+function aplica(d){C.forEach((c,i)=>{c.n=d?d.n[i]:N0[i];c.pub=d?d.pub[i]:true});const b=d?d.s:inicial();CAMPOS.forEach(k=>{S[k]=b[k]});$('#q').value=S.q;identidade()}
+function guardar(){try{sessionStorage.setItem(GUARDA,JSON.stringify({n:C.map(c=>c.n),pub:C.map(c=>c.pub),s:Object.fromEntries(CAMPOS.map(k=>[k,S[k]]))},(k,v)=>v instanceof Set?{$set:[...v]}:v))}catch(e){}}
+function recuperaEstado(){let d=null;try{d=JSON.parse(sessionStorage.getItem(GUARDA),(k,v)=>v&&v.$set?new Set(v.$set):v)}catch(e){}aplica(d)}
+
+/* ===== ligação com o roteador ===== */
+function render(id){para();if(!['entrar','cadastro','recuperar'].includes(id))destino=querMatricula='';({inicio:lista,cursos:lista,curso,aula,aluno,gestao,entrar,recuperar:()=>{rec=0;recuperar()}}[id]||(()=>{}))();if(id==='curso')$$('.nav [data-tela="cursos"],.bar [data-tela="cursos"]').forEach(b=>b.setAttribute('aria-current','page'));sessao();if(window.observar)observar()}
+window.aoMostrar=render;
+const mud=(id)=>{render(id)};
+document.addEventListener('click',e=>{const g=a=>e.target.closest('['+a+']');let b;
+ if(g('data-guia'))guia();
+ else if(g('data-celular')){if(innerWidth<900)abre('inicio');else{guardar();window.open(location.pathname+location.search+'#inicio','celular','width=390,height=844')}}
+ else if(g('data-reinicia')){aplica(null);guardar();abre('inicio');toast('Demonstração reiniciada')}
+ else if(g('data-sair')){S.papel='';abre('inicio');toast('Você saiu da conta')}
+ else if(g('data-rec'))passoRec();
+ else if(g('data-refaz')){delete S.eu.quiz[S.aulaC];$('#quiz').outerHTML=quiz(c_(S.aulaC));$('#quiz input').focus()}
+ else if(g('data-chama')){const p=PARADO,c=c_(p.c);abrirSheet(`<h3>Chamar ${p.q.split(' ')[0]} de volta</h3><p class="muted mt">${c.t}, parado desde ${p.d}.</p><form id="f-chama"><label class="cp"><span>Mensagem</span><textarea name="x" maxlength="400" style="min-height:150px">Oi ${p.q.split(' ')[0]}, tudo bem? Você parou na aula 2 de ${c.as.length} de ${c.t}, "${c.as[1].n}". São ${c.as[1].m} minutos e o seu acesso continua aberto. Quer retomar hoje?</textarea></label><button class="btn cheio" type="submit">Enviar lembrete</button><p class="nt">Envio simulado nesta prévia. Nenhuma mensagem sai daqui.</p></form>`)}
+ else if(b=g('data-como')||g('data-vai')){const d=b.dataset;if('como'in d){if(d.como)entra(d.como);else S.papel=''}if(d.taIr)S.tAluno=d.taIr;if(d.tgIr)S.tGestao=d.tgIr;if(d.vai){abre(d.vai);if(d.certIr)setTimeout(()=>certificado(d.certIr),500)}else segue()}
+ else if(b=g('data-curso')){S.curso=b.dataset.curso;vai('curso')}
+ else if(b=g('data-area')){S.area=b.dataset.area;lista();const n=$(`.tela.on [data-area="${S.area}"]`);if(n)n.focus({preventScroll:true})}
+ else if(g('data-limpa')){S.q='';S.area='';$('#q').value='';lista();$('#q').focus()}
+ else if(b=g('data-matricula'))matricula(b.dataset.matricula);
+ else if(b=g('data-aula')){fecharSheet();S.aulaC=b.dataset.aula;S.aula=prox(c_(S.aulaC));S.aba='sobre';vai('aula')}
+ else if(b=g('data-ir-aula')){S.aula=+b.dataset.irAula;S.aba='sobre';vai('aula')}
+ else if(g('data-roteiro'))abrirSheet(`<div class="roteiro" style="padding:0">${roteiro(c_(S.aulaC))}</div>`);
+ else if(g('data-conclui'))conclui();
+ else if(b=g('data-aba')){S.aba=b.dataset.aba;aba()}
+ else if(g('data-play')){if(tic)para();else{$('.player').classList.add('toca');tic=setInterval(()=>{const t=$('#tr');if(!t)return para();seg=Math.min(+t.max,seg+parseFloat($('[data-vel]').textContent.replace(',','.')));t.value=seg;guardaPos();$('#t1').textContent=mmss(seg);if(seg>=+t.max)para()},1000)}}
+ else if(b=g('data-vel')){const v=['1x','1,25x','1,5x','2x'];b.textContent=v[(v.indexOf(b.textContent)+1)%4]}
+ else if(b=g('data-cert'))certificado(b.dataset.cert);
+ else if(b=g('data-ta')){S.tAluno=b.dataset.ta;mud('aluno')}
+ else if(b=g('data-tg')){S.tGestao=b.dataset.tg;mud('gestao')}
+ else if(b=g('data-pub')){const c=c_(b.dataset.pub);c.pub=!c.pub;b.setAttribute('aria-checked',c.pub);toast(c.pub?'Curso no catálogo':'Curso fora do catálogo')}
+ else if(b=g('data-cor')){S.cor=b.dataset.cor;identidade()}
+ else if(b=g('data-resp')){const p=S.perg[+b.dataset.resp];abrirSheet(`<h3>Responder ${esc(p.q)}</h3><p class="muted mt">${esc(p.x)}</p><form id="f-resp" data-i="${b.dataset.resp}"><label class="cp"><span>Sua resposta</span><textarea name="x" required maxlength="400"></textarea></label><button class="btn cheio" type="submit">Enviar resposta</button></form>`)}
+ else if(b=g('data-olho')){const i=b.previousElementSibling,m=i.type==='password';i.type=m?'text':'password';b.textContent=m?'Ocultar':'Mostrar'}
+ if(g('data-baixa'))toast('Arquivo de exemplo, sem download nesta prévia');
+});
+document.addEventListener('input',e=>{const t=e.target;
+ if(t.id==='q'){S.q=t.value;lista()}
+ else if(t.id==='tr'){seg=+t.value;$('#t1').textContent=mmss(seg);guardaPos();const k=$('.cont');if(k)k.remove()}
+ else if(t.matches('[data-i-marca]')){S.marca=t.value.trim()||'Trajeto';identidade()}
+ else if(t.closest('#quiz')&&S.eu.quiz[S.aulaC]){delete S.eu.quiz[S.aulaC];$$('#quiz .op').forEach(o=>o.classList.remove('certa','errada'));$$('#quiz .mk').forEach(m=>m.remove());$('#q-res').innerHTML='';$('#quiz .abtn').innerHTML='<button class="btn" type="submit">Corrigir respostas</button>'}
+ else if(t.name==='senha'&&t.closest('#f-cadastro')){const v=t.value,n=(v.length>=6)+(v.length>=9)+(/\d/.test(v)&&/[^\w]|[A-Z]/.test(v)&&v.length>=6);$$('.forca i').forEach((i,k)=>i.style.background=k<n?['var(--bad)','var(--l-gestao)','var(--ok)'][n-1]:'')}
+});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
+ if(f.id==='f-entrar'||f.id==='f-cadastro'){if(!valida(f))return;const m=f.elements.email.value.trim().toLowerCase(),n=S.contas.nova;
+  if(f.elements.nome){S.contas.nova=novaConta(f.elements.nome.value.trim(),m);entra('aluno','nova')}else if(destino==='gestao')entra('gestor');else entra('aluno',n&&n.email===m?'nova':'aluna');
+  f.reset();$$('.forca i').forEach(i=>i.style.background='');segue()}
+ else if(f.id==='f-rec'){if(valida(f)){if(f.elements.email)recMail=f.elements.email.value.trim();passoRec()}}
+ else if(f.id==='f-chama'){if(!f.elements.x.value.trim())return f.elements.x.focus();S.lembrete=true;fecharSheet();gestao();observar();toast('Lembrete enviado (simulado)')}
+ else if(f.id==='f-perfil'){if(valida(f)){S.nome=f.elements.nome.value.trim();sessao();toast('Perfil salvo')}}
+ else if(f.id==='f-pag'){const id=f.dataset.id;S.done[id]=new Set();S.pedidos.unshift([id,'10/12/2026',f.elements.pg.value]);c_(id).n++;S.dez++;$('#sh-c').innerHTML=`${sucessoHtml()}<h3 style="margin-top:14px">Matrícula confirmada</h3><p class="muted" style="margin-top:8px">${c_(id).t} já está no seu painel.</p><button class="btn cheio" type="button" data-aula="${id}">Começar a primeira aula</button>`;S.curso=id;curso()}
+ else if(f.id==='f-perg'){const x=f.elements.x.value.trim();if(!x)return f.elements.x.focus();S.perg.unshift({c:S.aulaC,a:S.aula,q:S.nome,x,r:''});aba();toast('Pergunta enviada')}
+ else if(f.id==='f-resp'){const x=f.elements.x.value.trim();if(!x)return;S.perg[+f.dataset.i].r=x;fecharSheet();gestao();observar();toast('Resposta enviada')}
+ else if(f.id==='quiz'){const c=c_(S.aulaC),r=c.q.map((q,i)=>+f.elements['q'+i].value),n=Math.round(c.q.filter((q,i)=>r[i]===q[2]).length/c.q.length*100);S.eu.quiz[c.id]={n,r};S.notas.unshift({c:c.id,n,d:'10/12/2026'});f.outerHTML=quiz(c);$('#q-res h3').focus({preventScroll:true})}
+});
+/* peças fixas da página */
+function fixas(){
+ $('[data-cores]').innerHTML=bolas();
+ $('#estacoes').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();S.curso=e.target.dataset.curso;vai('curso')}});
+ $('#faq').innerHTML=[['Por quanto tempo posso assistir?','O acesso vale por 12 meses a partir da matrícula, e você pode rever as aulas quantas vezes quiser.'],['Dá para estudar pelo celular?','Sim. O progresso é o mesmo no celular, no tablet e no computador.'],['O certificado tem carga horária?','Sim. Ele traz o seu nome, o curso e a carga horária, e fica guardado no seu painel.'],['E se eu não gostar do curso?','Você tem 7 dias depois da compra para pedir o dinheiro de volta.']].map(q=>`<details><summary>${q[0]}${I.baixo}</summary><p>${q[1]}</p></details>`).join('');
+ $$('[data-arte]').forEach(a=>a.innerHTML=`<svg viewBox="0 0 400 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke-width="20" stroke-linejoin="round"><path d="M-10 90H110L250 230V580" stroke="#E8503A"/><path d="M-10 190H70L210 330V580" stroke="#2E86F0"/><path d="M410 70H370L290 150V580" stroke="#B06AD8"/><path d="M410 330H390L330 390V580" stroke="#25A974"/></g><g fill="#fff" stroke="#12263F" stroke-width="8"><circle cx="60" cy="90" r="17"/><circle cx="180" cy="160" r="17"/><circle cx="30" cy="190" r="17"/><circle cx="140" cy="260" r="17"/><circle cx="290" cy="200" r="17"/><circle cx="330" cy="440" r="17"/></g><rect x="184" y="404" width="132" height="44" rx="22" fill="#FFC21A" stroke="#12263F" stroke-width="8"/></svg>`);
+}
+fixas();
+recuperaEstado();
+addEventListener('pagehide',guardar);
+/* botão de contato sai do caminho ao rolar para baixo e volta ao subir */
+let yAnt=0;addEventListener('scroll',()=>{const y=scrollY;if(Math.abs(y-yAnt)<6)return;document.documentElement.classList.toggle('desce',y>yAnt&&y>40);yAnt=y},{passive:true});
+})();
+</script>
+<!-- KIT:beacon ===== telemetria própria (sem IP, sem user-agent); ?_i=1 desliga. Trocar só o nome padrão. ===== -->
+<!-- /KIT:beacon -->
+</body>
+</html>

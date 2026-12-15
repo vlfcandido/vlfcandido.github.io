@@ -1,0 +1,764 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- KIT:head -->
+<title>Través, plataforma náutica · protótipo</title>
+<link rel="canonical" href="https://vlfcandido.github.io/trabalhos/plataforma-nautica-exemplo/">
+<meta name="description" content="Plataforma náutica navegável: trilha e simulado, planejador de rota, turmas, vitrine, assinatura e gestão. Dados de exemplo.">
+<meta name="theme-color" content="#F3D98B">
+<meta property="og:title" content="Través, plataforma náutica · protótipo">
+<meta property="og:description" content="Plataforma náutica navegável: trilha e simulado, planejador de rota, turmas, vitrine, assinatura e gestão. Dados de exemplo.">
+<meta property="og:image" content="https://vlfcandido.github.io/trabalhos/plataforma-nautica-exemplo/og.png">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="https://vlfcandido.github.io/trabalhos/plataforma-nautica-exemplo/favicon.svg">
+<link rel="apple-touch-icon" href="https://vlfcandido.github.io/trabalhos/plataforma-nautica-exemplo/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Semi+Condensed:wght@600;700;800&family=Sofia+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500;1,600&display=swap" rel="stylesheet">
+<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","yvd0mxjdrs");clarity("set","prototipo","plataforma-nautica-exemplo");try{if(/[?&]_i=1(&|$)/.test(location.search)||localStorage.getItem("_i")==="1")clarity("set","interno","1")}catch(e){}</script>
+<!-- /KIT:head -->
+<style>
+/* KIT:tokens ===== TROCAR POR PROJETO: cores, fontes, espaço, raio, sombra. Não reaproveite a paleta de outro cliente. ===== */
+:root{
+  --bg:#F2F8FB;--surface:#FFFFFF;--surface2:#E1EEF5;--ink:#10283A;--muted:#48606F;--line:#C3D6E0;
+  --brand:#0B5579;--brand-ink:#FFFFFF;--brand-soft:#DCEDF5;--accent:#10283A;
+  --ok:#1A6B43;--ok-soft:#DFF1E6;--warn:#8A5200;--warn-soft:#FBEBCB;--bad:#B4233A;--bad-soft:#FBE3E6;
+  --bar-bg:#10283A;--bar-ink:#FFFFFF;
+  --topo:#F3D98B;--topo-ink:#10283A;--rota:#A81B68;--terra:#F3DF9F;--terra-clara:#FBF2D3;--costa:#7A6427;--costa-ink:#4C3D12;--agua:#FAFDFE;--raso1:#A9D3E8;--raso2:#D6EAF4;--sonda:#3F6579;
+  --f-d:"Sofia Sans Semi Condensed",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;   /* títulos */
+  --f-t:"Sofia Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;   /* texto */
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:40px;--s7:72px;
+  --r-s:8px;--r-m:16px;--r-l:24px;--r-p:999px;
+  --shadow:0 1px 0 rgba(0,0,0,.05),0 10px 28px -14px rgba(0,0,0,.28);
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --head:56px;     /* altura do cabeçalho (usada no scroll-padding) */
+  --barra:60px;    /* altura da barra inferior mobile */
+  color-scheme:light;
+}
+/* /KIT:tokens */
+/* KIT:tema ===== claro/escuro: escuro automático, com botão que força (data-theme) ===== */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0B1C27;--surface:#112834;--surface2:#193643;--ink:#DDEAF0;--muted:#9AB2BE;--line:#2A4957;
+  --brand:#7CC7E8;--brand-ink:#08202C;--brand-soft:#183D4E;--accent:#08151E;
+  --ok:#63C795;--ok-soft:#14382A;--warn:#F0B95A;--warn-soft:#3A2C10;--bad:#FF8A98;--bad-soft:#43202A;
+  --bar-bg:#06121A;--bar-ink:#FFFFFF;
+  --topo:#3A3316;--topo-ink:#F6E6B4;--rota:#FF86C2;--terra:#4A411F;--terra-clara:#2B2A1C;--costa:#A8924F;--costa-ink:#EAD9A0;--agua:#0D222E;--raso1:#1F5269;--raso2:#153B4C;--sonda:#8FB3C4;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0B1C27;--surface:#112834;--surface2:#193643;--ink:#DDEAF0;--muted:#9AB2BE;--line:#2A4957;
+  --brand:#7CC7E8;--brand-ink:#08202C;--brand-soft:#183D4E;--accent:#08151E;
+  --ok:#63C795;--ok-soft:#14382A;--warn:#F0B95A;--warn-soft:#3A2C10;--bad:#FF8A98;--bad-soft:#43202A;
+  --bar-bg:#06121A;--bar-ink:#FFFFFF;
+  --topo:#3A3316;--topo-ink:#F6E6B4;--rota:#FF86C2;--terra:#4A411F;--terra-clara:#2B2A1C;--costa:#A8924F;--costa-ink:#EAD9A0;--agua:#0D222E;--raso1:#1F5269;--raso2:#153B4C;--sonda:#8FB3C4;color-scheme:dark}
+/* /KIT:tema */
+/* KIT:base ===== reset e tipografia ===== */
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scrollbar-gutter:stable}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 var(--f-t);overflow-x:hidden;padding-bottom:84px}
+h1,h2,h3{font-family:var(--f-d);margin:0;line-height:1.1;letter-spacing:-.01em}
+h1{font-size:clamp(32px,6vw,56px)}h2{font-size:clamp(26px,4vw,38px)}h3{font-size:20px}
+p{margin:0}a{color:inherit}img,svg{display:block;max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:4px}
+[tabindex="-1"]:focus{outline:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 16px}
+@media(min-width:760px){.wrap{padding:0 32px}}
+.muted{color:var(--muted)}.small{font-size:14px}.mt{margin-top:var(--s4)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);padding:var(--s5);box-shadow:var(--shadow)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:var(--r-p);border:1px solid transparent;font-weight:700;text-decoration:none;background:var(--brand);color:var(--brand-ink);transition:transform .15s var(--ease)}
+.btn:active{transform:scale(.97)}
+.btn.g{background:transparent;color:var(--ink);border-color:var(--line)}
+.ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* /KIT:base */
+/* KIT:faixa ===== faixa do autor, cabeçalho enxuto, marca d'água ===== */
+.byline{background:var(--accent);color:#fff;font-size:13px;text-align:center;padding:6px 16px;line-height:1.3}
+.byline a{color:inherit;font-weight:700;text-underline-offset:3px}
+.top{position:sticky;top:0;z-index:50;height:var(--head);background:var(--bar-bg);color:var(--bar-ink)}
+.top .wrap{display:flex;align-items:center;gap:12px;height:100%}
+.top .logo{font:800 18px/1 var(--f-d);text-decoration:none;margin-right:auto}
+.nav{display:none;gap:4px}
+.nav a{text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:600;font-size:15px;opacity:.8}
+.nav a[aria-current="page"]{opacity:1;background:rgba(255,255,255,.14)}
+@media(min-width:900px){.nav{display:flex}}
+.tbtn{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:transparent;color:inherit;display:grid;place-items:center}
+.wm{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:45;overflow:hidden}
+.wm span{font-family:var(--f-d);font-weight:800;font-size:clamp(34px,8.5vw,120px);letter-spacing:-.03em;white-space:nowrap;color:var(--ink);opacity:.06;transform:rotate(-26deg);user-select:none}
+/* /KIT:faixa */
+/* KIT:snap ===== scroll snap suave (proximity) com folga do cabeçalho ===== */
+html{scroll-padding-top:calc(var(--head) + 8px)}
+/* /KIT:snap */
+/* KIT:router ===== telas e troca travada ===== */
+.tela{display:none}.tela.on{display:block}
+.tela>section{padding:var(--s6) 0}
+html.trocando,html.trocando body,html.folha,html.folha body{overflow:hidden;overscroll-behavior:none}
+html.trocando body{touch-action:none;pointer-events:none}
+#view{transition:opacity .14s ease-in}
+#view.sai{opacity:0}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}
+/* /KIT:router */
+/* KIT:barra ===== barra inferior mobile no polegar, com área segura ===== */
+.bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:55;background:var(--surface);border-top:1px solid var(--line);padding:4px 2px env(safe-area-inset-bottom);box-shadow:0 -8px 24px -16px rgba(0,0,0,.4)}
+.bar button{flex:1;min-height:calc(var(--barra) - 8px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:none;border:0;border-radius:var(--r-s);font-size:12px;font-weight:600;color:var(--muted)}
+.bar button[aria-current="page"]{color:var(--brand)}
+body{padding-bottom:calc(var(--barra) + env(safe-area-inset-bottom) + 8px)}
+@media(min-width:900px){.bar{display:none}body{padding-bottom:84px}}
+/* /KIT:barra */
+/* KIT:assinatura ===== assinatura do desenvolvedor: elemento visual + motivo próprio do projeto ===== */
+.sig{display:inline-flex;align-items:center;gap:14px;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-p);padding:8px 22px 8px 8px}
+.sig-m{width:46px;height:46px;border-radius:50%;background:var(--bar-bg);display:grid;place-items:center;flex:none;color:var(--bar-ink)}
+.sig-m span{font:800 17px/1 var(--f-d);letter-spacing:-.04em}
+.sig small{display:block;font-size:12px;color:var(--muted);line-height:1.2}
+.sig b{display:block;font:700 18px/1.2 var(--f-d)}
+.sig em{font-style:normal;font-size:13px;color:var(--brand);font-weight:700}
+/* /KIT:assinatura */
+/* KIT:whatsapp ===== botão flutuante (número fica só no href; nunca escrito em texto) ===== */
+.dev{position:fixed;isolation:isolate;right:16px;bottom:16px;z-index:60;display:flex;align-items:center;gap:10px;text-decoration:none;background:var(--ink);color:var(--bg);border-radius:var(--r-p);padding:7px 18px 7px 7px;box-shadow:0 12px 30px -10px rgba(0,0,0,.45)}
+.dev .wa-c{width:40px;height:40px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;flex:none}
+.dev .wa-c svg{width:24px;height:24px}
+.dev b{display:block;font:700 15px/1.15 var(--f-d)}
+.dev small{display:block;font-size:11.5px;opacity:.7;line-height:1.2}
+@media(max-width:899px){.dev{right:12px;bottom:calc(var(--barra) + 12px + env(safe-area-inset-bottom));padding:5px}.dev span:last-child{display:none}}
+/* /KIT:whatsapp */
+/* KIT:rodape */
+footer{padding:var(--s6) 0 var(--s6);border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
+.aviso-med{flex-basis:100%;margin:0;font-size:12px;opacity:.85}
+/* /KIT:rodape */
+/* KIT:sheet ===== bottom sheet genérico (no desktop vira modal centralizado) ===== */
+.sh-bg{position:fixed;inset:0;background:rgba(10,10,14,.5);z-index:79;opacity:0;pointer-events:none;transition:opacity .22s}
+.sh-bg.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:80;background:var(--surface);border-radius:var(--r-l) var(--r-l) 0 0;padding:12px 16px calc(20px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .28s var(--ease);max-height:86vh;overflow:auto;visibility:hidden}
+.sheet.on{transform:none;visibility:visible}
+.sheet .grip{width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 12px}
+@media(min-width:900px){.sheet{left:50%;right:auto;bottom:auto;top:50%;width:min(520px,92vw);border-radius:var(--r-l);transform:translate(-50%,-46%);opacity:0}.sheet.on{transform:translate(-50%,-50%);opacity:1}.sheet .grip{display:none}}
+/* /KIT:sheet */
+/* KIT:anim ===== utilitários de animação (só quando html.anim; reduced-motion desliga tudo) ===== */
+html.anim .rv{opacity:0;transform:translateY(14px);transition:opacity .5s var(--ease),transform .5s var(--ease);transition-delay:calc(var(--i,0)*70ms)}
+html.anim .rv.in{opacity:1;transform:none}
+.barra-g{height:10px;border-radius:5px;background:var(--surface2);overflow:hidden}
+.barra-g i{display:block;height:100%;width:var(--w,50%);background:var(--brand);border-radius:5px}
+html.anim .barra-g i{width:0;transition:width .9s var(--ease) .1s}
+html.anim .rv.in .barra-g i,html.anim .barra-g.in i{width:var(--w,50%)}
+.sucesso{width:72px;height:72px;border-radius:50%;background:var(--ok-soft);color:var(--ok);display:grid;place-items:center}
+.sucesso svg{width:38px;height:38px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+html.anim .sucesso{animation:pop .45s var(--ease)}
+html.anim .sucesso path{stroke-dasharray:30;stroke-dashoffset:30;animation:draw .45s var(--ease) .25s forwards}
+@keyframes pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+@keyframes draw{to{stroke-dashoffset:0}}
+.toast{position:fixed;left:50%;bottom:calc(var(--barra) + 76px);transform:translate(-50%,40px);opacity:0;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:var(--r-p);z-index:100;transition:.25s;font-size:15px;pointer-events:none}
+.toast.on{transform:translate(-50%,0);opacity:1}
+/* /KIT:anim */
+/* KIT:skeleton */
+.sk{display:block;border-radius:var(--r-s);background:linear-gradient(90deg,var(--surface2) 25%,var(--line) 37%,var(--surface2) 63%);background-size:400% 100%;animation:sk 1.3s ease infinite;min-height:1em}
+@keyframes sk{0%{background-position:100% 50%}100%{background-position:0 50%}}
+/* /KIT:skeleton */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Través: a cara vem da carta náutica impressa. Terra amarela, água rasa azul, magenta só em rota, moldura graduada. */
+h1{font-size:clamp(27px,3.6vw,40px);font-weight:800;text-wrap:balance;letter-spacing:-.015em}
+h2{font-size:clamp(20px,2.2vw,25px);font-weight:800;text-wrap:balance}
+h3{font-size:18px;font-weight:700}
+.byline{background:var(--bar-bg)}
+.top{background:var(--topo);color:var(--topo-ink)}
+.top .logo{display:flex;align-items:center;gap:10px;font:800 23px/1 var(--f-d);letter-spacing:-.02em}
+.top .logo svg{width:34px;height:34px}
+.nav a{border-radius:4px;opacity:1;font-size:16px;padding:9px 13px}
+.nav a:hover{background:color-mix(in srgb,var(--topo-ink) 9%,transparent)}
+.nav a[aria-current="page"]{background:var(--topo-ink);color:var(--topo)}
+.tbtn{border-color:color-mix(in srgb,var(--topo-ink) 35%,transparent);border-radius:6px}
+.conta{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 10px;border-radius:6px;border:1px solid color-mix(in srgb,var(--topo-ink) 35%,transparent);background:none;font-weight:700;font-size:15px}
+.perfis{background:var(--topo);color:var(--topo-ink)}
+.perfis .wrap{display:flex;gap:2px;align-items:flex-end;padding-left:8px;padding-right:8px}
+.perfis button{flex:1;min-height:44px;padding:0 4px;border:0;background:none;font-weight:600;font-size:14.5px;border-radius:6px 6px 0 0;white-space:nowrap}
+.perfis button[aria-pressed="true"]{background:var(--bg);color:var(--ink);font-weight:800}
+.perfis span{display:none}
+.regua{height:9px;border-block:1.5px solid var(--ink);background:repeating-linear-gradient(90deg,var(--ink) 0 34px,var(--surface) 34px 68px)}
+@media(min-width:760px){.perfis .wrap{padding:0 32px}.perfis button{flex:none;padding:0 20px;font-size:16px}.perfis span{display:block;margin-right:14px;align-self:center;font-size:15px}}
+.bar button{font-size:13px}
+.bar button[aria-current="page"]{color:var(--ink);box-shadow:inset 0 3px 0 var(--rota);border-radius:0}
+
+.btn{border-radius:6px;min-height:46px}
+.btn:hover{filter:brightness(1.12)}
+.btn.g{border:1.5px solid var(--ink);color:var(--ink)}
+.btn.g:hover{background:var(--surface2);filter:none}
+.btn.p{min-height:44px;padding:0 14px;font-size:15px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.lk{background:none;border:0;padding:0;min-height:44px;color:var(--brand);font-weight:700;text-decoration:underline;text-underline-offset:4px;text-align:left}
+.pg{padding:26px 0 48px}
+@media(min-width:900px){.pg{padding:36px 0 64px}}
+.cab{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:end;justify-content:space-between;margin-bottom:22px}
+.cab p{color:var(--muted);margin-top:8px;max-width:64ch;text-wrap:pretty}
+.duo{display:grid;gap:24px}.duo>*{min-width:0}
+@media(min-width:960px){.duo{grid-template-columns:1.65fr 1fr;gap:32px}.duo.ig{grid-template-columns:1fr 1fr}}
+.painel{background:var(--surface);border:1.5px solid var(--line);border-radius:8px;padding:18px}
+@media(min-width:760px){.painel{padding:22px}}
+.painel>h2+p{color:var(--muted);margin-top:4px}
+.bloco{margin-top:34px}
+.num{font-variant-numeric:tabular-nums}
+
+/* estado: cores do balizamento, sempre com forma e palavra */
+.est{display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:14.5px;white-space:nowrap}
+.est::before{content:"";width:11px;height:13px;background:currentColor;flex:none}
+.est.ok{color:var(--ok)}.est.warn{color:var(--warn)}.est.bad{color:var(--bad)}.est.neu{color:var(--muted)}
+.est.bad::before{clip-path:polygon(50% 0,100% 100%,0 100%)}
+.est.warn::before{border-radius:50%;height:11px}
+.est.neu::before{background:none;border:2px solid currentColor;height:11px;border-radius:50%}
+
+/* carta */
+.carta{position:relative;border:1.5px solid var(--ink);padding:9px;--h:repeating-linear-gradient(90deg,var(--ink) 0 34px,var(--surface) 34px 68px);--v:repeating-linear-gradient(180deg,var(--surface) 0 34px,var(--ink) 34px 68px);background:var(--h) top/100% 9px no-repeat,var(--h) bottom/100% 9px no-repeat,var(--v) left/9px 100% no-repeat,var(--v) right/9px 100% no-repeat;border-radius:2px}
+.carta>svg{width:100%;height:auto;background:var(--agua);outline:1.5px solid var(--ink)}
+.carta .terra{fill:var(--terra);stroke:var(--costa);stroke-width:1.6;stroke-linejoin:round}
+.carta .raso2{fill:none;stroke:var(--raso2);stroke-width:92;stroke-linejoin:round}
+.carta .raso1{fill:none;stroke:var(--raso1);stroke-width:44;stroke-linejoin:round}
+.carta .sonda{font:italic 500 13px var(--f-t);fill:var(--sonda)}
+.carta .lugar{font:700 15px var(--f-d);fill:var(--costa-ink)}
+.carta .mar{font:italic 600 17px var(--f-t);fill:var(--sonda)}
+.carta .rosa{stroke:var(--rota);fill:none;stroke-width:1.2;opacity:.75}
+.carta .rosa text{fill:var(--rota);stroke:none;font:700 12px var(--f-d)}
+.carta .grade{stroke:var(--sonda);stroke-width:.6;opacity:.35}
+.rota{fill:none;stroke:var(--rota);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.rota.falta{stroke-dasharray:3 9;opacity:.7}
+.rota.ruim{stroke:var(--bad);stroke-width:5}
+html.anim .entra .rota.feita{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .9s var(--ease) .15s forwards}
+html.anim .entra .boia{opacity:0;animation:surge .4s var(--ease) calc(.2s + var(--i)*.1s) forwards}
+@keyframes surge{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.boia{cursor:pointer}.boia text{font:800 14px var(--f-d);text-anchor:middle}
+.wp{cursor:grab;touch-action:none}.wp .alvo{fill:transparent}.wp circle.p{fill:var(--surface);stroke:var(--rota);stroke-width:3}
+.wp text{font:800 13px var(--f-d);text-anchor:middle;fill:var(--ink)}
+.nota-carta{font-size:13.5px;color:var(--muted);margin-top:8px}
+
+.mods{list-style:none;margin:14px 0 0;padding:0}
+.mods li{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.mods .n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;border:2px solid var(--line);color:var(--muted)}
+.mods .f .n{background:var(--ok);border-color:var(--ok);color:var(--surface)}
+.mods .a .n{border-color:var(--rota);color:var(--rota)}
+.mods .a b{font-size:18px}.mods small{display:block;color:var(--muted);font-size:14px}
+.prox{display:grid;gap:14px;margin-top:20px;padding-top:18px;border-top:1.5px solid var(--ink)}
+
+/* simulado */
+.quest{max-width:960px;display:grid;gap:22px}
+@media(min-width:860px){.quest{grid-template-columns:360px 1fr;gap:36px;align-items:start}}
+.cena{background:var(--raso2);border:1.5px solid var(--ink);border-radius:2px;width:100%;height:auto}
+@media(max-width:859px){.cena{max-height:210px}}
+.ops{display:grid;gap:10px;margin:18px 0}
+.op{display:flex;gap:12px;align-items:center;text-align:left;min-height:54px;padding:10px 14px;background:var(--surface);border:1.5px solid var(--line);border-radius:6px;font-weight:500;line-height:1.35}
+.op:not([disabled]):hover{border-color:var(--ink)}.op[disabled]{cursor:default;color:var(--muted)}
+.op i{font-style:normal;font-weight:800;width:26px;flex:none}
+.op.c{border-color:var(--ok);background:var(--ok-soft);color:var(--ink)}.op.e{border-color:var(--bad);background:var(--bad-soft);color:var(--ink)}
+.porque{border-left:4px solid var(--rota);padding:4px 0 4px 14px;margin-bottom:18px}
+html.anim .porque{animation:surge .3s var(--ease)}
+.passos{display:flex;gap:5px;margin-bottom:18px}.passos i{flex:1;height:8px;background:var(--line)}.passos .c{background:var(--ok)}.passos .e{background:var(--bad)}.passos .a{background:var(--ink)}
+.nota-g{font:800 76px/1 var(--f-d);letter-spacing:-.04em}
+
+/* rota */
+.leit{display:grid;grid-template-columns:repeat(3,1fr);border-block:1.5px solid var(--ink);margin-bottom:16px}
+.leit div{padding:12px 4px 12px 12px;border-left:1px solid var(--line)}.leit div:first-child{border:0;padding-left:0}
+.leit small{display:block;color:var(--muted);font-size:14px}.leit b{font:800 23px/1.2 var(--f-d)}
+.desl{display:block;margin:12px 0}.desl span{display:flex;justify-content:space-between;font-weight:600}
+input[type=range]{width:100%;height:36px;accent-color:var(--rota);margin:0}
+.tab{width:100%;border-collapse:collapse;font-size:15.5px}
+.tab th{text-align:left;font-size:14px;color:var(--muted);font-weight:600;padding:8px 10px 8px 0;border-bottom:1.5px solid var(--ink)}
+.tab td{padding:11px 10px 11px 0;border-bottom:1px solid var(--line);vertical-align:middle}
+.tab .d{text-align:right;padding-right:0;padding-left:14px}
+.av{border:1.5px solid var(--bad);background:var(--bad-soft);border-radius:6px;padding:12px 14px;margin-bottom:14px}
+.av.bom{border-color:var(--ok);background:var(--ok-soft)}
+.chk{display:flex;gap:12px;align-items:center;min-height:44px;border-top:1px solid var(--line);cursor:pointer}
+.chk input{width:21px;height:21px;accent-color:var(--ok);flex:none}.chk input:checked+span{color:var(--muted);text-decoration:line-through}
+
+/* listas e formulários */
+.lin{list-style:none;margin:10px 0 0;padding:0}
+.lin>li{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:14px 0;border-top:1px solid var(--line)}
+.lin b{display:block}.lin small{color:var(--muted);font-size:14.5px;display:block}
+.barra-g{height:8px;border-radius:0;background:var(--surface2)}.barra-g i{border-radius:0;background:var(--brand)}
+.fil{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;align-items:center}
+.chip{min-height:44px;padding:0 15px;border:1.5px solid var(--line);border-radius:6px;background:var(--surface);font-weight:600;font-size:15px}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.cpo{display:block;margin:14px 0}.cpo span{display:block;font-weight:600;margin-bottom:5px}
+.cpo input,.cpo select,.busca{width:100%;min-height:48px;padding:0 13px;border:1.5px solid var(--line);border-radius:6px;background:var(--surface)}
+.busca{flex:1 1 200px;width:auto;min-width:0}
+.cpo .erro,.erro{color:var(--bad);font-weight:600;font-size:15px}
+.vazio{padding:34px 16px;text-align:center;border:1.5px dashed var(--line);border-radius:6px;color:var(--muted)}
+.vazio b{display:block;color:var(--ink);font-size:18px}
+.rol{overflow-x:auto}
+
+/* vitrine */
+.vit{display:grid;gap:26px 22px;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
+.an .ft{display:block;width:100%;padding:0;border:0;background:var(--raso2);overflow:hidden;border-radius:4px;aspect-ratio:3/2}
+.an img,.an .ft svg{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.an .ft:hover img{transform:scale(1.035)}
+.an h3{margin-top:12px}.an p{color:var(--muted);font-size:15.5px}.an .pe{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.an .pe b{font:800 19px var(--f-d)}
+
+/* assinatura */
+.planos{display:grid;border:1.5px solid var(--ink);border-radius:8px;overflow:hidden;background:var(--surface)}
+.planos>div{padding:20px;border-top:1.5px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.planos>div:first-child{border-top:0}
+.planos .at{background:var(--terra-clara)}
+@media(min-width:900px){.planos{grid-template-columns:repeat(4,1fr)}.planos>div{border-top:0;border-left:1.5px solid var(--line)}.planos>div:first-child{border-left:0}}
+.planos .v{font:800 30px/1 var(--f-d)}.planos .v small{font:500 15px var(--f-t);color:var(--muted)}
+.planos ul{margin:0;padding:0 0 0 18px;font-size:15.5px;flex:1}.planos li{margin:4px 0}
+.seg{display:flex;border:1.5px solid var(--ink);border-radius:6px;overflow:hidden}
+.seg button{flex:1;white-space:nowrap;min-height:44px;padding:0 13px;border:0;background:var(--surface);font-weight:600;border-left:1px solid var(--line)}
+.seg button:first-child{border:0}.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.qr{width:168px;height:168px;margin:16px auto;background:#fff;padding:10px;border:1px solid var(--line)}
+
+/* pagamentos: caminho do aviso */
+.cam{display:grid;gap:0;margin:20px 0 6px;counter-reset:p}
+.cam div{position:relative;padding:0 0 20px 46px;min-height:58px}
+.cam div::before{counter-increment:p;content:counter(p);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;border:2px solid var(--line);background:var(--surface);display:grid;place-items:center;font-weight:800;color:var(--muted);transition:transform .25s var(--ease)}
+.cam div::after{content:"";position:absolute;left:15px;top:34px;bottom:2px;width:2px;background:var(--line)}
+.cam div:last-child::after{display:none}
+.cam .ok::before{background:var(--ok);border-color:var(--ok);color:var(--surface);transform:scale(1.08)}.cam .ok::after{background:var(--ok)}
+.cam .bad::before{background:var(--bad);border-color:var(--bad);color:var(--surface)}
+.cam small{display:block;color:var(--muted);font-size:14.5px}
+@media(min-width:900px){.cam{grid-template-columns:repeat(4,1fr)}.cam div{padding:42px 14px 0 0}.cam div::after{left:36px;right:4px;top:15px;bottom:auto;width:auto;height:2px}}
+.evs{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+
+/* números */
+.funil{display:grid;gap:3px;margin-top:16px}
+.funil .f{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:9px 0}
+.funil .f .t{grid-column:1/-1;height:24px;background:var(--surface2)}.funil .t i{display:block;height:100%;width:100%;transform-origin:left;background:var(--brand);transform:scaleX(var(--p))}
+html.anim .funil .t i{animation:cresce .8s var(--ease)}@keyframes cresce{from{transform:scaleX(0)}}
+.funil .q{font-size:14.5px;color:var(--muted)}.funil .pior .q{color:var(--bad);font-weight:700}.funil .pior .t i{background:var(--rota)}
+.fatos{display:grid;grid-template-columns:1fr 1fr;border-block:1.5px solid var(--ink);margin-bottom:30px}
+.fatos div{padding:14px 12px 14px 0}.fatos div:nth-child(even){padding-left:14px;border-left:1px solid var(--line)}
+.fatos div:nth-child(n+3){border-top:1px solid var(--line)}
+.fatos b{display:block;font:800 clamp(24px,3vw,36px)/1.1 var(--f-d)}.fatos small{color:var(--muted);font-size:14.5px}
+@media(min-width:900px){.fatos{grid-template-columns:repeat(4,1fr)}.fatos div,.fatos div:nth-child(even){border-top:0!important;padding-left:18px;border-left:1px solid var(--line)}.fatos div:first-child{border-left:0;padding-left:0}}
+.cols{display:flex;gap:6px;align-items:flex-end;height:210px;margin-top:20px}
+.cols button{flex:1;height:100%;border:0;background:none;padding:0;display:flex;flex-direction:column;justify-content:flex-end;gap:5px;font-size:13px;color:var(--muted)}
+.cols i{display:block;background:var(--raso2);border-top:3px solid var(--brand);height:var(--h)}
+.cols button[aria-pressed="true"]{color:var(--ink);font-weight:700}.cols button[aria-pressed="true"] i{background:var(--brand)}
+
+/* plataforma */
+.ep{width:100%;display:grid;grid-template-columns:62px 1fr;gap:2px 10px;text-align:left;padding:12px 10px;border:0;border-top:1px solid var(--line);background:none;min-height:54px}
+.ep[aria-pressed="true"]{background:var(--surface2);box-shadow:inset 4px 0 0 var(--rota)}
+.ep b{font-size:14.5px}.ep code{font:600 14.5px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}.ep small{grid-column:2;color:var(--muted);font-size:14.5px}
+.json{background:#0C2433;color:#DCEAF0;border-radius:6px;padding:16px;font:13.5px/1.6 ui-monospace,Menlo,monospace;overflow:auto;min-height:230px;margin:12px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.er{width:100%;height:auto}.er rect{fill:var(--surface);stroke:var(--ink);stroke-width:1.5}.er text{font:700 13.5px var(--f-d);fill:var(--ink);text-anchor:middle;pointer-events:none}
+.er path{fill:none;stroke:var(--line);stroke-width:2}.er path.on{stroke:var(--rota);stroke-width:3}
+.er g{cursor:pointer}.er .on rect{fill:var(--ink)}.er .on text{fill:var(--bg)}.er .viz rect{stroke:var(--rota);stroke-width:2.5}
+.dias{display:flex;gap:2px;height:44px;margin:14px 0 6px}.dias i{flex:1;background:var(--ok)}.dias i.w{background:var(--warn);height:60%;align-self:end}
+.sim{width:24px;height:24px;accent-color:var(--brand)}
+
+/* entrar */
+.ent{display:grid;gap:26px;max-width:980px}
+.ent img{width:100%;height:190px;object-fit:cover;object-position:50% 60%;border-radius:4px}
+@media(min-width:900px){.ent{grid-template-columns:1fr 1fr;gap:52px;align-items:center}.ent img{height:560px}}
+.cod{font:800 30px var(--f-d)!important;letter-spacing:.28em;text-align:center}
+.sig{border-radius:8px}.sig-m{border-radius:50%;background:#F3D98B;color:#10283A}.sig-m svg{width:36px;height:36px}
+.sheet{border-radius:12px 12px 0 0}@media(min-width:900px){.sheet{border-radius:8px}}
+.sheet h3{font-size:23px;font-weight:800}.sheet .btn.larg,.larg{width:100%}
+.sheet .fx{position:sticky;float:right;top:0}
+@media(min-width:960px){.duo>div:has(>.carta){position:sticky;top:calc(var(--head) + 16px);align-self:start}}
+
+</style>
+</head>
+<body>
+<!-- KIT:faixa-html -->
+<div class="byline">Protótipo de Vinicius Candido · <a href="https://vlfcandido.github.io" target="_blank" rel="noopener">ver portfólio</a></div>
+<div class="wm" aria-hidden="true"><span>PROTÓTIPO · Vinicius Candido</span></div>
+<!-- /KIT:faixa-html -->
+<!-- KIT:whatsapp-html -->
+<a class="dev" href="https://wa.me/5545936180413?text=Oi%2C%20Vinicius%21%20Vi%20o%20prot%C3%B3tipo%20de%20plataforma%20n%C3%A1utica%20e%20quero%20conversar." target="_blank" rel="noopener" aria-label="Falar com o Vinicius, desenvolvedor do protótipo, pelo WhatsApp"><span class="wa-c"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.4 4.8 5-1.3A9.8 9.8 0 1 0 12 2.2zm0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.8 2c0 1.2.9 2.3 1 2.5.1.2 1.7 2.6 4.2 3.6 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3z"/></svg></span><span><b>Falar com o Vinicius</b><small>quem fez este protótipo</small></span></a>
+<!-- /KIT:whatsapp-html -->
+<!-- KIT:cabecalho -->
+<header class="top" role="banner"><div class="wrap">
+  <a class="logo" href="#estudar" data-tela="estudar"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="8" fill="#FFF8E1"/><path d="M24 5C32 14 35 25 32 42H16C13 25 16 14 24 5Z" fill="#10283A"/><path d="M4 26H44" stroke="#A81B68" stroke-width="4" stroke-linecap="round"/><circle cx="24" cy="26" r="5" fill="#FFF" stroke="#A81B68" stroke-width="3"/></svg>Través</a>
+  <nav class="nav" aria-label="Principal"></nav>
+  <button class="conta" type="button" data-a="entrar">Entrar</button>
+  <button class="tbtn" id="tema" type="button" aria-label="Alternar tema claro e escuro"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+</div></header>
+<div class="perfis" role="group" aria-label="Ver a plataforma como"><div class="wrap" id="perfis"></div></div><div class="regua" aria-hidden="true"></div>
+<!-- /KIT:cabecalho -->
+
+<main id="view">
+<div class="tela on" data-tela="estudar" data-titulo="Estudar"></div>
+<div class="tela" data-tela="simulado" data-titulo="Simulado"></div>
+<div class="tela" data-tela="carta" data-titulo="Carta"></div>
+<div class="tela" data-tela="diario" data-titulo="Diário"></div>
+<div class="tela" data-tela="vitrine" data-titulo="Vitrine"></div>
+<div class="tela" data-tela="turmas" data-titulo="Turmas"></div>
+<div class="tela" data-tela="alunos" data-titulo="Alunos"></div>
+<div class="tela" data-tela="pedidos" data-titulo="Pedidos"></div>
+<div class="tela" data-tela="assinatura" data-titulo="Assinatura"></div>
+<div class="tela" data-tela="numeros" data-titulo="Números"></div>
+<div class="tela" data-tela="pagamentos" data-titulo="Pagamentos"></div>
+<div class="tela" data-tela="plataforma" data-titulo="Plataforma"></div>
+<div class="tela" data-tela="entregas" data-titulo="Entregas"></div>
+<div class="tela" data-tela="entrar" data-titulo="Entrar"></div>
+</main>
+
+<!-- KIT:bottomsheet-html ===== abrir com abrirSheet('<h3>..</h3>...'); fechar com [data-fecha] ===== -->
+<div class="sh-bg" id="sh-bg" data-fecha></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t" hidden><div class="grip"></div><div id="sh-c"></div></div>
+<!-- /KIT:bottomsheet-html -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- KIT:barra-html ===== mesmos destinos do cabeçalho; 3 a 5 itens ===== -->
+<nav class="bar" aria-label="Navegação inferior"></nav>
+<!-- /KIT:barra-html -->
+
+<!-- KIT:rodape-html -->
+<footer><div class="wrap">
+  <a class="sig" href="https://vlfcandido.github.io" target="_blank" rel="noopener" aria-label="Protótipo feito por Vinicius Candido, vlfcandido.github.io"><span class="sig-m"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5C32 14 35 25 32 42H16C13 25 16 14 24 5Z" fill="#10283A"/><path d="M4 26H44" stroke="#A81B68" stroke-width="4" stroke-linecap="round"/><circle cx="24" cy="26" r="5" fill="#FFF" stroke="#A81B68" stroke-width="3"/></svg></span><span><small>Protótipo feito por</small><b>Vinicius Candido</b><em>vlfcandido.github.io</em></span></a>
+  <p class="aviso-med">Visitas medidas de forma anônima, sem gravar o que é digitado.</p>
+</div></footer>
+<!-- /KIT:rodape-html -->
+
+<script>
+/* KIT:js ===== tema, roteador com troca travada, sheet, animações. Sem trabalho no carregamento além de ligar ouvintes. ===== */
+(function(){
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const html=document.documentElement,view=$('#view');
+const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!REDUCED)html.classList.add('anim');
+
+/* tema */
+const darkAgora=()=>html.dataset.theme?html.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+try{const t=localStorage.getItem('tema');if(t)html.dataset.theme=t}catch(e){}
+$('#tema').addEventListener('click',()=>{const n=darkAgora()?'light':'dark';html.dataset.theme=n;try{localStorage.setItem('tema',n)}catch(e){}});
+
+/* troca travada: trava rolagem e toque até a animação acabar; volta ao topo; foco no título */
+const TROCA={on:false};
+const topo=()=>{html.style.scrollBehavior='auto';scrollTo(0,0);html.style.scrollBehavior=''};
+const focaTitulo=()=>{const t=$('.tela.on h1,.tela.on h2');if(!t)return;t.setAttribute('tabindex','-1');try{t.focus({preventScroll:true})}catch(e){}};
+const travar=()=>{TROCA.on=true;html.classList.add('trocando')},soltar=()=>{TROCA.on=false;html.classList.remove('trocando')};
+['touchmove','wheel'].forEach(ev=>addEventListener(ev,e=>{if(TROCA.on)e.preventDefault()},{passive:false}));
+document.addEventListener('click',e=>{if(TROCA.on){e.preventDefault();e.stopPropagation()}},true);
+function trocar(f){
+  if(TROCA.on)return;
+  if(REDUCED){f();topo();focaTitulo();return}
+  travar();const t=setTimeout(soltar,1200),fim=()=>{clearTimeout(t);soltar()};
+  if(document.startViewTransition){const v=document.startViewTransition(()=>{f();topo()});v.updateCallbackDone.then(focaTitulo,focaTitulo);v.finished.then(fim,fim)}
+  else{view.classList.add('sai');setTimeout(()=>{f();topo();view.classList.remove('sai');focaTitulo();setTimeout(fim,320)},140)}
+}
+
+/* roteador por hash: #id da tela */
+function mostrar(id){
+  const alvo=$(`.tela[data-tela="${id}"]`)||$('.tela');if(!alvo)return;
+  if(window.pintar)pintar(alvo.dataset.tela);
+  $$('.tela').forEach(t=>t.classList.toggle('on',t===alvo));
+  $$('[data-tela]').forEach(b=>{if(!b.classList.contains('tela')){if(b.dataset.tela===alvo.dataset.tela)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}});
+  document.title=(alvo.dataset.titulo?alvo.dataset.titulo+' · ':'')+'Través, plataforma náutica · protótipo';
+  observa();
+}
+window.ir=function(id){if(location.hash==='#'+id)return;trocar(()=>{history.pushState(null,'','#'+id);mostrar(id)})};
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-tela],a[data-tela]');if(!b)return;e.preventDefault();ir(b.dataset.tela)});
+addEventListener('popstate',()=>trocar(()=>mostrar(location.hash.slice(1))));
+
+/* bottom sheet */
+let sheetFoco=null;
+window.abrirSheet=function(conteudoHtml){const s=$('#sheet');$('#sh-c').innerHTML=conteudoHtml;sheetFoco=document.activeElement;s.hidden=false;html.classList.add('folha');requestAnimationFrame(()=>{s.classList.add('on');$('#sh-bg').classList.add('on');const h=$('#sh-c h3,#sh-c h2');if(h){h.id='sh-t';h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}})};
+window.fecharSheet=function(){const s=$('#sheet');s.classList.remove('on');$('#sh-bg').classList.remove('on');html.classList.remove('folha');setTimeout(()=>{s.hidden=true},REDUCED?0:280);if(sheetFoco&&sheetFoco.focus)sheetFoco.focus()};
+document.addEventListener('click',e=>{if(e.target.closest('[data-fecha]'))fecharSheet()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#sheet.on'))fecharSheet()});
+
+/* toast */
+window.toast=function(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600)};
+
+/* animações: entrada ao rolar (.rv), números contando ([data-conta]), barras (.barra-g dentro de .rv) */
+function conta(el){const alvo=parseFloat(el.dataset.conta),dec=+(el.dataset.dec||0),pre=el.dataset.pre||'',suf=el.dataset.suf||'';
+  const fmt=v=>pre+v.toLocaleString('pt-BR',{minimumFractionDigits:dec,maximumFractionDigits:dec})+suf;
+  if(REDUCED){el.textContent=fmt(alvo);return}
+  const t0=performance.now(),dur=900;(function passo(t){const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);el.textContent=fmt(alvo*e);if(p<1)requestAnimationFrame(passo)})(t0)}
+let io=null;
+function observa(){
+  const els=$$('.tela.on .rv:not(.in),.tela.on [data-conta]:not([data-ok]),.tela.on .barra-g:not(.in)');
+  if(!('IntersectionObserver' in window)||REDUCED){els.forEach(el=>{el.classList.add('in');if(el.dataset.conta){el.dataset.ok=1;conta(el)}});return}
+  io=io||new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;const el=x.target;el.classList.add('in');if(el.dataset.conta&&!el.dataset.ok){el.dataset.ok=1;conta(el)}io.unobserve(el)}),{threshold:.2});
+  els.forEach(el=>io.observe(el));
+}
+/* microanimação de sucesso: sucessoHtml() devolve o selo para colocar numa tela de confirmação */
+window.sucessoHtml=()=>'<div class="sucesso" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>';
+
+/* partida: só liga o que já existe na página */
+addEventListener('DOMContentLoaded',()=>mostrar(location.hash.slice(1)||$('.tela').dataset.tela));
+if(document.readyState!=='loading')mostrar(location.hash.slice(1)||$('.tela').dataset.tela);
+})();
+/* /KIT:js */
+</script>
+<script>
+/* Través: estado, telas e ações. Cada tela é uma função que devolve HTML; pintar(id) desenha a tela aberta. */
+(function(){
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const REDUZ=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),n1=(v,d=1)=>v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hora=()=>new Date().toLocaleTimeString('pt-BR');
+const foto=(id,w)=>`https://images.unsplash.com/photo-${id}?w=${w}&q=70&auto=format&fit=crop`;
+const img=(id,alt,lazy=true)=>`<img src="${foto(id,800)}" srcset="${foto(id,480)} 480w, ${foto(id,800)} 800w, ${foto(id,1200)} 1200w" sizes="(min-width:900px) 380px, 92vw" alt="${alt}" ${lazy?'loading="lazy"':''}>`;
+
+const ICO={
+ estudar:'<path d="M3 19c3-2 6-2 9 0 3-2 6-2 9 0V6c-3-2-6-2-9 0-3-2-6-2-9 0z"/><path d="M12 6v13"/>',
+ simulado:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5.5-7"/>',
+ carta:'<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M7 14l4-3 3 2 4-5"/>',
+ assinatura:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/>',
+ diario:'<path d="M5 3h12a2 2 0 0 1 2 2v16H7a2 2 0 0 1-2-2z"/><path d="M9 8h6M9 12h6"/>',
+ vitrine:'<path d="M12 3v12M12 4l6 9h-6M3 17h18l-3 4H6z"/>',
+ turmas:'<circle cx="9" cy="8" r="3.4"/><path d="M3 20c0-4 2.6-6 6-6s6 2 6 6M16 5a3.4 3.4 0 0 1 0 6.4M18 14.6c2 .8 3 2.6 3 5.4"/>',
+ alunos:'<path d="M4 6h16M4 12h16M4 18h10"/>',
+ pedidos:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8"/>',
+ numeros:'<path d="M4 20V10M10 20V4M16 20v-7M21 20H2"/>',
+ pagamentos:'<path d="M4 8h13l-3-3M20 16H7l3 3"/>',
+ plataforma:'<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+ entregas:'<path d="M5 21V4M5 5h13l-3 4 3 4H5"/>'};
+const ico=k=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg>`;
+const TIT={estudar:'Estudar',simulado:'Simulado',carta:'Carta',assinatura:'Assinatura',diario:'Diário',vitrine:'Vitrine',turmas:'Turmas',alunos:'Alunos',pedidos:'Pedidos',numeros:'Números',pagamentos:'Pagamentos',plataforma:'Plataforma',entregas:'Entregas'};
+const PERF={
+ estudante:{rot:'Estudante',nome:'Lívia Duarte',curto:'Lívia',menu:['estudar','simulado','carta','assinatura']},
+ navegador:{rot:'Navegador',nome:'Rafael Nunes',curto:'Rafael',menu:['carta','diario','vitrine','assinatura']},
+ escola:{rot:'Escola',nome:'Escola Ponta Norte',curto:'Ponta Norte',menu:['turmas','alunos','vitrine','assinatura']},
+ empresa:{rot:'Empresa',nome:'Porto Sereno',curto:'Porto Sereno',menu:['pedidos','vitrine','assinatura']},
+ gestao:{rot:'Gestão',nome:'Gestão',curto:'Gestão',menu:['numeros','pagamentos','plataforma','entregas']}};
+const PLANOS={
+ estudante:{nome:'Estudante',v:29.9,qtd:318,itens:['Trilha completa de Arrais-Amador','Simulados com explicação','Planejador de rota']},
+ navegador:{nome:'Navegador',v:49.9,qtd:96,itens:['Rotas com aviso de terra e de fundo raso','Diário de bordo','Checklist de saída']},
+ escola:{nome:'Escola',v:249,qtd:11,itens:['Turmas, vagas e matrículas','Progresso de cada aluno','Cursos na vitrine']},
+ empresa:{nome:'Empresa',v:149,qtd:14,itens:['Anúncios na vitrine','Pedidos em um só lugar','Contato pelo WhatsApp']}};
+const STAT={teste:['warn','Teste grátis, faltam 3 dias'],ativo:['ok','Assinatura ativa'],tolerancia:['warn','Pagamento pendente, 3 dias de prazo'],bloqueado:['bad','Acesso pausado']};
+
+const S={perfil:'estudante',tela:'estudar',sub:{estudante:'teste',navegador:'ativo',escola:'ativo',empresa:'ativo'},feitos:3,visto:false,
+ q:0,resp:[],fim:false,vel:14,cons:22,cal:.8,wps:[[345,192],[296,300],[376,392],[566,378]],chk:{},
+ diario:[{n:'Marina do Forte até a Ilha do Farol',d:'29/11/2026',mi:9.4,h:'0h44',ob:'Vento leste fraco. Retorno antes das 15h.'},{n:'Volta da Ponta Norte',d:'15/11/2026',mi:12.1,h:'1h02',ob:'Mar calmo, dois tripulantes.'},{n:'Saída de treino com a escola',d:'01/11/2026',mi:5.8,h:'1h10',ob:'Treino de atracação por boreste.'}],
+ turmas:[{n:'Arrais-Amador, noite',q:'Terças e quintas, 19h30',v:20,o:17},{n:'Arrais-Amador, sábado',q:'Sábados, 9h',v:16,o:16},{n:'Motonauta, intensivo',q:'12 e 13/12, 8h',v:10,o:6},{n:'Mestre-Amador, on-line',q:'Segundas, 20h',v:30,o:12}],
+ alunos:[['Lívia Duarte',0,50,'estudando'],['Caio Brandt',0,96,'pronto'],['Renata Sá',1,91,'pronto'],['Otávio Lins',0,22,'parado'],['Bianca Moura',2,64,'estudando'],['Henrique Paz',1,88,'pronto'],['Joana Teles',3,15,'parado'],['Marcos Vidal',3,57,'estudando']].map(a=>({n:a[0],t:a[1],p:a[2],s:a[3]})),
+ fa:'todos',ba:'',aulas:{0:true},cat:'Tudo',bv:'',
+ pedidos:[{n:'Rafael Nunes',a:'Vaga molhada para lancha',t:'Tenho uma lancha de 24 pés. A vaga tem energia e água?',q:'há 12 min',s:'novo'},{n:'Paula Reis',a:'Lancha com marinheiro, diária',t:'Vocês têm sábado, dia 19, para 8 pessoas?',q:'há 1 h',s:'novo'},{n:'Diego Alves',a:'Vaga molhada para lancha',t:'Queria visitar a marina na sexta de manhã.',q:'ontem',s:'respondido'}],
+ ev:[{h:'21:47:03',t:'Pagamento aprovado',c:'Escola Ponta Norte',r:'Acesso mantido até 10/01',k:'ok'},{h:'20:12:40',t:'Pagamento aprovado',c:'Rafael Nunes',r:'Acesso mantido até 10/01',k:'ok'},{h:'19:58:11',t:'Aviso repetido',c:'Rafael Nunes',r:'Já processado, nada mudou',k:'neu'}],
+ alvo:'estudante',cam:null,per:'30',sem:7,aba:'api',ep:0,jsonPronto:true,tb:'assinatura',
+ perm:{'Ver alunos':[0,0,1,0],'Criar anúncio':[0,0,1,1],'Planejar rota':[1,1,1,0],'Ver pedidos da vitrine':[0,0,1,1]},
+ ses:[{n:'Celular, São Paulo',q:'agora'},{n:'Computador, São Paulo',q:'há 2 h'},{n:'Tablet, Santos',q:'há 6 dias'}],
+ ent:[{n:'Acesso acompanha o pagamento',s:'Esta semana',p:50,m:['Pagou e ficou sem acesso','9 casos','1 caso']},{n:'Entrada com código por e-mail',s:'Esta semana',p:100,m:['Confirmam a conta','71%','82%']},{n:'Aviso de fundo raso na rota',s:'Próxima semana',p:10,m:['Rotas salvas por pessoa','1,2','1,9']},{n:'Escola publica curso na vitrine',s:'Próxima semana',p:0,m:null}],
+ ideias:[{n:'Simulado sem internet',v:34},{n:'Lembrete de documento da embarcação',v:27},{n:'Certificado da escola em PDF',v:19}],
+ log:{p:'email',email:'',erro:'',novo:false}};
+let idEv=8841;
+
+/* ---------- carta ---------- */
+const TERRAS=[['cont','M0 0H800V70C740 96 700 60 650 84C610 104 590 150 540 140C500 132 490 90 440 96C390 102 380 150 330 158C285 165 262 130 225 150C180 175 190 235 150 262C110 288 60 262 0 300Z'],['farol','M420 285C432 262 470 252 500 268C528 283 524 318 500 330C474 344 440 340 424 322C414 311 413 298 420 285Z'],['pedra','M232 412C244 398 270 400 276 416C281 432 262 444 246 440C230 436 224 423 232 412Z'],['sul','M800 430C750 420 720 450 690 490C670 520 680 545 660 560H800Z']];
+const SONDAS=[[290,212,'4,2'],[380,210,'6,8'],[560,200,'7,5'],[330,262,'9,1'],[318,352,'14'],[360,470,'18'],[220,510,'21'],[440,500,'19'],[590,262,'12'],[590,310,'13'],[650,330,'15'],[120,360,'9,4'],[70,470,'16'],[610,410,'17'],[720,220,'10'],[700,380,'8,7'],[455,218,'5,3'],[330,420,'15']];
+const vb=()=>innerWidth<760?'188 34 414 500':'0 20 800 530';
+/** Desenha a carta fictícia; `dentro` recebe o SVG das camadas de rota. */
+function carta(dentro,rot,cls=''){
+ const R=[0,30,60,90,120,150,180,210,240,270,300,330].map(a=>`<path d="M0 -42V-${a%90?36:30}" transform="rotate(${a})"/>`).join('');
+ return `<div class="carta ${cls}"><svg id="mapa" viewBox="${vb()}" role="group" aria-label="${rot}">
+ <g class="grade"><path d="M0 130H800M0 270H800M0 410H800M130 0V560M270 0V560M410 0V560M550 0V560M690 0V560"/></g>
+ ${TERRAS.map(t=>`<path class="raso2" d="${t[1]}"/>`).join('')}${TERRAS.map(t=>`<path class="raso1" data-raso d="${t[1]}"/>`).join('')}${TERRAS.map(t=>`<path class="terra" data-terra d="${t[1]}"/>`).join('')}
+ ${SONDAS.map(s=>`<text class="sonda" x="${s[0]}" y="${s[1]}">${s[2]}</text>`).join('')}
+ <text class="lugar" x="300" y="104">Marina do Forte</text><text class="lugar" x="432" y="318">Ilha do Farol</text><text class="lugar" x="212" y="462">Pedra Rasa</text><text class="mar" x="284" y="506">Baía do Través</text>
+ <path d="M345 140v-20M338 127h14M337 133c2 8 14 8 16 0" fill="none" stroke="var(--costa-ink)" stroke-width="2"/>
+ <path d="M461 301l5-18h6l5 18zM469 279v-5" fill="var(--rota)" stroke="var(--rota)" stroke-width="2"/>
+ <g class="rosa" transform="translate(526 470)"><circle r="42"/><circle r="27"/>${R}<path d="M0 -27L6 0L0 27L-6 0Z"/><text x="0" y="-47" text-anchor="middle">N</text></g>
+ ${dentro}</svg></div>`}
+const PT=[[345,192],[296,246],[300,322],[330,392],[412,402],[494,386],[566,338]];
+const MODS=[['Conhecendo a embarcação','12 aulas'],['Balizamento','9 aulas'],['Luzes e sinais','8 aulas'],['Regras de manobra','10 aulas'],['Segurança a bordo','11 aulas'],['Tempo e mar','7 aulas'],['Prova de Arrais-Amador','Simulado final']];
+/** Curva suave que passa por todos os pontos informados. */
+function curva(p,ate=p.length-1){let d=`M${p[0]}`;for(let i=0;i<ate;i++){const a=p[i-1]||p[i],b=p[i],c=p[i+1],e=p[i+2]||c;d+=`C${b[0]+(c[0]-a[0])/6} ${b[1]+(c[1]-a[1])/6} ${c[0]-(e[0]-b[0])/6} ${c[1]-(e[1]-b[1])/6} ${c[0]} ${c[1]}`}return d}
+const barco=(x,y,r,cor='var(--ink)',e=1)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${e})"><path d="M0 -24C9 -13 11 2 9 20H-9C-11 2 -9 -13 0 -24Z" fill="${cor}" stroke="var(--surface)" stroke-width="2"/><path d="M-5 -2H5V10H-5Z" fill="var(--surface)" opacity=".85"/></g>`;
+
+/* ---------- trechos comuns ---------- */
+const est=k=>`<span class="est ${STAT[k][0]}">${STAT[k][1]}</span>`;
+const cab=(t,p,x='')=>`<div class="cab"><div><h1>${t}</h1>${p?`<p>${p}</p>`:''}</div>${x}</div>`;
+const pg=h=>`<section class="pg"><div class="wrap">${h}</div></section>`;
+const seg=(a,v,ops)=>`<div class="seg">${ops.map(o=>`<button type="button" data-a="${a}" data-v="${o[0]}" aria-pressed="${String(o[0])===String(v)}">${o[1]}</button>`).join('')}</div>`;
+const chips=(a,v,ops)=>ops.map(o=>`<button type="button" class="chip" data-a="${a}" data-v="${o}" aria-pressed="${o===v}">${o[0].toUpperCase()+o.slice(1)}</button>`).join('');
+const pausado=t=>pg(cab(t,'')+`<div class="painel" style="max-width:620px">${est('bloqueado')}<h2 style="margin-top:12px">O pagamento não foi confirmado</h2><p>Tudo o que você fez continua guardado. O acesso volta assim que o pagamento entrar.</p><button class="btn mt" data-tela="assinatura">Regularizar assinatura</button></div>`);
+
+/* ---------- telas ---------- */
+const T={
+estudar(){const f=S.feitos,prox=MODS[Math.min(f,6)],ult=f>=6,ent=!S.visto;
+ const b=PT.map((p,i)=>{const d=i<f,a=i===f;return `<g class="boia" style="--i:${i}" data-a="mod" data-v="${i}" role="button" tabindex="0" aria-label="${MODS[i][0]}: ${d?'concluído':a?'em andamento':'a seguir'}"><circle cx="${p[0]}" cy="${p[1]}" r="22" fill="transparent"/><circle cx="${p[0]}" cy="${p[1]}" r="14" fill="${d?'var(--ok)':'var(--surface)'}" stroke="${d?'var(--ok)':a?'var(--rota)':'var(--ink)'}" stroke-width="${a?4:2}"/><text x="${p[0]}" y="${p[1]+5}" fill="${d?'var(--surface)':'var(--ink)'}">${i+1}</text></g>`}).join('');
+ return pg(cab(`Bom te ver, Lívia. Você está no módulo ${Math.min(f+1,7)} de 7.`,'Cada boia é um módulo da trilha de Arrais-Amador. O barco avança quando você conclui.')+
+ `<div class="duo"><div>${carta(`<path class="rota falta" d="${curva(PT)}"/><path class="rota feita" id="feita" pathLength="1" d="${curva(PT,Math.min(f,6))}"/>${b}<g id="barco">${barco(0,0,0,'var(--rota)',.8)}</g>`,'Trilha de estudo desenhada sobre uma carta',ent?'entra':'')}<p class="nota-carta">Toque numa boia para ver as aulas do módulo.</p></div>
+ <div><h2>Trilha de Arrais-Amador</h2><ol class="mods">${MODS.map((m,i)=>`<li class="${i<f?'f':i===f?'a':''}"><span class="n">${i+1}</span><span><b>${m[0]}</b><small>${m[1]}</small></span>${i<f?'<span class="est ok">Feito</span>':i===f?'<span class="small" style="font-weight:700;color:var(--rota)">Agora</span>':''}</li>`).join('')}</ol>
+ <div class="prox"><p>${ult?'Você concluiu os seis módulos. Falta o simulado final.':`Acerte 4 de 5 no simulado para concluir <b>${prox[0]}</b>.`}</p><button class="btn" data-a="simNovo">Fazer o simulado</button></div></div></div>`)},
+
+simulado(){if(S.sub.estudante==='bloqueado')return pausado('Simulado');
+ if(S.fim){const ac=S.resp.filter((r,i)=>r===Q[i].c).length,pas=ac>=4;
+  return pg(`<div class="quest"><div><p class="nota-g num">${ac}/5</p>${pas?sucessoHtml().replace('class="sucesso"','class="sucesso mt"'):''}</div><div><h1>${pas?'Módulo concluído':'Faltou pouco. Reveja e tente de novo.'}</h1><p class="mt">${pas?'O barco avançou para a próxima boia da sua trilha.':'São necessários 4 acertos. Veja abaixo o que revisar.'}</p>
+  <ul class="lin">${Q.map((q,i)=>`<li><b style="flex:1;font-weight:600">${q.t}</b><span class="est ${S.resp[i]===q.c?'ok':'bad'}">${S.resp[i]===q.c?'Acertou':'Errou'}</span></li>`).join('')}</ul>
+  <div class="evs"><button class="btn" data-tela="estudar">Voltar à trilha</button><button class="btn g" data-a="simNovo">Refazer</button></div></div></div>`)}
+ const q=Q[S.q],r=S.resp[S.q],ja=r!==undefined;
+ return pg(`<div class="passos" aria-label="Pergunta ${S.q+1} de 5">${Q.map((x,i)=>`<i class="${i<S.resp.length?(S.resp[i]===x.c?'c':'e'):i===S.q?'a':''}"></i>`).join('')}</div><div class="quest"><svg class="cena" viewBox="0 0 360 250" role="img" aria-label="${q.alt}">${q.s}</svg><div><p class="muted">Pergunta ${S.q+1} de 5</p><h1 style="font-size:clamp(22px,2.6vw,30px)">${q.p}</h1>
+ <div class="ops">${q.o.map((o,i)=>`<button class="op ${ja?(i===q.c?'c':i===r?'e':''):''}" data-a="resp" data-v="${i}" ${ja?'disabled':''}><i>${'ABC'[i]}</i>${o}</button>`).join('')}</div>
+ ${ja?`<p class="porque"><b>${r===q.c?'Certo.':'Ainda não.'}</b> ${q.x}</p><button class="btn" data-a="seg">${S.q<4?'Próxima pergunta':'Ver resultado'}</button>`:''}</div></div>`)},
+
+carta(){return pg(cab('Planeje a saída','Toque na água para criar um ponto. Arraste os pontos para ajustar a rota.',`<button class="btn g p" data-a="atalho">Testar atalho pela ilha</button>`)+
+ `<div class="duo"><div>${carta('<g id="camada"></g>','Carta para planejar a rota. Toque na água para criar um ponto.')}<p class="nota-carta">Carta de exemplo. Não use para navegar.</p></div><div id="leitura"></div></div>
+ <div class="duo ig bloco"><div class="painel"><h2>Antes de soltar as amarras</h2><div class="mt">${['Coletes para todos a bordo','Combustível conferido','Rádio VHF testado','Previsão do tempo lida','Plano de viagem deixado na marina'].map((c,i)=>`<label class="chk"><input type="checkbox" data-a="chk" data-v="${i}" ${S.chk[i]?'checked':''}><span>${c}</span></label>`).join('')}</div></div>
+ <div class="painel"><h2>Previsão para sábado</h2><p>Dados de exemplo para a Baía do Través</p><div class="rol"><table class="tab mt"><thead><tr><th>Hora</th><th>Vento</th><th>Ondas</th><th>Maré</th></tr></thead><tbody>${[['8h','6 nós L','0,4 m','0,3 m'],['11h','9 nós L','0,6 m','0,9 m'],['14h','14 nós SE','1,0 m','1,2 m'],['17h','17 nós SE','1,3 m','0,7 m']].map(l=>`<tr>${l.map((c,i)=>`<td class="num">${i?c:`<b>${c}</b>`}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div></div>`)},
+
+diario(){if(S.sub.navegador==='bloqueado')return pausado('Diário de bordo');const t=S.diario.reduce((a,d)=>a+d.mi,0);
+ return pg(cab('Diário de bordo',`${S.diario.length} saídas e ${n1(t)} milhas registradas.`,'<button class="btn" data-tela="carta">Planejar nova saída</button>')+`<ul class="lin">${S.diario.map(d=>`<li><div style="flex:1 1 260px"><b>${esc(d.n)}</b><small>${d.ob}</small></div><span class="num">${d.d}</span><b class="num">${n1(d.mi)} mi</b><span class="num muted">${d.h}</span></li>`).join('')}</ul>`)},
+
+vitrine(){const L=ANUN.filter(a=>(S.cat==='Tudo'||a.c===S.cat)&&(a.n+a.e+a.l).toLowerCase().includes(S.bv.toLowerCase()));
+ return pg(cab('Vitrine náutica','Cursos, passeios, vagas e serviços de quem já está na plataforma.',S.perfil==='empresa'||S.perfil==='escola'?'<button class="btn" data-a="novoAn">Criar anúncio</button>':'')+
+ `<div class="fil"><input class="busca" type="search" data-i="bv" value="${esc(S.bv)}" placeholder="Buscar por nome ou cidade" aria-label="Buscar na vitrine">${chips('cat',S.cat,['Tudo','Cursos','Passeios','Vagas','Serviços'])}</div>
+ ${L.length?`<div class="vit">${L.map(a=>`<article class="an"><button class="ft" data-a="verAn" data-v="${ANUN.indexOf(a)}" aria-label="Ver ${esc(a.n)}">${a.f?img(a.f,a.alt):`<svg viewBox="0 0 300 200" aria-hidden="true"><rect width="300" height="200" fill="var(--raso2)"/><path d="M0 150q25-12 50 0t50 0 50 0 50 0 50 0 50 0v50H0z" fill="var(--raso1)"/>${barco(150,110,0,'var(--ink)',2)}</svg>`}</button><h3>${esc(a.n)}</h3><p>${esc(a.e)}, ${a.l}</p><div class="pe"><b class="num">${a.p}</b><button class="lk" data-a="verAn" data-v="${ANUN.indexOf(a)}">Ver detalhes</button></div></article>`).join('')}</div>`:'<div class="vazio"><b>Nada encontrado</b>Tente outra cidade ou limpe a busca.<br><button class="lk" data-a="limpa">Limpar busca</button></div>'}`)},
+
+turmas(){const AU=[['Sáb 12/12, 8h','Atracação e desatracação','Instrutora Helô'],['Sáb 12/12, 14h','Homem ao mar','Instrutor Davi'],['Dom 13/12, 9h','Navegação por balizas','Instrutora Helô']];
+ return pg(cab('Turmas da Escola Ponta Norte',`${S.turmas.reduce((a,t)=>a+t.o,0)} alunos em ${S.turmas.length} turmas abertas.`,'<button class="btn" data-a="matr">Matricular aluno</button>')+`<div class="duo"><div><h2>Vagas</h2><ul class="lin">${S.turmas.map((t,i)=>`<li><div style="flex:1 1 220px"><b>${t.n}</b><small>${t.q}</small></div><div style="flex:1 1 150px"><small class="num">${t.o} de ${t.v} vagas</small><div class="barra-g in"><i style="--w:${t.o/t.v*100}%"></i></div></div>${t.o<t.v?`<button class="btn g p" data-a="matr" data-v="${i}">Matricular</button>`:'<span class="est neu">Turma cheia</span>'}</li>`).join('')}</ul></div>
+ <div class="painel"><h2>Aulas no mar</h2><p>Confirme o barco de cada saída.</p><ul class="lin">${AU.map((a,i)=>`<li><div><b>${a[1]}</b><small>${a[0]}, ${a[2]}</small></div>${S.aulas[i]?'<span class="est ok">Barco confirmado</span>':`<button class="btn g p" data-a="aula" data-v="${i}">Confirmar barco</button>`}</li>`).join('')}</ul></div></div>`)},
+
+alunos(){if(S.sub.escola==='bloqueado')return pausado('Alunos');const L=S.alunos.filter(a=>(S.fa==='todos'||a.s===S.fa)&&a.n.toLowerCase().includes(S.ba.toLowerCase()));
+ const X={pronto:['ok','Pronto para a prova'],estudando:['neu','Estudando'],parado:['bad','Parado há 10 dias']};
+ return pg(cab('Alunos','Veja quem já pode marcar a prova e quem precisa de um empurrão.','<button class="btn" data-a="matr">Matricular aluno</button>')+`<div class="fil"><input class="busca" type="search" data-i="ba" value="${esc(S.ba)}" placeholder="Buscar aluno" aria-label="Buscar aluno">${chips('fa',S.fa,['todos','pronto','estudando','parado'])}</div>
+ ${L.length?`<ul class="lin">${L.map(a=>`<li><div style="flex:1 1 200px"><b>${esc(a.n)}</b><small>${S.turmas[a.t].n}</small></div><div style="flex:1 1 130px"><small class="num">${a.p}% da trilha</small><div class="barra-g in"><i style="--w:${a.p}%"></i></div></div><span class="est ${X[a.s][0]}" style="flex:0 1 180px">${X[a.s][1]}</span>${a.s==='parado'?`<button class="btn g p" data-a="lembra" data-v="${S.alunos.indexOf(a)}">Enviar lembrete</button>`:''}</li>`).join('')}</ul>`:'<div class="vazio"><b>Nenhum aluno aqui</b>Mude o filtro ou matricule alguém.</div>'}`)},
+
+pedidos(){if(S.sub.empresa==='bloqueado')return pausado('Pedidos');const nv=S.pedidos.filter(p=>p.s==='novo').length;
+ return pg(cab(nv?`${nv} ${nv>1?'pessoas esperam':'pessoa espera'} sua resposta`:'Todos os pedidos respondidos','Contatos que chegaram pelos seus anúncios.','<button class="btn" data-a="novoAn">Criar anúncio</button>')+`<div class="duo"><ul class="lin" style="margin:0">${S.pedidos.map((p,i)=>`<li><div style="flex:1 1 280px"><b>${p.n}</b><small>${p.a}, ${p.q}</small><p style="margin-top:6px">${p.t}</p></div>${p.s==='novo'?`<button class="btn p" data-a="respPed" data-v="${i}">Responder</button>`:'<span class="est ok">Respondido</span>'}</li>`).join('')}</ul>
+ <div class="painel"><h2>Seus anúncios em dezembro</h2><table class="tab mt"><thead><tr><th>Anúncio</th><th class="d">Viram</th><th class="d">Chamaram</th></tr></thead><tbody>${ANUN.filter(a=>a.e==='Porto Sereno').map(a=>`<tr><td>${esc(a.n)}</td><td class="d num">${a.vi||0}</td><td class="d num">${a.ch||0}</td></tr>`).join('')}</tbody></table></div></div>`)},
+
+assinatura(){const p=PLANOS[S.perfil]?S.perfil:'estudante',st=S.sub[p];
+ return pg(cab('Sua assinatura','',est(st))+`<div class="painel" style="display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between;margin-bottom:28px"><div><h2>Plano ${PLANOS[p].nome}</h2><p>${{teste:'O teste termina em 13/12. Assine para não perder o acesso.',ativo:'Próxima cobrança em 10/01/2027. Você pode cancelar quando quiser.',tolerancia:'O cartão foi recusado. Você segue usando por 3 dias enquanto resolve.',bloqueado:'O prazo acabou. Pague para liberar o acesso na hora.'}[st]}</p></div>${st==='ativo'?'<button class="btn g" data-a="recibo">Ver recibos</button>':`<button class="btn" data-a="pagar" data-v="${p}">${st==='teste'?'Assinar':'Pagar'} por ${brl(PLANOS[p].v)}</button>`}</div>
+ <h2>Planos da plataforma</h2><p class="muted" style="margin:4px 0 16px">Valores de exemplo, por mês.</p><div class="planos">${Object.entries(PLANOS).map(([k,x])=>`<div class="${k===p?'at':''}"><h3>${x.nome}</h3><p class="v num">${brl(x.v)} <small>/mês</small></p><ul>${x.itens.map(i=>`<li>${i}</li>`).join('')}</ul>${k===p?'<b>Seu plano</b>':`<button class="lk" data-a="perfil" data-v="${k}">Ver como ${PERF[k].rot.toLowerCase()}</button>`}</div>`).join('')}</div>`)},
+
+numeros(){const F={7:[322,181,148,61,40],30:[1284,742,611,268,171],90:[3610,2094,1702,779,492]}[S.per],N=['Abriram o cadastro','Criaram a conta','Confirmaram o e-mail','Abriram a assinatura','Pagaram'];
+ const tx=F.map((v,i)=>i?v/F[i-1]:1),pior=tx.indexOf(Math.min(...tx));const ass=Object.values(PLANOS).reduce((a,p)=>a+p.qtd,0),rec=Object.values(PLANOS).reduce((a,p)=>a+p.qtd*p.v,0);
+ const W=[11.2,12.1,12.9,14.4,15.2,16.8,17.9,rec/1000],D=['23/10','30/10','06/11','13/11','20/11','27/11','04/12','10/12'];
+ return pg(cab('Onde as pessoas param','Números de exemplo. Com os dados da sua plataforma, esta tela mostra o próximo passo a melhorar.',seg('per',S.per,[['7','7 dias'],['30','30 dias'],['90','90 dias']]))+
+ `<div class="fatos"><div><b class="num" data-conta="${ass}">${ass}</b><small>assinantes ativos</small></div><div><b class="num" data-conta="${rec.toFixed(0)}" data-pre="R$ ">R$ ${Math.round(rec).toLocaleString('pt-BR')}</b><small>receita por mês</small></div><div><b class="num">${n1(F[4]/F[0]*100)}%</b><small>do cadastro ao pagamento</small></div><div><b class="num">2,8%</b><small>cancelaram no mês</small></div></div>
+ <div class="duo ig"><div><h2>Do cadastro ao pagamento</h2><div class="funil">${F.map((v,i)=>`<div class="f ${i===pior?'pior':''}"><b>${N[i]}</b><b class="num">${v.toLocaleString('pt-BR')}</b><div class="t"><i style="--p:${v/F[0]}"></i></div>${i?`<span class="q">${Math.round(tx[i]*100)}% seguiram${i===pior?'. É aqui que mais gente para.':''}</span>`:''}</div>`).join('')}</div></div>
+ <div><h2>Receita mensal, semana a semana</h2><p class="muted">${D[S.sem]}: <b class="num" style="color:var(--ink)">${brl(W[S.sem]*1000)}</b></p><div class="cols">${W.map((v,i)=>`<button data-a="sem" data-v="${i}" aria-pressed="${i===S.sem}" aria-label="${D[i]}: ${brl(v*1000)}"><i style="--h:${v/21*100}%"></i>${D[i].slice(0,5)}</button>`).join('')}</div>
+ <h2 class="bloco">Assinantes por público</h2><table class="tab mt"><tbody>${Object.values(PLANOS).map(p=>`<tr><td>${p.nome}</td><td class="d num">${p.qtd}</td><td class="d num">${brl(p.qtd*p.v)}</td></tr>`).join('')}</tbody></table></div></div>`)},
+
+pagamentos(){const c=S.cam||{e:['','','',''],x:''},P=[['Operadora avisa',c.t||'Escolha um aviso acima'],['Origem conferida','Só aceita aviso com assinatura válida'],['Banco atualizado','Cada aviso é gravado uma única vez'],['Acesso ajustado',c.x||'A conta muda na mesma hora']];
+ return pg(cab('O acesso acompanha o pagamento','Escolha uma conta, simule um aviso da operadora e veja o acesso dela mudar.')+
+ `<div class="painel"><div class="cab" style="margin:0;align-items:center"><label class="cpo" style="margin:0;flex:0 1 300px"><span>Conta</span><select data-i="alvo">${Object.keys(PLANOS).map(k=>`<option value="${k}" ${k===S.alvo?'selected':''}>${PERF[k].nome}</option>`).join('')}</select></label>${est(S.sub[S.alvo])}</div>
+ <div class="evs">${[['aprovado','Pagamento aprovado'],['recusado','Cartão recusado'],['vencido','Prazo acabou'],['repetido','Aviso repetido'],['falso','Aviso falso']].map(e=>`<button class="btn g p" data-a="ev" data-v="${e[0]}">${e[1]}</button>`).join('')}</div>
+ <div class="cam">${P.map((p,i)=>`<div class="${c.e[i]}"><b>${p[0]}</b><small>${p[1]}</small></div>`).join('')}</div><button class="lk" data-a="verConta">Abrir a plataforma como ${PERF[S.alvo].nome}</button></div>
+ <h2 class="bloco">Avisos recebidos hoje</h2><ul class="lin" aria-live="polite">${S.ev.slice(0,8).map(e=>`<li><span class="num muted">${e.h}</span><div style="flex:1 1 200px"><b>${e.t}</b><small>${e.c}</small></div><span class="est ${e.k}" style="white-space:normal">${e.r}</span></li>`).join('')}</ul>`)},
+
+plataforma(){const ab={api:abaApi,banco:abaBanco,acesso:abaAcesso,saude:abaSaude}[S.aba];
+ return pg(cab('Por dentro da plataforma','A base que sustenta estudantes, navegadores, escolas e empresas. Simulação com dados de exemplo.')+`<div style="margin-bottom:24px;max-width:560px">${seg('aba',S.aba,[['api','API'],['banco','Banco'],['acesso','Acesso'],['saude','Saúde']])}</div>${ab()}`)},
+
+entregas(){const tot=439;return pg(cab('O que entra no ar','Cada novidade começa com poucos usuários. Você vê o resultado e decide se libera para todos.')+`<div class="duo"><div>${['Esta semana','Próxima semana'].map(s=>`<h2 style="margin-top:${s[0]==='E'?0:30}px">${s}</h2><ul class="lin">${S.ent.map((e,i)=>e.s!==s?'':`<li style="display:block"><div class="cab" style="margin:0 0 10px"><div><b>${e.n}</b><small class="num">${e.p?`${Math.round(tot*e.p/100)} de ${tot} assinantes já usam`:'Ainda não liberado'}</small></div>${seg('lib',i+':'+e.p,[0,10,50,100].map(p=>[i+':'+p,p?p+'%':'Não']))}</div>${e.m&&e.p?`<p class="small"><span class="muted">${e.m[0]}:</span> antes ${e.m[1]}, agora <b>${e.m[2]}</b></p>`:'<p class="small muted">O resultado aparece depois de liberar.</p>'}</li>`).join('')}</ul>`).join('')}</div>
+ <div class="painel"><h2>Ideias dos usuários</h2><p>As mais votadas entram na conversa da semana.</p><ul class="lin">${S.ideias.map((d,i)=>[d,i]).sort((a,b)=>b[0].v-a[0].v).map(([d,i])=>`<li><b style="flex:1">${esc(d.n)}</b><button class="btn g p num" data-a="voto" data-v="${i}" aria-label="Votar em ${esc(d.n)}" ${d.eu?'disabled':''}>${d.eu?'Votado':'Votar'}, ${d.v}</button></li>`).join('')}</ul><form data-f="ideia"><label class="cpo"><span>Nova ideia</span><input name="n" maxlength="60" required></label><button class="btn larg">Adicionar ideia</button></form></div></div>`)},
+
+entrar(){const L=S.log;let f;
+ if(L.p==='email')f=`<h1>${L.novo?'Crie sua conta':'Entre na sua conta'}</h1><p class="muted mt">Você recebe um código por e-mail. Não precisa decorar senha.</p><form data-f="email" novalidate>${L.novo?`<label class="cpo"><span>Você é</span><select name="perfil">${Object.keys(PLANOS).map(k=>`<option value="${k}" ${k===S.perfil?'selected':''}>${PERF[k].rot}</option>`).join('')}</select></label>`:''}<label class="cpo"><span>E-mail</span><input name="email" type="email" autocomplete="off" value="${esc(L.email)}" placeholder="voce@exemplo.com" ${L.erro?'aria-invalid="true"':''}></label>${L.erro?`<p class="erro" role="alert">${L.erro}</p>`:''}<button class="btn larg mt">Receber código</button></form><button class="lk mt" data-a="novo">${L.novo?'Já tenho conta':'Criar conta'}</button>`;
+ else if(L.p==='codigo')f=`<h1>Digite o código</h1><p class="muted mt">Enviamos para ${esc(L.email)}. Nesta simulação, o código é <b>482913</b>.</p><form data-f="codigo" novalidate><label class="cpo"><span>Código de 6 números</span><input class="cod num" name="cod" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></label>${L.erro?`<p class="erro" role="alert">${L.erro}</p>`:''}<button class="btn larg mt">Entrar</button></form><button class="lk mt" data-a="volta">Usar outro e-mail</button>`;
+ else f=`${sucessoHtml()}<h1 class="mt">Tudo certo, você entrou</h1><p class="muted mt">Esta sessão fica ativa por 30 dias neste aparelho.</p><button class="btn mt" data-a="abre">Abrir a plataforma</button>`;
+ return pg(`<div class="ent">${img('1540946485063-a40da27545f8','Veleiro clássico navegando com o mar azul ao fundo',false)}<div>${f}</div></div>`)}
+};
+
+/* ---------- abas da plataforma ---------- */
+const EPS=[['GET','/v1/eu','Quem entrou e o que pode usar',()=>({nome:'Lívia Duarte',perfil:'estudante',assinatura:S.sub.estudante,acesso_liberado:S.sub.estudante!=='bloqueado'})],['GET','/v1/trilhas/arrais','Progresso do estudante',()=>({trilha:'arrais-amador',modulos:7,concluidos:S.feitos,proximo:MODS[Math.min(S.feitos,6)][0]})],['POST','/v1/rotas','Salva uma rota planejada',()=>({id:'rota_2207',pontos:S.wps.length,milhas:+calc().mi.toFixed(1),velocidade_nos:S.vel})],['GET','/v1/escolas/12/turmas','Turmas e vagas da escola',()=>S.turmas.slice(0,2).map(t=>({nome:t.n,vagas:t.v,ocupadas:t.o}))],['POST','/v1/avisos/pagamento','Recebe o aviso da operadora',()=>({recebido:true,ultimo:S.ev[0].t,conta:S.ev[0].c,resultado:S.ev[0].r})]];
+function abaApi(){const e=EPS[S.ep];return `<div class="duo ig"><div><h2>API própria</h2><p class="muted">O site, o aplicativo e os parceiros usam os mesmos endereços.</p><div class="mt">${EPS.map((x,i)=>`<button class="ep" data-a="ep" data-v="${i}" aria-pressed="${i===S.ep}"><b>${x[0]}</b><code>${x[1]}</code><small>${x[2]}</small></button>`).join('')}</div></div><div><div class="cab" style="margin:0;align-items:center"><h2>Resposta</h2>${S.jsonPronto?`<span class="est ok num">${e[0]==='POST'?201:200} em ${38+S.ep*9} ms</span>`:'<span class="muted">Consultando</span>'}</div>${S.jsonPronto?`<pre class="json" tabindex="0">${esc(JSON.stringify(e[3](),null,2))}</pre>`:'<span class="sk" style="height:230px;margin-top:12px"></span>'}<button class="btn mt" data-a="ep" data-v="${S.ep}">Testar de novo</button></div></div>`}
+const TB={usuario:[70,40,['id','nome','email único','perfil','criado_em']],assinatura:[210,40,['id','usuario_id → usuario','plano_id → plano','situacao','vale_ate']],plano:[350,40,['id','nome','preco','publico']],rota:[70,130,['id','usuario_id → usuario','nome','milhas','pontos']],pagamento:[210,130,['id','assinatura_id → assinatura','valor','forma','pago_em']],aviso:[350,130,['id','codigo_externo único','pagamento_id → pagamento','recebido_em']],matricula:[70,220,['id','usuario_id → usuario','turma_id → turma','progresso']],turma:[210,220,['id','escola_id → escola','nome','vagas','inicio']],escola:[350,220,['id','nome','cidade','responsavel']],anuncio:[210,310,['id','empresa_id → empresa','titulo','categoria','preco']],empresa:[350,310,['id','nome','cidade','contato']],pedido:[70,310,['id','anuncio_id → anuncio','usuario_id → usuario','mensagem']]};
+const LG=[['usuario','assinatura'],['assinatura','plano'],['usuario','rota'],['assinatura','pagamento'],['pagamento','aviso'],['usuario','matricula'],['matricula','turma'],['turma','escola'],['anuncio','empresa'],['pedido','anuncio'],['usuario','pedido']];
+function abaBanco(){const viz=LG.filter(l=>l.includes(S.tb)).flat();
+ const ln=l=>{const a=TB[l[0]],b=TB[l[1]];return a[0]===b[0]&&b[1]-a[1]>90?`M${a[0]-56} ${a[1]}H8V${b[1]}H${b[0]-56}`:`M${a[0]} ${a[1]}L${b[0]} ${b[1]}`};
+ return `<div class="duo ig"><div><h2>Banco relacional</h2><p class="muted">Toque numa tabela para ver os campos e as ligações.</p><svg class="er mt" viewBox="0 0 420 350" role="group" aria-label="Tabelas do banco e suas ligações">${LG.map(l=>`<path class="${l.includes(S.tb)?'on':''}" d="${ln(l)}"/>`).join('')}${Object.entries(TB).map(([k,t])=>`<g class="${k===S.tb?'on':viz.includes(k)?'viz':''}" data-a="tb" data-v="${k}" role="button" tabindex="0" aria-label="Tabela ${k}"><rect x="${t[0]-56}" y="${t[1]-23}" width="112" height="46" rx="3"/><text x="${t[0]}" y="${t[1]+5}">${k}</text></g>`).join('')}</svg></div>
+ <div class="painel"><h2>${S.tb}</h2><p>${{assinatura:'Diz até quando a pessoa tem acesso.',aviso:'O código externo único impede gravar o mesmo aviso duas vezes.',usuario:'Uma conta só para estudar, navegar e comprar.'}[S.tb]||'Ligada às tabelas marcadas no desenho.'}</p><table class="tab mt"><tbody>${TB[S.tb][2].map(c=>`<tr><td><code>${c}</code></td></tr>`).join('')}</tbody></table></div></div>`}
+function abaAcesso(){return `<div class="duo"><div><h2>Quem pode o quê</h2><p class="muted">A regra vale na tela e na API.</p><div class="rol"><table class="tab mt"><thead><tr><th>Ação</th>${Object.values(PLANOS).map(p=>`<th>${p.nome}</th>`).join('')}</tr></thead><tbody>${Object.entries(S.perm).map(([k,v])=>`<tr><td><b>${k}</b></td>${v.map((x,i)=>`<td><input class="sim" type="checkbox" data-a="perm" data-v="${k}|${i}" ${x?'checked':''} aria-label="${k}: ${Object.values(PLANOS)[i].nome}"></td>`).join('')}</tr>`).join('')}</tbody></table></div></div><div class="painel"><h2>Sessões de Lívia Duarte</h2><p>Encerre um aparelho que ela não reconhece.</p><ul class="lin">${S.ses.map((s,i)=>`<li><div><b>${s.n}</b><small>${s.q}</small></div>${i?`<button class="btn g p" data-a="ses" data-v="${i}">Encerrar</button>`:'<span class="est ok">Atual</span>'}</li>`).join('')}</ul></div></div>`}
+function abaSaude(){return `<div class="fatos"><div><b class="num">99,96%</b><small>no ar em 30 dias</small></div><div><b class="num">128 ms</b><small>resposta média</small></div><div><b class="num">0</b><small>avisos de pagamento na fila</small></div><div><b class="num">03:00</b><small>última cópia de segurança</small></div></div><div class="duo ig"><div><h2>Últimos 30 dias</h2><div class="dias" role="img" aria-label="30 dias, com lentidão de 14 minutos em 21/11">${Array.from({length:30},(_,i)=>`<i class="${i===10?'w':''}"></i>`).join('')}</div><p class="small muted">11/11 a 10/12. Em 21/11 houve 14 minutos de lentidão.</p></div><div class="painel"><h2>Teste de carga</h2><p>Quantas pessoas ao mesmo tempo sem perder velocidade.</p><table class="tab mt"><thead><tr><th>Pessoas ao mesmo tempo</th><th class="d">Resposta</th></tr></thead><tbody>${[[100,'118 ms'],[500,'131 ms'],[2000,'204 ms']].map(l=>`<tr><td class="num">${l[0].toLocaleString('pt-BR')}</td><td class="d num">${l[1]}</td></tr>`).join('')}</tbody></table></div></div>`}
+
+/* ---------- dados da vitrine e do simulado ---------- */
+const ANUN=[{n:'Curso prático de vela para iniciantes',e:'Escola Ponta Norte',l:'Ubatuba',p:'R$ 680',c:'Cursos',f:'1540946485063-a40da27545f8',alt:'Veleiro de casco de madeira em mar aberto',d:'Quatro aulas no mar, em grupos de até quatro pessoas. Colete e material incluídos.'},{n:'Lancha com marinheiro, diária',e:'Porto Sereno',l:'Angra dos Reis',p:'R$ 2.400',c:'Passeios',f:'1605281317010-fe5ffe798166',alt:'Lancha branca navegando em mar azul',d:'Até 10 pessoas, das 9h às 17h. Combustível de um roteiro de 20 milhas incluído.',vi:412,ch:38},{n:'Vaga molhada para lancha',e:'Porto Sereno',l:'Angra dos Reis',p:'R$ 980/mês',c:'Vagas',f:'1562281302-809108fd533c',alt:'Embarcação atracada na marina ao entardecer',d:'Para embarcações de até 32 pés. Água, energia e vigia 24 horas.',vi:655,ch:51},{n:'Batismo de mergulho',e:'Fundo Claro',l:'Arraial do Cabo',p:'R$ 320',c:'Passeios',f:'1544551763-46a013bb70d5',alt:'Mergulhador ao lado de um cardume amarelo',d:'Saída de meio período com instrutor ao lado o tempo todo.'},{n:'Navegação noturna',e:'Escola Ponta Norte',l:'Ubatuba',p:'R$ 450',c:'Cursos',f:'1534447677768-be436bb09401',alt:'Veleiro iluminado sob céu estrelado',d:'Uma noite no mar para praticar luzes, faróis e rumo na agulha.'},{n:'Limpeza e polimento de casco',e:'Convés Serviços Náuticos',l:'Guarujá',p:'R$ 45/pé',c:'Serviços',f:'1559385301-0187cb6eff46',alt:'Convés de embarcação visto de cima',d:'Atendimento na própria marina, com fotos antes e depois.'},{n:'Entrega de embarcação',e:'Rumo Sul Tripulação',l:'Santos',p:'Sob consulta',c:'Serviços',f:'1528154291023-a6525fabe5b4',alt:'Lancha vista de cima em mar verde-escuro',d:'Levamos sua embarcação entre portos do Sudeste e do Sul.'}];
+const agua='<path d="M0 60q20-9 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0M0 190q20-9 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0" fill="none" stroke="var(--sonda)" opacity=".35"/>';
+const seta=(d)=>`<path d="${d}" fill="none" stroke="var(--rota)" stroke-width="3" stroke-dasharray="4 7" stroke-linecap="round"/>`;
+const Q=[{t:'Roda a roda',p:'Duas embarcações a motor vêm de frente uma para a outra. O que fazer?',o:['As duas guinam para boreste','As duas guinam para bombordo','A menor espera a maior passar'],c:0,x:'Em roda a roda, as duas guinam para boreste e passam bombordo com bombordo.',alt:'Dois barcos de frente um para o outro',s:agua+seta('M180 180V60')+barco(180,205,0,'var(--ink)',1.2)+barco(180,42,180,'var(--rota)',1.2)},
+{t:'Rumos cruzados',p:'Outro barco a motor cruza vindo da sua direita. Você é o barco escuro. Quem manobra?',o:['O outro barco','Você, que vê o outro por boreste','Ninguém, os dois mantêm o rumo'],c:1,x:'Quem tem o outro pelo seu boreste dá passagem, e evita cruzar pela proa dele.',alt:'Barco escuro subindo e outro barco vindo da direita',s:agua+seta('M140 180V50')+seta('M280 95H70')+barco(140,200,0,'var(--ink)',1.2)+barco(306,95,-90,'var(--rota)',1.2)},
+{t:'Balizas de entrada',p:'No Brasil, ao entrar no porto vindo do mar, de que lado ficam as balizas encarnadas?',o:['Por bombordo','Tanto faz, se o canal for largo','Por boreste'],c:2,x:'O Brasil segue a Região B da IALA. Na entrada, encarnada por boreste e verde por bombordo.',alt:'Barco entrando em um canal entre baliza verde à esquerda e encarnada à direita',s:agua+seta('M180 180V30')+'<path d="M82 85h30v42H82zM82 155h24v34H82z" fill="#1F7A4D" stroke="var(--ink)" stroke-width="2"/><path d="M262 80l18 47h-36zM264 150l15 39h-30z" fill="#C5283D" stroke="var(--ink)" stroke-width="2"/>'+barco(180,205,0,'var(--ink)',1.2)},
+{t:'Luzes de navegação',p:'À noite, você vê a luz verde de outra embarcação. Que lado dela está virado para você?',o:['Bombordo','Boreste','Popa'],c:1,x:'A luz verde fica em boreste, a encarnada em bombordo e a branca de alcançado na popa.',alt:'Barco à noite com luz verde acesa',s:'<rect width="360" height="250" fill="#0B2230"/><path d="M0 175q20-8 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0v75H0z" fill="#12394D"/><path d="M80 140h190c18 0 28-8 36-18l-18 54H100z" fill="#274F63"/><path d="M130 140v-34h74l22 34z" fill="#376579"/><circle cx="268" cy="134" r="26" fill="#35D08A" opacity=".25"/><circle cx="268" cy="134" r="8" fill="#35D08A"/><circle cx="165" cy="72" r="5" fill="#fff"/><path d="M165 76v30" stroke="#7FA3B3" stroke-width="3"/>'},
+{t:'Sinal sonoro',p:'Uma embarcação a motor à sua vista dá um apito curto. O que ela está dizendo?',o:['Estou guinando para boreste','Estou dando atrás','Preciso de ajuda'],c:0,x:'Um apito curto é guinada para boreste. Dois, para bombordo. Três, máquinas dando atrás.',alt:'Barco emitindo ondas de som',s:agua+barco(110,135,90,'var(--ink)',1.5)+'<g fill="none" stroke="var(--rota)" stroke-width="5" stroke-linecap="round"><path d="M178 110q16 25 0 50"/><path d="M206 92q28 43 0 86" opacity=".7"/><path d="M236 74q40 61 0 122" opacity=".4"/></g>'}];
+
+/* ---------- rota ---------- */
+const MI=.02;
+/** Soma as pernas da rota e confere terra e fundo raso ao longo de cada uma. */
+function calc(){const svg=$('#mapa'),te=$$('[data-terra]',svg||document),ra=$$('[data-raso]',svg||document);let mi=0;const pn=[];
+ for(let i=1;i<S.wps.length;i++){const a=S.wps[i-1],b=S.wps[i],dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy),r=(Math.atan2(dx,-dy)*180/Math.PI+360)%360;let t=false,f=false;
+  if(svg&&te.length)for(let k=0;k<=d;k+=5){const p=svg.createSVGPoint();p.x=a[0]+dx*k/d;p.y=a[1]+dy*k/d;if(te.some(x=>x.isPointInFill(p))){t=true;break}if(k>0&&ra.some(x=>x.isPointInStroke(p)))f=true}
+  mi+=d*MI;pn.push({d:d*MI,r,t,f})}
+ return {mi,pn}}
+const dur=h=>{const m=Math.round(h*60);return `${Math.floor(m/60)}h${String(m%60).padStart(2,'0')}`};
+function pintaRota(so){const g=$('#camada');if(!g)return;const c=calc();
+ const ln=c.pn.map((p,i)=>`<path class="rota ${p.t||(p.f&&S.cal+.5>2.1)?'ruim':''}" d="M${S.wps[i]}L${S.wps[i+1]}"/>`).join('');
+ if(so){$('#linhas').innerHTML=ln;$$('.wp').forEach((w,i)=>w.setAttribute('transform',`translate(${S.wps[i]})`))}
+ else g.innerHTML=`<g id="linhas">${ln}</g>`+S.wps.map((w,i)=>`<g class="wp" data-w="${i}" transform="translate(${w})"><circle class="alvo" r="24"/><circle class="p" r="13"/><text y="5">${i+1}</text></g>`).join('');
+ const h=c.mi/S.vel,l=h*S.cons,te=c.pn.findIndex(p=>p.t),fr=c.pn.findIndex(p=>p.f&&S.cal+.5>2.1);
+ const av=S.wps.length<2?'<div class="av bom"><b>Rota vazia.</b> Toque na água para marcar a partida e o destino.</div>':te>=0?`<div class="av" role="alert"><b>A perna ${te+1} passa sobre terra.</b> Arraste o ponto ${te+2} para contornar.</div>`:fr>=0?`<div class="av" role="alert"><b>Pouca água na perna ${fr+1}.</b> O trecho tem 2,1 m e seu calado é ${n1(S.cal)} m.</div>`:'<div class="av bom"><b>Rota livre.</b> Nenhuma perna passa por terra nem por fundo raso demais.</div>';
+ const x=$('#leitura');if(!$('#lt')){x.innerHTML=`<div id="lt"></div>${[['vel','Velocidade',5,30,1],['cons','Consumo',5,80,1],['cal','Calado',.3,2.5,.1]].map(r=>`<label class="desl"><span>${r[1]} <b class="num" id="o-${r[0]}"></b></span><input type="range" data-i="${r[0]}" min="${r[2]}" max="${r[3]}" step="${r[4]}" value="${S[r[0]]}"></label>`).join('')}<div id="lp"></div>`}
+ $('#lt').innerHTML=av+`<div class="leit"><div><small>Distância</small><b class="num">${n1(c.mi)} mi</b></div><div><small>Tempo</small><b class="num">${dur(h)}</b></div><div><small>Leve</small><b class="num">${Math.ceil(l*3)} L</b></div></div><p class="small muted">Combustível pela regra dos terços: ida, volta e reserva.</p>`;
+ $('#o-vel').textContent=S.vel+' nós';$('#o-cons').textContent=S.cons+' L/h';$('#o-cal').textContent=n1(S.cal)+' m';
+ if(!so||!$('#lp').innerHTML)$('#lp').innerHTML='';
+ $('#lp').innerHTML=`<table class="tab"><thead><tr><th>Perna</th><th>Rumo</th><th>Distância</th><th></th></tr></thead><tbody>${c.pn.map((p,i)=>`<tr><td><b>${i+1} a ${i+2}</b></td><td class="num">${String(Math.round(p.r)%360).padStart(3,'0')}°</td><td class="num">${n1(p.d)} mi</td><td class="d"><button class="lk" data-a="tira" data-v="${i+1}" aria-label="Remover o ponto ${i+2}">Remover</button></td></tr>`).join('')}</tbody></table><div class="evs"><button class="btn" data-a="salvaRota" ${te>=0||S.wps.length<2?'disabled':''}>Salvar no diário</button><button class="btn g" data-a="limpaRota">Limpar rota</button></div>`}
+function ligaCarta(){const svg=$('#mapa');if(!svg||!$('#camada'))return;let ar=null;
+ const pt=e=>{const m=svg.getScreenCTM().inverse(),p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(m),v=svg.viewBox.baseVal;return [Math.round(Math.max(v.x+10,Math.min(v.x+v.width-10,q.x))),Math.round(Math.max(v.y+10,Math.min(v.y+v.height-10,q.y)))]};
+ svg.addEventListener('pointerdown',e=>{const w=e.target.closest('.wp');if(w){ar=+w.dataset.w;svg.setPointerCapture(e.pointerId);e.preventDefault()}});
+ svg.addEventListener('pointermove',e=>{if(ar===null)return;S.wps[ar]=pt(e);pintaRota(true)});
+ const solta=()=>{if(ar!==null){ar=null;svg.dataset.arr='1';setTimeout(()=>delete svg.dataset.arr,60)}};svg.addEventListener('pointerup',solta);svg.addEventListener('pointercancel',solta);
+ svg.addEventListener('click',e=>{if(svg.dataset.arr||e.target.closest('.wp'))return;if(e.target.matches('.terra')){toast('Aí é terra. Toque na água.');return}if(S.wps.length>7){toast('A rota aceita até 8 pontos.');return}S.wps.push(pt(e));pintaRota()});
+ pintaRota()}
+function ligaTrilha(){const b=$('#barco'),p=$('#feita');if(!b)return;const f=S.feitos,fim=PT[Math.min(f,6)];
+ const por=(x,y,a)=>b.setAttribute('transform',`translate(${x+24} ${y-22}) rotate(${a})`);
+ if(S.visto===f||REDUZ||!p.getTotalLength()){por(fim[0],fim[1],35);S.visto=f;return}
+ const L=p.getTotalLength(),de=S.visto===false?0:L*.72;S.visto=f;const t0=performance.now();
+ (function an(t){if(!b.isConnected)return;const k=Math.min(1,Math.max(0,(t-t0-150)/900)),e=1-Math.pow(1-k,3),q=p.getPointAtLength(de+(L-de)*e);por(q.x,q.y,35);if(k<1)requestAnimationFrame(an)})(t0)}
+
+/* ---------- pintura ---------- */
+/** Desenha a tela pedida e o menu do perfil atual. Chamada pelo roteador do kit. */
+window.pintar=function(id){if(!T[id])id='estudar';S.tela=id;
+ if(id!=='entrar'&&!PERF[S.perfil].menu.includes(id))S.perfil=Object.keys(PERF).find(k=>PERF[k].menu.includes(id));
+ const P=PERF[S.perfil];
+ $('.nav').innerHTML=P.menu.map(m=>`<a href="#${m}" data-tela="${m}">${TIT[m]}</a>`).join('');
+ $('.bar').innerHTML=P.menu.map(m=>`<button type="button" data-tela="${m}">${ico(m)}${TIT[m]}</button>`).join('');
+ $('#perfis').innerHTML='<span>Ver como</span>'+Object.entries(PERF).map(([k,p])=>`<button type="button" data-a="perfil" data-v="${k}" aria-pressed="${k===S.perfil}">${p.rot}</button>`).join('');
+ $$('.tela').forEach(t=>{t.innerHTML=t.dataset.tela===id?T[id]():''});
+ if(id==='carta')ligaCarta();if(id==='estudar')ligaTrilha()};
+function re(){const a=document.activeElement,k=a&&a.dataset?[a.dataset.a,a.dataset.v,a.dataset.i,a.selectionStart]:[];const t=$(`.tela[data-tela="${S.tela}"]`);t.innerHTML=T[S.tela]();if(S.tela==='carta')ligaCarta();if(S.tela==='estudar')ligaTrilha();
+ const n=k[2]?$(`[data-i="${k[2]}"]`,t):k[0]?$$(`[data-a="${k[0]}"]`,t).find(x=>x.dataset.v===k[1]):null;if(n){n.focus({preventScroll:true});if(k[2]&&n.type==='search')n.setSelectionRange(k[3],k[3])}}
+const atual=id=>{if(S.tela===id){pintar(id);$$('.nav a,.bar button').forEach(b=>b.dataset.tela===id&&b.setAttribute('aria-current','page'))}else ir(id)};
+
+/* ---------- ações ---------- */
+function aviso(perfil,tipo,anima){const c=PERF[perfil].nome,M={aprovado:['Pagamento aprovado','ativo','Acesso liberado até 10/01','ok'],recusado:['Cartão recusado','tolerancia','Acesso mantido por 3 dias','warn'],vencido:['Prazo acabou','bloqueado','Acesso pausado','bad'],repetido:['Aviso repetido',null,'Já processado, nada mudou','neu'],falso:['Aviso sem assinatura válida',null,'Recusado, nada mudou','bad']}[tipo];
+ const fecha=()=>{if(M[1])S.sub[perfil]=M[1];S.ev.unshift({h:hora(),t:M[0],c,r:M[2],k:M[3],id:++idEv})};
+ if(!anima){fecha();return}
+ const alvo=tipo==='falso'?['ok','bad','','']:tipo==='repetido'?['ok','ok','bad','']:['ok','ok','ok','ok'];if(tipo==='repetido')alvo[2]='ok';
+ S.cam={t:M[0],e:['','','',''],x:''};const meu=S.cam;let i=0;(function p(){if(S.cam!==meu)return;if(i<4&&alvo[i]){meu.e[i]=alvo[i];i++;if(S.tela==='pagamentos')re();setTimeout(p,REDUZ?0:260);return}meu.x=M[2];fecha();if(S.tela==='pagamentos')re()})()}
+function qr(){let r='',s=7;for(let y=0;y<21;y++)for(let x=0;x<21;x++){const c=(x<7&&y<7)||(x>13&&y<7)||(x<7&&y>13);s=(s*73+41)%1009;if(!c&&s%2)r+=`M${x} ${y}h1v1h-1z`}const o=(x,y)=>`<path d="M${x} ${y}h7v7h-7zM${x+1} ${y+1}v5h5v-5z" fill-rule="evenodd"/><path d="M${x+2} ${y+2}h3v3h-3z"/>`;return `<svg viewBox="0 0 21 21" class="qr" role="img" aria-label="QR de exemplo" fill="#10283A"><path d="${r}"/>${o(0,0)}${o(14,0)}${o(0,14)}</svg>`}
+const checkout=(p,f)=>`<h3>Plano ${PLANOS[p].nome}</h3><p class="muted">${brl(PLANOS[p].v)} por mês. Simulação, nada é cobrado.</p><div class="mt">${seg('forma',p+':'+f,[[p+':pix','Pix'],[p+':cartao','Cartão']])}</div>${f==='pix'?`${qr()}<p class="small muted" style="text-align:center">QR de exemplo</p>`:'<p class="mt">No sistema real, os dados do cartão ficam no ambiente da operadora e não passam pela plataforma.</p><p class="av bom mt">Cartão de teste com final 4242</p>'}<button class="btn larg mt" data-a="paga" data-v="${p}">Simular pagamento</button><button class="lk" data-fecha style="width:100%;text-align:center">Agora não</button>`;
+const A={
+ perfil(v){S.perfil=v;atual(PERF[v].menu[0])},
+ mod(v){v=+v;const A2=[['Partes do barco','Cabos e nós','Motor e painel'],['Região B da IALA','Sinais laterais','Perigo isolado'],['Luzes de bordos','Luz de alcançado','Apitos'],['Roda a roda','Rumos cruzados','Alcançando outro barco'],['Coletes','Incêndio a bordo','Homem ao mar'],['Ler a previsão','Vento e ondas','Marés'],['Simulado completo','Documentos','Dia da prova']][v];abrirSheet(`<h3>${MODS[v][0]}</h3><ul class="lin">${A2.map(a=>`<li><b>${a}</b>${v<S.feitos?'<span class="est ok">Vista</span>':'<span class="muted">6 min</span>'}</li>`).join('')}</ul><button class="btn larg mt" ${v===S.feitos||v<S.feitos?'data-a="simNovo"':'data-fecha'}>${v<=S.feitos?'Fazer o simulado':'Fechar'}</button>`)},
+ simNovo(){if($('#sheet.on'))fecharSheet();S.q=0;S.resp=[];S.fim=false;atual('simulado')},
+ resp(v){S.resp[S.q]=+v;re()},
+ seg(){if(S.q<4){S.q++;re()}else{S.fim=true;if(S.resp.filter((r,i)=>r===Q[i].c).length>=4&&S.feitos<6)S.feitos++;S.alunos[0].p=Math.round((S.feitos+.5)/7*100);re()}scrollTo(0,0)},
+ atalho(){S.wps=[[345,192],[376,236],[540,352]];pintaRota();toast('A perna 2 cruza a ilha.')},
+ tira(v){S.wps.splice(+v,1);pintaRota()},limpaRota(){S.wps=[];pintaRota()},
+ salvaRota(){const c=calc();S.diario.unshift({n:`Rota planejada com ${S.wps.length} pontos`,d:'12/12/2026',mi:c.mi,h:dur(c.mi/S.vel),ob:`Velocidade de ${S.vel} nós.`});S.perfil='navegador';toast('Rota salva no diário');ir('diario')},
+ chk(v,e){S.chk[v]=e.checked;if(Object.values(S.chk).filter(Boolean).length===5)toast('Checklist completo. Boa saída.')},
+ cat(v){S.cat=v;re()},fa(v){S.fa=v;re()},limpa(){S.bv='';S.cat='Tudo';re()},
+ verAn(v){const a=ANUN[v];abrirSheet(`${a.f?`<div class="an"><div class="ft">${img(a.f,a.alt,false)}</div></div>`:''}<h3 class="mt">${esc(a.n)}</h3><p class="muted">${esc(a.e)}, ${a.l}</p><p class="mt">${esc(a.d)}</p><p class="mt" style="font:800 24px var(--f-d)">${a.p}</p><a class="btn larg mt" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('Olá! Vi "'+a.n+'" na plataforma e quero saber mais.')}">Chamar no WhatsApp</a><button class="lk" data-fecha style="width:100%;text-align:center">Voltar à vitrine</button>`)},
+ novoAn(){abrirSheet(`<h3>Criar anúncio</h3><form data-f="anuncio"><label class="cpo"><span>O que você oferece</span><input name="n" required maxlength="50"></label><label class="cpo"><span>Categoria</span><select name="c"><option>Cursos</option><option>Passeios</option><option>Vagas</option><option>Serviços</option></select></label><label class="cpo"><span>Preço em reais</span><input name="p" inputmode="numeric" required></label><button class="btn larg">Publicar anúncio</button></form>`)},
+ matr(v){abrirSheet(`<h3>Matricular aluno</h3><form data-f="matricula"><label class="cpo"><span>Nome</span><input name="n" required maxlength="40" autocomplete="off"></label><label class="cpo"><span>Turma</span><select name="t">${S.turmas.map((t,i)=>t.o<t.v?`<option value="${i}" ${String(i)===v?'selected':''}>${t.n}, ${t.v-t.o} vagas</option>`:'').join('')}</select></label><button class="btn larg">Matricular</button></form>`)},
+ aula(v){S.aulas[v]=true;re();toast('Barco confirmado')},lembra(v){S.alunos[v].s='estudando';re();toast(`Lembrete enviado para ${S.alunos[v].n}`)},
+ respPed(v){const p=S.pedidos[v];abrirSheet(`<h3>Responder ${p.n}</h3><p class="mt">${p.t}</p><form data-f="resposta"><input type="hidden" name="i" value="${v}"><label class="cpo"><span>Sua resposta</span><input name="r" required value="Olá! Temos sim. Quer que eu reserve?"></label><button class="btn larg">Enviar resposta</button></form>`)},
+ pagar(v){abrirSheet(checkout(v,'pix'))},forma(v){const [p,f]=v.split(':');$('#sh-c').innerHTML=checkout(p,f)},
+ paga(v,b){b.disabled=true;b.textContent='Aguardando a operadora';setTimeout(()=>{aviso(v,'aprovado');$('#sh-c').innerHTML=`${sucessoHtml()}<h3 class="mt" tabindex="-1">Pagamento confirmado</h3><p class="mt">O acesso já está liberado. O aviso aparece em Gestão, na tela Pagamentos.</p><button class="btn larg mt" data-fecha>Continuar</button>`;re()},REDUZ?0:900)},
+ recibo(){const p=PLANOS[S.perfil];abrirSheet(`<h3>Recibos</h3><ul class="lin">${['10/12/2026','10/11/2026','10/10/2026'].map(d=>`<li><b class="num">${d}</b><span class="num">${brl(p.v)}</span><span class="est ok">Pago</span></li>`).join('')}</ul><button class="btn larg mt" data-fecha>Fechar</button>`)},
+ per(v){S.per=v;re()},sem(v){S.sem=+v;re()},ev(v){aviso(S.alvo,v,true)},verConta(){S.perfil=S.alvo;ir({estudante:'simulado',navegador:'diario',escola:'alunos',empresa:'pedidos'}[S.alvo])},
+ aba(v){S.aba=v;re()},ep(v){S.ep=+v;S.jsonPronto=false;re();setTimeout(()=>{S.jsonPronto=true;if(S.tela==='plataforma'&&S.aba==='api')re()},REDUZ?0:420)},tb(v){S.tb=v;re()},
+ perm(v,e){const [k,i]=v.split('|');S.perm[k][i]=e.checked?1:0;toast('Permissão atualizada')},ses(v){S.ses.splice(+v,1);re();toast('Sessão encerrada')},
+ lib(v){const [i,p]=v.split(':');S.ent[i].p=+p;re();toast(+p?`Liberado para ${p}%`:'Novidade recolhida')},voto(v){const d=S.ideias[v];d.v++;d.eu=1;re()},
+ novo(){S.log.novo=!S.log.novo;S.log.erro='';re()},volta(){S.log.p='email';S.log.erro='';re()},abre(){S.log.p='email';atual(PERF[S.perfil].menu[0])},
+ entrar(){S.log.p='email';S.log.erro='';ir('entrar')}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&A[b.dataset.a])A[b.dataset.a](b.dataset.v,b)});
+document.addEventListener('keydown',e=>{const b=e.target.closest&&e.target.closest('g[data-a]');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();A[b.dataset.a](b.dataset.v,b)}});
+document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.i;if(!k)return;S[k]=e.target.type==='range'?+e.target.value:e.target.value;if(['vel','cons','cal'].includes(k))pintaRota(true);else{if(k==='alvo')S.cam=null;re()}});
+const FO={
+ email(d){S.log.email=d.get('email').trim();if(!/^\S+@\S+\.\S+$/.test(S.log.email)){S.log.erro='Confira o e-mail. Falta o @ ou o final.';re();return}if(d.get('perfil'))S.perfil=d.get('perfil');S.log.erro='';S.log.p='codigo';re();$('[name=cod]').focus()},
+ codigo(d){if(d.get('cod')!=='482913'){S.log.erro='Código diferente do enviado. Digite 482913.';re();$('[name=cod]').focus();return}S.log.erro='';S.log.p='ok';if(S.perfil==='gestao')S.perfil='estudante';re()},
+ anuncio(d){const p=d.get('p').trim();ANUN.unshift({n:d.get('n'),e:PERF[S.perfil].nome,l:S.perfil==='escola'?'Ubatuba':'Angra dos Reis',p:/^\d+$/.test(p)?'R$ '+(+p).toLocaleString('pt-BR'):esc(p),c:d.get('c'),d:'Anúncio novo, criado agora.'});S.cat='Tudo';S.bv='';fecharSheet();toast('Anúncio publicado');if(S.tela==='vitrine')re();else ir('vitrine')},
+ matricula(d){const t=+d.get('t');S.turmas[t].o++;S.alunos.unshift({n:d.get('n'),t,p:0,s:'estudando'});fecharSheet();re();toast('Aluno matriculado')},
+ resposta(d){S.pedidos[d.get('i')].s='respondido';fecharSheet();re();toast('Resposta enviada')},
+ ideia(d){S.ideias.push({n:d.get('n'),v:1,eu:1});re();toast('Ideia adicionada')}};
+document.addEventListener('submit',e=>{const f=e.target.dataset.f;if(!f)return;e.preventDefault();FO[f](new FormData(e.target))});
+addEventListener('resize',()=>{const m=$('#mapa');if(m)m.setAttribute('viewBox',vb())});
+})();
+</script>
+<!-- KIT:beacon ===== telemetria própria (sem IP, sem user-agent); ?_i=1 desliga. Trocar só o nome padrão. ===== -->
+<!-- /KIT:beacon -->
+</body>
+</html>

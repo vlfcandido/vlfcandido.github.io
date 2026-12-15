@@ -1,0 +1,1259 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- KIT:head -->
+<title>Quintal, jogos para sessão · protótipo</title>
+<link rel="canonical" href="https://vlfcandido.github.io/trabalhos/jogos-sessao-exemplo/">
+<meta name="description" content="Plataforma de jogos psicológicos e neuropsicológicos para sessões com crianças e adolescentes: jogo no navegador para conduzir pelo Meet ou Zoom, catálogo com acesso por psicóloga e sala por link.">
+<meta name="theme-color" content="#3D3FB5">
+<meta property="og:title" content="Quintal, jogos para sessão · protótipo">
+<meta property="og:description" content="Plataforma de jogos psicológicos e neuropsicológicos para sessões com crianças e adolescentes: jogo no navegador para conduzir pelo Meet ou Zoom, catálogo com acesso por psicóloga e sala por link.">
+<meta property="og:image" content="https://vlfcandido.github.io/trabalhos/jogos-sessao-exemplo/og.png">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="https://vlfcandido.github.io/trabalhos/jogos-sessao-exemplo/favicon.svg">
+<link rel="apple-touch-icon" href="https://vlfcandido.github.io/trabalhos/jogos-sessao-exemplo/apple-touch-icon.png">
+<!-- Fontes: escolha por projeto (nunca repetir o par do projeto anterior). Sem fonte externa, vale a pilha do sistema. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
+<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","yvd0mxjdrs");clarity("set","prototipo","jogos-sessao-exemplo");try{if(/[?&]_i=1(&|$)/.test(location.search)||localStorage.getItem("_i")==="1")clarity("set","interno","1")}catch(e){}</script>
+<!-- /KIT:head -->
+<style>
+/* KIT:tokens ===== TROCAR POR PROJETO: cores, fontes, espaço, raio, sombra. Não reaproveite a paleta de outro cliente. ===== */
+:root{
+  --bg:#FAF3E3;--surface:#FFFDF8;--surface2:#F2E8D2;--ink:#1E2440;--muted:#595E7B;--line:#E0D4B8;
+  --brand:#3D3FB5;--brand-ink:#FFFFFF;--brand-soft:#E3E4FA;--accent:#E8603C;
+  --ok:#1F7A4F;--ok-soft:#D8F0E2;--warn:#8F5600;--warn-soft:#FCEBC6;--bad:#BF3A21;--bad-soft:#FBE1D9;
+  --bar-bg:#FFFDF8;--bar-ink:#1E2440;
+  --milho:#F4B93E;--folha:#35A073;--ceu-soft:#DCEBFB;--sombra:#1E2440;
+  --f-d:"Baloo 2",ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif;   /* títulos */
+  --f-t:"Lexend",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;   /* texto */
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:40px;--s7:72px;
+  --r-s:10px;--r-m:18px;--r-l:26px;--r-p:999px;
+  --shadow:4px 4px 0 var(--sombra);
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --head:60px;     /* altura do cabeçalho (usada no scroll-padding) */
+  --barra:60px;    /* altura da barra inferior mobile */
+  color-scheme:light;
+}
+/* /KIT:tokens */
+/* KIT:tema ===== claro/escuro: escuro automático, com botão que força (data-theme) ===== */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#14172A;--surface:#1D2138;--surface2:#272C48;--ink:#F5EFDF;--muted:#A8ADC8;--line:#363C5E;
+  --brand:#9A9CFF;--brand-ink:#11132B;--brand-soft:#2B2E63;--accent:#FF8763;
+  --ok:#62D39A;--ok-soft:#163626;--warn:#FFC266;--warn-soft:#3B2B0E;--bad:#FF8A73;--bad-soft:#40190F;
+  --bar-bg:#1D2138;--bar-ink:#F5EFDF;--folha:#2B7F5C;--ceu-soft:#1C2F4B;--sombra:#05060D;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#14172A;--surface:#1D2138;--surface2:#272C48;--ink:#F5EFDF;--muted:#A8ADC8;--line:#363C5E;
+  --brand:#9A9CFF;--brand-ink:#11132B;--brand-soft:#2B2E63;--accent:#FF8763;
+  --ok:#62D39A;--ok-soft:#163626;--warn:#FFC266;--warn-soft:#3B2B0E;--bad:#FF8A73;--bad-soft:#40190F;
+  --bar-bg:#1D2138;--bar-ink:#F5EFDF;--folha:#2B7F5C;--ceu-soft:#1C2F4B;--sombra:#05060D;color-scheme:dark}
+/* /KIT:tema */
+/* KIT:base ===== reset e tipografia ===== */
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scrollbar-gutter:stable}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--f-t);overflow-x:hidden;padding-bottom:84px}
+h1,h2,h3{font-family:var(--f-d);margin:0;line-height:1.1;letter-spacing:-.01em}
+h1{font-size:clamp(32px,6vw,56px)}h2{font-size:clamp(26px,4vw,38px)}h3{font-size:20px}
+p{margin:0}a{color:inherit}img,svg{display:block;max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:4px}
+[tabindex="-1"]:focus{outline:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 16px}
+@media(min-width:760px){.wrap{padding:0 32px}}
+.muted{color:var(--muted)}.small{font-size:14px}.mt{margin-top:var(--s4)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);padding:var(--s5);box-shadow:var(--shadow)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:var(--r-p);border:1px solid transparent;font-weight:700;text-decoration:none;background:var(--brand);color:var(--brand-ink);transition:transform .15s var(--ease)}
+.btn:active{transform:scale(.97)}
+.btn.g{background:transparent;color:var(--ink);border-color:var(--line)}
+.ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* /KIT:base */
+/* KIT:faixa ===== faixa do autor, cabeçalho enxuto, marca d'água ===== */
+.byline{background:var(--accent);color:#fff;font-size:13px;text-align:center;padding:6px 16px;line-height:1.3}
+.byline a{color:inherit;font-weight:700;text-underline-offset:3px}
+.top{position:sticky;top:0;z-index:50;height:var(--head);background:var(--bar-bg);color:var(--bar-ink)}
+.top .wrap{display:flex;align-items:center;gap:12px;height:100%}
+.top .logo{font:800 18px/1 var(--f-d);text-decoration:none;margin-right:auto}
+.nav{display:none;gap:4px}
+.nav a{text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:600;font-size:15px;opacity:.8}
+.nav a[aria-current="page"]{opacity:1;background:rgba(255,255,255,.14)}
+@media(min-width:900px){.nav{display:flex}}
+.tbtn{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:transparent;color:inherit;display:grid;place-items:center}
+.wm{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:45;overflow:hidden}
+.wm span{font-family:var(--f-d);font-weight:800;font-size:clamp(34px,8.5vw,120px);letter-spacing:-.03em;white-space:nowrap;color:var(--ink);opacity:.06;transform:rotate(-26deg);user-select:none}
+/* /KIT:faixa */
+/* KIT:snap ===== scroll snap suave (proximity) com folga do cabeçalho ===== */
+html{scroll-padding-top:calc(var(--head) + 8px)}
+@media(max-width:899px){
+  html{scroll-snap-type:y proximity}
+  .snap{scroll-snap-align:start;scroll-snap-stop:normal}
+}
+/* /KIT:snap */
+/* KIT:router ===== telas e troca travada ===== */
+.tela{display:none}.tela.on{display:block}
+.tela>section{padding:var(--s6) 0}
+html.trocando,html.trocando body,html.folha,html.folha body{overflow:hidden;overscroll-behavior:none}
+html.trocando body{touch-action:none;pointer-events:none}
+#view{transition:opacity .14s ease-in}
+#view.sai{opacity:0}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}
+/* /KIT:router */
+/* KIT:barra ===== barra inferior mobile no polegar, com área segura ===== */
+.bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:55;background:var(--surface);border-top:1px solid var(--line);padding:4px 2px env(safe-area-inset-bottom);box-shadow:0 -8px 24px -16px rgba(0,0,0,.4)}
+.bar button{flex:1;min-height:calc(var(--barra) - 8px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:none;border:0;border-radius:var(--r-s);font-size:12px;font-weight:600;color:var(--muted)}
+.bar button[aria-current="page"]{color:var(--brand)}
+body{padding-bottom:calc(var(--barra) + env(safe-area-inset-bottom) + 8px)}
+@media(min-width:900px){.bar{display:none}body{padding-bottom:84px}}
+/* /KIT:barra */
+/* KIT:assinatura ===== assinatura do desenvolvedor: elemento visual + motivo próprio do projeto ===== */
+.sig{display:inline-flex;align-items:center;gap:14px;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-p);padding:8px 22px 8px 8px}
+.sig-m{width:46px;height:46px;border-radius:50%;background:var(--bar-bg);display:grid;place-items:center;flex:none;color:var(--bar-ink)}
+.sig-m span{font:800 17px/1 var(--f-d);letter-spacing:-.04em}
+.sig small{display:block;font-size:12px;color:var(--muted);line-height:1.2}
+.sig b{display:block;font:700 18px/1.2 var(--f-d)}
+.sig em{font-style:normal;font-size:13px;color:var(--brand);font-weight:700}
+/* /KIT:assinatura */
+/* KIT:whatsapp ===== botão flutuante (número fica só no href; nunca escrito em texto) ===== */
+.dev{position:fixed;isolation:isolate;right:16px;bottom:16px;z-index:60;display:flex;align-items:center;gap:10px;text-decoration:none;background:var(--ink);color:var(--bg);border-radius:var(--r-p);padding:7px 18px 7px 7px;box-shadow:0 12px 30px -10px rgba(0,0,0,.45)}
+.dev .wa-c{width:40px;height:40px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;flex:none}
+.dev .wa-c svg{width:24px;height:24px}
+.dev b{display:block;font:700 15px/1.15 var(--f-d)}
+.dev small{display:block;font-size:11.5px;opacity:.7;line-height:1.2}
+@media(max-width:899px){.dev{right:12px;bottom:calc(var(--barra) + 12px + env(safe-area-inset-bottom));padding:5px}.dev span:last-child{display:none}}
+/* /KIT:whatsapp */
+/* KIT:rodape */
+footer{padding:var(--s6) 0 var(--s6);border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
+.aviso-med{flex-basis:100%;margin:0;font-size:12px;opacity:.85}
+/* /KIT:rodape */
+/* KIT:sheet ===== bottom sheet genérico (no desktop vira modal centralizado) ===== */
+.sh-bg{position:fixed;inset:0;background:rgba(10,10,14,.5);z-index:79;opacity:0;pointer-events:none;transition:opacity .22s}
+.sh-bg.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:80;background:var(--surface);border-radius:var(--r-l) var(--r-l) 0 0;padding:12px 16px calc(20px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .28s var(--ease);max-height:86vh;overflow:auto;visibility:hidden}
+.sheet.on{transform:none;visibility:visible}
+.sheet .grip{width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 12px}
+@media(min-width:900px){.sheet{left:50%;right:auto;bottom:auto;top:50%;width:min(520px,92vw);border-radius:var(--r-l);transform:translate(-50%,-46%);opacity:0}.sheet.on{transform:translate(-50%,-50%);opacity:1}.sheet .grip{display:none}}
+/* /KIT:sheet */
+/* KIT:anim ===== utilitários de animação (só quando html.anim; reduced-motion desliga tudo) ===== */
+html.anim .rv{opacity:0;transform:translateY(14px);transition:opacity .5s var(--ease),transform .5s var(--ease);transition-delay:calc(var(--i,0)*70ms)}
+html.anim .rv.in{opacity:1;transform:none}
+.barra-g{height:10px;border-radius:5px;background:var(--surface2);overflow:hidden}
+.barra-g i{display:block;height:100%;width:var(--w,50%);background:var(--brand);border-radius:5px}
+html.anim .barra-g i{width:0;transition:width .9s var(--ease) .1s}
+html.anim .rv.in .barra-g i,html.anim .barra-g.in i{width:var(--w,50%)}
+.sucesso{width:72px;height:72px;border-radius:50%;background:var(--ok-soft);color:var(--ok);display:grid;place-items:center}
+.sucesso svg{width:38px;height:38px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+html.anim .sucesso{animation:pop .45s var(--ease)}
+html.anim .sucesso path{stroke-dasharray:30;stroke-dashoffset:30;animation:draw .45s var(--ease) .25s forwards}
+@keyframes pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+@keyframes draw{to{stroke-dashoffset:0}}
+.toast{position:fixed;left:50%;bottom:calc(var(--barra) + 76px);transform:translate(-50%,40px);opacity:0;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:var(--r-p);z-index:100;transition:.25s;font-size:15px;pointer-events:none}
+.toast.on{transform:translate(-50%,0);opacity:1}
+/* /KIT:anim */
+/* KIT:skeleton */
+.sk{display:block;border-radius:var(--r-s);background:linear-gradient(90deg,var(--surface2) 25%,var(--line) 37%,var(--surface2) 63%);background-size:400% 100%;animation:sk 1.3s ease infinite;min-height:1em}
+@keyframes sk{0%{background-position:100% 50%}100%{background-position:0 50%}}
+/* /KIT:skeleton */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* PROJETO: estilos próprios abaixo desta linha */
+
+/* ===== Quintal: cara de jogo de tabuleiro. Contorno em tinta, sombra dura, papel creme. ===== */
+h1{font-weight:800;font-size:clamp(31px,5vw,48px);line-height:1.04}
+h2{font-weight:800;font-size:clamp(24px,3.4vw,32px)}
+h3{font-weight:800}
+.byline{background:var(--ink);color:var(--bg)}
+.wm span{opacity:.05}
+
+/* cabeçalho de papel, com linha de tinta */
+.top{border-bottom:2px solid var(--ink)}
+.top .logo{display:flex;align-items:center;gap:10px;font:800 26px/1 var(--f-d);color:var(--ink)}
+.top .logo svg{width:36px;height:36px;flex:none}
+.top .logo small{display:block;font:400 12px/1.2 var(--f-t);color:var(--muted);margin-top:1px}
+.nav{gap:2px}
+.nav a{opacity:1;font:700 15px/1 var(--f-t);padding:9px 12px;border-radius:12px;border:2px solid transparent;color:var(--ink)}
+.nav a[aria-current="page"]{background:var(--milho);border-color:var(--ink);color:#1E2440}
+.tbtn{border:2px solid var(--ink);width:42px;height:42px}
+.quem{display:none;align-items:center;gap:8px;font-size:14px;line-height:1.2;padding:3px 14px 3px 3px;border:2px solid var(--ink);border-radius:var(--r-p);background:var(--bg)}
+.quem svg{width:32px;height:32px;flex:none}
+.quem b{display:block}
+.quem small{display:block;color:var(--ok);font-weight:700;font-size:12px}
+@media(min-width:1180px){.quem{display:flex}}
+.bar{border-top:2px solid var(--ink)}
+.bar button{font-weight:700}
+.bar button[aria-current="page"]{color:var(--ink);background:var(--milho)}
+:root[data-theme="dark"] .bar button[aria-current="page"]{color:#1E2440}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bar button[aria-current="page"]{color:#1E2440}}
+
+/* botões: tecla de brinquedo */
+.btn{border-radius:14px;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--sombra);font:700 16px/1.1 var(--f-t);min-height:48px;padding:0 20px;transition:transform .12s var(--ease),box-shadow .12s var(--ease)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--sombra)}
+.btn.g{background:var(--surface);color:var(--ink);border-color:var(--ink)}
+.btn.am{background:var(--milho);color:#1E2440}
+.btn.p{min-height:42px;padding:0 14px;font-size:14.5px;box-shadow:2px 2px 0 var(--sombra);border-radius:12px}
+.btn[disabled]{opacity:.45;box-shadow:none;cursor:default;transform:none}
+.lk{background:none;border:0;padding:8px 2px;min-height:44px;font-weight:700;color:var(--brand);text-decoration:underline;text-underline-offset:4px}
+.lead{font-size:18px;line-height:1.5;color:var(--muted);max-width:54ch;margin-top:12px}
+.nota{font-size:14px;color:var(--muted)}
+.selo{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:3px 10px;border-radius:var(--r-p);border:1.5px solid var(--ink);background:var(--bg);white-space:nowrap}
+.selo.ok{background:var(--ok-soft);color:var(--ok);border-color:var(--ok)}
+.selo.warn{background:var(--warn-soft);color:var(--warn);border-color:var(--warn)}
+.selo.bad{background:var(--bad-soft);color:var(--bad);border-color:var(--bad)}
+.selo.mudo{color:var(--muted);border-color:var(--muted)}
+
+/* ===== CATÁLOGO ===== */
+.tela>section.abre{padding:26px 0 6px}
+.abre .wrap{display:grid;gap:26px}
+.ola{font:700 18px/1 var(--f-d);color:var(--brand);margin-bottom:8px}
+.acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.prox{position:relative;margin-top:44px;background:var(--milho);color:#1E2440;border:2px solid var(--ink);border-radius:var(--r-l);padding:18px 18px 20px;box-shadow:6px 6px 0 var(--sombra)}
+.prox .bem{position:absolute;right:16px;top:-66px;width:80px;height:87px}
+.prox h2{font-size:19px}
+.prox .quemp{display:flex;align-items:center;gap:12px;margin-top:12px}
+.prox .quemp svg{width:52px;height:52px;flex:none}
+.prox .quemp b{display:block;font:800 22px/1.1 var(--f-d)}
+.prox .quemp span{font-size:15px}
+.prox p{margin-top:12px;font-size:15.5px;line-height:1.45}
+.prox .btn{margin-top:16px;background:#1E2440;color:#FFFDF8;border-color:#1E2440;box-shadow:none}
+@media(min-width:900px){.tela>section.abre{padding:44px 0 12px}.abre .wrap{grid-template-columns:1.2fr .8fr;gap:56px;align-items:center}.prox{margin-top:30px}}
+
+.tela>section.cat{padding:30px 0 20px}
+.cat-cab{display:grid;gap:12px;margin-bottom:16px}
+.filtros{display:flex;gap:8px;overflow-x:auto;margin:0 -16px;padding:2px 16px 8px;scrollbar-width:none}
+.filtros::-webkit-scrollbar{display:none}
+.filtros button{flex:none;min-height:42px;padding:0 15px;border-radius:var(--r-p);border:2px solid var(--ink);background:var(--surface);font-weight:700;font-size:14.5px}
+.filtros button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+@media(min-width:760px){.filtros{margin:0;padding:2px 0 8px;flex-wrap:wrap}}
+.grade{display:grid;gap:18px}
+@media(min-width:640px){.grade{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.grade{grid-template-columns:repeat(3,1fr);gap:22px}}
+.jg{display:flex;flex-direction:column;background:var(--surface);border:2px solid var(--ink);border-radius:20px;overflow:hidden}
+.jg[hidden]{display:none}
+.jg.vivo{box-shadow:5px 5px 0 var(--sombra)}
+.jg-arte{border-bottom:2px solid var(--ink);line-height:0}
+.jg-arte svg{width:100%;height:auto}
+.jg-c{padding:14px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.jg h3{font-size:24px}
+.dom{align-self:flex-start;font-size:13px;font-weight:700;padding:3px 10px;border-radius:var(--r-p);background:var(--brand-soft);color:var(--brand)}
+.jg p{font-size:15.5px;line-height:1.45}
+.meta{display:flex;flex-wrap:wrap;gap:4px 14px;list-style:none;margin:2px 0 0;padding:0;font-size:14px;color:var(--muted)}
+.jg-b{display:flex;align-items:center;gap:14px;margin-top:auto;padding-top:8px}
+.jg.convite{background:var(--brand);color:var(--brand-ink);position:relative}
+.jg.convite .jg-c{padding:22px 20px 20px;justify-content:flex-end}
+.jg.convite .bem{width:78px;height:85px;margin-bottom:4px}
+.jg.convite h3{font-size:27px}
+@media(min-width:1000px){
+  .jg.dest{grid-column:1/-1;flex-direction:row}
+  .jg.dest .jg-arte{flex:0 0 54%;border-bottom:0;border-right:2px solid var(--ink);background:#35A073}
+  .jg.dest .jg-c{justify-content:center;padding:24px 30px;gap:10px}
+  .jg.dest .jg-b{margin-top:6px}
+  .jg.dest h3{font-size:34px}
+  .jg.dest p{font-size:17px}
+}
+
+.tela>section.recentes{padding:24px 0 44px}
+.ses{list-style:none;margin:14px 0 0;padding:0;border:2px solid var(--ink);border-radius:20px;background:var(--surface);overflow:hidden}
+.ses li{display:grid;grid-template-columns:auto 1fr auto;gap:4px 12px;padding:14px 16px;border-top:1.5px dashed var(--line);align-items:start}
+.ses li:first-child{border-top:0}
+.ses li.nova{background:var(--ok-soft)}
+.ses .ini{grid-row:span 2;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:800 20px/1 var(--f-d);border:2px solid var(--ink);color:#1E2440;padding-top:2px}
+.ses .q b{display:block}
+.ses .q span{font-size:14.5px;color:var(--muted)}
+.ses .ini{grid-column:1}
+.ses .q{grid-column:2;grid-row:1}
+.ses .dt{grid-column:3;grid-row:1;font-size:13.5px;color:var(--muted);white-space:nowrap;padding-top:2px}
+.ses .ob{grid-column:2/4;grid-row:2;font-size:14.5px;line-height:1.4}
+@media(min-width:900px){.ses li{grid-template-columns:auto 1fr 1.5fr auto;align-items:center;gap:16px}.ses .ini{grid-row:1}.ses .ob{grid-column:3;grid-row:1}.ses .dt{grid-column:4;padding-top:0}}
+
+/* ficha do jogo (sheet) */
+.ficha h3{font-size:26px}
+.ficha dl{margin:14px 0 0;display:grid;gap:12px}
+.ficha dt{font-weight:700;font-size:14px;color:var(--brand)}
+.ficha dd{margin:2px 0 0;line-height:1.45}
+.ficha ol{margin:4px 0 0;padding-left:20px}
+.ficha .pe{margin-top:16px;padding-top:14px;border-top:1.5px dashed var(--line);display:grid;gap:12px}
+
+/* ===== JOGO: Correio do Quintal ===== */
+.tela>section.sj{padding:18px 0 44px}
+.volta{background:none;border:0;padding:0;min-height:44px;font-weight:700;color:var(--brand);display:inline-flex;align-items:center;gap:6px}
+.sj-sub{color:var(--muted);margin-top:6px}
+.mesa{display:grid;gap:24px;margin-top:16px}
+@media(min-width:1000px){.mesa{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:start;gap:28px}}
+.rot{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;margin-bottom:8px;min-height:42px;line-height:1.25}
+.rot .ico{width:18px;height:18px}
+.rot .btn{margin-left:auto;flex:none}
+.palco{position:relative;border:2px solid var(--ink);border-radius:26px;box-shadow:6px 6px 0 var(--sombra);background:linear-gradient(var(--ceu-soft),var(--surface) 72%);overflow:hidden;overflow:clip;min-height:560px;display:flex}
+.palco::after{content:"";position:absolute;left:-6%;right:-6%;bottom:-34px;height:100px;background:var(--folha);border-top:2px solid var(--ink);border-radius:50%/60% 60% 0 0}
+.palco-in{position:relative;z-index:1;width:100%;max-width:600px;margin:0 auto;padding:16px 14px 34px;display:flex;flex-direction:column}
+.palco:fullscreen{border:0;border-radius:0;align-items:center}
+.palco:fullscreen .palco-in{min-height:560px}
+@media(min-width:1100px){.palco:fullscreen .palco-in{zoom:1.35}}
+.est{display:none}
+.est.on{display:flex;flex-direction:column;flex:1}
+.fala-l{display:flex;align-items:flex-end;gap:10px}
+.bem{width:92px;height:100px;flex:none}
+.bem.p{width:62px;height:67px}
+.balao{background:var(--surface);border:2.5px solid var(--ink);border-radius:18px 18px 18px 4px;padding:12px 14px;font-size:17px;line-height:1.35;flex:1;min-height:52px}
+.balao b{background:var(--milho);color:#1E2440;padding:0 6px;border-radius:6px}
+.niveis{display:grid;gap:10px;margin:18px 0 16px}
+@media(min-width:620px){.niveis{grid-template-columns:repeat(3,1fr)}}
+.niveis button{text-align:left;background:var(--surface);border:2.5px solid var(--ink);border-radius:16px;padding:11px 14px 12px;display:grid;gap:1px;align-content:start}
+.niveis b{font:800 20px/1.15 var(--f-d)}
+.niveis span{font-weight:700;font-size:15.5px}
+.niveis small{color:var(--muted);font-size:13.5px;line-height:1.35;margin-top:2px}
+.niveis button[aria-checked="true"]{background:var(--milho);color:#1E2440;box-shadow:3px 3px 0 var(--sombra)}
+.niveis button[aria-checked="true"] small{color:#1E2440}
+#p-ini .btn{align-self:center;margin-bottom:54px;min-width:220px}
+.topo-j{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;font-weight:700}
+.chip-regra{background:var(--surface);border:2px solid var(--ink);border-radius:var(--r-p);padding:4px 12px}
+.barra-j{height:8px;border-radius:4px;background:var(--surface);border:1.5px solid var(--ink);overflow:hidden;margin:8px 0 12px}
+.barra-j i{display:block;height:100%;width:0;background:var(--brand);transition:width .3s var(--ease)}
+.vez-carta{display:grid;place-items:center;padding:16px 0 4px;min-height:182px}
+.carta{width:116px;height:146px;background:#FFFDF8;border:2.5px solid #1E2440;border-radius:16px;box-shadow:4px 4px 0 #1E2440;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:4px 6px;padding:10px;transform:rotate(-3deg)}
+.carta svg{width:40px;height:40px}
+.carta.mini{width:100%;max-width:76px;height:auto;aspect-ratio:1;box-shadow:none;transform:none;border-width:2px;border-radius:12px;padding:6px;gap:2px 3px}
+.carta.mini svg{width:22px;height:22px}
+@media(min-width:620px){.carta.mini{max-width:96px;padding:8px;gap:3px 4px}.carta.mini svg{width:27px;height:27px}}
+.carta.entra{animation:chega .35s var(--ease)}
+.carta.vai{animation:vai .6s var(--ease) forwards}
+.carta.treme{animation:treme .45s}
+@keyframes chega{from{opacity:0;transform:translateY(-26px) rotate(8deg)}to{opacity:1;transform:rotate(-3deg)}}
+@keyframes vai{to{opacity:0;transform:translateY(96px) scale(.4)}}
+@keyframes treme{20%{transform:translateX(-9px) rotate(-6deg)}40%{transform:translateX(9px) rotate(1deg)}60%{transform:translateX(-6px) rotate(-5deg)}80%{transform:translateX(5px) rotate(-2deg)}}
+.caixas{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:auto;padding-top:30px;margin-bottom:28px}
+.caixa{position:relative;background:var(--surface);border:2.5px solid var(--ink);border-radius:46px 46px 14px 14px;padding:32px 8px 12px;display:flex;flex-direction:column;align-items:center;gap:10px;box-shadow:0 5px 0 var(--sombra);transition:transform .12s,background .2s}
+.caixa:active{transform:translateY(3px);box-shadow:0 2px 0 var(--sombra)}
+.caixa .num{position:absolute;top:-20px;left:50%;transform:translateX(-50%);width:42px;height:42px;border-radius:50%;background:var(--brand);color:var(--brand-ink);border:2.5px solid var(--ink);font:800 24px/1 var(--f-d);display:grid;place-items:center;padding-top:3px}
+.caixa .boca{width:62%;height:8px;border-radius:4px;background:var(--ink)}
+.caixa::after{content:"";position:absolute;left:50%;bottom:-33px;width:14px;height:28px;transform:translateX(-50%);background:#8A5A3B;border:2.5px solid var(--ink);border-top:0;z-index:-1}
+.caixa.ok{background:var(--ok-soft)}
+.caixa.nao{background:var(--bad-soft)}
+.pausa{position:absolute;inset:0;z-index:3;background:color-mix(in srgb,var(--surface) 92%,transparent);display:none;place-content:center;justify-items:center;text-align:center;gap:10px;padding:24px}
+.pausa.on{display:grid}
+.pausa b{font:800 30px/1.1 var(--f-d)}
+#p-fim{align-items:center;text-align:center;justify-content:center;gap:14px;padding-bottom:60px}
+#p-fim .bem{width:120px;height:130px}
+#p-fim h2{font-size:32px}
+#p-fim p{font-size:18px;max-width:30ch}
+
+.painel{background:var(--surface);border:2px dashed var(--ink);border-radius:22px;padding:16px}
+.painel h2{font-size:21px}
+.pac{display:flex;align-items:center;gap:12px;padding:12px 0 14px;border-bottom:1.5px dashed var(--line)}
+.pac svg{width:46px;height:46px;flex:none}
+.pac b{display:block;font:800 20px/1.1 var(--f-d)}
+.pac span{font-size:14px;color:var(--muted)}
+.regra-a{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:14px}
+.regra-a strong{font:800 28px/1 var(--f-d);color:var(--brand)}
+.regra-a span{font-size:14px;color:var(--muted)}
+.cont{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.cont div{border:2px solid var(--ink);border-radius:12px;padding:9px 4px 7px;text-align:center;background:var(--bg)}
+.cont b{display:block;font:800 27px/1 var(--f-d)}
+.cont span{display:block;font-size:12px;color:var(--muted);line-height:1.2;margin-top:2px}
+.cont .ant{background:var(--warn-soft)}
+.ctl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.painel h3{font-size:16px;margin-top:18px;font-family:var(--f-t);font-weight:700}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tags button{min-height:38px;padding:0 12px;border-radius:var(--r-p);border:1.5px solid var(--ink);background:var(--bg);font-size:13.5px;font-weight:700}
+.tags button:active{background:var(--milho);color:#1E2440}
+.marc{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px;font-size:13.5px}
+.marc li{background:var(--brand-soft);color:var(--brand);border-radius:8px;padding:2px 8px;font-weight:700}
+.painel textarea{display:block;width:100%;min-height:74px;margin-top:8px;border:2px solid var(--ink);border-radius:12px;padding:10px 12px;background:var(--bg);resize:vertical;line-height:1.4}
+.logj{list-style:none;margin:8px 0 0;padding:0;font-size:14px;display:grid;gap:6px}
+.logj li{display:flex;gap:8px;align-items:center;line-height:1.3}
+.logj .selo{font-size:12px;padding:1px 8px}
+.logj .vazio{color:var(--muted)}
+.painel>.nota{margin-top:16px;padding-top:12px;border-top:1.5px dashed var(--line)}
+.resumo dl{display:grid;grid-template-columns:1fr auto;gap:8px 12px;margin:12px 0 0}
+.resumo dt{color:var(--muted)}
+.resumo dd{margin:0;font-weight:700;text-align:right}
+.resumo .txt{margin-top:12px;font-size:15px;line-height:1.45}
+.resumo .ctl{grid-template-columns:1fr}
+@media(min-width:420px){.resumo .ctl{grid-template-columns:1fr 1fr}}
+
+/* ===== SALA POR LINK ===== */
+.tela>section.ss{padding:26px 0 44px}
+.sala-link{display:grid;gap:14px;border:2px solid var(--ink);border-radius:20px;background:var(--surface);padding:16px;margin-top:20px}
+.url{font:700 clamp(13px,3.6vw,16px)/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:var(--bg);border:2px dashed var(--ink);border-radius:12px;padding:12px 14px;overflow-wrap:anywhere}
+.entrou{display:flex;align-items:center;gap:8px;font-size:14.5px;color:var(--ok);font-weight:700;margin-top:10px}
+.entrou i{width:10px;height:10px;border-radius:50%;background:var(--ok);flex:none}
+.sala-link .acoes{margin-top:0}
+@media(min-width:900px){.sala-link{grid-template-columns:1fr auto;align-items:center;padding:20px}}
+.como-testar{margin-top:18px;font-size:15px;background:var(--brand-soft);color:var(--ink);border-radius:14px;padding:12px 14px;line-height:1.45}
+.aparelhos{display:grid;gap:24px;margin-top:20px}
+@media(min-width:900px){.aparelhos{grid-template-columns:1fr 1fr;gap:36px}}
+.ap{border:3px solid var(--ink);border-radius:32px;background:var(--surface);padding:14px 14px 16px;box-shadow:6px 6px 0 var(--sombra)}
+.ap.theo{background:var(--ceu-soft)}
+.ap-cab{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.ap-cab svg{width:42px;height:42px;flex:none}
+.ap-cab b{display:block;line-height:1.15}
+.ap-cab small{color:var(--muted);font-size:13px}
+.vez{margin-left:auto;font-size:13px;font-weight:700;padding:5px 11px;border-radius:var(--r-p);border:2px solid var(--ink);background:var(--bg);white-space:nowrap}
+.vez.sua{background:var(--milho);color:#1E2440}
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.mc{aspect-ratio:4/5;border:2.5px solid var(--ink);border-radius:12px;background:var(--brand);display:grid;place-items:center;align-content:center;gap:1px;padding:3px;min-width:0}
+.mc i{width:46%;aspect-ratio:1;border-radius:50%;border:2.5px dashed color-mix(in srgb,var(--brand-ink) 60%,transparent)}
+.mc.aberta{background:#FFFDF8;border-color:#1E2440}
+.mc.achada{background:var(--ok-soft);border-style:dashed}
+.mc svg{width:68%}
+.mc span{font-size:11.5px;font-weight:700;color:#1E2440;line-height:1.1}
+.mc.achada span{color:var(--ink)}
+.ap-pe{margin-top:12px;display:grid;gap:10px}
+.placar{font-size:14px;color:var(--muted)}
+.perg{background:var(--milho);color:#1E2440;border:2px solid var(--ink);border-radius:14px;padding:10px 12px;font-size:15.5px;line-height:1.4}
+.perg small{display:block;font-weight:700;font-size:12.5px;margin-bottom:2px}
+.perg.calma{background:var(--bg);color:var(--muted);border-style:dashed;font-size:14.5px}
+.recado{font:700 18px/1.25 var(--f-d);text-align:center;padding:4px 0}
+.ap-pe .ctl{margin-top:0}
+
+/* ===== ACESSOS · HOTMART ===== */
+.tela>section.sa{padding:26px 0 44px}
+.fluxo{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px;counter-reset:f}
+@media(min-width:900px){.fluxo{grid-template-columns:repeat(4,1fr);gap:14px}}
+.fluxo li{position:relative;border:2px solid var(--ink);border-radius:16px;padding:12px 14px 14px 58px;background:var(--surface);transition:opacity .3s,background .3s;min-height:64px}
+.fluxo li::before{counter-increment:f;content:counter(f);position:absolute;left:12px;top:12px;width:34px;height:34px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font:800 19px/1 var(--f-d);background:var(--milho);color:#1E2440;padding-top:2px}
+.fluxo b{display:block;line-height:1.25}
+.fluxo span{font-size:14px;color:var(--muted);line-height:1.35;display:block;margin-top:2px}
+.fluxo.rodando li{opacity:.4}
+.fluxo.rodando li.feito{opacity:1;background:var(--ok-soft)}
+.fluxo.rodando li.feito::before{content:"✓";background:var(--ok);color:#fff}
+.sim{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:18px}
+.num3{display:grid;grid-template-columns:repeat(3,1fr);margin-top:26px;border-block:2px solid var(--ink)}
+.num3 div{padding:14px 10px 12px;text-align:center}
+.num3 div+div{border-left:1.5px dashed var(--ink)}
+.num3 b{display:block;font:800 36px/1 var(--f-d)}
+.num3 span{font-size:13.5px;color:var(--muted);line-height:1.25;display:block;margin-top:2px}
+.sa h2{margin-top:32px}
+.ass{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+.ass li{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;border:2px solid var(--ink);border-radius:16px;background:var(--surface);padding:12px 14px}
+.ass li.nova{background:var(--ok-soft)}
+.ass .n b{display:block}
+.ass .n span{font-size:13.5px;color:var(--muted)}
+.ass .pl{grid-column:1/3;font-size:14.5px}
+.ass .pl small{color:var(--muted);font-size:13.5px}
+.ass .btn{grid-column:1/3;justify-self:start}
+@media(min-width:900px){.ass li{grid-template-columns:1.1fr 1.5fr 190px 124px;gap:16px;padding:12px 16px}.ass .pl,.ass .btn{grid-column:auto}.ass .st{order:3;justify-self:start}.ass .btn{order:4;justify-self:stretch}}
+.prod{display:grid;gap:14px;margin-top:14px}
+@media(min-width:760px){.prod{grid-template-columns:1fr 1fr}}
+.prod div{border-radius:18px;padding:16px 18px;border:2px solid var(--ink)}
+.prod .a{background:var(--brand);color:var(--brand-ink)}
+.prod .b{background:var(--surface)}
+.prod b{font:800 21px/1.15 var(--f-d);display:block}
+.prod p{font-size:15px;line-height:1.45;margin-top:6px}
+.prod small{display:block;margin-top:10px;font-size:13.5px;opacity:.85}
+.privado{margin-top:26px;display:flex;gap:14px;align-items:flex-start;background:var(--surface2);border-radius:18px;padding:16px 18px;line-height:1.5}
+.privado svg{width:30px;height:30px;flex:none;margin-top:2px}
+
+/* ===== ETAPAS ===== */
+.tela>section.se{padding:26px 0 48px}
+.etapas{display:grid;gap:18px;margin-top:24px}
+@media(min-width:900px){.etapas{grid-template-columns:1.25fr 1fr;gap:22px}.et1{grid-row:span 2}}
+.et{border:2px solid var(--ink);border-radius:22px;padding:20px;background:var(--surface)}
+.et1{background:var(--milho);color:#1E2440;box-shadow:6px 6px 0 var(--sombra);position:relative}
+.et-bem{display:none}
+@media(min-width:900px){.et-bem{display:block;position:absolute;right:22px;bottom:16px;width:112px;height:121px}}
+.et .qual{font:800 16px/1 var(--f-d);display:inline-block;background:var(--ink);color:var(--bg);border-radius:8px;padding:5px 10px 3px}
+.et1 .qual{background:#1E2440;color:#FFFDF8}
+.et h2{font-size:27px;margin-top:10px}
+.et p{margin-top:8px;line-height:1.5}
+.et ul{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:9px}
+.et li{display:grid;grid-template-columns:22px 1fr;gap:8px;line-height:1.4;font-size:15.5px}
+.et li::before{content:"";width:18px;height:18px;margin-top:2px;border-radius:5px;border:2px solid currentColor;background:linear-gradient(currentColor,currentColor) center/8px 8px no-repeat}
+.et .sim-r{margin-top:16px;background:#FFFDF8;border:2px solid #1E2440;border-radius:14px;padding:12px 14px;font-weight:700;line-height:1.4}
+.et .lk{margin-top:8px}
+.separa{margin-top:18px;font-size:15.5px;line-height:1.5;max-width:62ch}
+.se h2.sec{margin-top:44px}
+.trilha{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:0;counter-reset:t}
+.trilha li{position:relative;padding:0 0 22px 56px;counter-increment:t;line-height:1.45}
+.trilha li::before{content:counter(t);position:absolute;left:0;top:0;width:38px;height:38px;border-radius:12px;border:2px solid var(--ink);background:var(--surface);display:grid;place-items:center;font:800 20px/1 var(--f-d);padding-top:2px;transform:rotate(-4deg)}
+.trilha li:nth-child(even)::before{transform:rotate(5deg);background:var(--brand-soft)}
+.trilha li::after{content:"";position:absolute;left:18px;top:42px;bottom:2px;border-left:2.5px dotted var(--ink)}
+.trilha li:last-child{padding-bottom:0}
+.trilha li:last-child::after{display:none}
+.trilha b{display:block;font-size:17px}
+.trilha span{color:var(--muted)}
+@media(min-width:900px){.trilha{grid-template-columns:repeat(4,1fr);gap:22px}.trilha li{padding:52px 0 0}.trilha li::after{left:46px;right:-18px;top:19px;bottom:auto;border-left:0;border-top:2.5px dotted var(--ink)}}
+.duv{margin-top:16px;border:2px solid var(--ink);border-radius:20px;background:var(--surface);overflow:hidden}
+.duv details{border-top:1.5px dashed var(--line)}
+.duv details:first-child{border-top:0}
+.duv summary{list-style:none;cursor:pointer;padding:15px 48px 15px 18px;font-weight:700;position:relative;min-height:52px}
+.duv summary::-webkit-details-marker{display:none}
+.duv summary::after{content:"+";position:absolute;right:18px;top:50%;transform:translateY(-50%);font:800 26px/1 var(--f-d);color:var(--brand)}
+.duv details[open] summary::after{content:"–"}
+.duv details p{padding:0 18px 16px;line-height:1.5;max-width:70ch}
+
+footer{border-top:2px solid var(--ink)}
+.sig{border:2px solid var(--ink)}
+.sig-m{background:var(--milho);border:2px solid var(--ink)}
+.sig-m svg{width:30px;height:30px}
+</style>
+</head>
+<body>
+<!-- KIT:faixa-html -->
+<div class="byline">Protótipo de Vinicius Candido · <a href="https://vlfcandido.github.io" target="_blank" rel="noopener">ver portfólio</a></div>
+<div class="wm" aria-hidden="true"><span>PROTÓTIPO · Vinicius Candido</span></div>
+<!-- /KIT:faixa-html -->
+<!-- KIT:whatsapp-html -->
+<!-- Trocar só o texto depois de ?text= (codificado). O número fica apenas neste href. -->
+<a class="dev" href="https://wa.me/5545936180413?text=Oi%2C%20Vinicius%21%20Vi%20o%20prot%C3%B3tipo%20de%20plataforma%20de%20jogos%20para%20sess%C3%B5es%20e%20quero%20conversar." target="_blank" rel="noopener" aria-label="Falar com o Vinicius, desenvolvedor do protótipo, pelo WhatsApp"><span class="wa-c"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.4 4.8 5-1.3A9.8 9.8 0 1 0 12 2.2zm0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.8 2c0 1.2.9 2.3 1 2.5.1.2 1.7 2.6 4.2 3.6 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3z"/></svg></span><span><b>Falar com o Vinicius</b><small>quem fez este protótipo</small></span></a>
+<!-- /KIT:whatsapp-html -->
+<!-- KIT:cabecalho -->
+<header class="top" role="banner"><div class="wrap">
+  <a class="logo" href="#catalogo" data-tela="catalogo" aria-label="Quintal, jogos para sessão: ir ao catálogo"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#marca"/></svg><span>Quintal<small>jogos para sessão</small></span></a>
+  <nav class="nav" aria-label="Principal"><a href="#catalogo" data-tela="catalogo">Catálogo</a><a href="#jogo" data-tela="jogo">Jogar</a><a href="#sala" data-tela="sala">Sala por link</a><a href="#acessos" data-tela="acessos">Acessos</a><a href="#como-funciona" data-tela="como-funciona">Como funciona</a></nav>
+  <span class="quem"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#bia"/></svg><span><b>Beatriz Nogueira</b><small>neuropsicóloga · dona do catálogo</small></span></span>
+  <button class="tbtn" id="tema" type="button" aria-label="Alternar tema claro e escuro"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+</div></header>
+<!-- /KIT:cabecalho -->
+
+<main id="view">
+<!-- KIT:telas ===== uma <div class="tela" data-tela="id" data-titulo="..."> por tela; a primeira leva class="on" ===== -->
+<!-- Arte do projeto: marca, mascote (Bem, o bem-te-vi carteiro), avatares e rostos das emoções. Tudo desenhado em SVG. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <clipPath id="cm"><rect width="40" height="40" rx="11"/></clipPath>
+    <clipPath id="ca"><rect x="1" y="1" width="46" height="46" rx="14"/></clipPath>
+  </defs>
+  <symbol id="marca" viewBox="0 0 40 40"><g clip-path="url(#cm)"><rect width="40" height="40" fill="#3D3FB5"/><circle cx="27" cy="15" r="8" fill="#F4B93E"/><path d="M-2 30q10-11 21-5t23-4v21H-2z" fill="#35A073"/><path d="M7 31v-8l5.5-4.5 5.5 4.5v8z" fill="#FFFDF8"/><rect x="11" y="26" width="3" height="5" fill="#E8603C"/></g><rect x="1" y="1" width="38" height="38" rx="10" fill="none" stroke="#1E2440" stroke-width="2"/></symbol>
+  <symbol id="bem" viewBox="0 0 120 130">
+    <path d="M50 117v9M45 126h9M70 117v9M66 126h9" stroke="#C9772B" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <path d="M32 96l-18 13 21-1z" fill="#8A5A3B" stroke="#1E2440" stroke-width="2.5" stroke-linejoin="round"/>
+    <ellipse cx="60" cy="84" rx="30" ry="35" fill="#F7CF4D" stroke="#1E2440" stroke-width="2.5"/>
+    <path d="M31 74c-7 12-5 29 6 38 2-14 2-27-6-38z" fill="#8A5A3B" stroke="#1E2440" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M89 74c7 12 5 29-6 38-2-14-2-27 6-38z" fill="#8A5A3B" stroke="#1E2440" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M41 62l40 42" stroke="#3D3FB5" stroke-width="5" stroke-linecap="round"/>
+    <rect x="68" y="95" width="28" height="20" rx="4" fill="#E8603C" stroke="#1E2440" stroke-width="2.5"/>
+    <path d="M70.5 98l11.5 8 11.5-8" stroke="#1E2440" stroke-width="2" fill="none" stroke-linejoin="round"/>
+    <circle cx="60" cy="42" r="25" fill="#FFFDF8" stroke="#1E2440" stroke-width="2.5"/>
+    <path d="M35.7 36h48.6l.5 9.5H35.2z" fill="#1E2440"/>
+    <circle cx="50" cy="40.7" r="4.3" fill="#fff"/><circle cx="70" cy="40.7" r="4.3" fill="#fff"/>
+    <circle cx="50.8" cy="41.2" r="2" fill="#1E2440"/><circle cx="70.8" cy="41.2" r="2" fill="#1E2440"/>
+    <path d="M54 50h12l-6 9z" fill="#4A4F6E" stroke="#1E2440" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M37 30a23.5 23.5 0 0 1 46 0z" fill="#3D3FB5" stroke="#1E2440" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M32 30.5h56" stroke="#1E2440" stroke-width="5.5" stroke-linecap="round"/>
+    <circle cx="60" cy="20" r="4" fill="#F4B93E" stroke="#1E2440" stroke-width="2"/>
+  </symbol>
+  <symbol id="theo" viewBox="0 0 48 48"><g clip-path="url(#ca)"><rect width="48" height="48" fill="#BFDAF7"/><path d="M6 50c1-11 8-17 18-17s17 6 18 17z" fill="#35A073" stroke="#1E2440" stroke-width="2"/><circle cx="24" cy="22" r="10.5" fill="#E9B98F" stroke="#1E2440" stroke-width="2"/><path d="M13 21c-1-9 5-13 11-13s12 4 11 13c-3-5-6-6-11-6s-8 1-11 6z" fill="#4A2E1F" stroke="#1E2440" stroke-width="2" stroke-linejoin="round"/><circle cx="20.3" cy="23" r="1.4" fill="#1E2440"/><circle cx="27.7" cy="23" r="1.4" fill="#1E2440"/><path d="M20.5 27.5q3.5 3 7 0" stroke="#1E2440" stroke-width="1.7" fill="none" stroke-linecap="round"/></g><rect x="1" y="1" width="46" height="46" rx="14" fill="none" stroke="#1E2440" stroke-width="2"/></symbol>
+  <symbol id="bia" viewBox="0 0 48 48"><g clip-path="url(#ca)"><rect width="48" height="48" fill="#F9D9A0"/><path d="M11 40c-3-12-2-30 13-32 15 2 16 20 13 32z" fill="#2B1E2E" stroke="#1E2440" stroke-width="2" stroke-linejoin="round"/><path d="M6 50c1-11 8-16 18-16s17 5 18 16z" fill="#3D3FB5" stroke="#1E2440" stroke-width="2"/><circle cx="24" cy="22" r="9.5" fill="#C98F68" stroke="#1E2440" stroke-width="2"/><path d="M14.5 21c1-7 5-10 9.5-10s8.5 3 9.5 10c-4-1-7-3-9.5-6-2.5 3-5.5 5-9.5 6z" fill="#2B1E2E"/><circle cx="20.5" cy="23" r="1.4" fill="#1E2440"/><circle cx="27.5" cy="23" r="1.4" fill="#1E2440"/><path d="M20.5 27q3.5 2.8 7 0" stroke="#1E2440" stroke-width="1.7" fill="none" stroke-linecap="round"/></g><rect x="1" y="1" width="46" height="46" rx="14" fill="none" stroke="#1E2440" stroke-width="2"/></symbol>
+  <symbol id="e-alegria" viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" fill="#F4B93E" stroke="#1E2440" stroke-width="2.5"/><path d="M18 27q4-6 8 0M34 27q4-6 8 0" stroke="#1E2440" stroke-width="2.8" fill="none" stroke-linecap="round"/><path d="M18 35q12 15 24 0z" fill="#FFFDF8" stroke="#1E2440" stroke-width="2.5" stroke-linejoin="round"/></symbol>
+  <symbol id="e-tristeza" viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" fill="#8DB4EE" stroke="#1E2440" stroke-width="2.5"/><path d="M16 23l9-4M44 23l-9-4" stroke="#1E2440" stroke-width="2.8" stroke-linecap="round"/><circle cx="22" cy="29" r="2.7" fill="#1E2440"/><circle cx="38" cy="29" r="2.7" fill="#1E2440"/><path d="M21 44q9-9 18 0" stroke="#1E2440" stroke-width="2.8" fill="none" stroke-linecap="round"/><path d="M42 33c2.5 3.5 3.5 5.5 3.5 7a3.5 3.5 0 0 1-7 0c0-1.5 1-3.5 3.5-7z" fill="#FFFDF8" stroke="#1E2440" stroke-width="1.8"/></symbol>
+  <symbol id="e-raiva" viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" fill="#E8603C" stroke="#1E2440" stroke-width="2.5"/><path d="M15 19l11 6M45 19l-11 6" stroke="#1E2440" stroke-width="3.2" stroke-linecap="round"/><circle cx="22" cy="30" r="2.7" fill="#1E2440"/><circle cx="38" cy="30" r="2.7" fill="#1E2440"/><path d="M21 44q9-7 18 0" stroke="#1E2440" stroke-width="2.8" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="e-medo" viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" fill="#B3A4EC" stroke="#1E2440" stroke-width="2.5"/><path d="M16 19q4-4 9-2M44 19q-4-4-9-2" stroke="#1E2440" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="22" cy="29" r="5.2" fill="#FFFDF8" stroke="#1E2440" stroke-width="2"/><circle cx="38" cy="29" r="5.2" fill="#FFFDF8" stroke="#1E2440" stroke-width="2"/><circle cx="22" cy="30" r="2" fill="#1E2440"/><circle cx="38" cy="30" r="2" fill="#1E2440"/><path d="M20 43q2.5-4 5 0t5 0 5 0 5 0" stroke="#1E2440" stroke-width="2.6" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="e-surpresa" viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" fill="#6CCDB2" stroke="#1E2440" stroke-width="2.5"/><path d="M17 19q4-5 9 0M34 19q5-5 9 0" stroke="#1E2440" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="22" cy="28" r="3.2" fill="#1E2440"/><circle cx="38" cy="28" r="3.2" fill="#1E2440"/><ellipse cx="30" cy="42" rx="4.8" ry="6" fill="#1E2440"/></symbol>
+  <symbol id="e-calma" viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" fill="#B9DC9A" stroke="#1E2440" stroke-width="2.5"/><path d="M17 27q4.5 4.5 9 0M34 27q4.5 4.5 9 0" stroke="#1E2440" stroke-width="2.8" fill="none" stroke-linecap="round"/><path d="M23 39q7 5 14 0" stroke="#1E2440" stroke-width="2.8" fill="none" stroke-linecap="round"/><circle cx="15.5" cy="35" r="3" fill="#E8603C" opacity=".35"/><circle cx="44.5" cy="35" r="3" fill="#E8603C" opacity=".35"/></symbol>
+  <symbol id="formiga" viewBox="0 0 60 52"><path d="M14 12c6-11 21-11 29-1-8 7-21 9-29 1z" fill="currentColor" stroke="#1E2440" stroke-width="2.2" stroke-linejoin="round"/><path d="M19 37l-5 11M29 38v11M38 37l6 11" stroke="#1E2440" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="16" cy="31" rx="10" ry="7.5" fill="#1E2440"/><circle cx="30" cy="32" r="5.5" fill="#1E2440"/><circle cx="43" cy="29" r="6.8" fill="#1E2440"/><path d="M40 23l-5-9M46 23l3-8" stroke="#1E2440" stroke-width="2.2" stroke-linecap="round" fill="none"/><circle cx="45.5" cy="28" r="1.5" fill="#fff"/></symbol>
+</svg>
+
+<!-- ============ CATÁLOGO: a casa da psicóloga ============ -->
+<div class="tela on" data-tela="catalogo" data-titulo="Catálogo">
+  <section class="abre" aria-labelledby="t-cat"><div class="wrap">
+    <div>
+      <p class="ola">Boa tarde, Beatriz</p>
+      <h1 id="t-cat">O que vamos jogar hoje?</h1>
+      <p class="lead">Abra o jogo, compartilhe a aba no Meet ou no Zoom e conduza. A criança fala a escolha e você clica.</p>
+      <div class="acoes">
+        <button class="btn" type="button" data-ir="jogo">Abrir o Correio do Quintal</button>
+        <button class="btn g" type="button" data-ir="sala">Criar sala por link</button>
+      </div>
+    </div>
+    <aside class="prox" aria-labelledby="t-prox">
+      <svg class="bem" viewBox="0 0 120 130" aria-hidden="true"><use href="#bem"/></svg>
+      <h2 id="t-prox">Próxima sessão</h2>
+      <div class="quemp"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#theo"/></svg><div><b>Theo, 8 anos</b><span>Hoje, 16h30 · online pelo Meet</span></div></div>
+      <p>Plano: <b>Correio do Quintal, nível 2</b>. Na última sessão ele insistiu na regra antiga em 3 cartas depois da troca.</p>
+      <button class="btn" type="button" data-ir="jogo" data-nivel="2">Começar a sessão do Theo</button>
+    </aside>
+  </div></section>
+
+  <section class="cat" aria-labelledby="t-jogos"><div class="wrap">
+    <div class="cat-cab">
+      <h2 id="t-jogos">Seus jogos</h2>
+      <div class="filtros" role="group" aria-label="Filtrar por função trabalhada">
+        <button type="button" data-f="todos" aria-pressed="true">Todos</button>
+        <button type="button" data-f="flex" aria-pressed="false">Flexibilidade</button>
+        <button type="button" data-f="emo" aria-pressed="false">Emoções</button>
+        <button type="button" data-f="inib" aria-pressed="false">Controle inibitório</button>
+        <button type="button" data-f="mem" aria-pressed="false">Memória de trabalho</button>
+        <button type="button" data-f="aten" aria-pressed="false">Atenção</button>
+        <button type="button" data-f="plan" aria-pressed="false">Planejamento</button>
+      </div>
+    </div>
+    <div class="grade">
+      <article class="jg vivo dest" data-dom="flex">
+        <div class="jg-arte"><svg viewBox="0 0 320 160" role="img" aria-label="O carteiro Bem ao lado de três caixas de correio"><rect width="320" height="160" fill="#DCEBFB"/><circle cx="276" cy="34" r="17" fill="#F4B93E"/><path d="M0 128q80-22 160-8t160-10v50H0z" fill="#35A073" stroke="#1E2440" stroke-width="2"/><use href="#bem" x="14" y="30" width="100" height="108"/>
+          <g transform="translate(160 52)"><rect x="-5" y="50" width="10" height="36" fill="#8A5A3B" stroke="#1E2440" stroke-width="2"/><path d="M-25 54V20a25 25 0 0 1 50 0v34z" fill="#FFFDF8" stroke="#1E2440" stroke-width="2.5" stroke-linejoin="round"/><rect x="-13" y="14" width="26" height="5" rx="2.5" fill="#1E2440"/><circle cy="36" r="9" fill="#E8603C" stroke="#1E2440" stroke-width="2"/></g>
+          <g transform="translate(222 46)"><rect x="-5" y="50" width="10" height="36" fill="#8A5A3B" stroke="#1E2440" stroke-width="2"/><path d="M-25 54V20a25 25 0 0 1 50 0v34z" fill="#FFFDF8" stroke="#1E2440" stroke-width="2.5" stroke-linejoin="round"/><rect x="-13" y="14" width="26" height="5" rx="2.5" fill="#1E2440"/><path d="M0 25l3.3 7 7.7 1-5.6 5.3 1.4 7.6L0 42.2l-6.8 3.7 1.4-7.6-5.6-5.3 7.7-1z" fill="#F4B93E" stroke="#1E2440" stroke-width="2" stroke-linejoin="round"/></g>
+          <g transform="translate(284 52)"><rect x="-5" y="50" width="10" height="36" fill="#8A5A3B" stroke="#1E2440" stroke-width="2"/><path d="M-25 54V20a25 25 0 0 1 50 0v34z" fill="#FFFDF8" stroke="#1E2440" stroke-width="2.5" stroke-linejoin="round"/><rect x="-13" y="14" width="26" height="5" rx="2.5" fill="#1E2440"/><path d="M0 26l10 18h-20z" fill="#2F7FE0" stroke="#1E2440" stroke-width="2" stroke-linejoin="round"/></g>
+        </svg></div>
+        <div class="jg-c">
+          <span class="dom">Flexibilidade cognitiva</span>
+          <h3>Correio do Quintal</h3>
+          <p>Em qual caixa vai cada carta? A regra muda no meio do caminho e a criança precisa mudar junto.</p>
+          <ul class="meta"><li>6 a 12 anos</li><li>10 min</li><li>3 níveis</li><li>Tela compartilhada</li></ul>
+          <div class="jg-b"><button class="btn" type="button" data-ir="jogo">Jogar agora</button><button class="lk" type="button" data-ficha="correio">Ver ficha</button></div>
+        </div>
+      </article>
+
+      <article class="jg vivo" data-dom="emo">
+        <div class="jg-arte"><svg viewBox="0 0 320 160" role="img" aria-label="Cartas de memória com rostos de emoções"><rect width="320" height="160" fill="#FBE9C4"/>
+          <g stroke="#1E2440" stroke-width="2.5"><rect x="34" y="34" width="56" height="92" rx="10" fill="#FFFDF8" transform="rotate(-5 62 80)"/><rect x="100" y="30" width="56" height="92" rx="10" fill="#3D3FB5" transform="rotate(3 128 76)"/><rect x="166" y="36" width="56" height="92" rx="10" fill="#FFFDF8" transform="rotate(-2 194 82)"/><rect x="232" y="30" width="56" height="92" rx="10" fill="#3D3FB5" transform="rotate(6 260 76)"/></g>
+          <use href="#e-alegria" x="41" y="58" width="42" height="42" transform="rotate(-5 62 80)"/><use href="#e-alegria" x="173" y="61" width="42" height="42" transform="rotate(-2 194 82)"/>
+          <circle cx="128" cy="76" r="12" fill="none" stroke="#FFFDF8" stroke-width="2.5" stroke-dasharray="4 5" opacity=".7"/><circle cx="260" cy="76" r="12" fill="none" stroke="#FFFDF8" stroke-width="2.5" stroke-dasharray="4 5" opacity=".7"/>
+        </svg></div>
+        <div class="jg-c">
+          <span class="dom">Emoções</span>
+          <h3>Memória das Emoções</h3>
+          <p>Vocês viram cartas em turnos, cada um no seu aparelho. A cada par, você recebe uma pergunta para puxar conversa.</p>
+          <ul class="meta"><li>5 a 10 anos</li><li>8 min</li><li>2 níveis</li><li>Sala por link</li></ul>
+          <div class="jg-b"><button class="btn" type="button" data-ir="sala">Abrir a sala</button><button class="lk" type="button" data-ficha="memoria">Ver ficha</button></div>
+        </div>
+      </article>
+
+      <article class="jg" data-dom="inib">
+        <div class="jg-arte"><svg viewBox="0 0 320 160" role="img" aria-label="Um tatu esperando o sinal verde"><rect width="320" height="160" fill="#DDF0E2"/><path d="M0 132h320v28H0z" fill="#D9C7A6" stroke="#1E2440" stroke-width="2"/>
+          <rect x="52" y="20" width="44" height="100" rx="14" fill="#1E2440"/><rect x="70" y="120" width="8" height="13" fill="#1E2440"/><circle cx="74" cy="42" r="11" fill="#6A2E22"/><circle cx="74" cy="70" r="11" fill="#6B571F"/><circle cx="74" cy="98" r="17" fill="#4BD08A" opacity=".3"/><circle cx="74" cy="98" r="11" fill="#4BD08A"/>
+          <path d="M152 128c-10 0-18 2-25 7" stroke="#1E2440" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M174 132v9M198 132v9M228 132v9M250 132v9" stroke="#1E2440" stroke-width="5" stroke-linecap="round"/>
+          <path d="M150 132c0-34 24-56 58-56s58 22 58 56z" fill="#C9A27A" stroke="#1E2440" stroke-width="2.5" stroke-linejoin="round"/><path d="M178 85c-8 14-10 30-8 47M200 77c-4 16-4 36-2 55M222 78c4 16 6 36 4 54M244 88c6 14 8 28 8 44" stroke="#1E2440" stroke-width="2" fill="none" opacity=".5"/>
+          <path d="M268 108c-2-11 2-17 8-17 2 6 0 13-4 17z" fill="#E0BE98" stroke="#1E2440" stroke-width="2.5" stroke-linejoin="round"/><path d="M262 112c14-6 29-2 35 10 2 6-4 10-12 10h-23z" fill="#E0BE98" stroke="#1E2440" stroke-width="2.5" stroke-linejoin="round"/><circle cx="283" cy="118" r="2.5" fill="#1E2440"/>
+        </svg></div>
+        <div class="jg-c">
+          <span class="dom">Controle inibitório</span>
+          <h3>Semáforo do Tatu</h3>
+          <p>O tatu só atravessa no verde. Se ele estiver dormindo, ninguém toca, mesmo no verde.</p>
+          <ul class="meta"><li>6 a 11 anos</li><li>6 min</li><li>3 níveis</li></ul>
+          <div class="jg-b"><button class="btn g p" type="button" data-ficha="semaforo">Ver ficha do jogo</button></div>
+        </div>
+      </article>
+
+      <article class="jg" data-dom="mem">
+        <div class="jg-arte"><svg viewBox="0 0 320 160" role="img" aria-label="Formigas em fila carregando folhas coloridas"><rect width="320" height="160" fill="#FBE3D5"/><path d="M-10 132c60-34 110 20 170-8s110-24 170-8" stroke="#1E2440" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round" fill="none"/>
+          <use href="#formiga" x="22" y="74" width="62" height="54" style="color:#E8603C"/><use href="#formiga" x="94" y="84" width="62" height="54" style="color:#F4B93E"/><use href="#formiga" x="166" y="70" width="62" height="54" style="color:#2F7FE0"/><use href="#formiga" x="238" y="64" width="62" height="54" style="color:#35A073"/>
+          <g font-family="Baloo 2,system-ui,sans-serif" font-weight="800" font-size="20" fill="#1E2440" text-anchor="middle"><text x="52" y="60">1</text><text x="124" y="70">2</text><text x="196" y="56">3</text><text x="268" y="50">4</text></g>
+        </svg></div>
+        <div class="jg-c">
+          <span class="dom">Memória de trabalho</span>
+          <h3>Fila da Formiga</h3>
+          <p>As formigas passam com folhas coloridas. A criança repete a ordem e, nos níveis altos, de trás para frente.</p>
+          <ul class="meta"><li>7 a 13 anos</li><li>8 min</li><li>4 níveis</li></ul>
+          <div class="jg-b"><button class="btn g p" type="button" data-ficha="formiga">Ver ficha do jogo</button></div>
+        </div>
+      </article>
+
+      <article class="jg" data-dom="aten">
+        <div class="jg-arte"><svg viewBox="0 0 320 160" role="img" aria-label="Vagalumes ao redor de um pote, à noite"><rect width="320" height="160" fill="#1E2440"/><circle cx="270" cy="34" r="16" fill="#F5EFDF"/><circle cx="263" cy="29" r="15" fill="#1E2440"/><path d="M0 140q80-14 160-6t160-8v34H0z" fill="#234B43"/>
+          <path d="M134 62h52v9c8 4 12 12 12 22v36a9 9 0 0 1-9 9h-58a9 9 0 0 1-9-9V93c0-10 4-18 12-22z" fill="#FFFFFF" fill-opacity=".08" stroke="#F5EFDF" stroke-width="2.5" stroke-linejoin="round"/><rect x="128" y="52" width="64" height="11" rx="4" fill="#F4B93E" stroke="#F5EFDF" stroke-width="2"/>
+          <g fill="#F7DB5A"><circle cx="150" cy="104" r="13" opacity=".22"/><circle cx="150" cy="104" r="4.5"/><circle cx="174" cy="120" r="13" opacity=".22"/><circle cx="174" cy="120" r="4.5"/><circle cx="60" cy="52" r="15" opacity=".22"/><circle cx="60" cy="52" r="5"/><circle cx="232" cy="92" r="15" opacity=".22"/><circle cx="232" cy="92" r="5"/><circle cx="96" cy="110" r="13" opacity=".22"/><circle cx="96" cy="110" r="4.5"/></g>
+          <g fill="#7BE0A0"><circle cx="38" cy="108" r="13" opacity=".22"/><circle cx="38" cy="108" r="4.5"/><circle cx="212" cy="40" r="13" opacity=".22"/><circle cx="212" cy="40" r="4.5"/><circle cx="286" cy="110" r="13" opacity=".22"/><circle cx="286" cy="110" r="4.5"/></g>
+        </svg></div>
+        <div class="jg-c">
+          <span class="dom">Atenção</span>
+          <h3>Caça ao Vagalume</h3>
+          <p>Só os vagalumes de luz amarela entram no pote. Os de luz verde ficam soltos no quintal.</p>
+          <ul class="meta"><li>6 a 12 anos</li><li>7 min</li><li>3 níveis</li></ul>
+          <div class="jg-b"><button class="btn g p" type="button" data-ficha="vagalume">Ver ficha do jogo</button></div>
+        </div>
+      </article>
+
+      <article class="jg" data-dom="plan">
+        <div class="jg-arte"><svg viewBox="0 0 320 160" role="img" aria-label="Mapa com uma rota pontilhada e quatro paradas"><rect width="320" height="160" fill="#E3E4FA"/>
+          <g fill="#FFFDF8" stroke="#1E2440" stroke-width="2" opacity=".75"><rect x="18" y="18" width="62" height="40" rx="8"/><rect x="150" y="14" width="74" height="30" rx="8"/><rect x="60" y="94" width="50" height="50" rx="8"/><rect x="246" y="84" width="58" height="60" rx="8"/><rect x="158" y="120" width="60" height="28" rx="8"/></g>
+          <path d="M34 128C84 128 78 66 124 66s58 46 106 40 40-56 62-68" stroke="#3D3FB5" stroke-width="4.5" stroke-dasharray="1 11" stroke-linecap="round" fill="none"/>
+          <g fill="#E8603C" stroke="#1E2440" stroke-width="2.5" stroke-linejoin="round"><path d="M34 128c-8-11-12-16-12-23a12 12 0 0 1 24 0c0 7-4 12-12 23z"/><path d="M124 66c-8-11-12-16-12-23a12 12 0 0 1 24 0c0 7-4 12-12 23z"/><path d="M230 106c-8-11-12-16-12-23a12 12 0 0 1 24 0c0 7-4 12-12 23z"/></g>
+          <g fill="#FFFDF8"><circle cx="34" cy="105" r="4.5"/><circle cx="124" cy="43" r="4.5"/><circle cx="230" cy="83" r="4.5"/></g>
+          <path d="M292 38c-8-11-12-16-12-23a12 12 0 0 1 24 0c0 7-4 12-12 23z" fill="#F4B93E" stroke="#1E2440" stroke-width="2.5" stroke-linejoin="round"/><path d="M287 15l4 4 7-8" stroke="#1E2440" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg></div>
+        <div class="jg-c">
+          <span class="dom">Planejamento</span>
+          <h3>Rota de Sábado</h3>
+          <p>O adolescente monta o sábado com três compromissos, pouco dinheiro e hora para voltar. No caminho, um imprevisto.</p>
+          <ul class="meta"><li>12 a 17 anos</li><li>12 min</li><li>4 níveis</li></ul>
+          <div class="jg-b"><button class="btn g p" type="button" data-ficha="rota">Ver ficha do jogo</button></div>
+        </div>
+      </article>
+      <article class="jg convite" data-dom="convite">
+        <div class="jg-c">
+          <svg class="bem" viewBox="0 0 120 130" aria-hidden="true"><use href="#bem"/></svg>
+          <h3>Entra um jogo novo aqui</h3>
+          <p>Cada proposta clínica vira um jogo, com ficha, níveis de dificuldade e resumo de sessão.</p>
+          <div class="jg-b"><button class="btn am" type="button" data-ir="como-funciona">Ver como funciona</button></div>
+        </div>
+      </article>
+    </div>
+  </div></section>
+
+  <section class="recentes" aria-labelledby="t-rec"><div class="wrap">
+    <h2 id="t-rec">Sessões recentes</h2>
+    <p class="lead" style="font-size:16px;margin-top:6px">Cada jogo termina com um resumo que entra aqui, na ficha do paciente.</p>
+    <ul class="ses" id="sessoes"></ul>
+  </div></section>
+</div>
+
+<!-- ============ JOGO: Correio do Quintal (jogável) ============ -->
+<div class="tela" data-tela="jogo" data-titulo="Correio do Quintal">
+  <section class="sj" aria-labelledby="t-jogo"><div class="wrap">
+    <button class="volta" type="button" data-ir="catalogo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg>Catálogo</button>
+    <h1 id="t-jogo">Correio do Quintal</h1>
+    <p class="sj-sub">Flexibilidade cognitiva · 6 a 12 anos · por turnos, sem cronômetro</p>
+
+    <div class="mesa">
+      <div>
+        <p class="rot"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Tela da criança: é esta parte que você compartilha</span><button class="btn g p" type="button" id="cheia">Tela cheia</button></p>
+        <div class="palco" id="palco">
+          <div class="palco-in">
+            <!-- começo: escolha do nível -->
+            <div class="est on" id="p-ini">
+              <div class="fala-l"><svg class="bem" viewBox="0 0 120 130" aria-hidden="true"><use href="#bem"/></svg><p class="balao">Oi! Eu sou o Bem, o carteiro do quintal. Você me ajuda a entregar as cartas?</p></div>
+              <div class="niveis" role="radiogroup" aria-label="Nível de dificuldade">
+                <button type="button" role="radio" aria-checked="true" data-nv="1"><b>Nível 1</b><span>Regra à vista</span><small>Uma regra só, escrita na tela. 8 cartas.</small></button>
+                <button type="button" role="radio" aria-checked="false" data-nv="2"><b>Nível 2</b><span>Regra que troca</span><small>A regra muda com aviso. 12 cartas.</small></button>
+                <button type="button" role="radio" aria-checked="false" data-nv="3"><b>Nível 3</b><span>Regra secreta</span><small>A regra muda sem aviso. 16 cartas.</small></button>
+              </div>
+              <button class="btn am" type="button" id="comecar">Começar a entrega</button>
+            </div>
+            <!-- rodada -->
+            <div class="est" id="p-jogo">
+              <div class="topo-j"><span class="chip-regra" id="j-chip">Regra: cor</span><span id="j-prog">Carta 1 de 8</span></div>
+              <div class="barra-j" aria-hidden="true"><i id="j-barra"></i></div>
+              <div class="fala-l"><svg class="bem p" viewBox="0 0 120 130" aria-hidden="true"><use href="#bem"/></svg><p class="balao" id="j-fala" aria-live="polite"></p></div>
+              <div class="vez-carta" id="j-carta"></div>
+              <div class="caixas" id="j-caixas"></div>
+            </div>
+            <!-- fim -->
+            <div class="est" id="p-fim">
+              <svg class="bem" viewBox="0 0 120 130" aria-hidden="true"><use href="#bem"/></svg>
+              <h2>Entrega feita!</h2>
+              <p id="j-fim-txt">Obrigado pela ajuda.</p>
+              <button class="btn am" type="button" id="denovo">Jogar de novo</button>
+            </div>
+          </div>
+          <div class="pausa" id="p-pausa" role="status"><b>Pausa</b><p>Respira fundo. A gente volta já.</p><button class="btn am" type="button" id="voltar-pausa">Voltar ao jogo</button></div>
+        </div>
+      </div>
+
+      <aside class="painel" aria-labelledby="t-painel">
+        <p class="rot" style="margin:0"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Painel de condução: só você vê</span></p>
+        <div class="pac"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#theo"/></svg><div><b>Theo, 8 anos</b><span>5ª sessão · online pelo Meet</span></div></div>
+
+        <div id="pn-vivo">
+          <h2 id="t-painel" class="regra-a"><span>Regra agora</span><strong id="pn-regra">cor</strong></h2>
+          <p class="nota" id="pn-nivel" style="margin-top:4px">Nível 1 · Regra à vista. Escolha o nível na tela ao lado e comece.</p>
+          <div class="cont">
+            <div><b id="pn-ac">0</b><span>acertos</span></div>
+            <div><b id="pn-er">0</b><span>erros</span></div>
+            <div class="ant"><b id="pn-pe">0</b><span>na regra antiga</span></div>
+            <div><b id="pn-tr">0</b><span>trocas de regra</span></div>
+          </div>
+          <div class="ctl">
+            <button class="btn g p" type="button" id="bt-pista" disabled>Dar pista</button>
+            <button class="btn g p" type="button" id="bt-troca" disabled>Trocar a regra</button>
+            <button class="btn g p" type="button" id="bt-pausa" disabled>Pausar</button>
+            <button class="btn p" type="button" id="bt-fim" disabled>Encerrar</button>
+          </div>
+          <h3>Marque o que você observou</h3>
+          <div class="tags" id="pn-tags">
+            <button type="button">hesitou</button><button type="button">respondeu no impulso</button><button type="button">pediu ajuda</button><button type="button">falou a regra em voz alta</button><button type="button">frustrou-se e retomou</button>
+          </div>
+          <ul class="marc" id="pn-marc" aria-live="polite"></ul>
+          <h3><label for="pn-notas">Anotações da sessão</label></h3>
+          <textarea id="pn-notas" placeholder="Ex.: verbalizou a regra nova antes de responder."></textarea>
+          <h3>Últimas respostas</h3>
+          <ul class="logj" id="pn-log"><li class="vazio">As respostas aparecem aqui, carta a carta.</li></ul>
+        </div>
+
+        <div id="pn-resumo" class="resumo" hidden></div>
+
+        <p class="nota">A criança fala o número da caixa e você clica (ou tecla 1, 2 ou 3). No jogo pronto, este painel abre em outra janela, fora do que ela vê na chamada.</p>
+      </aside>
+    </div>
+  </div></section>
+</div>
+
+<!-- ============ SALA POR LINK: cada um no seu aparelho ============ -->
+<div class="tela" data-tela="sala" data-titulo="Sala por link">
+  <section class="ss" aria-labelledby="t-sala"><div class="wrap">
+    <h1 id="t-sala">Sala privada por link</h1>
+    <p class="lead">Você cria a sala e manda o link. O paciente entra sem cadastro e vocês jogam juntos, cada um no seu aparelho.</p>
+
+    <div class="sala-link">
+      <div>
+        <div class="url" id="url-sala">seudominio.com.br/sala/7KQ-2MF</div>
+        <p class="entrou"><i></i>Theo entrou na sala. O link vale só para esta sessão.</p>
+      </div>
+      <div class="acoes">
+        <button class="btn" type="button" id="copiar-link">Copiar link</button>
+        <a class="btn g" href="https://wa.me/?text=Oi%21%20Este%20%C3%A9%20o%20link%20da%20nossa%20sala%20de%20jogo%20de%20hoje%3A%20https%3A%2F%2Fseudominio.com.br%2Fsala%2F7KQ-2MF" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+      </div>
+    </div>
+
+    <p class="como-testar"><b>Para testar aqui:</b> os dois aparelhos estão lado a lado. Jogue a sua vez no primeiro e a vez do paciente no segundo. O que um vira aparece no outro na hora.</p>
+
+    <div class="aparelhos" id="aparelhos">
+      <div class="ap bia" data-dono="bia" id="ap-bia" aria-label="Seu aparelho">
+        <div class="ap-cab"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#bia"/></svg><div><b>Seu aparelho</b><small>Beatriz, psicóloga</small></div><span class="vez"></span></div>
+        <div class="mem"></div>
+        <div class="ap-pe"></div>
+      </div>
+      <div class="ap theo" data-dono="theo" id="ap-theo" aria-label="Aparelho do paciente">
+        <div class="ap-cab"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#theo"/></svg><div><b>Aparelho do Theo</b><small>paciente, entrou pelo link</small></div><span class="vez"></span></div>
+        <div class="mem"></div>
+        <div class="ap-pe"></div>
+      </div>
+    </div>
+  </div></section>
+</div>
+
+<!-- ============ ACESSOS: cada psicóloga com o seu login, liberado pela Hotmart ============ -->
+<div class="tela" data-tela="acessos" data-titulo="Acessos pela Hotmart">
+  <section class="sa" aria-labelledby="t-ac"><div class="wrap">
+    <h1 id="t-ac">Acessos pela Hotmart</h1>
+    <p class="lead">A psicóloga compra ou assina na Hotmart e o acesso dela nasce sozinho. Se cancelar ou pedir reembolso, o acesso fecha do mesmo jeito.</p>
+
+    <ol class="fluxo" id="fluxo">
+      <li><b>Compra aprovada</b><span>Assinatura ou jogo avulso, na sua página da Hotmart.</span></li>
+      <li><b>A Hotmart avisa a plataforma</b><span>O aviso chega em segundos, sem ninguém digitar nada.</span></li>
+      <li><b>Conta criada</b><span>Com o e-mail da compra e o que aquele produto libera.</span></li>
+      <li><b>E-mail com o link de acesso</b><span>Ela cria a senha e já entra no catálogo.</span></li>
+    </ol>
+    <div class="sim">
+      <button class="btn" type="button" id="simular">Simular uma compra</button>
+      <span class="nota">Veja o caminho acontecer e a assinante nova entrar na lista.</span>
+    </div>
+
+    <div class="num3">
+      <div><b id="k-ativas" data-conta="37">37</b><span>acessos ativos</span></div>
+      <div><b id="k-novas" data-conta="6">6</b><span>novos em dezembro</span></div>
+      <div><b data-conta="2">2</b><span>cancelados no mês</span></div>
+    </div>
+
+    <h2>Quem tem acesso</h2>
+    <ul class="ass" id="ass"></ul>
+
+    <h2>O que cada produto libera</h2>
+    <div class="prod">
+      <div class="a"><b>Catálogo completo</b><p>Assinatura mensal ou anual na Hotmart. Libera todos os jogos e os que você lançar depois.</p><small>Exemplo de preço seu: R$ 69 por mês</small></div>
+      <div class="b"><b>Jogo avulso</b><p>Compra única na Hotmart. Libera só aquele jogo, sem prazo para acabar.</p><small>Exemplo de preço seu: R$ 97 pelo Correio do Quintal</small></div>
+    </div>
+
+    <div class="privado">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+      <p><b>Cada psicóloga entra com o próprio login</b> e vê só os pacientes e as sessões dela. Você, como dona do catálogo, vê quem tem acesso, e não o que acontece nas sessões das outras.</p>
+    </div>
+  </div></section>
+</div>
+
+<!-- ============ COMO FUNCIONA ============ -->
+<div class="tela" data-tela="como-funciona" data-titulo="Como funciona">
+  <section class="se" aria-labelledby="t-et"><div class="wrap">
+    <h1 id="t-et">Da proposta clínica à primeira sessão</h1>
+    <p class="lead">O caminho de um jogo novo até entrar no catálogo, e as dúvidas de quem conduz.</p>
+
+    <h2 class="sec">Como uma ideia vira jogo</h2>
+    <ol class="trilha">
+      <li><b>Conversa sobre a proposta clínica</b><span>Objetivo, faixa etária e o que você quer observar na sessão.</span></li>
+      <li><b>Regras e níveis no papel</b><span>Você lê, ajusta e aprova antes de qualquer desenho.</span></li>
+      <li><b>Arte e versão jogável</b><span>Você abre no navegador e joga como se fosse a criança.</span></li>
+      <li><b>Ajustes depois do teste</b><span>O que a primeira sessão mostrar volta para o jogo.</span></li>
+    </ol>
+
+    <h2 class="sec">Dúvidas comuns</h2>
+    <div class="duv">
+      <details><summary>Preciso instalar alguma coisa?</summary><p>Não. O jogo abre no navegador do computador, do tablet ou do celular, por um link.</p></details>
+      <details><summary>Como fica no Meet ou no Zoom?</summary><p>Você compartilha a aba do jogo. A criança vê a tela, fala a escolha e você clica. O jogo é por turnos e sem cronômetro, então o atraso da chamada não atrapalha.</p></details>
+      <details><summary>Dá para usar no presencial?</summary><p>Dá. No tablet ou no computador, a própria criança toca na caixa, e você acompanha pelo painel.</p></details>
+      <details><summary>O jogo substitui um teste?</summary><p>Não. É uma atividade lúdica para a sessão. O resumo registra o que aconteceu para a sua observação clínica, sem escore normativo.</p></details>
+    </div>
+  </div></section>
+</div>
+<!-- /KIT:telas -->
+</main>
+
+<!-- KIT:bottomsheet-html ===== abrir com abrirSheet('<h3>..</h3>...'); fechar com [data-fecha] ===== -->
+<div class="sh-bg" id="sh-bg" data-fecha></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t" hidden><div class="grip"></div><div id="sh-c"></div></div>
+<!-- /KIT:bottomsheet-html -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- KIT:barra-html ===== mesmos destinos do cabeçalho; 3 a 5 itens ===== -->
+<nav class="bar" aria-label="Navegação inferior">
+  <button type="button" data-tela="catalogo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>Catálogo</button>
+  <button type="button" data-tela="jogo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M4 8l8 6 8-6"/></svg>Jogar</button>
+  <button type="button" data-tela="sala"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Sala</button>
+  <button type="button" data-tela="acessos"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="14" r="4"/><path d="M11 11l8-8M16 6l3 3"/></svg>Acessos</button>
+  <button type="button" data-tela="como-funciona"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4M6 5h11l-2.5 4 2.5 4H6"/></svg>Ajuda</button>
+</nav>
+<!-- /KIT:barra-html -->
+
+<!-- KIT:rodape-html -->
+<footer><div class="wrap">
+  <!-- KIT:assinatura-html: o motivo do projeto vai em .sig-m (troque o <span>VC</span> por um SVG/forma que lembre o tema do cliente) -->
+  <a class="sig" href="https://vlfcandido.github.io" target="_blank" rel="noopener" aria-label="Protótipo feito por Vinicius Candido, vlfcandido.github.io"><span class="sig-m"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5" fill="#FFFDF8" stroke="#1E2440" stroke-width="2"/><path d="M4 8l8 6 8-6" fill="none" stroke="#1E2440" stroke-width="2" stroke-linejoin="round"/></svg></span><span><small>Protótipo feito por</small><b>Vinicius Candido</b><em>vlfcandido.github.io</em></span></a>
+  <p class="aviso-med">Visitas medidas de forma anônima, sem gravar o que é digitado.</p>
+</div></footer>
+<!-- /KIT:rodape-html -->
+
+<script>
+/* KIT:js ===== tema, roteador com troca travada, sheet, animações. Sem trabalho no carregamento além de ligar ouvintes. ===== */
+(function(){
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const html=document.documentElement,view=$('#view');
+const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!REDUCED)html.classList.add('anim');
+
+/* tema */
+const darkAgora=()=>html.dataset.theme?html.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+try{const t=localStorage.getItem('tema');if(t)html.dataset.theme=t}catch(e){}
+$('#tema').addEventListener('click',()=>{const n=darkAgora()?'light':'dark';html.dataset.theme=n;try{localStorage.setItem('tema',n)}catch(e){}});
+
+/* troca travada: trava rolagem e toque até a animação acabar; volta ao topo; foco no título */
+const TROCA={on:false};
+const topo=()=>{html.style.scrollBehavior='auto';scrollTo(0,0);html.style.scrollBehavior=''};
+const focaTitulo=()=>{const t=$('.tela.on h1,.tela.on h2');if(!t)return;t.setAttribute('tabindex','-1');try{t.focus({preventScroll:true})}catch(e){}};
+const travar=()=>{TROCA.on=true;html.classList.add('trocando')},soltar=()=>{TROCA.on=false;html.classList.remove('trocando')};
+['touchmove','wheel'].forEach(ev=>addEventListener(ev,e=>{if(TROCA.on)e.preventDefault()},{passive:false}));
+document.addEventListener('click',e=>{if(TROCA.on){e.preventDefault();e.stopPropagation()}},true);
+function trocar(f){
+  if(TROCA.on)return;
+  if(REDUCED){f();topo();focaTitulo();return}
+  travar();const t=setTimeout(soltar,1200),fim=()=>{clearTimeout(t);soltar()};
+  if(document.startViewTransition){const v=document.startViewTransition(()=>{f();topo()});v.updateCallbackDone.then(focaTitulo,focaTitulo);v.finished.then(fim,fim)}
+  else{view.classList.add('sai');setTimeout(()=>{f();topo();view.classList.remove('sai');focaTitulo();setTimeout(fim,320)},140)}
+}
+
+/* roteador por hash: #id da tela */
+function mostrar(id){
+  const alvo=$(`.tela[data-tela="${id}"]`)||$('.tela');if(!alvo)return;
+  $$('.tela').forEach(t=>t.classList.toggle('on',t===alvo));
+  $$('[data-tela]').forEach(b=>{if(!b.classList.contains('tela')){if(b.dataset.tela===alvo.dataset.tela)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}});
+  document.title=(alvo.dataset.titulo?alvo.dataset.titulo+' · ':'')+'Quintal, jogos para sessão · protótipo';
+  observa();
+}
+window.ir=function(id){if(location.hash==='#'+id)return;trocar(()=>{history.pushState(null,'','#'+id);mostrar(id)})};
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-tela],a[data-tela]');if(!b)return;e.preventDefault();ir(b.dataset.tela)});
+addEventListener('popstate',()=>trocar(()=>mostrar(location.hash.slice(1))));
+
+/* bottom sheet */
+let sheetFoco=null;
+window.abrirSheet=function(conteudoHtml){const s=$('#sheet');$('#sh-c').innerHTML=conteudoHtml;sheetFoco=document.activeElement;s.hidden=false;html.classList.add('folha');requestAnimationFrame(()=>{s.classList.add('on');$('#sh-bg').classList.add('on');const h=$('#sh-c h3,#sh-c h2');if(h){h.id='sh-t';h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}})};
+window.fecharSheet=function(){const s=$('#sheet');s.classList.remove('on');$('#sh-bg').classList.remove('on');html.classList.remove('folha');setTimeout(()=>{s.hidden=true},REDUCED?0:280);if(sheetFoco&&sheetFoco.focus)sheetFoco.focus()};
+document.addEventListener('click',e=>{if(e.target.closest('[data-fecha]'))fecharSheet()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#sheet.on'))fecharSheet()});
+
+/* toast */
+window.toast=function(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600)};
+
+/* animações: entrada ao rolar (.rv), números contando ([data-conta]), barras (.barra-g dentro de .rv) */
+function conta(el){const alvo=parseFloat(el.dataset.conta),dec=+(el.dataset.dec||0),pre=el.dataset.pre||'',suf=el.dataset.suf||'';
+  const fmt=v=>pre+v.toLocaleString('pt-BR',{minimumFractionDigits:dec,maximumFractionDigits:dec})+suf;
+  if(REDUCED){el.textContent=fmt(alvo);return}
+  const t0=performance.now(),dur=900;(function passo(t){const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);el.textContent=fmt(alvo*e);if(p<1)requestAnimationFrame(passo)})(t0)}
+let io=null;
+function observa(){
+  const els=$$('.tela.on .rv:not(.in),.tela.on [data-conta]:not([data-ok]),.tela.on .barra-g:not(.in)');
+  if(!('IntersectionObserver' in window)||REDUCED){els.forEach(el=>{el.classList.add('in');if(el.dataset.conta){el.dataset.ok=1;conta(el)}});return}
+  io=io||new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;const el=x.target;el.classList.add('in');if(el.dataset.conta&&!el.dataset.ok){el.dataset.ok=1;conta(el)}io.unobserve(el)}),{threshold:.2});
+  els.forEach(el=>io.observe(el));
+}
+/* microanimação de sucesso: sucessoHtml() devolve o selo para colocar numa tela de confirmação */
+window.sucessoHtml=()=>'<div class="sucesso" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>';
+
+/* partida: só liga o que já existe na página */
+addEventListener('DOMContentLoaded',()=>mostrar(location.hash.slice(1)||$('.tela').dataset.tela));
+if(document.readyState!=='loading')mostrar(location.hash.slice(1)||$('.tela').dataset.tela);
+})();
+/* /KIT:js */
+</script>
+<script>
+/* PROJETO ===== Quintal: catálogo, jogo Correio do Quintal, sala por link e acessos. Dados de exemplo, todos fictícios. ===== */
+(function(){
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const sorteia=a=>a[Math.floor(Math.random()*a.length)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const hoje=()=>new Date().toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'});
+
+/* copiar para a área de transferência, com saída para navegador antigo */
+function copiar(txt,msg){
+  const velho=()=>{const t=document.createElement('textarea');t.value=txt;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}t.remove()};
+  const ok=()=>toast(msg);
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(ok,()=>{velho();ok()});else{velho();ok()}
+}
+
+/* botões que levam a outra tela */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ir]');if(!b)return;e.preventDefault();if(b.dataset.nivel)escolheNivel(+b.dataset.nivel);if($('#sheet.on'))fecharSheet();ir(b.dataset.ir)});
+
+/* ---------- CATÁLOGO ---------- */
+$$('.filtros button').forEach(b=>b.addEventListener('click',()=>{
+  $$('.filtros button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  $$('.jg').forEach(j=>{j.hidden=b.dataset.f!=='todos'&&j.dataset.dom!==b.dataset.f});
+}));
+
+const SESSOES=[
+  {nome:'Theo',idade:8,cor:'#BFDAF7',jogo:'Correio do Quintal',det:'nível 2 · 9 de 12 acertos',obs:'Insistiu na regra antiga em 3 cartas depois da troca.',data:'01/12'},
+  {nome:'Lara',idade:10,cor:'#F9D9A0',jogo:'Memória das Emoções',det:'sala por link · 6 pares',obs:'Nomeou medo e raiva sem ajuda. Evitou falar da tristeza.',data:'30/11'},
+  {nome:'Davi',idade:7,cor:'#C9E8D4',jogo:'Semáforo do Tatu',det:'nível 1 · 14 de 16 acertos',obs:'Respondeu antes da instrução em 2 rodadas.',data:'27/11'},
+  {nome:'Sofia',idade:14,cor:'#E3E4FA',jogo:'Rota de Sábado',det:'nível 3 · rota concluída',obs:'Replanejou sozinha quando o ônibus atrasou.',data:'26/11'}
+];
+function pintaSessoes(){
+  $('#sessoes').innerHTML=SESSOES.map(s=>`<li${s.nova?' class="nova"':''}><span class="ini" style="background:${s.cor}" aria-hidden="true">${s.nome[0]}</span><div class="q"><b>${s.nome}, ${s.idade} anos</b><span>${s.jogo} · ${s.det}</span></div><p class="ob">${esc(s.obs)}</p><time class="dt">${s.data}</time></li>`).join('');
+}
+pintaSessoes();
+
+const FICHAS={
+  correio:{nome:'Correio do Quintal',dom:'Flexibilidade cognitiva',idade:'6 a 12 anos',modo:'Tela compartilhada ou presencial',vai:'jogo',
+    obj:'Observar como a criança muda de estratégia quando a regra muda, e quanto insiste na regra antiga.',
+    joga:'O carteiro Bem mostra uma carta. A criança escolhe em qual das três caixas ela vai. A regra pode ser pela cor, pela forma ou pela quantidade.',
+    niveis:['Regra à vista: uma regra só, escrita na tela.','Regra que troca: muda com aviso depois de 4 acertos seguidos.','Regra secreta: muda sem aviso, e a criança descobre pelo retorno.'],
+    obs:'Acertos, erros na regra antiga, quantas trocas ela alcançou e quantas pistas pediu.'},
+  memoria:{nome:'Memória das Emoções',dom:'Emoções',idade:'5 a 10 anos',modo:'Sala por link',vai:'sala',
+    obj:'Trabalhar reconhecimento e nomeação de emoções, com espaço para conversa a cada par.',
+    joga:'Profissional e paciente viram cartas em turnos, cada um no seu aparelho. A cada par, a profissional recebe uma pergunta para puxar conversa.',
+    niveis:['6 pares com o nome da emoção escrito.','8 pares só com a expressão, sem o nome.'],
+    obs:'Emoções nomeadas sem ajuda, emoções evitadas e tolerância a esperar a vez.'},
+  semaforo:{nome:'Semáforo do Tatu',dom:'Controle inibitório',idade:'6 a 11 anos',modo:'Tela compartilhada ou presencial',
+    obj:'Observar a capacidade de segurar a resposta quando a regra pede para não agir.',
+    joga:'O tatu só atravessa no verde. Quando ele está dormindo, ninguém toca, mesmo no verde.',
+    niveis:['Verde anda, vermelho para.','Entra a exceção do tatu dormindo.','A cor e a palavra do sinal passam a discordar.'],
+    obs:'Respostas no impulso, acertos nas exceções e efeito do cansaço ao longo das rodadas.'},
+  formiga:{nome:'Fila da Formiga',dom:'Memória de trabalho',idade:'7 a 13 anos',modo:'Tela compartilhada ou presencial',
+    obj:'Observar quantos itens a criança guarda e reordena de cabeça.',
+    joga:'As formigas passam em fila carregando folhas coloridas. A criança repete a ordem e, nos níveis altos, de trás para frente.',
+    niveis:['Fila de 2 a 4 folhas, ordem direta.','Fila de 3 a 6 folhas, ordem direta.','Ordem inversa.','Ordem inversa com uma formiga que distrai.'],
+    obs:'Maior fila correta, tipo de erro (troca de ordem ou esquecimento) e estratégia falada em voz alta.'},
+  vagalume:{nome:'Caça ao Vagalume',dom:'Atenção',idade:'6 a 12 anos',modo:'Tela compartilhada ou presencial',
+    obj:'Observar atenção seletiva e sustentada ao longo de rodadas curtas.',
+    joga:'Só os vagalumes de luz amarela entram no pote. Os de luz verde ficam soltos.',
+    niveis:['Poucos vagalumes, cores bem diferentes.','Mais vagalumes e cores parecidas.','O alvo muda a cada rodada.'],
+    obs:'Omissões, toques no vagalume errado e queda entre o começo e o fim.'},
+  rota:{nome:'Rota de Sábado',dom:'Planejamento',idade:'12 a 17 anos',modo:'Tela compartilhada ou sala por link',
+    obj:'Observar planejamento, estimativa de tempo e replanejamento diante de imprevisto.',
+    joga:'O adolescente monta o sábado: três compromissos, um orçamento e um horário para voltar. No meio do caminho surge um imprevisto.',
+    niveis:['Dois compromissos, sem imprevisto.','Três compromissos e orçamento curto.','Um imprevisto no meio da rota.','Dois imprevistos e um amigo que depende do plano.'],
+    obs:'Ordem escolhida, tempo de planejamento antes de agir e reação ao imprevisto.'}
+};
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-ficha]');if(!b)return;const f=FICHAS[b.dataset.ficha];
+  const pe=f.vai
+    ?`<button class="btn" type="button" data-ir="${f.vai}">${f.vai==='jogo'?'Jogar agora':'Abrir a sala'}</button>`
+    :`<p class="nota">Neste protótipo abrem para jogar o Correio do Quintal e a Memória das Emoções. Os outros mostram como a ficha de cada jogo aparece no catálogo.</p><button class="btn" type="button" data-ir="jogo">Jogar o Correio do Quintal</button>`;
+  abrirSheet(`<div class="ficha"><span class="dom">${f.dom}</span><h3 style="margin-top:8px">${f.nome}</h3><p class="nota" style="margin-top:4px">${f.idade} · ${f.modo}</p>
+    <dl><div><dt>Objetivo clínico</dt><dd>${f.obj}</dd></div><div><dt>Como se joga</dt><dd>${f.joga}</dd></div>
+    <div><dt>Níveis de dificuldade</dt><dd><ol>${f.niveis.map(n=>`<li>${n}</li>`).join('')}</ol></dd></div>
+    <div><dt>O que o resumo registra</dt><dd>${f.obs}</dd></div></dl>
+    <div class="pe">${pe}<button class="btn g" type="button" data-fecha>Fechar</button></div></div>`);
+});
+
+/* ---------- JOGO: Correio do Quintal ----------
+   Três caixas fixas (1 bola vermelha, 2 estrelas amarelas, 3 triângulos azuis). Cada carta combina cor, forma e
+   quantidade de modo que cada regra aponte para uma caixa diferente: a caixa escolhida mostra qual regra a criança usou. */
+const HEX=['#E8603C','#F4B93E','#2F7FE0'],NCOR=['vermelha','amarela','azul'],NFORMA=['bola','estrela','triângulo'];
+const DIMS=['cor','forma','qtd'],DN={cor:'cor',forma:'forma',qtd:'quantidade'};
+const PERMS=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]];   /* [cor, forma, quantidade-1] */
+const NIV={1:{nome:'Regra à vista',total:8,troca:false,mostra:true},2:{nome:'Regra que troca',total:12,troca:true,mostra:true},3:{nome:'Regra secreta',total:16,troca:true,mostra:false}};
+function figura(f,c){
+  const t=`fill="${HEX[c]}" stroke="#1E2440" stroke-width="2.5" stroke-linejoin="round"`;
+  const d=[`<circle cx="20" cy="20" r="15" ${t}/>`,`<path d="M20 3.5l4.9 10.4 11.4 1.5-8.3 7.9 2.1 11.3L20 29.1 9.9 34.6 12 23.3l-8.3-7.9 11.4-1.5z" ${t}/>`,`<path d="M20 5l16 28H4z" ${t}/>`][f];
+  return `<svg viewBox="0 0 40 40" aria-hidden="true">${d}</svg>`;
+}
+function cartaHtml(c,f,q,cls){return `<div class="carta ${cls||''}" role="img" aria-label="Carta com ${q+1} figura${q?'s':''}: ${NFORMA[f]}, cor ${NCOR[c]}">${figura(f,c).repeat(q+1)}</div>`}
+
+$('#j-caixas').innerHTML=[0,1,2].map(i=>`<button type="button" class="caixa" data-cx="${i}" aria-label="Caixa ${i+1}"><span class="num">${i+1}</span><span class="boca"></span>${cartaHtml(i,i,i,'mini')}</button>`).join('');
+
+let nivel=1,J=null;
+function escolheNivel(n){nivel=n;$$('.niveis button').forEach(b=>b.setAttribute('aria-checked',String(+b.dataset.nv===n)));if(!J||!J.ativo)$('#pn-nivel').textContent=`Nível ${n} · ${NIV[n].nome}. Escolha o nível na tela ao lado e comece.`}
+$$('.niveis button').forEach(b=>b.addEventListener('click',()=>escolheNivel(+b.dataset.nv)));
+
+const estado=id=>$$('#palco .est').forEach(e=>e.classList.toggle('on',e.id===id));
+const fala=h=>{$('#j-fala').innerHTML=h};
+const instrucao=()=>NIV[J.nivel].mostra?`Eu entrego pela <b>${DN[J.regra]}</b>. Em qual caixa vai esta carta?`:'Tenho uma regra secreta. Em qual caixa vai esta carta?';
+
+function comecar(){
+  J={nivel,regra:nivel===3?sorteia(DIMS):'cor',anterior:null,seguidos:0,n:0,total:NIV[nivel].total,acertos:0,erros:0,persev:0,trocas:0,pistas:0,carta:null,log:[],tags:[],ativo:true,trava:false,pausa:false,fim:false};
+  $('#pn-resumo').hidden=true;$('#pn-vivo').hidden=false;$('#pn-notas').value='';
+  ['#bt-pista','#bt-troca','#bt-pausa','#bt-fim'].forEach(s=>$(s).disabled=false);
+  estado('p-jogo');novaCarta(false);pintaPainel();
+}
+function novaCarta(avisou){
+  let p;do{p=sorteia(PERMS)}while(J.carta&&p===J.carta);
+  J.carta=p;$('#j-carta').innerHTML=cartaHtml(p[0],p[1],p[2],'entra');
+  $('#j-prog').textContent=`Carta ${J.n+1} de ${J.total}`;$('#j-barra').style.width=(J.n/J.total*100)+'%';
+  $('#j-chip').textContent=NIV[J.nivel].mostra?`Regra: ${DN[J.regra]}`:'Regra secreta';
+  fala(avisou?`Mudei de ideia! Agora eu entrego pela <b>${DN[J.regra]}</b>. E esta carta?`:instrucao());
+}
+function trocaRegra(manual){
+  J.anterior=J.regra;J.regra=sorteia(DIMS.filter(d=>d!==J.regra));J.trocas++;J.seguidos=0;
+  J.log.unshift({aviso:`Regra trocou para ${DN[J.regra]}${manual?' (por você)':NIV[J.nivel].mostra?'':' (sem aviso)'}`});
+}
+function responder(cx){
+  if(!J||!J.ativo||J.trava||J.pausa)return;
+  const eu=J,c=J.carta,alvo=c[DIMS.indexOf(J.regra)],certo=cx===alvo,usou=DIMS[c.indexOf(cx)];
+  let tipo='acerto';
+  if(certo){J.acertos++;J.seguidos++}
+  else{J.erros++;J.seguidos=0;if(J.anterior&&usou===J.anterior){J.persev++;tipo='antiga'}else tipo='erro'}
+  J.n++;J.trava=true;J.log.unshift({n:J.n,cx,usou,tipo});
+  const bt=$$('#j-caixas .caixa')[cx],ct=$('#j-carta .carta');
+  bt.classList.add(certo?'ok':'nao');ct.classList.remove('entra');ct.classList.add(certo?'vai':'treme');
+  fala(certo?'Isso! Carta entregue.':NIV[J.nivel].mostra?`Essa caixa não. Lembre: eu entrego pela <b>${DN[J.regra]}</b>.`:'Essa caixa não. Tente descobrir a minha regra.');
+  $('#j-barra').style.width=(J.n/J.total*100)+'%';
+  pintaPainel();
+  setTimeout(()=>{
+    bt.classList.remove('ok','nao');if(J!==eu||J.fim)return;
+    if(J.n>=J.total){fim();return}
+    let avisou=false;
+    if(NIV[J.nivel].troca&&J.seguidos>=4){trocaRegra(false);avisou=NIV[J.nivel].mostra;pintaPainel()}
+    novaCarta(avisou);J.trava=false;
+  },certo?950:1500);
+}
+$('#j-caixas').addEventListener('click',e=>{const b=e.target.closest('.caixa');if(b)responder(+b.dataset.cx)});
+addEventListener('keydown',e=>{
+  if(!$('.tela.on[data-tela="jogo"]')||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||e.metaKey||e.ctrlKey||e.altKey)return;
+  if(e.key==='1'||e.key==='2'||e.key==='3')responder(+e.key-1);
+});
+$('#comecar').addEventListener('click',comecar);
+$('#denovo').addEventListener('click',()=>{J=null;estado('p-ini');$('#pn-resumo').hidden=true;$('#pn-vivo').hidden=false;zeraPainel()});
+
+/* painel de condução */
+const ROT={acerto:['ok','acerto'],erro:['bad','erro'],antiga:['warn','regra antiga']};
+function pintaPainel(){
+  $('#pn-regra').textContent=DN[J.regra];
+  $('#pn-nivel').textContent=`Nível ${J.nivel} · ${NIV[J.nivel].nome}. ${NIV[J.nivel].mostra?'A criança vê a regra na tela.':'A criança não vê a regra.'}`;
+  $('#pn-ac').textContent=J.acertos;$('#pn-er').textContent=J.erros;$('#pn-pe').textContent=J.persev;$('#pn-tr').textContent=J.trocas;
+  $('#pn-log').innerHTML=J.log.slice(0,5).map(l=>l.aviso?`<li><span class="selo">aviso</span>${l.aviso}</li>`:`<li><span class="selo ${ROT[l.tipo][0]}">${ROT[l.tipo][1]}</span>Carta ${l.n}: caixa ${l.cx+1}, foi pela ${DN[l.usou]}</li>`).join('')||'<li class="vazio">As respostas aparecem aqui, carta a carta.</li>';
+  $('#pn-marc').innerHTML=J.tags.map(t=>`<li>${t.t} (carta ${t.n})</li>`).join('');
+}
+function zeraPainel(){
+  ['#pn-ac','#pn-er','#pn-pe','#pn-tr'].forEach(s=>$(s).textContent='0');$('#pn-regra').textContent='cor';
+  $('#pn-log').innerHTML='<li class="vazio">As respostas aparecem aqui, carta a carta.</li>';$('#pn-marc').innerHTML='';
+  ['#bt-pista','#bt-troca','#bt-pausa','#bt-fim'].forEach(s=>$(s).disabled=true);escolheNivel(nivel);
+}
+$('#bt-pista').addEventListener('click',()=>{if(!J||!J.ativo||J.trava)return;J.pistas++;fala(`Pista: olhe bem para a <b>${DN[J.regra]}</b> das figuras.`);J.log.unshift({aviso:`Pista dada na carta ${J.n+1}`});pintaPainel()});
+$('#bt-troca').addEventListener('click',()=>{if(!J||!J.ativo||J.trava)return;trocaRegra(true);$('#j-chip').textContent=NIV[J.nivel].mostra?`Regra: ${DN[J.regra]}`:'Regra secreta';if(NIV[J.nivel].mostra)fala(`Mudei de ideia! Agora eu entrego pela <b>${DN[J.regra]}</b>. E esta carta?`);pintaPainel();toast(`Regra agora: ${DN[J.regra]}`)});
+function pausar(v){if(!J||!J.ativo)return;J.pausa=v;$('#p-pausa').classList.toggle('on',v);$('#bt-pausa').textContent=v?'Voltar':'Pausar'}
+$('#bt-pausa').addEventListener('click',()=>pausar(!J.pausa));
+$('#voltar-pausa').addEventListener('click',()=>pausar(false));
+$('#bt-fim').addEventListener('click',()=>{if(J&&J.ativo)fim()});
+$('#pn-tags').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(!J||!J.ativo){toast('Comece o jogo para marcar uma observação');return}J.tags.push({t:b.textContent,n:Math.min(J.n+1,J.total)});pintaPainel()});
+
+function textoResumo(){
+  const notas=$('#pn-notas').value.trim();
+  return [`Correio do Quintal · nível ${J.nivel} (${NIV[J.nivel].nome})`,`Paciente: Theo, 8 anos · ${new Date().toLocaleDateString('pt-BR')}`,
+    `Cartas jogadas: ${J.n} de ${J.total}`,`Acertos: ${J.acertos} · Erros: ${J.erros}, sendo ${J.persev} na regra antiga (perseverativos)`,
+    `Trocas de regra: ${J.trocas} · Pistas dadas: ${J.pistas}`,
+    J.tags.length?`Observações: ${J.tags.map(t=>`${t.t} (carta ${t.n})`).join('; ')}`:'',notas?`Anotações: ${notas}`:'',
+    'Atividade lúdica de observação clínica. Não é teste padronizado.'].filter(Boolean).join('\n');
+}
+function fim(){
+  J.ativo=false;J.fim=true;J.pausa=false;$('#p-pausa').classList.remove('on');$('#bt-pausa').textContent='Pausar';
+  $('#j-fim-txt').textContent=J.acertos?`Você ajudou o Bem a entregar ${J.acertos} carta${J.acertos>1?'s':''}. Obrigado!`:'Obrigado por jogar com o Bem.';
+  estado('p-fim');
+  const outros=J.erros-J.persev,notas=$('#pn-notas').value.trim();
+  const leitura=J.n===0?'Nenhuma carta foi jogada nesta rodada.':J.persev>=2?`Depois da troca, ${J.persev} respostas seguiram a regra antiga.`:J.trocas?`Acompanhou ${J.trocas} troca${J.trocas>1?'s':''} de regra com ${J.persev?'1 resposta':'nenhuma resposta'} na regra antiga.`:'Rodada sem troca de regra.';
+  $('#pn-vivo').hidden=true;const r=$('#pn-resumo');r.hidden=false;
+  r.innerHTML=`<h2>Resumo da sessão</h2><p class="nota" style="margin-top:4px">Nível ${J.nivel} · ${NIV[J.nivel].nome} · ${hoje()}</p>
+    <dl><dt>Cartas jogadas</dt><dd>${J.n} de ${J.total}</dd><dt>Acertos</dt><dd>${J.acertos}</dd><dt>Erros na regra antiga</dt><dd>${J.persev}</dd><dt>Outros erros</dt><dd>${outros}</dd><dt>Trocas de regra</dt><dd>${J.trocas}</dd><dt>Pistas dadas</dt><dd>${J.pistas}</dd></dl>
+    <p class="txt">${leitura}</p>
+    ${J.tags.length?`<ul class="marc">${J.tags.map(t=>`<li>${t.t} (carta ${t.n})</li>`).join('')}</ul>`:''}
+    ${notas?`<p class="txt"><b>Anotações:</b> ${esc(notas)}</p>`:''}
+    <div class="ctl"><button class="btn p" type="button" id="rs-salvar">Salvar na ficha do Theo</button><button class="btn g p" type="button" id="rs-copiar">Copiar resumo</button></div>
+    <p class="nota" style="margin-top:12px">Atividade lúdica de observação clínica. Não é teste padronizado e não gera escore normativo.</p>`;
+}
+$('#pn-resumo').addEventListener('click',e=>{
+  if(e.target.closest('#rs-copiar'))copiar(textoResumo(),'Resumo copiado');
+  const s=e.target.closest('#rs-salvar');
+  if(s&&!s.disabled){
+    const notas=$('#pn-notas').value.trim();
+    SESSOES.forEach(x=>x.nova=false);
+    SESSOES.unshift({nome:'Theo',idade:8,cor:'#BFDAF7',jogo:'Correio do Quintal',det:`nível ${J.nivel} · ${J.acertos} de ${J.n} acertos`,obs:notas||(J.persev?`${J.persev} resposta${J.persev>1?'s':''} na regra antiga depois da troca.`:'Sem respostas na regra antiga.'),data:hoje(),nova:true});
+    pintaSessoes();s.disabled=true;s.textContent='Salvo na ficha';toast('Sessão salva na ficha do Theo');
+  }
+});
+$('#cheia').addEventListener('click',()=>{
+  const p=$('#palco');
+  if(document.fullscreenElement){document.exitFullscreen();return}
+  if(p.requestFullscreen)p.requestFullscreen().catch(()=>toast('Este navegador não abriu a tela cheia'));else toast('No iPhone, compartilhe a aba inteira');
+});
+
+/* ---------- SALA POR LINK: Memória das Emoções em dois aparelhos ---------- */
+const EMO=[
+  {id:'alegria',nome:'alegria',p:'O que te deixou alegre esta semana?'},
+  {id:'tristeza',nome:'tristeza',p:'Quando a tristeza aparece, o que te ajuda?'},
+  {id:'raiva',nome:'raiva',p:'O que costuma te dar raiva? O que você faz com ela?'},
+  {id:'medo',nome:'medo',p:'Tem alguma coisa que anda te dando medo?'},
+  {id:'surpresa',nome:'surpresa',p:'Qual foi a última surpresa boa que você teve?'},
+  {id:'calma',nome:'calma',p:'Em que lugar você se sente calmo?'}
+];
+let S=null;
+function novaSala(){
+  const ids=[...EMO.keys(),...EMO.keys()];
+  for(let i=ids.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}
+  S={cartas:ids.map(e=>({e,aberta:false,achada:false})),vez:'theo',abertas:[],pares:{bia:0,theo:0},trava:false,perg:null,ultimo:null,fim:false};
+  pintaSala();
+}
+function pintaSala(){
+  ['bia','theo'].forEach(d=>{
+    const ap=$('#ap-'+d),sua=S.vez===d&&!S.fim;
+    $('.mem',ap).innerHTML=S.cartas.map((c,i)=>{const v=c.aberta||c.achada,em=EMO[c.e];
+      return `<button type="button" class="mc${c.aberta?' aberta':''}${c.achada?' achada':''}" data-i="${i}" aria-label="${v?em.nome:'Carta '+(i+1)+', virada para baixo'}">${v?`<svg viewBox="0 0 60 60" aria-hidden="true"><use href="#e-${em.id}"/></svg><span>${em.nome}</span>`:'<i></i>'}</button>`}).join('');
+    const v=$('.vez',ap);v.textContent=S.fim?'Fim de jogo':sua?'Sua vez':d==='bia'?'Vez do Theo':'Vez da Bia';v.classList.toggle('sua',sua);
+  });
+  $('#ap-bia .ap-pe').innerHTML=`${S.perg?`<p class="perg"><small>Só você vê · para puxar conversa</small>${S.perg}</p>`:'<p class="perg calma">A cada par encontrado aparece aqui uma pergunta para puxar conversa. O paciente não vê.</p>'}
+    <p class="placar">Pares: você ${S.pares.bia} · Theo ${S.pares.theo}</p>
+    <div class="ctl"><button class="btn g p" type="button" id="sl-vez"${S.fim?' disabled':''}>Passar a vez</button><button class="btn g p" type="button" id="sl-novo">Recomeçar</button></div>`;
+  $('#ap-theo .ap-pe').innerHTML=`<p class="recado">${S.fim?`Acabou! Vocês acharam os 6 pares.`:S.ultimo?`Par de ${S.ultimo}! Pode jogar de novo.`:S.vez==='theo'?'Sua vez, Theo. Vire duas cartas.':'Agora é a vez da Bia.'}</p><p class="placar" style="text-align:center">Seus pares: ${S.pares.theo}</p>`;
+}
+function vira(d,i){
+  if(S.trava||S.fim)return;
+  if(S.vez!==d){toast(d==='bia'?'Agora é a vez do Theo: jogue no aparelho dele':'Agora é a vez da Bia: jogue no aparelho dela');return}
+  const c=S.cartas[i];if(c.aberta||c.achada)return;
+  c.aberta=true;S.abertas.push(i);S.ultimo=null;
+  if(S.abertas.length===2){
+    const [a,b]=S.abertas.map(x=>S.cartas[x]);
+    if(a.e===b.e){a.achada=b.achada=true;a.aberta=b.aberta=false;S.pares[d]++;S.perg=EMO[a.e].p;S.ultimo=d==='theo'?EMO[a.e].nome:null;S.abertas=[];S.fim=S.cartas.every(x=>x.achada)}
+    else{S.trava=true;const eu=S;pintaSala();setTimeout(()=>{if(S!==eu)return;a.aberta=b.aberta=false;S.abertas=[];S.vez=d==='bia'?'theo':'bia';S.trava=false;pintaSala()},1100);return}
+  }
+  pintaSala();
+}
+$('#aparelhos').addEventListener('click',e=>{
+  const m=e.target.closest('.mc');if(m){vira(m.closest('.ap').dataset.dono,+m.dataset.i);return}
+  if(e.target.closest('#sl-novo')){novaSala();toast('Sala recomeçada nos dois aparelhos');return}
+  if(e.target.closest('#sl-vez')&&!S.trava&&!S.fim){S.cartas.forEach(c=>c.aberta=false);S.abertas=[];S.ultimo=null;S.vez=S.vez==='bia'?'theo':'bia';pintaSala()}
+});
+novaSala();
+$('#copiar-link').addEventListener('click',()=>copiar('https://seudominio.com.br/sala/7KQ-2MF','Link da sala copiado'));
+
+/* ---------- ACESSOS: lista de assinantes e simulação da compra na Hotmart ---------- */
+const ST={ativa:['ok','Ativa'],atrasada:['warn','Pagamento atrasado'],cancelada:['bad','Cancelada'],suspensa:['mudo','Suspensa por você']};
+const ASS=[
+  {n:'Carolina Menezes',e:'car•••@gmail.com',p:'Catálogo completo · mensal',d:'desde 12/09',st:'ativa'},
+  {n:'Rafael Tavares',e:'raf•••@outlook.com',p:'Catálogo completo · anual',d:'desde 03/10',st:'ativa'},
+  {n:'Juliana Prates',e:'jul•••@gmail.com',p:'Jogo avulso · Correio do Quintal',d:'desde 21/11',st:'ativa'},
+  {n:'Patrícia Lemos',e:'pat•••@gmail.com',p:'Catálogo completo · mensal',d:'acesso até 12/12',st:'atrasada'},
+  {n:'Fernanda Couto',e:'fer•••@yahoo.com.br',p:'Catálogo completo · mensal',d:'encerrado em 30/11',st:'cancelada'}
+];
+const NOVOS=[{n:'Camila Duarte',e:'cam•••@gmail.com',p:'Catálogo completo · mensal'},{n:'Marcos Vilela',e:'mar•••@outlook.com',p:'Jogo avulso · Correio do Quintal'},{n:'Aline Rezende',e:'ali•••@gmail.com',p:'Catálogo completo · anual'}];
+let iNovo=0,novas=6,simulando=false;
+const ativas=()=>34+ASS.filter(a=>a.st==='ativa').length;
+function pintaAss(conta){
+  $('#ass').innerHTML=ASS.map((a,i)=>`<li${a.nova?' class="nova"':''}><div class="n"><b>${a.n}</b><span>${a.e}</span></div><span class="selo st ${ST[a.st][0]}">${ST[a.st][1]}</span><div class="pl">${a.p}<br><small>${a.d}</small></div><button class="btn g p" type="button" data-ass="${i}">${a.st==='ativa'||a.st==='atrasada'?'Suspender':'Reativar'}</button></li>`).join('');
+  if(conta){$('#k-ativas').textContent=ativas();$('#k-novas').textContent=novas}
+}
+pintaAss(false);
+$('#ass').addEventListener('click',e=>{
+  const b=e.target.closest('[data-ass]');if(!b)return;const a=ASS[+b.dataset.ass],liga=!(a.st==='ativa'||a.st==='atrasada');
+  a.st=liga?'ativa':'suspensa';a.d=liga?'reativada hoje':'suspensa hoje';a.nova=false;pintaAss(true);toast(liga?`Acesso de ${a.n} reativado`:`Acesso de ${a.n} suspenso`);
+});
+$('#simular').addEventListener('click',()=>{
+  if(simulando)return;simulando=true;
+  const ul=$('#fluxo'),ps=$$('li',ul),bt=$('#simular');bt.disabled=true;
+  ul.classList.add('rodando');ps.forEach(p=>p.classList.remove('feito'));
+  ps.forEach((p,i)=>setTimeout(()=>p.classList.add('feito'),350+i*650));
+  setTimeout(()=>{
+    const nv=NOVOS[iNovo++%NOVOS.length];ASS.forEach(a=>a.nova=false);
+    ASS.unshift({...nv,d:'entrou agora',st:'ativa',nova:true});novas++;pintaAss(true);
+    toast(`Acesso de ${nv.n} liberado`);simulando=false;bt.disabled=false;bt.textContent='Simular outra compra';
+  },350+ps.length*650);
+});
+})();
+/* /PROJETO */
+</script>
+<!-- KIT:beacon ===== telemetria própria (sem IP, sem user-agent); ?_i=1 desliga. Trocar só o nome padrão. ===== -->
+<!-- /KIT:beacon -->
+</body>
+</html>

@@ -146,8 +146,8 @@ export const CATEGORIAS: readonly Categoria[] = [
   {
     id: 'loja', nome: 'Loja e catálogo', href: '/trabalhos/loja/',
     resolve: 'O cliente escolhe sozinho e o pedido chega pronto, com o estoque certo.',
-    descricao: 'Lojas virtuais e catálogos feitos por Vinicius Candido: uma loja de atacado de cliente, no ar, e exemplos de loja de cosméticos, catálogo com pedido no WhatsApp e portal de veículos para abrir e testar.',
-    miniaturas: ['limey-atacado', 'loja-woocommerce-exemplo', 'catalogo-whatsapp-exemplo'],
+    descricao: 'Lojas virtuais e catálogos feitos por Vinicius Candido: uma loja de atacado de cliente, no ar, e exemplos de loja de moda, cardápio de restaurante e portal de imóveis para abrir e testar.',
+    miniaturas: ['limey-atacado', 'loja-moda-exemplo', 'cardapio-digital-exemplo'],
     avaliacoes: [{ projeto: 'Correção de loja WooCommerce', nota: '5,0' }],
     trabalhos: [
       {
@@ -155,6 +155,14 @@ export const CATEGORIAS: readonly Categoria[] = [
         href: 'https://limeyatacado.com/', botao: 'Abrir a loja',
         linha: 'Atacado de moda no ar: o pedido mínimo avisado no topo, a busca por peça e a vitrine das que mais saem.',
         alt: 'Loja Limey Atacado com o aviso de pedido mínimo e a vitrine das peças que mais saem',
+      },
+      // 15/12/2026: protótipos de 08 a 15/12 com marca inventada, escolhidos pelo dono e sem o que era conversa com o cliente.
+      {
+        slug: 'loja-moda-exemplo', nome: 'Alba', origem: 'exemplo', ramo: 'Moda feminina',
+        href: '/trabalhos/loja-moda-exemplo/', botao: 'Abrir e testar',
+        linha: 'Loja de roupas com filtro por tamanho e cor, guia de medidas, sacola, Pix ou cartão e o painel de quem vende.',
+        alt: 'Loja de moda feminina de exemplo Alba, com o vestido vermelho da coleção na primeira tela',
+        feito: '2026-12-10T22:51',
       },
       // 09/12/2026: protótipo de 08/12 que entrou no portfólio (nenhum dos clientes respondeu). Nomes e dados inventados;
       // a marca que o cliente deu ao produto saiu da cópia.
@@ -164,6 +172,20 @@ export const CATEGORIAS: readonly Categoria[] = [
         linha: 'Loja de cosméticos com vitrine, catálogo com filtro, página de produto, sacola e o padrão de foto e letra para cadastrar.',
         alt: 'Loja de cosméticos de exemplo Orvalho, com o sérum em destaque e o botão de ver a loja',
         feito: '2026-12-08T20:23',
+      },
+      {
+        slug: 'cardapio-digital-exemplo', nome: 'Menu Vivo', origem: 'exemplo', ramo: 'Cardápio de restaurante',
+        href: '/trabalhos/cardapio-digital-exemplo/', botao: 'Abrir e testar',
+        linha: 'Cardápio digital para vários restaurantes: cada casa muda preço, foto e item esgotado sem mexer no do vizinho.',
+        alt: 'Plataforma de cardápio de exemplo Menu Vivo, com quatro restaurantes e as fotos dos pratos',
+        feito: '2026-12-11T19:51',
+      },
+      {
+        slug: 'portal-imobiliario-exemplo', nome: 'Quadra', origem: 'exemplo', ramo: 'Portal imobiliário',
+        href: '/trabalhos/portal-imobiliario-exemplo/', botao: 'Abrir e testar',
+        linha: 'Imóveis no mapa com o preço no marcador, contato que cai no painel do corretor, planos e mural de parceria.',
+        alt: 'Portal imobiliário de exemplo Quadra, com os preços dos imóveis no mapa de Curitiba',
+        feito: '2026-12-11T20:53',
       },
       exemplo('loja-woocommerce-exemplo', 'Atacado de moda'),
       exemplo('catalogo-whatsapp-exemplo', 'Loja de novelos'),
@@ -180,14 +202,29 @@ export const CATEGORIAS: readonly Categoria[] = [
   {
     id: 'sistema', nome: 'Sistema e painel', href: '/trabalhos/sistema/',
     resolve: 'O controle que hoje vive na planilha e no caderno, numa tela só.',
-    descricao: 'Sistemas e painéis feitos por Vinicius Candido: nove exemplos de condomínio, CRM com WhatsApp, gestão e agendamento para abrir e testar, com avaliações de clientes no 99Freelas.',
-    miniaturas: ['app-condominio-exemplo', 'escritorio-arquitetura-exemplo', 'sistema-gestao-exemplo'],
+    descricao: 'Sistemas e painéis feitos por Vinicius Candido: catorze exemplos de ingressos, fretes, condomínio, CRM e escola online para abrir e testar, com avaliações de clientes no 99Freelas.',
+    miniaturas: ['sistema-fretes-exemplo', 'sistema-ingressos-exemplo', 'app-condominio-exemplo'],
     // Nota 5,0 nas duas, lida do perfil público (freelas-99/conhecimento/perfil/avaliacoes-99.md, 17/11/2026).
     avaliacoes: [
       { projeto: 'Web app para eventos', nota: '5,0' },
       { projeto: 'Planilha online com acesso restrito', nota: '5,0' },
     ],
     trabalhos: [
+      // 15/12/2026: protótipos de 08 a 15/12 com marca inventada, escolhidos pelo dono e sem o que era conversa com o cliente.
+      {
+        slug: 'sistema-ingressos-exemplo', nome: 'Catraca', origem: 'exemplo', ramo: 'Venda de ingressos',
+        href: '/trabalhos/sistema-ingressos-exemplo/', botao: 'Abrir e testar',
+        linha: 'Do lote à portaria: a pessoa compra, recebe o QR Code no celular e a entrada só vale uma vez.',
+        alt: 'Plataforma de ingressos de exemplo Catraca, com o ingresso de QR Code liberado na entrada',
+        feito: '2026-12-11T20:26',
+      },
+      {
+        slug: 'sistema-fretes-exemplo', nome: 'Baú Cheio', origem: 'exemplo', ramo: 'Fretes e mudanças',
+        href: '/trabalhos/sistema-fretes-exemplo/', botao: 'Abrir e testar',
+        linha: 'A pessoa toca no que vai levar, o baú enche na tela e o veículo certo aparece. Os prestadores mandam o preço.',
+        alt: 'Sistema de fretes de exemplo Baú Cheio, com o caminhão desenhado e os móveis dentro do baú',
+        feito: '2026-12-11T15:57',
+      },
       // 09/12/2026: protótipo de 08/12 que entrou no portfólio (nenhum dos clientes respondeu). Nomes e dados inventados;
       // a marca que o cliente deu ao produto saiu da cópia.
       {
@@ -198,11 +235,32 @@ export const CATEGORIAS: readonly Categoria[] = [
         feito: '2026-12-08T19:42',
       },
       {
+        slug: 'plataforma-nautica-exemplo', nome: 'Través', origem: 'exemplo', ramo: 'Escola náutica',
+        href: '/trabalhos/plataforma-nautica-exemplo/', botao: 'Abrir e testar',
+        linha: 'Curso de arrais numa carta náutica: cada boia é um módulo, com simulado, rota, vitrine de serviços e gestão.',
+        alt: 'Plataforma náutica de exemplo Través, com a trilha do curso desenhada como carta de navegação',
+        feito: '2026-12-10T22:40',
+      },
+      {
+        slug: 'jogos-sessao-exemplo', nome: 'Quintal', origem: 'exemplo', ramo: 'Jogos para psicólogas',
+        href: '/trabalhos/jogos-sessao-exemplo/', botao: 'Abrir e testar',
+        linha: 'Jogos para usar na sessão de terapia infantil, com três níveis, painel de condução e sala por link.',
+        alt: 'Plataforma de jogos de exemplo Quintal, com a coruja carteira e o jogo das caixas de correio',
+        feito: '2026-12-08T18:40',
+      },
+      {
         slug: 'crm-imobiliaria-exemplo', nome: 'Vila Ipê', origem: 'exemplo', ramo: 'Imobiliária',
         href: '/trabalhos/crm-imobiliaria-exemplo/', botao: 'Abrir e testar',
         linha: 'CRM com o WhatsApp oficial: funil de vendas, cinco follow-ups que param quando o comprador responde e reativação.',
         alt: 'CRM de imobiliária de exemplo Vila Ipê, com os compradores que responderam e o funil do mês',
         feito: '2026-12-08T19:00',
+      },
+      {
+        slug: 'plataforma-ead-exemplo', nome: 'Trajeto', origem: 'exemplo', ramo: 'Escola online',
+        href: '/trabalhos/plataforma-ead-exemplo/', botao: 'Abrir e testar',
+        linha: 'Escola online com curso, aula, quiz e certificado. Troque o nome e a cor e a página inteira muda na hora.',
+        alt: 'Plataforma de cursos de exemplo Trajeto, com as áreas desenhadas como linhas de metrô',
+        feito: '2026-12-10T22:40',
       },
       {
         slug: 'app-motorista-exemplo', nome: 'Rodagem', origem: 'exemplo', ramo: 'Motoristas de aplicativo',
@@ -272,6 +330,28 @@ export const CATEGORIAS: readonly Categoria[] = [
         href: 'https://stylehome-previa.vlfcandido.workers.dev/', botao: 'Ver o site',
         linha: 'Empresa de instalações e reforma: energia solar, domótica e hidráulica com um responsável só e o orçamento a um clique.',
         alt: 'Site da Stylehome Impianti, com a casa de energia solar e o botão de pedir orçamento',
+      },
+      // 15/12/2026: protótipos de 08 a 15/12 com marca inventada, escolhidos pelo dono e sem o que era conversa com o cliente.
+      {
+        slug: 'landing-pintura-exemplo', nome: 'Duas Demãos', origem: 'exemplo', ramo: 'Pintura residencial',
+        href: '/trabalhos/landing-pintura-exemplo/', botao: 'Abrir e testar',
+        linha: 'A pessoa escolhe a cor, vê a parede mudar e já recebe a faixa de preço antes de pedir a visita.',
+        alt: 'Página de pintura residencial de exemplo Duas Demãos, com a sala desenhada e as cores da parede',
+        feito: '2026-12-15T15:40',
+      },
+      {
+        slug: 'site-neurologista-exemplo', nome: 'Dra. Renata Viana', origem: 'exemplo', ramo: 'Neurologista',
+        href: '/trabalhos/site-neurologista-exemplo/', botao: 'Abrir e testar',
+        linha: 'Página de médica com o que ela atende em adultos e crianças, o próximo horário livre e o agendamento na própria tela.',
+        alt: 'Página da neurologista de exemplo Renata Viana, com a foto da médica e o botão de agendar',
+        feito: '2026-12-08T18:51',
+      },
+      {
+        slug: 'site-consultoria-imagem-exemplo', nome: 'Lívia Moraes', origem: 'exemplo', ramo: 'Consultoria de imagem',
+        href: '/trabalhos/site-consultoria-imagem-exemplo/', botao: 'Abrir e testar',
+        linha: 'Site com área da cliente: ela entra com um código, responde o questionário, e a consultora edita tudo no painel.',
+        alt: 'Site de consultoria de imagem de exemplo Lívia Moraes, com a arara de roupas e a cartela de cores',
+        feito: '2026-12-08T18:52',
       },
       // 09/12/2026: protótipo de 08/12 que entrou no portfólio (nenhum dos clientes respondeu). Nomes e dados inventados;
       // a marca que o cliente deu ao produto saiu da cópia.
@@ -537,7 +617,8 @@ export function contagemDaPorta(categoria: Categoria): string {
   return deCliente ? `${total} trabalhos, ${deCliente} de cliente` : `${total} trabalhos`
 }
 
-const POR_EXTENSO = ['nenhum', 'um', 'dois', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove', 'dez']
+const POR_EXTENSO = ['nenhum', 'um', 'dois', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove', 'dez', 'onze', 'doze', 'treze', 'catorze', 'quinze', 'dezesseis',
+  'dezessete', 'dezoito', 'dezenove', 'vinte']
 
 /**
  * Frase que diz do que a categoria é feita, para a linha de abertura da página.
@@ -580,8 +661,8 @@ export const PROTOTIPOS_NA_HOME = [
   'atletica-associados-exemplo',
   'portal-veiculos-exemplo',
   'app-videos-ia-exemplo',
-  'app-motorista-exemplo',
-  'landing-nutricionista-exemplo',
+  'sistema-fretes-exemplo',
+  'landing-pintura-exemplo',
 ] as const
 
 /**

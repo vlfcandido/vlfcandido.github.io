@@ -79,7 +79,9 @@ describe('mapa das categorias', () => {
   it('a linha de abertura diz do que a categoria é feita', () => {
     const de = (id: string) => composicaoDaCategoria(CATEGORIAS.find((c) => c.id === id)!)
     expect(de('ia')).toBe('Um trabalho de cliente, dois exemplos e um produto próprio para abrir e ver.')
-    expect(de('sistema')).toBe('Nove exemplos para abrir e ver.')
+    expect(de('sistema')).toBe('Catorze exemplos para abrir e ver.')
+    // A conta por extenso acompanha a categoria: passou de dez em 15/12/2026.
+    for (const c of CATEGORIAS) expect(composicaoDaCategoria(c), c.id).not.toMatch(/undefined/i)
     expect(de('ux')).toBe('Três trabalhos de cliente para abrir e ver.')
   })
 })

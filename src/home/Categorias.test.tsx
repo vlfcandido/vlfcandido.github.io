@@ -1,4 +1,5 @@
-// Teste das categorias da capa: cinco links, na ordem e com os endereços de CATEGORIAS, sem miniatura.
+// Teste das categorias da capa: cinco links, na ordem e com os endereços de CATEGORIAS, cada um com a imagem de um trabalho.
+import { existsSync } from 'node:fs'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
@@ -17,8 +18,12 @@ describe('Categorias', () => {
     }
   })
 
-  it('não tem miniatura nem imagem', () => {
-    expect(html).not.toContain('<img')
-    expect(html).not.toContain('<picture')
+  it('cada porta tem a imagem de um trabalho, que existe e carrega só quando chega perto', () => {
+    expect(html.match(/<img/g)).toHaveLength(CATEGORIAS.length)
+    expect(html.match(/loading="lazy"/g)).toHaveLength(CATEGORIAS.length)
+    for (const c of CATEGORIAS) {
+      expect(html, c.nome).toContain(`cat-${c.id}.webp`)
+      expect(existsSync(`public/trabalhos/img/capa/cat-${c.id}.webp`), c.nome).toBe(true)
+    }
   })
 })

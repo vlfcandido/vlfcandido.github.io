@@ -53,7 +53,11 @@ export function CaseEmDestaque() {
           <span className="palco-endereco">viveras.it</span>
         </div>
         <div className="palco-corpo">
-          <div className="destaque-cabeca">
+          {/* 15/12/2026, dono: "a parte da viveras na tela home no celular tá muito grande". No celular o palco mostra
+              a tela do site e o botão; a cabeça com os três tempos abre junto com a planta. No computador nada muda. */}
+          <img className="destaque-tela" src="trabalhos/img/viveras-life-site.jpg" width="1000" height="625"
+            alt="Tela inicial do site da Viveras Life, com a residência de estudantes" loading="lazy" decoding="async" />
+          <div className="destaque-cabeca" data-aberto={aberto}>
             <div>
               <img className="palco-logo" src="trabalhos/img/marca/viveras-life-logo.svg" width="220" height="68"
                 alt="Viveras Life, Residenza Universitaria" loading="lazy" decoding="async" />

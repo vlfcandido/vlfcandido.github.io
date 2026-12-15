@@ -24,6 +24,10 @@ foi direto a um exemplo do tipo que procurava.
 | Site e página | `/trabalhos/site/` | Rápido no celular, com o assunto na primeira tela e o contato a dois toques. | 6, 3 de cliente |
 | Vídeo e arte | `/trabalhos/criativo/` | Anúncio, reel e vídeo do seu produto, do roteiro ao arquivo final. | 17 vídeos, 7 de cliente |
 
+**15/12/2026:** entraram 11 protótipos de marca inventada (Alba, Menu Vivo e Quadra em Loja; Catraca, Baú Cheio, Través,
+Quintal e Trajeto em Sistema; Duas Demãos, Dra. Renata Viana e Lívia Moraes em Site). As cópias saem sem o preço, a
+divisão em etapas e o número do projeto do cliente. Hoje: Loja 9, Sistema 14 e Site 13. A ordem vale a de `categorias.ts`.
+
 Regra da página de categoria (dono, 02/12): **até 6 cartões à vista**, os de cliente na frente. O que passar de
 seis abre em "Ver todos", na mesma página, sem navegar (`MAXIMO_VISIVEL` em `categorias.ts`). Hoje só Sistema e
 painel passa de seis. O endereço é curto e fixo, para a proposta mandar direto à categoria do pedido.

@@ -42,7 +42,7 @@ SITE = os.environ.get("PORTFOLIO_SITE", "https://vlfcandido.github.io")
 # Tudo o que é do portfólio e não do trabalho: faixa de protótipo e de prévia, marca d'água, barra "Ver como",
 # botão flutuante do WhatsApp e aviso de cookies.
 ESCONDER = (
-    ".byline,.wm,.dev,.proto,#mais,.faixa-previa,.vv-cookie,.fala-fixa,.flutuante,.vc-faixa,.prova-ex,"
+    ".byline,.wm,.dev,.fita,.proto,[data-marca-prototipo],#mais,.faixa-previa,.vv-cookie,.fala-fixa,.flutuante,.vc-faixa,.prova-ex,"
     "[class*='cookie' i],[id*='cookie' i],[class*='consent' i]{display:none!important}"
 )
 # O que fica fixo na metade de baixo da tela é botão flutuante ou barra de aviso: sai do print.
@@ -129,6 +129,18 @@ ALVOS: tuple[Alvo, ...] = (
     Alvo("landing-advocacia-exemplo", _pagina("/trabalhos/landing-advocacia-exemplo/")),
     Alvo("app-arquivos-exemplo", _pagina("/trabalhos/app-arquivos-exemplo/")),
     Alvo("loja-cosmeticos-exemplo", _pagina("/trabalhos/loja-cosmeticos-exemplo/")),
+    # 15/12/2026: protótipos de marca inventada.
+    Alvo("landing-pintura-exemplo", _pagina("/trabalhos/landing-pintura-exemplo/")),
+    Alvo("site-neurologista-exemplo", _pagina("/trabalhos/site-neurologista-exemplo/")),
+    Alvo("site-consultoria-imagem-exemplo", _pagina("/trabalhos/site-consultoria-imagem-exemplo/")),
+    Alvo("loja-moda-exemplo", _pagina("/trabalhos/loja-moda-exemplo/")),
+    Alvo("cardapio-digital-exemplo", _pagina("/trabalhos/cardapio-digital-exemplo/")),
+    Alvo("sistema-fretes-exemplo", _pagina("/trabalhos/sistema-fretes-exemplo/")),
+    Alvo("sistema-ingressos-exemplo", _pagina("/trabalhos/sistema-ingressos-exemplo/")),
+    Alvo("plataforma-nautica-exemplo", _pagina("/trabalhos/plataforma-nautica-exemplo/")),
+    Alvo("plataforma-ead-exemplo", _pagina("/trabalhos/plataforma-ead-exemplo/")),
+    Alvo("portal-imobiliario-exemplo", _pagina("/trabalhos/portal-imobiliario-exemplo/")),
+    Alvo("jogos-sessao-exemplo", _pagina("/trabalhos/jogos-sessao-exemplo/")),
     # UI/UX. O Acervo sai da capa, que já tem a tarja nos nomes dos familiares (docs/categorias.md).
     Alvo("imob-global", "https://imob-global-prototipo.pages.dev/"),
     Alvo("viveras-life", _poster("viveras-life"), "player", video=True),

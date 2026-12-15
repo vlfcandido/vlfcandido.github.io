@@ -20,11 +20,14 @@ describe('moldura da tela', () => {
     expect(html).toContain('tela-barra')
     expect(html).toContain(capa.legenda)
   })
-  it('vídeo e ilustração entram sem a barra de navegador, e só o vídeo tem o play', () => {
-    const de = (id: string) => renderToStaticMarkup(createElement(TelaDoTrabalho, { tela: telasDaLoja().faixa.find((t) => t.id === id)! }))
-    for (const id of ['documentario', 'vigia']) expect(de(id)).not.toContain('tela-barra')
-    expect(de('documentario')).toContain('tela-play')
-    expect(de('vigia')).not.toContain('tela-play')
+  it('vídeo e imagem entram sem a barra de navegador, e só o vídeo tem o play', () => {
+    // Desde 15/12/2026 a faixa não tem vídeo: o play é conferido com a mesma tela marcada como vídeo.
+    const imagem = telasDaLoja().faixa.find((t) => t.id === 'rede')!
+    const de = (tela: typeof imagem) => renderToStaticMarkup(createElement(TelaDoTrabalho, { tela }))
+    const video = { ...imagem, quadro: 'video' as const }
+    for (const tela of [imagem, video]) expect(de(tela)).not.toContain('tela-barra')
+    expect(de(video)).toContain('tela-play')
+    expect(de(imagem)).not.toContain('tela-play')
   })
   it('com prioridade, a imagem carrega sem esperar a rolagem', () => {
     expect(html).toContain('loading="eager"')
