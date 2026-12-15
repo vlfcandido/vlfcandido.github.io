@@ -364,12 +364,19 @@ export const CATEGORIAS: readonly Categoria[] = [
   {
     // 11/12/2026, dono: porta própria para o que é imagem parada. Peça nova entra com `tipo`; com o segundo tipo, o
     // filtro aparece sozinho. As imagens são geradas com IA, e a página não diz nem sugere que foram feitas à mão.
-    id: 'arte', nome: 'Arte e design', href: '/trabalhos/arte/', contagem: 'Ilustração, planner e slides',
-    resolve: 'A imagem que dá cara ao seu livro, à sua marca e ao seu material.',
-    descricao: 'Arte e design de Vinicius Candido: ilustração de livro com o mesmo personagem em várias cenas, planner em PDF para imprimir e apresentação em PowerPoint para editar.',
-    miniaturas: ['vigia-na-ronda', 'vigia-na-cripta', 'cidade-do-vigia'],
+    id: 'arte', nome: 'Arte e design', href: '/trabalhos/arte/', contagem: 'Redes sociais, ilustração e mais',
+    resolve: 'O mês de Instagram planejado e a imagem que dá cara ao seu livro e à sua marca.',
+    descricao: 'Arte e design de Vinicius Candido: um mês de Instagram com legendas e roteiros, ilustração de livro com o mesmo personagem em várias cenas, planner em PDF para imprimir e apresentação em PowerPoint para editar.',
+    miniaturas: ['redes-torra-do-bairro', 'vigia-na-ronda', 'cidade-do-vigia'],
     avaliacoes: [],
     trabalhos: [
+      // 15/12/2026: pedido do dono ("falta isso no nosso portfólio... gerenciamento de redes"). Marca inventada.
+      {
+        slug: 'redes-torra-do-bairro', nome: 'Torra do Bairro', origem: 'exemplo', ramo: 'Gestão de Instagram', tipo: 'Redes sociais',
+        href: '/trabalhos/arte/redes-torra-do-bairro/', botao: 'Ver o mês inteiro', foco: 'centro',
+        linha: 'Um mês de padaria no Instagram: calendário, doze posts com legenda, quatro roteiros de reel e dois carrosséis.',
+        alt: 'Posts da padaria Torra do Bairro: cesta de pães, café coado, fermento no pote e a fatia com manteiga',
+      },
       {
         slug: 'vigia-na-ronda', nome: 'O vigia, na ronda', origem: 'exemplo', ramo: 'Personagem de livro', tipo: 'Ilustração',
         href: '/trabalhos/criativo/vigia-da-noite/', botao: 'Ver as ilustrações', foco: 'centro',
