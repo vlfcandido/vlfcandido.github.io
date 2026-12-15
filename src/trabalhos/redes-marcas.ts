@@ -123,7 +123,7 @@ export function montarRede(r: RedeDeMarca): string {
   /* Uma fileira da grade de ponta a ponta, para a ligação entre os posts ficar à vista. */
   .fileira { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: clamp(28px, 4vw, 48px); }
   /* Carrossel */
-  .telas { list-style: none; display: flex; overflow-x: auto; scroll-snap-type: x proximity; margin-top: 28px; padding-inline: max(var(--lado), calc((100vw - 1240px) / 2 + var(--lado))); scroll-padding-inline: var(--lado); }
+  .telas { list-style: none; display: flex; overflow-x: auto; scroll-snap-type: x proximity; margin-top: 28px; padding-inline: max(var(--lado), calc((100% - 1240px) / 2 + var(--lado))); scroll-padding-inline: max(var(--lado), calc((100% - 1240px) / 2 + var(--lado))); scrollbar-width: thin; scrollbar-color: color-mix(in srgb, currentColor 35%, transparent) transparent; }
   .telas li { flex: 0 0 min(66vw, 340px); scroll-snap-align: start; }
   /* Roteiro */
   .roteiro-corpo { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: clamp(24px, 5vw, 72px); margin-top: 32px; align-items: start; }
