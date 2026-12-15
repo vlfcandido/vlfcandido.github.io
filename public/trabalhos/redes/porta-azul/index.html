@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Porta Azul · Instagram de marca inventada · Vinicius Candido</title>
+<meta name="description" content="Todo post é uma porta aberta: Instagram de Porta Azul, imobiliária de bairro inventada, com nove posts, legendas prontas, um carrossel e um roteiro de reel.">
+<link rel="canonical" href="https://vlfcandido.github.io/trabalhos/redes/porta-azul/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Porta Azul. Todo post é uma porta aberta">
+<meta property="og:description" content="Todo post é uma porta aberta: Instagram de Porta Azul, imobiliária de bairro inventada, com nove posts, legendas prontas, um carrossel e um roteiro de reel.">
+<meta property="og:image" content="https://vlfcandido.github.io/trabalhos/redes/porta-azul/poster.jpg">
+<meta name="theme-color" content="#1f52b4">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap">
+<style>
+  :root { --fundo: #fff6dc; --tinta: #10265c; --suave: #4a5a85; --acento: #1746a2; --linha: color-mix(in srgb, var(--tinta) 24%, transparent); --lado: clamp(18px, 4.5vw, 64px); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { background: var(--fundo); color: var(--tinta); font: 400 1.125rem/1.5 "Schibsted Grotesk", system-ui, sans-serif; }
+  a { color: inherit; text-underline-offset: 5px; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; text-align: left; }
+  :focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; }
+  img { display: block; width: 100%; height: auto; }
+  h1, h2, h3 { font-family: "Schibsted Grotesk", system-ui, sans-serif; font-weight: 800; letter-spacing: -.04em; text-wrap: balance; }
+  h1 { font-size: clamp(2.7rem, 5.8vw, 5.2rem); line-height: .98; }
+  h2 { font-size: clamp(2rem, 3.8vw, 3.2rem); line-height: 1.04; }
+  .miolo { max-width: 1240px; margin: 0 auto; padding-inline: var(--lado); }
+  section { padding-top: clamp(60px, 8vw, 112px); }
+  .linha { max-width: 58ch; margin-top: 14px; color: var(--suave); text-wrap: pretty; }
+  /* Abertura: a grade inteira, do jeito que aparece no perfil. */
+  .abre { background: linear-gradient(165deg, #2358bd, #123a89 75%); color: #fffaf0; }
+  .topo { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 14px; font-weight: 600; }
+  .topo a { display: inline-flex; align-items: center; min-height: 44px; }
+  .abre-grade { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 560px); gap: clamp(32px, 6vw, 96px); align-items: center; padding-block: clamp(16px, 2vw, 32px) clamp(48px, 6vw, 88px); }
+  .marca { font-weight: 600; font-size: 1.25rem; margin-bottom: 18px; }
+  .abre-texto > p:not(.marca) { max-width: 42ch; margin-top: 20px; text-wrap: pretty; }
+  .abre .nota { font-size: 1rem; opacity: .86; }
+  .abre .dica { font-weight: 600; }
+  .grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; list-style: none; }
+  .grade button { display: block; width: 100%; overflow: hidden; }
+  .grade button:focus-visible { outline-color: #fff; outline-offset: -5px; }
+  @media (hover: hover) { .grade img { transition: filter .2s; } .grade:hover button:not(:hover) img { filter: brightness(.62); } }
+  /* Uma fileira da grade de ponta a ponta, para a ligação entre os posts ficar à vista. */
+  .fileira { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: clamp(28px, 4vw, 48px); }
+  /* Carrossel */
+  .telas { list-style: none; display: flex; overflow-x: auto; scroll-snap-type: x proximity; margin-top: 28px; padding-inline: max(var(--lado), calc((100vw - 1240px) / 2 + var(--lado))); scroll-padding-inline: var(--lado); }
+  .telas li { flex: 0 0 min(66vw, 340px); scroll-snap-align: start; }
+  /* Roteiro */
+  .roteiro-corpo { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: clamp(24px, 5vw, 72px); margin-top: 32px; align-items: start; }
+  .cenas { list-style: none; } .cenas li { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 16px; padding: 16px 0; border-top: 2px solid var(--linha); }
+  .tempo { font-weight: 600; font-variant-numeric: tabular-nums; } .fala { font: 800 1.375rem/1.25 "Schibsted Grotesk", sans-serif; letter-spacing: -.015em; margin-top: 6px; } .na-tela { color: var(--suave); margin-top: 6px; font-size: 1rem; }
+  /* Fim */
+  .fim { padding-bottom: 72px; }
+  .outras { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-top: 26px; }
+  .outras a { display: block; text-decoration: none; font-weight: 600; } .outras img { margin-bottom: 8px; } .outras a:hover span { text-decoration: underline; text-underline-offset: 4px; }
+  .volta { display: inline-flex; align-items: center; min-height: 48px; margin-top: 22px; font-weight: 600; } .credito { margin-top: 10px; font-size: 1rem; color: var(--suave); }
+  /* Ficha do post */
+  dialog { margin: auto; width: min(960px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); border: 0; background: var(--fundo); color: var(--tinta); overflow: auto; overscroll-behavior: contain; }
+  dialog::backdrop { background: rgba(12,14,18,.8); }
+  .ficha { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: start; } .ficha > img { position: sticky; top: 0; }
+  .ficha-texto { padding: 14px clamp(20px, 3vw, 36px) 30px; } .ficha form { display: flex; justify-content: flex-end; }
+  .fecha { min-height: 44px; font-weight: 600; text-decoration: underline; text-underline-offset: 5px; }
+  .ficha h3 { font-size: 2.1rem; line-height: 1.04; margin-top: 4px; } .obj { color: var(--suave); margin-top: 12px; }
+  .legenda { margin-top: 20px; padding-top: 20px; border-top: 2px solid var(--linha); } .legenda p + p { margin-top: 12px; } .vai { margin-top: 20px; font-weight: 600; }
+  @media (max-width: 860px) {
+    .abre-grade { grid-template-columns: 1fr; gap: 28px; }
+    .grade { margin-inline: calc(var(--lado) * -1); }
+    /* A grade já vai de ponta a ponta aqui: repetir a fileira embaixo não mostra nada novo. */
+    .fileira { display: none; }
+    .roteiro-corpo { grid-template-columns: 1fr; } .roteiro-corpo > img { display: none; } .cenas li { grid-template-columns: 84px minmax(0, 1fr); gap: 12px; }
+    .outras { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 20px; } .outras li:last-child { grid-column: 1 / -1; }
+    .ficha { grid-template-columns: 1fr; } .ficha > img { position: static; width: min(62%, 240px); margin: 20px 0 0 20px; } .ficha form { position: absolute; top: 12px; right: 20px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<!-- Página montada por src/trabalhos/redes-marcas.ts (npm run trabalhos). -->
+<div class="abre"><div class="miolo">
+  <header class="topo"><a href="/trabalhos/redes/">← Redes sociais</a><span>exemplo</span></header>
+  <div class="abre-grade">
+    <div class="abre-texto">
+      <p class="marca">Porta Azul</p>
+      <h1>Todo post é uma porta aberta</h1>
+      <p>Nove posts para uma imobiliária de bairro. A casa aparece pelo vão da porta, como na visita.</p>
+      <p class="dica">Toque em um post para ler a legenda.</p>
+      <p class="nota">Marca inventada, feita para mostrar o trabalho.</p>
+    </div>
+    <ul class="grade" aria-label="Os nove posts, do mais novo para o mais antigo">
+      <li><button type="button" data-post="p9"><img src="p9.webp" width="720" height="960" alt="A chave muda de mão hoje. Post."></button></li>
+      <li><button type="button" data-post="p8"><img src="p8.webp" width="720" height="960" alt="Aqui o sol entra às 8h. Post."></button></li>
+      <li><button type="button" data-post="p7"><img src="p7.webp" width="720" height="960" alt="Cabe a família na cozinha. Post."></button></li>
+      <li><button type="button" data-post="p6"><img src="p6.webp" width="720" height="960" alt="Dá para alugar sem fiador?. Carrossel."></button></li>
+      <li><button type="button" data-post="p5"><img src="p5.webp" width="720" height="960" alt="O corredor virou sala de jantar. Post."></button></li>
+      <li><button type="button" data-post="p4"><img src="p4.webp" width="720" height="960" alt="Louça com vista. Post."></button></li>
+      <li><button type="button" data-post="p3"><img src="p3.webp" width="720" height="960" alt="Volte às 22h antes de assinar. Reel."></button></li>
+      <li><button type="button" data-post="p2"><img src="p2.webp" width="720" height="960" alt="A poltrona passa na porta?. Post."></button></li>
+      <li><button type="button" data-post="p1"><img src="p1.webp" width="720" height="960" alt="A primeira coisa que sai da caixa. Post."></button></li>
+    </ul>
+  </div>
+</div></div>
+<main>
+  <section id="ideia">
+    <div class="miolo"><h2>O que liga um post no outro</h2><p class="linha">A porta abre um pouco mais a cada fileira. Embaixo é uma fresta, em cima a sala inteira aparece.</p></div>
+    <div class="fileira" aria-hidden="true"><img src="p6.webp" width="720" height="960" loading="lazy" decoding="async" alt=""><img src="p5.webp" width="720" height="960" loading="lazy" decoding="async" alt=""><img src="p4.webp" width="720" height="960" loading="lazy" decoding="async" alt=""></div>
+  </section>
+  <section id="carrossel">
+    <div class="miolo"><h2>Dá para alugar sem fiador?</h2><p class="linha">O carrossel é feito para ser salvo. Uma dúvida por tela, e a última pede para guardar.</p></div>
+    <ul class="telas" tabindex="0" aria-label="Telas do carrossel"><li><img src="p6.webp" width="720" height="960" loading="lazy" decoding="async" alt="Tela 1: Dá para alugar sem fiador?"></li><li><img src="t2.webp" width="720" height="960" loading="lazy" decoding="async" alt="Tela 2: Com depósito. A caução em dinheiro vai até três aluguéis e volta corrigida no fim, se estiver tudo certo."></li><li><img src="t3.webp" width="720" height="960" loading="lazy" decoding="async" alt="Tela 3: Com seguro-fiança. Você paga uma seguradora e ninguém da família precisa assinar. Esse valor não volta."></li><li><img src="t4.webp" width="720" height="960" loading="lazy" decoding="async" alt="Tela 4: Uma garantia só. Pedir fiador e depósito no mesmo contrato é proibido pela lei do inquilinato."></li><li><img src="t5.webp" width="720" height="960" loading="lazy" decoding="async" alt="Tela 5: Salva antes da visita. E manda para quem está procurando casa."></li></ul>
+  </section>
+  <section class="miolo" id="roteiro">
+    <h2>O roteiro do reel, pronto para gravar</h2>
+    <p class="linha">São 24 segundos, gravados com o celular. Cada cena diz o que filmar, o que falar e o que escrever na tela.</p>
+    <div class="roteiro-corpo"><img src="p3.webp" width="720" height="960" loading="lazy" decoding="async" alt="Capa do reel: Volte às 22h antes de assinar"><ol class="cenas"><li><span class="tempo">0 a 3 s</span><div><p>A rua à noite, o prédio com as janelas acesas.</p><p class="fala">“Gostou do apartamento? Volta aqui às dez da noite.”</p><p class="na-tela">Na tela, “volte às 22h”</p></div></li><li><span class="tempo">3 a 9 s</span><div><p>Parado na calçada, só o som da rua.</p><p class="fala">“Fica um minuto quieto. Isso que você ouve vai ser o seu quarto.”</p><p class="na-tela">Na tela, “1 minuto de silêncio”</p></div></li><li><span class="tempo">9 a 15 s</span><div><p>O portão da garagem abre e bate.</p><p class="fala">“Repara no portão, no bar da esquina e no ponto de ônibus.”</p><p class="na-tela">Na tela, “portão, bar, ônibus”</p></div></li><li><span class="tempo">15 a 20 s</span><div><p>O celular mostra o sinal dentro do prédio.</p><p class="fala">“E testa o sinal do celular no elevador.”</p><p class="na-tela">Na tela, “tem sinal?”</p></div></li><li><span class="tempo">20 a 24 s</span><div><p>De dia, a chave na porta.</p><p class="fala">“Se passou na noite, pode assinar.”</p><p class="na-tela">Na tela, “salva para a visita”</p></div></li></ol></div>
+  </section>
+  <section class="miolo fim">
+    <h2>Outras redes</h2>
+    <ul class="outras"><li><a href="/trabalhos/redes/brasa-baixa/"><img src="/trabalhos/img/mini/redes-brasa-baixa.webp" width="480" height="300" loading="lazy" decoding="async" alt=""><span>Brasa Baixa</span></a></li><li><a href="/trabalhos/redes/mare-mansa/"><img src="/trabalhos/img/mini/redes-mare-mansa.webp" width="480" height="300" loading="lazy" decoding="async" alt=""><span>Pousada Maré Mansa</span></a></li><li><a href="/trabalhos/redes/mata-miuda/"><img src="/trabalhos/img/mini/redes-mata-miuda.webp" width="480" height="300" loading="lazy" decoding="async" alt=""><span>Mata Miúda</span></a></li><li><a href="/trabalhos/redes/eixo/"><img src="/trabalhos/img/mini/redes-eixo.webp" width="480" height="300" loading="lazy" decoding="async" alt=""><span>Eixo Pilates</span></a></li><li><a href="/trabalhos/redes/pelo-solto/"><img src="/trabalhos/img/mini/redes-pelo-solto.webp" width="480" height="300" loading="lazy" decoding="async" alt=""><span>Pelo Solto</span></a></li></ul>
+    <a class="volta" href="/trabalhos/redes/">Ver todas as redes</a>
+    <p class="credito">Fotos de banco gratuito, com licença livre. No seu perfil entram as suas.</p>
+  </section>
+</main>
+<dialog id="post-p9" aria-labelledby="t-p9"><div class="ficha"><img src="p9.webp" width="720" height="960" loading="lazy" decoding="async" alt="Arte do post: A chave muda de mão hoje"><div class="ficha-texto">
+<form method="dialog"><button class="fecha">Fechar</button></form>
+<h3 id="t-p9">A chave muda de mão hoje</h3>
+<p class="obj">Post. Mostrar que o cuidado continua depois da assinatura.</p>
+<div class="legenda"><p>A gente entrega a chave, confere a lista da vistoria com você e some da sua casa.</p><p>Se a torneira pingar na primeira semana, aí a gente volta.</p><p>Guarda este post para o dia da sua mudança.</p></div>
+</div></div></dialog>
+<dialog id="post-p8" aria-labelledby="t-p8"><div class="ficha"><img src="p8.webp" width="720" height="960" loading="lazy" decoding="async" alt="Arte do post: Aqui o sol entra às 8h"><div class="ficha-texto">
+<form method="dialog"><button class="fecha">Fechar</button></form>
+<h3 id="t-p8">Aqui o sol entra às 8h</h3>
+<p class="obj">Post. Vender o imóvel por um motivo que se sente na visita.</p>
+<div class="legenda"><p>Sala virada para o nascente, com piso de madeira e janela de ponta a ponta.</p><p>De manhã é clara e à tarde fica fresca. Foto nenhuma conta isso, então a visita é às 8h.</p><p>Quer ver com essa luz? Escreve SOL no direct.</p></div>
+</div></div></dialog>
+<dialog id="post-p7" aria-labelledby="t-p7"><div class="ficha"><img src="p7.webp" width="720" height="960" loading="lazy" decoding="async" alt="Arte do post: Cabe a família na cozinha"><div class="ficha-texto">
+<form method="dialog"><button class="fecha">Fechar</button></form>
+<h3 id="t-p7">Cabe a família na cozinha</h3>
+<p class="obj">Post. Fazer a pessoa imaginar a rotina no lugar.</p>
+<div class="legenda"><p>Ilha de quatro lugares, armário até o teto e saída para a área de serviço.</p><p>Dá para cozinhar conversando com quem está na mesa.</p><p>Quem cozinha aí na sua casa?</p></div>
+</div></div></dialog>
+<dialog id="post-p6" aria-labelledby="t-p6"><div class="ficha"><img src="p6.webp" width="720" height="960" loading="lazy" decoding="async" alt="Arte do post: Dá para alugar sem fiador?"><div class="ficha-texto">
+<form method="dialog"><button class="fecha">Fechar</button></form>
+<h3 id="t-p6">Dá para alugar sem fiador?</h3>
+<p class="obj">Carrossel. Ganhar salvamento com a dúvida que mais trava o aluguel.</p>
+<div class="legenda"><p>Dá, e de mais de um jeito.</p><p>Passa para o lado e vê o que a lei do inquilinato permite antes de aceitar a primeira exigência.</p><p>Salva e manda para quem está procurando casa.</p></div><p class="vai"><a href="#carrossel" data-fecha>Ver as 5 telas</a></p>
+</div></div></dialog>
+<dialog id="post-p5" aria-labelledby="t-p5"><div class="ficha"><img src="p5.webp" width="720" height="960" loading="lazy" decoding="async" alt="Arte do post: O corredor virou sala de jantar"><div class="ficha-texto">
+<form method="dialog"><button class="fecha">Fechar</button></form>
+<h3 id="t-p5">O corredor virou sala de jantar</h3>
+<p class="obj">Post. Inspirar e mostrar olhar para imóvel antigo.</p>
+<div class="legenda"><p>Era só passagem. Com a mesa estreita e a luz da janela, virou o lugar do almoço de domingo.</p><p>Casa antiga tem dessas sobras boas. Vale medir antes de descartar.</p><p>Qual canto da sua casa mudou de função?</p></div>
+</div></div></dialog>
+<dialog id="post-p4" aria-labelledby="t-p4"><div class="ficha"><img src="p4.webp" width="720" height="960" loading="lazy" decoding="async" alt="Arte do post: Louça com vista"><div class="ficha-texto">
+<form method="dialog"><button class="fecha">Fechar</button></form>
+<h3 id="t-p4">Louça com vista</h3>
+<p class="obj">Post. Puxar comentário com um detalhe bonito.</p>
+<div class="legenda"><p>Tem gente que escolhe a casa pela varanda. Esta se escolhe pela pia.</p><p>A janela pega a copa das árvores e bate sol até as 10h.</p><p>Você moraria aqui só por esta janela?</p></div>
+</div></div></dialog>
+<dialog id="post-p3" aria-labelledby="t-p3"><div class="ficha"><img src="p3.webp" width="720" height="960" loading="lazy" decoding="async" alt="Arte do post: Volte às 22h antes de assinar"><div class="ficha-texto">
+<form method="dialog"><button class="fecha">Fechar</button></form>
+<h3 id="t-p3">Volte às 22h antes de assinar</h3>
+<p class="obj">Reel de 24 s. Ganhar confiança com um conselho que protege o cliente.</p>
+<div class="legenda"><p>De dia todo prédio é silencioso.</p><p>Antes de fechar, passa na rua à noite e escuta. Vê onde para o ônibus e se o portão bate.</p><p>Salva a lista para a sua próxima visita.</p></div><p class="vai"><a href="#roteiro" data-fecha>Ler o roteiro deste reel</a></p>
+</div></div></dialog>
+<dialog id="post-p2" aria-labelledby="t-p2"><div class="ficha"><img src="p2.webp" width="720" height="960" loading="lazy" decoding="async" alt="Arte do post: A poltrona passa na porta?"><div class="ficha-texto">
+<form method="dialog"><button class="fecha">Fechar</button></form>
+<h3 id="t-p2">A poltrona passa na porta?</h3>
+<p class="obj">Post. Ajudar quem está de mudança e mostrar o serviço.</p>
+<div class="legenda"><p>Mede o móvel, a porta, o elevador e a curva da escada.</p><p>O menor número manda. A gente passa todas essas medidas antes da visita, é só pedir.</p><p>Já teve móvel que não entrou? Conta aqui.</p></div>
+</div></div></dialog>
+<dialog id="post-p1" aria-labelledby="t-p1"><div class="ficha"><img src="p1.webp" width="720" height="960" loading="lazy" decoding="async" alt="Arte do post: A primeira coisa que sai da caixa"><div class="ficha-texto">
+<form method="dialog"><button class="fecha">Fechar</button></form>
+<h3 id="t-p1">A primeira coisa que sai da caixa</h3>
+<p class="obj">Post. Abrir o perfil falando de morar, e não de imóvel.</p>
+<div class="legenda"><p>Antes do sofá e da cortina, sempre sai a chaleira.</p><p>A casa começa no primeiro café. A gente procura a casa, você traz o resto.</p><p>O que você desencaixotou primeiro?</p></div>
+</div></div></dialog>
+<script>(function(){document.addEventListener('click',function(e){var b=e.target.closest('[data-post]');if(b){document.getElementById('post-'+b.dataset.post).showModal();return}
+var f=e.target.closest('[data-fecha]');if(f){f.closest('dialog').close();var d=document.querySelector(f.hash);if(d&&d.tagName==='DETAILS')d.open=true;return}
+if(e.target.tagName==='DIALOG')e.target.close()})})()</script>
+</body>
+</html>

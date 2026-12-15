@@ -10,7 +10,7 @@ import { NOME_TRABALHOS, PECAS } from '../home/conteudo'
 import { SITE } from '../lib/site'
 import { linkWhatsapp } from '../lib/whatsapp'
 import {
-  CATEGORIAS, CATEGORIAS_COM_PAGINA, MAXIMO_VISIVEL, ROTULO_DA_ORIGEM,
+  CATEGORIAS, CATEGORIAS_COM_PAGINA, quantosAVista, ROTULO_DA_ORIGEM,
   avaliacoesDaCategoria, composicaoDaCategoria, contagemDaPorta, type Categoria, type Trabalho,
 } from './categorias'
 
@@ -185,14 +185,15 @@ const NOTA = `<section class="nota">
   </section>`
 
 /** Fundo de cada porta, na ordem: tinta, papel e sol, como as capas do mural da home. */
-const FUNDO_DA_PORTA: Record<Categoria['id'], 'tinta' | 'papel' | 'sol'> = { ia: 'tinta', loja: 'papel', sistema: 'sol', site: 'papel', ux: 'tinta', video: 'sol', arte: 'papel' }
+const FUNDO_DA_PORTA: Record<Categoria['id'], 'tinta' | 'papel' | 'sol'> = { ia: 'tinta', loja: 'papel', sistema: 'sol', site: 'papel', ux: 'tinta', redes: 'papel', marca: 'sol', video: 'tinta', arte: 'papel' }
+
+/** Categorias em que a imagem é o trabalho: cartão com a capa larga, uma em cima do texto. */
+const DE_IMAGEM: readonly Categoria['id'][] = ['redes', 'marca', 'arte']
 
 /** Uma porta: o link inteiro, com nome, linha, contagem e a pilha de três telas. */
 function porta(c: Categoria): string {
-  // A de arte é larga e mostra a imagem alta: pede a capa grande nas telas que precisam.
-  const grande = (m: string) => (c.id === 'arte' ? ` srcset="/trabalhos/img/mini/${m}.webp 480w, /trabalhos/img/${m}.jpg 1000w" sizes="(min-width:1100px) 720px, 104px"` : '')
-  const pilha = c.miniaturas.map((m) => `<img src="/trabalhos/img/mini/${m}.webp"${grande(m)} width="480" height="300" alt="" decoding="async">`).join('')
-  return `      <li${c.id === 'arte' ? ' class="larga"' : ''}><a class="porta porta-${FUNDO_DA_PORTA[c.id]}" href="${c.href}">
+  const pilha = c.miniaturas.map((m) => `<img src="/trabalhos/img/mini/${m}.webp" width="480" height="300" alt="" decoding="async">`).join('')
+  return `      <li><a class="porta porta-${FUNDO_DA_PORTA[c.id]}" href="${c.href}">
         <div class="porta-texto">
           <h2 class="porta-nome"><span>${esc(c.nome)}</span></h2>
           <p class="porta-resolve">${esc(c.resolve)}</p>
@@ -216,7 +217,7 @@ export function montarPortas(): string {
   const pecas = JSON.stringify(PECAS.map((p) => p.slug))
   return `${cabeca({
     titulo: `${NOME_TRABALHOS} por categoria · Vinicius Candido`,
-    descricao: `Trabalhos de Vinicius Candido por categoria: ${listaDeCategorias()}. Em cada uma, trabalhos feitos para clientes e exemplos para abrir e testar.`,
+    descricao: `Trabalhos de Vinicius Candido por categoria: ${listaDeCategorias()}. Com trabalhos de cliente e exemplos para abrir.`,
     caminho: '/trabalhos/',
     imagem: '/trabalhos/og.png',
     altDaImagem: 'As categorias de trabalho de Vinicius Candido, com telas de exemplo',
@@ -227,7 +228,7 @@ ${cabecalho('./', 'page')}
   <!-- Página montada por src/trabalhos/paginas.ts (npm run trabalhos). Não edite à mão: mude categorias.ts. -->
   <section class="topo">
     <h1>Escolha o que você precisa</h1>
-    <p class="topo-lede">Sete tipos de trabalho. Em cada um, o que já fiz para cliente e exemplos para você abrir e testar.</p>
+    <p class="topo-lede">Nove tipos de trabalho. Em cada um, o que já fiz para cliente e exemplos para você abrir e testar.</p>
   </section>
   <nav aria-label="Trabalhos por categoria">
     <ul class="portas">
@@ -328,8 +329,10 @@ export function montarCategoria(c: Categoria): string {
   if (!c.descricao) throw new Error(`paginas: a categoria ${c.id} está sem descrição`)
   const nome = c.id === 'ia' ? 'atendimento com IA' : c.nome.toLowerCase()
   const mensagem = `Oi, Vinicius! Vi seus trabalhos de ${nome} e quero conversar sobre o meu.`
-  const aVista = c.trabalhos.slice(0, MAXIMO_VISIVEL)
-  const resto = c.trabalhos.slice(MAXIMO_VISIVEL)
+  const corte = quantosAVista(c.trabalhos.length)
+  const aVista = c.trabalhos.slice(0, corte)
+  const resto = c.trabalhos.slice(corte)
+  const deImagem = DE_IMAGEM.includes(c.id)
   // O convite fecha a grade. Com número ímpar de cartões e nada em "Ver todos", ele ocupa o quadro que sobraria
   // vazio; nos outros casos vira uma faixa na largura inteira, depois de todos os cartões.
   const emQuadro = aVista.length % 2 === 1 && resto.length === 0
@@ -346,7 +349,7 @@ export function montarCategoria(c: Categoria): string {
     <details class="mais">
       <summary><span class="btn btn-borda">Ver todos os ${c.trabalhos.length} trabalhos</span></summary>
       <ul class="cartoes" aria-label="Mais trabalhos de ${esc(nome)}">
-${resto.map((t) => cartao(t, c.id === 'arte')).join('\n')}
+${resto.map((t) => cartao(t, deImagem)).join('\n')}
       </ul>
     </details>`
     : ''
@@ -370,8 +373,8 @@ ${cabecalho('../', 'true')}
       ${botaoFalar(mensagem, 'btn', 'data-fala')}
     </section>
     <div class="cat-cartoes">
-    ${filtroPorTipo(c.trabalhos)}<ul class="cartoes${c.id === 'arte' ? ' cartoes-arte' : ''}" aria-label="Trabalhos de ${esc(nome)}">
-${aVista.map((t) => cartao(t, c.id === 'arte')).join('\n')}${emQuadro ? `\n      <li>${convite}</li>` : ''}
+    ${filtroPorTipo(c.trabalhos)}<ul class="cartoes${deImagem ? ' cartoes-arte' : ''}" aria-label="Trabalhos de ${esc(nome)}">
+${aVista.map((t) => cartao(t, deImagem)).join('\n')}${emQuadro ? `\n      <li>${convite}</li>` : ''}
     </ul>${verTodos}${emQuadro ? '' : `\n      ${convite}`}
     </div>${avaliacoes(c)}
   </div>

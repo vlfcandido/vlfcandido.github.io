@@ -48,7 +48,7 @@ export interface AvaliacaoDaCategoria {
 
 /** Uma porta de /trabalhos/. */
 export interface Categoria {
-  id: 'ia' | 'loja' | 'sistema' | 'site' | 'ux' | 'video' | 'arte'
+  id: 'ia' | 'loja' | 'sistema' | 'site' | 'ux' | 'redes' | 'marca' | 'video' | 'arte'
   nome: string
   /** Uma linha do que a categoria resolve, na língua de quem compra. */
   resolve: string
@@ -74,6 +74,17 @@ export interface Categoria {
 
 /** Quantos cartões a página de categoria mostra antes do "Ver todos" (decisão do dono, 02/12/2026). */
 export const MAXIMO_VISIVEL = 6
+
+/**
+ * Quantos trabalhos ficam à vista. Quando sobraria um só em "Ver todos", ele aparece junto: um botão para mostrar um
+ * cartão dá mais trabalho do que o cartão.
+ *
+ * @param total quantos trabalhos a categoria tem.
+ * @returns o número de cartões antes do "Ver todos".
+ */
+export function quantosAVista(total: number): number {
+  return total === MAXIMO_VISIVEL + 1 ? total : MAXIMO_VISIVEL
+}
 
 /** O mínimo de trabalhos para uma categoria ter página. */
 export const MINIMO_POR_CATEGORIA = 3
@@ -103,7 +114,7 @@ function video(slug: string, dados: Omit<Trabalho, 'slug' | 'href'>): Trabalho {
 }
 
 /**
- * As sete portas, na ordem da página. Cada trabalho aparece em uma categoria só.
+ * As nove portas, na ordem da página. Cada trabalho aparece em uma categoria só.
  * O mapa comentado, com o que ainda falta entrar, está em docs/categorias.md.
  */
 export const CATEGORIAS: readonly Categoria[] = [
@@ -321,6 +332,105 @@ export const CATEGORIAS: readonly Categoria[] = [
     ],
   },
   {
+    // 15/12/2026, dono: "falta isso no nosso portfólio... gerenciamento de redes". Marcas inventadas, fotos CC0, e
+    // nenhum número de alcance ou resultado. As páginas saem de redes.ts (a Torra) e redes-marcas.ts (as outras seis).
+    id: 'redes', nome: 'Redes sociais', href: '/trabalhos/redes/',
+    resolve: 'Posts, legendas e roteiros prontos, com uma grade que tem a cara do seu negócio.',
+    descricao: 'Gestão de redes sociais por Vinicius Candido: calendário, posts, legendas, carrosséis e roteiros de reel em exemplos de padaria, hamburgueria, pousada, pilates, pet shop, plantas e imobiliária.',
+    miniaturas: ['redes-brasa-baixa', 'redes-pelo-solto', 'redes-mare-mansa'],
+    avaliacoes: [],
+    trabalhos: [
+      {
+        slug: 'redes-torra-do-bairro', nome: 'Torra do Bairro', origem: 'exemplo', ramo: 'Padaria',
+        href: '/trabalhos/redes/torra-do-bairro/', botao: 'Ver o mês inteiro', foco: 'centro',
+        linha: 'Um mês inteiro planejado, com calendário, doze posts, quatro roteiros de reel e dois carrosséis.',
+        alt: 'Posts da padaria Torra do Bairro, com um pão de casca grossa, o balcão às 5h e a manteiga na mesa',
+      },
+      {
+        slug: 'redes-eixo', nome: 'Eixo Pilates', origem: 'exemplo', ramo: 'Estúdio de pilates',
+        href: '/trabalhos/redes/eixo/', botao: 'Ver a grade', foco: 'centro',
+        linha: 'Uma linha vermelha entra no primeiro post e só termina no nono.',
+        alt: 'Posts do estúdio Eixo ligados por uma linha vermelha que passa pelas costas e pelos pés',
+      },
+      {
+        slug: 'redes-brasa-baixa', nome: 'Brasa Baixa', origem: 'exemplo', ramo: 'Hamburgueria',
+        href: '/trabalhos/redes/brasa-baixa/', botao: 'Ver a grade', foco: 'centro',
+        linha: 'A grade inteira parece uma churrasqueira, com o fogo embaixo e a mesa servida em cima.',
+        alt: 'Posts da hamburgueria Brasa Baixa, com hambúrgueres em cima e a grelha em chamas embaixo',
+      },
+      {
+        slug: 'redes-pelo-solto', nome: 'Pelo Solto', origem: 'exemplo', ramo: 'Banho e tosa',
+        href: '/trabalhos/redes/pelo-solto/', botao: 'Ver a grade', foco: 'centro',
+        linha: 'Quem fala em cada post é o cachorro ou o gato, nunca a loja.',
+        alt: 'Posts do banho e tosa Pelo Solto, com gatos e cachorros em balões de fala coloridos',
+      },
+      {
+        slug: 'redes-mare-mansa', nome: 'Pousada Maré Mansa', origem: 'exemplo', ramo: 'Pousada na praia',
+        href: '/trabalhos/redes/mare-mansa/', botao: 'Ver a grade', foco: 'centro',
+        linha: 'A onda sai de um post e continua no outro, como uma tábua de maré.',
+        alt: 'Posts da pousada Maré Mansa, com o pôr do sol e uma onda clara que atravessa os três',
+      },
+      {
+        slug: 'redes-porta-azul', nome: 'Porta Azul', origem: 'exemplo', ramo: 'Imobiliária de bairro',
+        href: '/trabalhos/redes/porta-azul/', botao: 'Ver a grade', foco: 'centro',
+        linha: 'Cada imóvel aparece pelo vão da porta, que abre um pouco mais a cada fileira.',
+        alt: 'Posts da imobiliária Porta Azul, com salas e cozinhas vistas por uma porta azul aberta',
+      },
+      {
+        slug: 'redes-mata-miuda', nome: 'Mata Miúda', origem: 'exemplo', ramo: 'Loja de plantas',
+        href: '/trabalhos/redes/mata-miuda/', botao: 'Ver a grade', foco: 'centro',
+        linha: 'Toda foto leva a plaquinha do vaso, com o cuidado que a planta pede.',
+        alt: 'Posts da loja Mata Miúda, com plantas e uma etiqueta de vaso em cada foto',
+      },
+    ],
+  },
+  {
+    // 15/12/2026, dono: "faz uns 6 trabalhos de criação de logo, branding". Marcas inventadas; páginas em marcas.ts.
+    id: 'marca', nome: 'Logo e marca', href: '/trabalhos/marca/',
+    resolve: 'O desenho do seu nome e tudo o que vem com ele, do cartão à placa da rua.',
+    descricao: 'Logo e identidade visual por Vinicius Candido: a ideia do desenho, versões, cores, letra e aplicações em seis marcas inventadas, de peixaria, construtora, clínica do sono, marcenaria, bordado e elétrica.',
+    miniaturas: ['marca-cardume', 'marca-faisca', 'marca-tijolo'],
+    avaliacoes: [],
+    trabalhos: [
+      {
+        slug: 'marca-cardume', nome: 'Cardume', origem: 'exemplo', ramo: 'Peixaria',
+        href: '/trabalhos/marca/cardume/', botao: 'Ver a marca', foco: 'centro',
+        linha: 'O C é um cardume, e o peixe do dia nada para o outro lado.',
+        alt: 'Papel de embrulho da Cardume, com peixes azuis em fileira e a etiqueta da marca',
+      },
+      {
+        slug: 'marca-tijolo', nome: 'Tijolo', origem: 'exemplo', ramo: 'Reforma e construção',
+        href: '/trabalhos/marca/tijolo/', botao: 'Ver a marca', foco: 'centro',
+        linha: 'Cada letra foi assentada como parede, com a amarração certa.',
+        alt: 'Logo Tijolo pintado num muro de tijolo aparente',
+      },
+      {
+        slug: 'marca-pausa', nome: 'Pausa', origem: 'exemplo', ramo: 'Clínica do sono',
+        href: '/trabalhos/marca/pausa/', botao: 'Ver a marca', foco: 'centro',
+        linha: 'O U é o botão de pausa e também um rosto dormindo.',
+        alt: 'Aviso de porta da clínica Pausa, com um rosto de olhos fechados',
+      },
+      {
+        slug: 'marca-encaixe', nome: 'Encaixe', origem: 'exemplo', ramo: 'Marcenaria',
+        href: '/trabalhos/marca/encaixe/', botao: 'Ver a marca', foco: 'centro',
+        linha: 'O E é uma junta de madeira, e o cartão se parte em dois e encaixa.',
+        alt: 'Placa de madeira da Encaixe pendurada na oficina',
+      },
+      {
+        slug: 'marca-ponto-cheio', nome: 'Ponto Cheio', origem: 'exemplo', ramo: 'Ateliê de bordado',
+        href: '/trabalhos/marca/ponto-cheio/', botao: 'Ver a marca', foco: 'centro',
+        linha: 'Letras preenchidas fio a fio, com a linha que termina na agulha.',
+        alt: 'Logo Ponto Cheio bordado em rosa sobre tecido cru',
+      },
+      {
+        slug: 'marca-faisca', nome: 'Faísca', origem: 'exemplo', ramo: 'Elétrica residencial',
+        href: '/trabalhos/marca/faisca/', botao: 'Ver a marca', foco: 'centro',
+        linha: 'O acento e a cedilha do nome viraram dois raios.',
+        alt: 'Dois cartões da Faísca, um preto e um amarelo, sobre concreto',
+      },
+    ],
+  },
+  {
     // A página de vídeo e arte já existe (/trabalhos/criativo/) e mostra todos os vídeos, inclusive os de sistema.
     // Aqui ficam só os que não entram em outra categoria; a porta conta o que a página mostra (o teste confere).
     // 11/12/2026, dono: a ilustração ficava escondida no fim de 20 vídeos. Antes: uma porta só, 'Vídeo e arte'.
@@ -364,19 +474,12 @@ export const CATEGORIAS: readonly Categoria[] = [
   {
     // 11/12/2026, dono: porta própria para o que é imagem parada. Peça nova entra com `tipo`; com o segundo tipo, o
     // filtro aparece sozinho. As imagens são geradas com IA, e a página não diz nem sugere que foram feitas à mão.
-    id: 'arte', nome: 'Arte e design', href: '/trabalhos/arte/', contagem: 'Redes sociais, ilustração e mais',
-    resolve: 'O mês de Instagram planejado e a imagem que dá cara ao seu livro e à sua marca.',
-    descricao: 'Arte e design de Vinicius Candido: um mês de Instagram com legendas e roteiros, ilustração de livro com o mesmo personagem em várias cenas, planner em PDF para imprimir e apresentação em PowerPoint para editar.',
-    miniaturas: ['redes-torra-do-bairro', 'vigia-na-ronda', 'cidade-do-vigia'],
+    id: 'arte', nome: 'Arte e design', href: '/trabalhos/arte/', contagem: 'Ilustração, planner e slides',
+    resolve: 'A imagem que dá cara ao seu livro, à sua marca e ao seu material.',
+    descricao: 'Arte e design de Vinicius Candido: ilustração de livro com o mesmo personagem em várias cenas, planner em PDF para imprimir e apresentação em PowerPoint para editar.',
+    miniaturas: ['vigia-na-ronda', 'vigia-na-cripta', 'cidade-do-vigia'],
     avaliacoes: [],
     trabalhos: [
-      // 15/12/2026: pedido do dono ("falta isso no nosso portfólio... gerenciamento de redes"). Marca inventada.
-      {
-        slug: 'redes-torra-do-bairro', nome: 'Torra do Bairro', origem: 'exemplo', ramo: 'Gestão de Instagram', tipo: 'Redes sociais',
-        href: '/trabalhos/arte/redes-torra-do-bairro/', botao: 'Ver o mês inteiro', foco: 'centro',
-        linha: 'Um mês de padaria no Instagram: calendário, doze posts com legenda, quatro roteiros de reel e dois carrosséis.',
-        alt: 'Posts da padaria Torra do Bairro: cesta de pães, café coado, fermento no pote e a fatia com manteiga',
-      },
       {
         slug: 'vigia-na-ronda', nome: 'O vigia, na ronda', origem: 'exemplo', ramo: 'Personagem de livro', tipo: 'Ilustração',
         href: '/trabalhos/criativo/vigia-da-noite/', botao: 'Ver as ilustrações', foco: 'centro',

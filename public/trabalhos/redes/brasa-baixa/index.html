@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brasa Baixa · Instagram de marca inventada · Vinicius Candido</title>
+<meta name="description" content="A grade é uma grelha: Instagram de Brasa Baixa, hamburgueria inventada, com nove posts, legendas prontas, um carrossel e um roteiro de reel.">
+<link rel="canonical" href="https://vlfcandido.github.io/trabalhos/redes/brasa-baixa/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Brasa Baixa. A grade é uma grelha">
+<meta property="og:description" content="A grade é uma grelha: Instagram de Brasa Baixa, hamburgueria inventada, com nove posts, legendas prontas, um carrossel e um roteiro de reel.">
+<meta property="og:image" content="https://vlfcandido.github.io/trabalhos/redes/brasa-baixa/poster.jpg">
+<meta name="theme-color" content="#190d08">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
+<style>
+  :root { --fundo: #190d08; --tinta: #fff0dc; --suave: #d9b99a; --acento: #ff7a33; --linha: color-mix(in srgb, var(--tinta) 24%, transparent); --lado: clamp(18px, 4.5vw, 64px); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { background: var(--fundo); color: var(--tinta); font: 400 1.125rem/1.5 "Bricolage Grotesque", system-ui, sans-serif; }
+  a { color: inherit; text-underline-offset: 5px; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; text-align: left; }
+  :focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; }
+  img { display: block; width: 100%; height: auto; }
+  h1, h2, h3 { font-family: "Bricolage Grotesque", system-ui, sans-serif; font-weight: 800; letter-spacing: -.035em; text-wrap: balance; }
+  h1 { font-size: clamp(2.7rem, 5.8vw, 5.2rem); line-height: .98; }
+  h2 { font-size: clamp(2rem, 3.8vw, 3.2rem); line-height: 1.04; }
+  .miolo { max-width: 1240px; margin: 0 auto; padding-inline: var(--lado); }
+  section { padding-top: clamp(60px, 8vw, 112px); }
+  .linha { max-width: 58ch; margin-top: 14px; color: var(--suave); text-wrap: pretty; }
+  /* Abertura: a grade inteira, do jeito que aparece no perfil. */
+  .abre { background: radial-gradient(90% 70% at 20% 110%, #b63a0c, #5a1c08 45%, #190d08 80%); color: #fff0dc; }
+  .topo { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 14px; font-weight: 600; }
+  .topo a { display: inline-flex; align-items: center; min-height: 44px; }
+  .abre-grade { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 560px); gap: clamp(32px, 6vw, 96px); align-items: center; padding-block: clamp(16px, 2vw, 32px) clamp(48px, 6vw, 88px); }
+  .marca { font-weight: 600; font-size: 1.25rem; margin-bottom: 18px; }
+  .abre-texto > p:not(.marca) { max-width: 42ch; margin-top: 20px; text-wrap: pretty; }
+  .abre .nota { font-size: 1rem; opacity: .86; }
+  .abre .dica { font-weight: 600; }
+  .grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; list-style: none; }
+  .grade button { display: block; width: 100%; overflow: hidden; }
+  .grade button:focus-visible { outline-color: #fff; outline-offset: -5px; }
+  @media (hover: hover) { .grade img { transition: filter .2s; } .grade:hover button:not(:hover) img { filter: brightness(.62); } }
+  /* Uma fileira da grade de ponta a ponta, para a ligação entre os posts ficar à vista. */
+  .fileira { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: clamp(28px, 4vw, 48px); }
+  /* Carrossel */
+  .telas { list-style: none; display: flex; overflow-x: auto; scroll-snap-type: x proximity; margin-top: 28px; padding-inline: max(var(--lado), calc((100vw - 1240px) / 2 + var(--lado))); scroll-padding-inline: var(--lado); }
+  .telas li { flex: 0 0 min(66vw, 340px); scroll-snap-align: start; }
+  /* Roteiro */
+  .roteiro-corpo { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: clamp(24px, 5vw, 72px); margin-top: 32px; align-items: start; }
+  .cenas { list-style: none; } .cenas li { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 16px; padding: 16px 0; border-top: 2px solid var(--linha); }
+  .tempo { font-weight: 600; font-variant-numeric: tabular-nums; } .fala { font: 800 1.375rem/1.25 "Bricolage Grotesque", sans-serif; letter-spacing: -.015em; margin-top: 6px; } .na-tela { color: var(--suave); margin-top: 6px; font-size: 1rem; }
+  /* Fim */
+  .fim { padding-bottom: 72px; }
+  .outras { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-top: 26px; }
+  .outras a { display: block; text-decoration: none; font-weight: 600; } .outras img { margin-bottom: 8px; } .outras a:hover span { text-decoration: underline; text-underline-offset: 4px; }
+  .volta { display: inline-flex; align-items: center; min-height: 48px; margin-top: 22px; font-weight: 600; } .credito { margin-top: 10px; font-size: 1rem; color: var(--suave); }
+  /* Ficha do post */
+  dialog { margin: auto; width: min(960px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); border: 0; background: var(--fundo); color: var(--tinta); overflow: auto; overscroll-behavior: contain; }
+  dialog::backdrop { background: rgba(12,14,18,.8); }
+  .ficha { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: start; } .ficha > img { position: sticky; top: 0; }
+  .ficha-texto { padding: 14px clamp(20px, 3vw, 36px) 30px; } .ficha form { display: flex; justify-content: flex-end; }
+  .fecha { min-height: 44px; font-weight: 600; text-decoration: underline; text-underline-offset: 5px; }
+  .ficha h3 { font-size: 2.1rem; line-height: 1.04; margin-top: 4px; } .obj { color: var(--suave); margin-top: 12px; }
+  .legenda { margin-top: 20px; padding-top: 20px; border-top: 2px solid var(--linha); } .legenda p + p { margin-top: 12px; } .vai { margin-top: 20px; font-weight: 600; }
+  @media (max-width: 860px) {
+    .abre-grade { grid-template-columns: 1fr; gap: 28px; }
+    .grade { margin-inline: calc(var(--lado) * -1); }
+    /* A grade já vai de ponta a ponta aqui: repetir a fileira embaixo não mostra nada novo. */
+    .fileira { display: none; }
+    .roteiro-corpo { grid-template-columns: 1fr; } .roteiro-corpo > img { display: none; } .cenas li { grid-template-columns: 84px minmax(0, 1fr); gap: 12px; }
+    .outras { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 20px; } .outras li:last-child { grid-column: 1 / -1; }
+    .ficha { grid-template-columns: 1fr; } .ficha > img { position: static; width: min(62%, 240px); margin: 20px 0 0 20px; } .ficha form { position: absolute; top: 12px; right: 20px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<!-- Página montada por src/trabalhos/redes-marcas.ts (npm run trabalhos). -->
+<div class="abre"><div class="miolo">
+  <header class="topo"><a href="/trabalhos/redes/">← Redes sociais</a><span>exemplo</span></header>
+  <div class="abre-grade">
+    <div class="abre-texto">
+      <p class="marca">Brasa Baixa</p>
+      <h1>A grade é uma grelha</h1>
+      <p>Nove posts para uma hamburgueria de bairro. O fogo fica embaixo, a carne no meio e a mesa servida em cima.</p>
+      <p class="dica">Toque em um post para ler a legenda.</p>
+      <p class="nota">Marca inventada, feita para mostrar o trabalho.</p>
+    </div>
+    <ul class="grade" aria-label="Os nove posts, do mais novo para o mais antigo">
+      <li><button type="button" data-post="p9"><img src="p9.webp" width="720" height="960" alt="Mesa de quatro, batata para seis. Post."></button></li>
+      <li><button type="button" data-post="p8"><img src="p8.webp" width="720" height="960" alt="O amargo que pede mais uma mordida. Post."></button></li>
+      <li><button type="button" data-post="p7"><img src="p7.webp" width="720" height="960" alt="Chegou com fome? Começa por aqui. Post."></button></li>
+      <li><button type="button" data-post="p6"><img src="p6.webp" width="720" height="960" alt="O pão também vai na brasa. Post."></button></li>
+      <li><button type="button" data-post="p5"><img src="p5.webp" width="720" height="960" alt="Garfo ou mão?. Post."></button></li>
+      <li><button type="button" data-post="p4"><img src="p4.webp" width="720" height="960" alt="Cebola roxa, três horas no vinagre. Post."></button></li>
+      <li><button type="button" data-post="p3"><img src="p3.webp" width="720" height="960" alt="Por que o seu hambúrguer seca. Carrossel."></button></li>
+      <li><button type="button" data-post="p2"><img src="p2.webp" width="720" height="960" alt="Vira uma vez só. Reel."></button></li>
+      <li><button type="button" data-post="p1"><img src="p1.webp" width="720" height="960" alt="Espera a chama baixar. Post."></button></li>
+    </ul>
+  </div>
+</div></div>
+<main>
+  <section id="ideia">
+    <div class="miolo"><h2>O que liga um post no outro</h2><p class="linha">Quem abre o perfil vê uma churrasqueira inteira. A luz da brasa nasce na última fileira e vai perdendo força até chegar na mesa.</p></div>
+    <div class="fileira" aria-hidden="true"><img src="p6.webp" width="720" height="960" loading="lazy" decoding="async" alt=""><img src="p5.webp" width="720" height="960" loading="lazy" decoding="async" alt=""><img src="p4.webp" width="720" height="960" loading="lazy" decoding="async" alt=""></div>
+  </section>
+  <section id="carrossel">
+    <div class="miolo"><h2>Por que o seu hambúrguer seca</h2><p class="linha">O carrossel é feito para ser salvo. Uma dúvida por tela, e a última pede para guardar.</p></div>
+    <ul class="telas" tabindex="0" aria-label="Telas do carrossel"><li><img src="p3.webp" width="720" height="960" loading="lazy" decoding="async" alt="Tela 1: Por que o seu hambúrguer seca."></li><li><img src="t2.webp" width="720" height="960" loading="lazy" decoding="async" alt="Tela 2: Você aperta a carne. A espátula empurra o suco para a brasa. Aquela chama que sobe é o sabor indo embora."></li><li><img src="t3.webp" width="720" height="960" loading="lazy" decoding="async" alt="Tela 3: O sal entrou cedo. Sal na carne moída puxa a água e deixa a mordida dura. Salgue por fora, na hora do fogo."></li><li><img src="t4.webp" width="720" height="960" loading="lazy" decoding="async" alt="Tela 4: Ninguém esperou. Dois minutos de descanso fora do fogo. O suco volta para o lugar antes da primeira mordida."></li><li><img src="t5.webp" width="720" height="960" loading="lazy" decoding="async" alt="Tela 5: Salva para domingo. E manda para quem cuida da churrasqueira."></li></ul>
+  </section>
+  <section class="miolo" id="roteiro">
+    <h2>O roteiro do reel, pronto para gravar</h2>
+    <p class="linha">São 20 segundos, gravados com o celular. Cada cena diz o que filmar, o que falar e o que escrever na tela.</p>
+    <div class="roteiro-corpo"><img src="p2.webp" width="720" height="960" loading="lazy" decoding="async" alt="Capa do reel: Vira uma vez só"><ol class="cenas"><li><span class="tempo">0 a 3 s</span><div><p>A mão vai virar a carne e outra mão segura o pulso.</p><p class="fala">“Para. Essa carne ainda não quer virar.”</p><p class="na-tela">Na tela, “vira uma vez só”</p></div></li><li><span class="tempo">3 a 8 s</span><div><p>De perto, a carne presa na grade.</p><p class="fala">“Grudou? É a crosta se formando. Deixa.”</p><p class="na-tela">Na tela, “grudou? espera”</p></div></li><li><span class="tempo">8 a 13 s</span><div><p>A espátula entra e a carne solta inteira.</p><p class="fala">“Quando soltar sozinha, vira.”</p><p class="na-tela">Na tela, “soltou? vira”</p></div></li><li><span class="tempo">13 a 17 s</span><div><p>O queijo derretendo, sem ninguém encostar.</p><p class="fala">“E agora não mexe mais.”</p></div></li><li><span class="tempo">17 a 20 s</span><div><p>A primeira mordida, com o barulho da crosta.</p><p class="na-tela">Na tela, “manda para quem não para de mexer”</p></div></li></ol></div>
+  </section>
+  <section class="miolo fim">
+    <h2>Outras redes</h2>
+    <ul class="outras"><li><a href="/trabalhos/redes/mare-mansa/"><img src="/trabalhos/img/mini/redes-mare-mansa.webp" width="480" height="300" loading="lazy" decoding="async" alt=""><span>Pousada Maré Mansa</span></a></li><li><a href="/trabalhos/redes/mata-miuda/"><img src="/trabalhos/img/mini/redes-mata-miuda.webp" width="480" height="300" loading="lazy" decoding="async" alt=""><span>Mata Miúda</span></a></li><li><a href="/trabalhos/redes/eixo/"><img src="/trabalhos/img/mini/redes-eixo.webp" width="480" height="300" loading="lazy" decoding="async" alt=""><span>Eixo Pilates</span></a></li><li><a href="/trabalhos/redes/pelo-solto/"><img src="/trabalhos/img/mini/redes-pelo-solto.webp" width="480" height="300" loading="lazy" decoding="async" alt=""><span>Pelo Solto</span></a></li><li><a href="/trabalhos/redes/porta-azul/"><img src="/trabalhos/img/mini/redes-porta-azul.webp" width="480" height="300" loading="lazy" decoding="async" alt=""><span>Porta Azul</span></a></li></ul>
+    <a class="volta" href="/trabalhos/redes/">Ver todas as redes</a>
+    <p class="credito">Fotos de banco gratuito, com licença livre. No seu perfil entram as suas.</p>
+  </section>
+</main>
+<dialog id="post-p9" aria-labelledby="t-p9"><div class="ficha"><img src="p9.webp" width="720" height="960" loading="lazy" decoding="async" alt="Arte do post: Mesa de quatro, batata para seis"><div class="ficha-texto">
+<form method="dialog"><button class="fecha">Fechar</button></form>
+<h3 id="t-p9">Mesa de quatro, batata para seis</h3>
+<p class="obj">Post. Vender a porção grande para quem vem em grupo.</p>
+<div class="legenda"><p>Ninguém pede batata para dividir. Aí chega na mesa e todo mundo divide.</p><p>A porção grande já sai pensando nisso. Vem com a maionese da casa e um potinho de picles.</p><p>Marca quem sempre diz que só vai pegar uma.</p></div>
+</div></div></dialog>
+<dialog id="post-p8" aria-labelledby="t-p8"><div class="ficha"><img src="p8.webp" width="720" height="960" loading="lazy" decoding="async" alt="Arte do post: O amargo que pede mais uma mordida"><div class="ficha-texto">
+<form method="dialog"><button class="fecha">Fechar</button></form>
+<h3 id="t-p8">O amargo que pede mais uma mordida</h3>
+<p class="obj">Post. Sugerir a bebida sem parecer promoção.</p>
+<div class="legenda"><p>Carne gorda pede bebida que limpe a boca.</p><p>A escura, com o malte tostado, acompanha bem o burger defumado. Se você vem dirigindo, o mate da casa faz o mesmo papel.</p><p>Qual você pede com o seu?</p></div>
+</div></div></dialog>
+<dialog id="post-p7" aria-labelledby="t-p7"><div class="ficha"><img src="p7.webp" width="720" height="960" loading="lazy" decoding="async" alt="Arte do post: Chegou com fome? Começa por aqui"><div class="ficha-texto">
+<form method="dialog"><button class="fecha">Fechar</button></form>
+<h3 id="t-p7">Chegou com fome? Começa por aqui</h3>
+<p class="obj">Post. Explicar a espera e vender a entrada.</p>
+<div class="legenda"><p>O burger leva doze minutos, porque a carne só vai para a grelha depois do seu pedido.</p><p>Enquanto isso, a tábua da casa segura a conversa.</p><p>Pede junto com a bebida que ela chega primeiro.</p></div>
+</div></div></dialog>
+<dialog id="post-p6" aria-labelledby="t-p6"><div class="ficha"><img src="p6.webp" width="720" height="960" loading="lazy" decoding="async" alt="Arte do post: O pão também vai na brasa"><div class="ficha-texto">
+<form method="dialog"><button class="fecha">Fechar</button></form>
+<h3 id="t-p6">O pão também vai na brasa</h3>
+<p class="obj">Post. Ensinar um truque que a pessoa usa em casa.</p>
+<div class="legenda"><p>Dez segundos de cada lado, com a parte cortada para baixo.</p><p>A chapa sela o miolo e o molho não encharca. Dá para fazer igual em casa, numa frigideira bem quente.</p><p>Salva para o próximo burger de domingo.</p></div>
+</div></div></dialog>
+<dialog id="post-p5" aria-labelledby="t-p5"><div class="ficha"><img src="p5.webp" width="720" height="960" loading="lazy" decoding="async" alt="Arte do post: Garfo ou mão?"><div class="ficha-texto">
+<form method="dialog"><button class="fecha">Fechar</button></form>
+<h3 id="t-p5">Garfo ou mão?</h3>
+<p class="obj">Post. Puxar comentário com uma pergunta que todo mundo responde.</p>
+<div class="legenda"><p>Este aqui já fez gente desistir no meio do caminho.</p><p>Tem repolho roxo, molho e carne desfiada. A gente leva garfo e faca na mesa e não julga ninguém.</p><p>Conta aqui como você come.</p></div>
+</div></div></dialog>
+<dialog id="post-p4" aria-labelledby="t-p4"><div class="ficha"><img src="p4.webp" width="720" height="960" loading="lazy" decoding="async" alt="Arte do post: Cebola roxa, três horas no vinagre"><div class="ficha-texto">
+<form method="dialog"><button class="fecha">Fechar</button></form>
+<h3 id="t-p4">Cebola roxa, três horas no vinagre</h3>
+<p class="obj">Post. Dar valor a um detalhe feito na casa.</p>
+<div class="legenda"><p>A cebola entra crua no pote de manhã e sai cor-de-rosa na hora do almoço.</p><p>Ela corta a gordura do queijo e ainda estala no dente.</p><p>Quem tira a cebola pode pedir picles no lugar. É só avisar.</p></div>
+</div></div></dialog>
+<dialog id="post-p3" aria-labelledby="t-p3"><div class="ficha"><img src="p3.webp" width="720" height="960" loading="lazy" decoding="async" alt="Arte do post: Por que o seu hambúrguer seca"><div class="ficha-texto">
+<form method="dialog"><button class="fecha">Fechar</button></form>
+<h3 id="t-p3">Por que o seu hambúrguer seca</h3>
+<p class="obj">Carrossel. Ganhar salvamento com uma dúvida de quem faz churrasco.</p>
+<div class="legenda"><p>Carne boa também seca. Quase sempre foi um destes três descuidos.</p><p>Passa para o lado antes de acender o fogo no domingo.</p><p>Salva o post e manda para quem cuida da churrasqueira aí.</p></div><p class="vai"><a href="#carrossel" data-fecha>Ver as 5 telas</a></p>
+</div></div></dialog>
+<dialog id="post-p2" aria-labelledby="t-p2"><div class="ficha"><img src="p2.webp" width="720" height="960" loading="lazy" decoding="async" alt="Arte do post: Vira uma vez só"><div class="ficha-texto">
+<form method="dialog"><button class="fecha">Fechar</button></form>
+<h3 id="t-p2">Vira uma vez só</h3>
+<p class="obj">Reel de 20 s. Chegar em quem ainda não segue, com uma dica de 20 segundos.</p>
+<div class="legenda"><p>Se a carne grudou, ela ainda não está pronta para virar.</p><p>Espera soltar sozinha, vira e deixa quieta. A crosta agradece.</p><p>Manda para quem fica mexendo na carne o tempo todo.</p></div><p class="vai"><a href="#roteiro" data-fecha>Ler o roteiro deste reel</a></p>
+</div></div></dialog>
+<dialog id="post-p1" aria-labelledby="t-p1"><div class="ficha"><img src="p1.webp" width="720" height="960" loading="lazy" decoding="async" alt="Arte do post: Espera a chama baixar"><div class="ficha-texto">
+<form method="dialog"><button class="fecha">Fechar</button></form>
+<h3 id="t-p1">Espera a chama baixar</h3>
+<p class="obj">Post. Abrir o perfil contando de onde vem o nome.</p>
+<div class="legenda"><p>Fogo alto queima por fora e deixa cru por dentro.</p><p>O ponto certo é quando a chama some e o carvão fica coberto de cinza clara. É daí que vem o nosso nome.</p><p>Amanhã a brasa acende às 18h. Vem cedo que a primeira leva é a melhor.</p></div>
+</div></div></dialog>
+<script>(function(){document.addEventListener('click',function(e){var b=e.target.closest('[data-post]');if(b){document.getElementById('post-'+b.dataset.post).showModal();return}
+var f=e.target.closest('[data-fecha]');if(f){f.closest('dialog').close();var d=document.querySelector(f.hash);if(d&&d.tagName==='DETAILS')d.open=true;return}
+if(e.target.tagName==='DIALOG')e.target.close()})})()</script>
+</body>
+</html>

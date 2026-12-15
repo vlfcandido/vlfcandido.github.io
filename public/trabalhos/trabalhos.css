@@ -131,24 +131,16 @@ img{display:block;max-width:100%}
   .portas>li:last-child:nth-child(odd){grid-column:1/-1}
 }
 @media(min-width:1100px){
-  /* 11/12/2026: sete portas. Quatro em cima e três embaixo, com Arte e design em dobro de largura. Antes: três por linha. */
-  .portas{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+  /* 15/12/2026: nove portas, três por linha. Antes eram sete, quatro em cima, com Arte e design em dobro de largura. */
+  .portas{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
   .portas>li:last-child:nth-child(odd){grid-column:auto}
-  .portas>li.larga:last-child:nth-child(odd){grid-column:span 2}
-  .porta{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;min-height:452px;padding:20px 20px 0}
+  /* Texto de um lado e telas do outro: as nove portas cabem em uma tela e pouco. Antes o cartão era alto, com as telas embaixo. */
+  .porta{grid-template-columns:minmax(0,1fr) 172px;column-gap:16px;min-height:228px;padding:20px}
   .porta-texto{gap:8px}
-  .porta-resolve{min-height:5.6em}
-  .porta-nome{font-size:1.6rem;line-height:1.08;min-height:2.16em}
-  .porta-pilha{height:206px;margin-top:20px}
-  .porta-pilha img{width:176px;height:110px;border-radius:10px}
-  .porta-pilha img:nth-child(2){left:12px;top:56px}
-  .porta-pilha img:nth-child(3){left:24px;top:112px}
-  .larga .porta{grid-template-columns:minmax(0,200px) minmax(0,1fr);grid-template-rows:minmax(0,1fr);column-gap:20px;padding:20px}
-  .larga .porta-pilha{height:auto;margin:-20px -20px -20px 0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px;overflow:hidden}
-  .larga .porta-pilha img,.larga .porta-pilha img:nth-child(n){position:static;width:100%;height:100%;min-height:452px;border-radius:0;box-shadow:none;object-position:43% 50%}
-  .larga .porta-pilha img:nth-child(2){object-position:41% 50%}
-  .larga .porta-pilha img:nth-child(3){object-position:54% 50%}
-  .larga .porta:hover .porta-pilha img:nth-child(n){transform:scale(1.03)}
+  .porta-nome{font-size:1.5rem;line-height:1.08}
+  .porta-pilha img{width:144px;height:90px;border-radius:9px}
+  .porta-pilha img:nth-child(2){left:14px;top:48px}
+  .porta-pilha img:nth-child(3){left:28px;top:96px}
 }
 .duvida{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-block:16px 40px;padding:14px 16px 14px 20px;border-radius:18px;background:var(--raso)}
 .duvida p{max-width:60ch;line-height:1.45}

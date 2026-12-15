@@ -11,6 +11,8 @@ const ICONES: Record<string, { cor: string; desenho: string }> = {
   sistema: { cor: 'mar', desenho: 'M3.5 4.5h17v12h-17zM8 20h8M12 16.5V20M7 13l3-3 2.5 2 4-4.5' },
   site: { cor: 'coral', desenho: 'M3.5 5h17v14h-17zM3.5 9h17M6 7h.01M8 7h.01M7 12.5h6M7 15.5h4M15.5 12.5h2v3h-2z' },
   ux: { cor: 'lilas', desenho: 'M8 3h8a1.5 1.5 0 0 1 1.5 1.5v15A1.5 1.5 0 0 1 16 21H8a1.5 1.5 0 0 1-1.5-1.5v-15A1.5 1.5 0 0 1 8 3zM9.5 7h5M9.5 10h3M10 14.5l2 4 1-2 2-1z' },
+  redes: { cor: 'sol', desenho: 'M4 4h16v16H4zM4 9.3h16M4 14.7h16M9.3 4v16M14.7 4v16' },
+  marca: { cor: 'mar', desenho: 'M4 20l4.2-1L19 8.200a2 2 0 0 0 0-2.800l-.4-.4a2 2 0 0 0-2.800 0L5 15.800zM14 6.800l3.200 3.200M12.500 20H20' },
   video: { cor: 'coral', desenho: 'M3.5 6h12v12h-12zM15.5 10.5l5-3v9l-5-3zM8 9.5v5l4-2.5z' },
   arte: { cor: 'lilas', desenho: 'M4 5h16v14H4zM4 16l4.5-4.5 3.5 3.5 3-3 5 5M15.5 9.5h.01' },
 }

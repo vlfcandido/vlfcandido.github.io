@@ -11,7 +11,9 @@ import {
 import { montarPaginasDeIlustracao } from './ilustracao'
 import { montarPaginasDaApresentacao } from './apresentacao'
 import { montarPaginasDoPlanner } from './planner'
+import { montarPaginasDasMarcas } from './marcas'
 import { montarPaginasDasRedes } from './redes'
+import { montarPaginasDasRedesDeMarca } from './redes-marcas'
 import type { PaginaMontada } from './paginas'
 
 /** Pasta das peças, no endereço do site. */
@@ -493,5 +495,7 @@ export function montarPaginasDeVideo(): PaginaMontada[] {
     ...montarPaginasDoPlanner(),
     ...montarPaginasDaApresentacao(),
     ...montarPaginasDasRedes(),
+    ...montarPaginasDasRedesDeMarca(),
+    ...montarPaginasDasMarcas(),
   ]
 }

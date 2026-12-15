@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pelo Solto · Instagram de marca inventada · Vinicius Candido</title>
+<meta name="description" content="Aqui quem fala é o bicho: Instagram de Pelo Solto, banho e tosa inventada, com nove posts, legendas prontas, um carrossel e um roteiro de reel.">
+<link rel="canonical" href="https://vlfcandido.github.io/trabalhos/redes/pelo-solto/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Pelo Solto. Aqui quem fala é o bicho">
+<meta property="og:description" content="Aqui quem fala é o bicho: Instagram de Pelo Solto, banho e tosa inventada, com nove posts, legendas prontas, um carrossel e um roteiro de reel.">
+<meta property="og:image" content="https://vlfcandido.github.io/trabalhos/redes/pelo-solto/poster.jpg">
+<meta name="theme-color" content="#ffd466">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;800&display=swap">
+<style>
+  :root { --fundo: #fff; --tinta: #33264a; --suave: #665b78; --acento: #c93460; --linha: color-mix(in srgb, var(--tinta) 24%, transparent); --lado: clamp(18px, 4.5vw, 64px); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { background: var(--fundo); color: var(--tinta); font: 400 1.125rem/1.5 "Baloo 2", system-ui, sans-serif; }
+  a { color: inherit; text-underline-offset: 5px; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; text-align: left; }
+  :focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; }
+  img { display: block; width: 100%; height: auto; }
+  h1, h2, h3 { font-family: "Baloo 2", system-ui, sans-serif; font-weight: 800; letter-spacing: -.02em; text-wrap: balance; }
+  h1 { font-size: clamp(2.7rem, 5.8vw, 5.2rem); line-height: .98; }
+  h2 { font-size: clamp(2rem, 3.8vw, 3.2rem); line-height: 1.04; }
+  .miolo { max-width: 1240px; margin: 0 auto; padding-inline: var(--lado); }
+  section { padding-top: clamp(60px, 8vw, 112px); }
+  .linha { max-width: 58ch; margin-top: 14px; color: var(--suave); text-wrap: pretty; }
+  /* Abertura: a grade inteira, do jeito que aparece no perfil. */
+  .abre { background: linear-gradient(170deg, #ffd466, #ffc02e); color: #33264a; }
+  .topo { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 14px; font-weight: 600; }
+  .topo a { display: inline-flex; align-items: center; min-height: 44px; }
+  .abre-grade { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 560px); gap: clamp(32px, 6vw, 96px); align-items: center; padding-block: clamp(16px, 2vw, 32px) clamp(48px, 6vw, 88px); }
+  .marca { font-weight: 600; font-size: 1.25rem; margin-bottom: 18px; }
+  .abre-texto > p:not(.marca) { max-width: 42ch; margin-top: 20px; text-wrap: pretty; }
+  .abre .nota { font-size: 1rem; opacity: .86; }
+  .abre .dica { font-weight: 600; }
+  .grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; list-style: none; }
+  .grade button { display: block; width: 100%; overflow: hidden; }
+  .grade button:focus-visible { outline-color: #fff; outline-offset: -5px; }
+  @media (hover: hover) { .grade img { transition: filter .2s; } .grade:hover button:not(:hover) img { filter: brightness(.62); } }
+  /* Uma fileira da grade de ponta a ponta, para a ligação entre os posts ficar à vista. */
+  .fileira { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: clamp(28px, 4vw, 48px); }
+  /* Carrossel */
+  .telas { list-style: none; display: flex; overflow-x: auto; scroll-snap-type: x proximity; margin-top: 28px; padding-inline: max(var(--lado), calc((100vw - 1240px) / 2 + var(--lado))); scroll-padding-inline: var(--lado); }
+  .telas li { flex: 0 0 min(66vw, 340px); scroll-snap-align: start; }
+  /* Roteiro */
+  .roteiro-corpo { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: clamp(24px, 5vw, 72px); margin-top: 32px; align-items: start; }
+  .cenas { list-style: none; } .cenas li { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 16px; padding: 16px 0; border-top: 2px solid var(--linha); }
+  .tempo { font-weight: 600; font-variant-numeric: tabular-nums; } .fala { font: 800 1.375rem/1.25 "Baloo 2", sans-serif; letter-spacing: -.015em; margin-top: 6px; } .na-tela { color: var(--suave); margin-top: 6px; font-size: 1rem; }
+  /* Fim */
+  .fim { padding-bottom: 72px; }
+  .outras { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-top: 26px; }
+  .outras a { display: block; text-decoration: none; font-weight: 600; } .outras img { margin-bottom: 8px; } .outras a:hover span { text-decoration: underline; text-underline-offset: 4px; }
+  .volta { display: inline-flex; align-items: center; min-height: 48px; margin-top: 22px; font-weight: 600; } .credito { margin-top: 10px; font-size: 1rem; color: var(--suave); }
+  /* Ficha do post */
+  dialog { margin: auto; width: min(960px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); border: 0; background: var(--fundo); color: var(--tinta); overflow: auto; overscroll-behavior: contain; }
+  dialog::backdrop { background: rgba(12,14,18,.8); }
+  .ficha { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: start; } .ficha > img { position: sticky; top: 0; }
+  .ficha-texto { padding: 14px clamp(20px, 3vw, 36px) 30px; } .ficha form { display: flex; justify-content: flex-end; }
+  .fecha { min-height: 44px; font-weight: 600; text-decoration: underline; text-underline-offset: 5px; }
+  .ficha h3 { font-size: 2.1rem; line-height: 1.04; margin-top: 4px; } .obj { color: var(--suave); margin-top: 12px; }
+  .legenda { margin-top: 20px; padding-top: 20px; border-top: 2px solid var(--linha); } .legenda p + p { margin-top: 12px; } .vai { margin-top: 20px; font-weight: 600; }
+  @media (max-width: 860px) {
+    .abre-grade { grid-template-columns: 1fr; gap: 28px; }
+    .grade { margin-inline: calc(var(--lado) * -1); }
+    /* A grade já vai de ponta a ponta aqui: repetir a fileira embaixo não mostra nada novo. */
+    .fileira { display: none; }
+    .roteiro-corpo { grid-template-columns: 1fr; } .roteiro-corpo > img { display: none; } .cenas li { grid-template-columns: 84px minmax(0, 1fr); gap: 12px; }
+    .outras { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 20px; } .outras li:last-child { grid-column: 1 / -1; }
+    .ficha { grid-template-columns: 1fr; } .ficha > img { position: static; width: min(62%, 240px); margin: 20px 0 0 20px; } .ficha form { position: absolute; top: 12px; right: 20px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<!-- Página montada por src/trabalhos/redes-marcas.ts (npm run trabalhos). -->
+<div class="abre"><div class="miolo">
+  <header class="topo"><a href="/trabalhos/redes/">← Redes sociais</a><span>exemplo</span></header>
+  <div class="abre-grade">
+    <div class="abre-texto">
+      <p class="marca">Pelo Solto</p>
+      <h1>Aqui quem fala é o bicho</h1>
+      <p>Nove posts para um banho e tosa. Cada foto tem um dono da palavra, e ele nunca é humano.</p>
+      <p class="dica">Toque em um post para ler a legenda.</p>
+      <p class="nota">Marca inventada, feita para mostrar o trabalho.</p>
+    </div>
+    <ul class="grade" aria-label="Os nove posts, do mais novo para o mais antigo">
+      <li><button type="button" data-post="p9"><img src="p9.webp" width="720" height="960" alt="Sextou!. Post."></button></li>
+      <li><button type="button" data-post="p8"><img src="p8.webp" width="720" height="960" alt="Eu ouvi a palavra banho. Reel."></button></li>
+      <li><button type="button" data-post="p7"><img src="p7.webp" width="720" height="960" alt="Eu não pedi companhia. Post."></button></li>
+      <li><button type="button" data-post="p6"><img src="p6.webp" width="720" height="960" alt="Deixa que eu marco. Post."></button></li>
+      <li><button type="button" data-post="p5"><img src="p5.webp" width="720" height="960" alt="Água morna, por favor. Carrossel."></button></li>
+      <li><button type="button" data-post="p4"><img src="p4.webp" width="720" height="960" alt="Não me acorda. Post."></button></li>
+      <li><button type="button" data-post="p3"><img src="p3.webp" width="720" height="960" alt="Cheguei hoje. E agora?. Post."></button></li>
+      <li><button type="button" data-post="p2"><img src="p2.webp" width="720" height="960" alt="Olha o tamanho desta orelha. Post."></button></li>
+      <li><button type="button" data-post="p1"><img src="p1.webp" width="720" height="960" alt="O seu casaco agora é meu. Post."></button></li>
+    </ul>
+  </div>
+</div></div>
+<main>
+  <section id="ideia">
+    <div class="miolo"><h2>O que liga um post no outro</h2><p class="linha">O balão de fala sai do bicho e a legenda responde no mesmo tom. Dá para repetir toda semana com as fotos que os clientes mandam.</p></div>
+    <div class="fileira" aria-hidden="true"><img src="p6.webp" width="720" height="960" loading="lazy" decoding="async" alt=""><img src="p5.webp" width="720" height="960" loading="lazy" decoding="async" alt=""><img src="p4.webp" width="720" height="960" loading="lazy" decoding="async" alt=""></div>
+  </section>
+  <section id="carrossel">
+    <div class="miolo"><h2>Água morna, por favor</h2><p class="linha">O carrossel é feito para ser salvo. Uma dúvida por tela, e a última pede para guardar.</p></div>
+    <ul class="telas" tabindex="0" aria-label="Telas do carrossel"><li><img src="p5.webp" width="720" height="960" loading="lazy" decoding="async" alt="Tela 1: Água morna, por favor."></li><li><img src="t2.webp" width="720" height="960" loading="lazy" decoding="async" alt="Tela 2: Me escova antes. Nó molhado aperta e puxa a pele. Escova primeiro, molha depois."></li><li><img src="t3.webp" width="720" height="960" loading="lazy" decoding="async" alt="Tela 3: Cuidado com o ouvido. Molha do pescoço para trás. O rosto vai no pano úmido, sem jato."></li><li><img src="t4.webp" width="720" height="960" loading="lazy" decoding="async" alt="Tela 4: Seca até a raiz. Pelo úmido por baixo coça. Toalha, depois secador morno e longe."></li><li><img src="t5.webp" width="720" height="960" loading="lazy" decoding="async" alt="Tela 5: Agora salva e me deixa dormir. Domingo que vem tem de novo."></li></ul>
+  </section>
+  <section class="miolo" id="roteiro">
+    <h2>O roteiro do reel, pronto para gravar</h2>
+    <p class="linha">São 15 segundos, gravados com o celular. Cada cena diz o que filmar, o que falar e o que escrever na tela.</p>
+    <div class="roteiro-corpo"><img src="p8.webp" width="720" height="960" loading="lazy" decoding="async" alt="Capa do reel: Eu ouvi a palavra banho"><ol class="cenas"><li><span class="tempo">0 a 3 s</span><div><p>O cachorro dormindo. Fora do quadro, alguém fala baixinho.</p><p class="fala">“Será que hoje dá para levar ele no b-a-n-h-o?”</p><p class="na-tela">Na tela, “eu ouvi”</p></div></li><li><span class="tempo">3 a 6 s</span><div><p>Um olho abre, bem de perto.</p><p class="na-tela">Na tela, “eu sei soletrar”</p></div></li><li><span class="tempo">6 a 11 s</span><div><p>O sofá, a cama, a cortina. Em cada lugar, só o rabo aparece.</p><p class="na-tela">Na tela, “não tem ninguém aqui”</p></div></li><li><span class="tempo">11 a 15 s</span><div><p>Ele seco, de lenço, na porta da loja.</p><p class="fala">“No fim ele até gostou.”</p><p class="na-tela">Na tela, “manda para quem soletra”</p></div></li></ol></div>
+  </section>
+  <section class="miolo fim">
+    <h2>Outras redes</h2>
+    <ul class="outras"><li><a href="/trabalhos/redes/brasa-baixa/"><img src="/trabalhos/img/mini/redes-brasa-baixa.webp" width="480" height="300" loading="lazy" decoding="async" alt=""><span>Brasa Baixa</span></a></li><li><a href="/trabalhos/redes/mare-mansa/"><img src="/trabalhos/img/mini/redes-mare-mansa.webp" width="480" height="300" loading="lazy" decoding="async" alt=""><span>Pousada Maré Mansa</span></a></li><li><a href="/trabalhos/redes/mata-miuda/"><img src="/trabalhos/img/mini/redes-mata-miuda.webp" width="480" height="300" loading="lazy" decoding="async" alt=""><span>Mata Miúda</span></a></li><li><a href="/trabalhos/redes/eixo/"><img src="/trabalhos/img/mini/redes-eixo.webp" width="480" height="300" loading="lazy" decoding="async" alt=""><span>Eixo Pilates</span></a></li><li><a href="/trabalhos/redes/porta-azul/"><img src="/trabalhos/img/mini/redes-porta-azul.webp" width="480" height="300" loading="lazy" decoding="async" alt=""><span>Porta Azul</span></a></li></ul>
+    <a class="volta" href="/trabalhos/redes/">Ver todas as redes</a>
+    <p class="credito">Fotos de banco gratuito, com licença livre. No seu perfil entram as suas.</p>
+  </section>
+</main>
+<dialog id="post-p9" aria-labelledby="t-p9"><div class="ficha"><img src="p9.webp" width="720" height="960" loading="lazy" decoding="async" alt="Arte do post: Sextou!"><div class="ficha-texto">
+<form method="dialog"><button class="fecha">Fechar</button></form>
+<h3 id="t-p9">Sextou!</h3>
+<p class="obj">Post. Adiantar os agendamentos de sexta.</p>
+<div class="legenda"><p>Esta é a cara de quem ouviu a porta do carro.</p><p>Sexta é o dia mais cheio do banho. Quem marca até quarta escolhe o horário.</p><p>Marca quem fica assim quando a semana acaba.</p></div>
+</div></div></dialog>
+<dialog id="post-p8" aria-labelledby="t-p8"><div class="ficha"><img src="p8.webp" width="720" height="960" loading="lazy" decoding="async" alt="Arte do post: Eu ouvi a palavra banho"><div class="ficha-texto">
+<form method="dialog"><button class="fecha">Fechar</button></form>
+<h3 id="t-p8">Eu ouvi a palavra banho</h3>
+<p class="obj">Reel de 15 s. Ser compartilhado por quem tem cachorro esperto.</p>
+<div class="legenda"><p>Você soletrou, falou baixinho, trocou a palavra. Ele soube.</p><p>Conta aqui qual é a senha aí na sua casa.</p><p>Manda para quem já teve que dizer b-a-n-h-o.</p></div><p class="vai"><a href="#roteiro" data-fecha>Ler o roteiro deste reel</a></p>
+</div></div></dialog>
+<dialog id="post-p7" aria-labelledby="t-p7"><div class="ficha"><img src="p7.webp" width="720" height="960" loading="lazy" decoding="async" alt="Arte do post: Eu não pedi companhia"><div class="ficha-texto">
+<form method="dialog"><button class="fecha">Fechar</button></form>
+<h3 id="t-p7">Eu não pedi companhia</h3>
+<p class="obj">Post. Mostrar que existe atendimento só para gatos.</p>
+<div class="legenda"><p>Gato fica em sala separada, sem latido e sem espera na recepção.</p><p>Ele entra, toma o banho e volta para a caixa. Sem conversa, como ele prefere.</p><p>O seu também tem essa cara?</p></div>
+</div></div></dialog>
+<dialog id="post-p6" aria-labelledby="t-p6"><div class="ficha"><img src="p6.webp" width="720" height="960" loading="lazy" decoding="async" alt="Arte do post: Deixa que eu marco"><div class="ficha-texto">
+<form method="dialog"><button class="fecha">Fechar</button></form>
+<h3 id="t-p6">Deixa que eu marco</h3>
+<p class="obj">Post. Lembrar como se agenda.</p>
+<div class="legenda"><p>Ele já está do lado do telefone.</p><p>Se preferir marcar por mensagem, manda o nome, o porte e o dia. A confirmação chega com o horário e o valor.</p><p>Quem manda na agenda aí?</p></div>
+</div></div></dialog>
+<dialog id="post-p5" aria-labelledby="t-p5"><div class="ficha"><img src="p5.webp" width="720" height="960" loading="lazy" decoding="async" alt="Arte do post: Água morna, por favor"><div class="ficha-texto">
+<form method="dialog"><button class="fecha">Fechar</button></form>
+<h3 id="t-p5">Água morna, por favor</h3>
+<p class="obj">Carrossel. Ganhar salvamento de quem dá banho em casa.</p>
+<div class="legenda"><p>Banho em casa também pode ser bom. Só muda a ordem das coisas.</p><p>Passa para o lado e vê o que fazer antes, durante e depois.</p><p>Salva para o próximo domingo de sol.</p></div><p class="vai"><a href="#carrossel" data-fecha>Ver as 5 telas</a></p>
+</div></div></dialog>
+<dialog id="post-p4" aria-labelledby="t-p4"><div class="ficha"><img src="p4.webp" width="720" height="960" loading="lazy" decoding="async" alt="Arte do post: Não me acorda"><div class="ficha-texto">
+<form method="dialog"><button class="fecha">Fechar</button></form>
+<h3 id="t-p4">Não me acorda</h3>
+<p class="obj">Post. Pedir fotos de clientes para os próximos posts.</p>
+<div class="legenda"><p>O banho cansa mais do que o passeio.</p><p>Depois da secagem ele dorme umas duas horas. Se vai ter visita, marca para de manhã.</p><p>Manda a foto do seu dormindo que a gente posta.</p></div>
+</div></div></dialog>
+<dialog id="post-p3" aria-labelledby="t-p3"><div class="ficha"><img src="p3.webp" width="720" height="960" loading="lazy" decoding="async" alt="Arte do post: Cheguei hoje. E agora?"><div class="ficha-texto">
+<form method="dialog"><button class="fecha">Fechar</button></form>
+<h3 id="t-p3">Cheguei hoje. E agora?</h3>
+<p class="obj">Post. Ser útil para quem acabou de ganhar um filhote.</p>
+<div class="legenda"><p>Filhote pode tomar banho depois que o veterinário liberar, em geral com as vacinas em dia.</p><p>Até lá, pano úmido e escova macia resolvem.</p><p>Chegou um novo aí? Conta o nome dele.</p></div>
+</div></div></dialog>
+<dialog id="post-p2" aria-labelledby="t-p2"><div class="ficha"><img src="p2.webp" width="720" height="960" loading="lazy" decoding="async" alt="Arte do post: Olha o tamanho desta orelha"><div class="ficha-texto">
+<form method="dialog"><button class="fecha">Fechar</button></form>
+<h3 id="t-p2">Olha o tamanho desta orelha</h3>
+<p class="obj">Post. Mostrar um cuidado que já vem no banho.</p>
+<div class="legenda"><p>Orelha em pé também junta sujeira. A limpeza entra em todo banho daqui.</p><p>Se ele coça muito ou balança a cabeça, o caminho é o veterinário.</p><p>Orelha em pé ou caída, qual é o time da sua casa?</p></div>
+</div></div></dialog>
+<dialog id="post-p1" aria-labelledby="t-p1"><div class="ficha"><img src="p1.webp" width="720" height="960" loading="lazy" decoding="async" alt="Arte do post: O seu casaco agora é meu"><div class="ficha-texto">
+<form method="dialog"><button class="fecha">Fechar</button></form>
+<h3 id="t-p1">O seu casaco agora é meu</h3>
+<p class="obj">Post. Abrir o perfil com humor e uma dica.</p>
+<div class="legenda"><p>Escovar duas vezes por semana tira o pelo antes que ele chegue no sofá.</p><p>A gente mostra qual escova serve para o pelo do seu. É só perguntar na entrega.</p><p>Prazer, somos a Pelo Solto.</p></div>
+</div></div></dialog>
+<script>(function(){document.addEventListener('click',function(e){var b=e.target.closest('[data-post]');if(b){document.getElementById('post-'+b.dataset.post).showModal();return}
+var f=e.target.closest('[data-fecha]');if(f){f.closest('dialog').close();var d=document.querySelector(f.hash);if(d&&d.tagName==='DETAILS')d.open=true;return}
+if(e.target.tagName==='DIALOG')e.target.close()})})()</script>
+</body>
+</html>

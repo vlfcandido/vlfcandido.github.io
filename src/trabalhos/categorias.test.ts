@@ -7,7 +7,7 @@ import { lerCabeca } from '../../scripts/seo/jsonld.ts'
 import { SECOES } from '../components/Cabecalho'
 import { DEPOIMENTOS, NOME_TRABALHOS, PECAS, PERFIL_99 } from '../home/conteudo'
 import {
-  CATEGORIAS, CATEGORIAS_COM_PAGINA, MAXIMO_VISIVEL, MINIMO_POR_CATEGORIA, ROTULO_DA_ORIGEM,
+  CATEGORIAS, CATEGORIAS_COM_PAGINA, MAXIMO_VISIVEL, MINIMO_POR_CATEGORIA, ROTULO_DA_ORIGEM, quantosAVista,
   avaliacoesDaCategoria, composicaoDaCategoria, contagemDaPorta,
 } from './categorias'
 import { montarPaginas } from './paginas'
@@ -29,13 +29,14 @@ const portas = readFileSync('public/trabalhos/index.html', 'utf8')
 const folha = readFileSync('public/trabalhos/trabalhos.css', 'utf8')
 
 describe('mapa das categorias', () => {
-  it('são sete portas, com o nome que o cliente procura, na ordem da página', () => {
+  it('são nove portas, com o nome que o cliente procura, na ordem da página', () => {
     expect(CATEGORIAS.map((c) => c.nome)).toEqual([
-      'Atendimento com IA', 'Loja e catálogo', 'Sistema e painel', 'Site e página', 'UI/UX', 'Vídeo', 'Arte e design',
+      'Atendimento com IA', 'Loja e catálogo', 'Sistema e painel', 'Site e página', 'UI/UX', 'Redes sociais', 'Logo e marca',
+      'Vídeo', 'Arte e design',
     ])
     expect(CATEGORIAS.map((c) => c.href)).toEqual([
       '/trabalhos/ia/', '/trabalhos/loja/', '/trabalhos/sistema/', '/trabalhos/site/', '/trabalhos/ui-ux/',
-      '/trabalhos/criativo/', '/trabalhos/arte/',
+      '/trabalhos/redes/', '/trabalhos/marca/', '/trabalhos/criativo/', '/trabalhos/arte/',
     ])
   })
   it('cada um dos 21 trabalhos de antes está em uma categoria só', () => {
@@ -162,9 +163,9 @@ describe.each(CATEGORIAS_COM_PAGINA)('página da categoria $nome', (categoria) =
     expect(texto(pagina)).toContain(`${categoria.resolve} ${composicaoDaCategoria(categoria)}`)
     const [aVista, resto = ''] = pagina.split('<details class="mais">')
     const ids = (html: string) => [...html.matchAll(/<article class="cartao" id="([^"]+)">/g)].map((m) => m[1])
-    expect(ids(aVista)).toEqual(categoria.trabalhos.slice(0, MAXIMO_VISIVEL).map((t) => t.slug))
-    expect(ids(resto)).toEqual(categoria.trabalhos.slice(MAXIMO_VISIVEL).map((t) => t.slug))
-    if (categoria.trabalhos.length > MAXIMO_VISIVEL) expect(texto(resto)).toContain(`Ver todos os ${categoria.trabalhos.length} trabalhos`)
+    expect(ids(aVista)).toEqual(categoria.trabalhos.slice(0, quantosAVista(categoria.trabalhos.length)).map((t) => t.slug))
+    expect(ids(resto)).toEqual(categoria.trabalhos.slice(quantosAVista(categoria.trabalhos.length)).map((t) => t.slug))
+    if (categoria.trabalhos.length > MAXIMO_VISIVEL + 1) expect(texto(resto)).toContain(`Ver todos os ${categoria.trabalhos.length} trabalhos`)
     else expect(pagina).not.toContain('Ver todos')
   })
   it('cada cartão tem miniatura, origem marcada, nome, a linha do problema e um botão só, que abre o trabalho', () => {

@@ -1,16 +1,16 @@
-// A página "Um mês de Instagram" da Torra do Bairro (marca inventada), em /trabalhos/arte/ (15/12/2026, pedido do dono:
-// faltava gestão de redes sociais no portfólio). As artes saem de projetos-clientes/portfolio-exemplos/redes-torra-do-bairro/.
+// A página "Um mês de Instagram" da Torra do Bairro (marca inventada), em /trabalhos/redes/ (15/12/2026, pedido do dono:
+// faltava gestão de redes sociais no portfólio). As artes saem de projetos-clientes/portfolio-exemplos/redes/ (fotos CC0).
 // Exemplo próprio: nunca apresentar como trabalho de cliente, e nenhum número de alcance ou resultado entra aqui.
 import type { PaginaMontada } from './paginas'
 
 /** Endereço da página, a partir da raiz do site. */
-export const HREF_DAS_REDES = '/trabalhos/arte/redes-torra-do-bairro/'
+export const HREF_DAS_REDES = '/trabalhos/redes/torra-do-bairro/'
 
 /** O formato de um post do calendário. */
 type Formato = 'Carrossel' | 'Reel' | 'Post'
 
 /** Uma cena de um roteiro de reel: o tempo, o que se vê, o que se ouve e o texto na tela. */
-interface Cena {
+export interface Cena {
   tempo: string
   imagem: string
   fala?: string
@@ -38,7 +38,7 @@ export const POSTS: readonly PostDoMes[] = [
   {
     id: 'p01', dia: 2, hora: '18h', formato: 'Carrossel', titulo: 'Este pão levou 24 horas',
     objetivo: 'Explicar por que o pão custa o que custa, sem falar de preço.',
-    alt: 'Capa do carrossel: pão redondo com o corte de espiga na casca',
+    alt: 'Capa do carrossel: mãos segurando um pão trançado num pano branco',
     legenda: [
       'O pão que você leva hoje às 7h começou ontem de manhã.',
       'O fermento natural trabalha devagar. Enquanto a massa passa a noite na geladeira, ela ganha o azedinho e a casca que estala.',
@@ -47,9 +47,9 @@ export const POSTS: readonly PostDoMes[] = [
     ],
   },
   {
-    id: 'p02', dia: 4, hora: '7h', formato: 'Reel', titulo: 'Aumenta o som', duracao: '15 s',
+    id: 'p02', dia: 4, hora: '7h', formato: 'Reel', titulo: 'Aumenta o som desta casca', duracao: '15 s',
     objetivo: 'Chegar em quem ainda não segue. O som da casca prende sem precisar de fala.',
-    alt: 'Capa do reel: pão comprido com ondas de som saindo dele',
+    alt: 'Capa do reel: pão de casca grossa com farinha, de perto',
     legenda: [
       'Esse barulho é a casca esfriando depois do forno.',
       'Ela encolhe mais rápido do que o miolo e vai trincando. Dura poucos minutos, então quase ninguém escuta.',
@@ -63,9 +63,9 @@ export const POSTS: readonly PostDoMes[] = [
     ],
   },
   {
-    id: 'p03', dia: 6, hora: '9h', formato: 'Post', titulo: 'No carnaval abre assim',
+    id: 'p03', dia: 6, hora: '9h', formato: 'Post', titulo: 'No carnaval a porta abre assim',
     objetivo: 'Responder a pergunta da semana antes que ela lote as mensagens.',
-    alt: 'Post com os horários de carnaval em uma tabela',
+    alt: 'Horários de carnaval em uma lista, sobre a cozinha na penumbra',
     legenda: [
       'Vai ter pão no carnaval, com horário diferente.',
       'Hoje a gente fica até as 13h e amanhã até as 11h. Segunda e terça o forno descansa, e na quarta a porta abre ao meio-dia.',
@@ -75,7 +75,7 @@ export const POSTS: readonly PostDoMes[] = [
   {
     id: 'p04', dia: 9, hora: '10h', formato: 'Post', titulo: 'Hoje o forno descansa',
     objetivo: 'Manter o perfil vivo no feriado com um post leve.',
-    alt: 'Pão redondo no meio de confetes',
+    alt: 'Mão soltando farinha numa tigela, sobre fundo escuro',
     legenda: [
       'Terça de carnaval, forno desligado e a equipe na rua.',
       'Amanhã ao meio-dia a gente volta, com pão para curar a quarta-feira.',
@@ -85,7 +85,7 @@ export const POSTS: readonly PostDoMes[] = [
   {
     id: 'p05', dia: 11, hora: '18h', formato: 'Reel', titulo: 'Pão de ontem vira três', duracao: '30 s',
     objetivo: 'Ganhar salvamentos com uma receita que serve para qualquer casa.',
-    alt: 'Capa do reel: três fatias de pão lado a lado',
+    alt: 'Capa do reel: fatias de pão dourado bem de perto',
     legenda: [
       'Pão de ontem rende três coisas boas.',
       'Torrada na frigideira com azeite, farofa com manteiga e alho, e rabanada, que fica melhor justamente com o pão seco.',
@@ -100,9 +100,9 @@ export const POSTS: readonly PostDoMes[] = [
     ],
   },
   {
-    id: 'p06', dia: 13, hora: '8h', formato: 'Post', titulo: 'Pão quente na sua porta',
+    id: 'p06', dia: 13, hora: '8h', formato: 'Post', titulo: 'Sábado, 7h, pão na sua porta',
     objetivo: 'Vender a assinatura no dia em que ela é entregue.',
-    alt: 'Post da assinatura com o selo a partir de R$ 39 por mês',
+    alt: 'Pão comprido num saco de papel, com o preço a partir de R$ 39 por mês',
     legenda: [
       'Hoje cedo teve gente que abriu a porta e o café já estava lá.',
       'A assinatura leva pão de fermentação natural, café coado e manteiga da casa, todo sábado às 7h. Começa em R$ 39 por mês e dá para cancelar quando quiser.',
@@ -112,7 +112,7 @@ export const POSTS: readonly PostDoMes[] = [
   {
     id: 'p07', dia: 16, hora: '8h', formato: 'Post', titulo: 'Manteiga ou azeite?',
     objetivo: 'Puxar comentário com uma pergunta que todo mundo sabe responder.',
-    alt: 'Fatia de pão com manteiga, dividida entre o amarelo e o verde',
+    alt: 'Pão de forma na mesa, com a manteiga ao lado',
     legenda: [
       'A equipe daqui está dividida e precisa de ajuda.',
       'Metade jura que pão bom pede manteiga. A outra metade só aceita azeite e uma pitada de sal.',
@@ -120,9 +120,9 @@ export const POSTS: readonly PostDoMes[] = [
     ],
   },
   {
-    id: 'p08', dia: 18, hora: '7h', formato: 'Reel', titulo: '5h na padaria', duracao: '20 s',
+    id: 'p08', dia: 18, hora: '7h', formato: 'Reel', titulo: '5h, e a rua ainda dorme', duracao: '20 s',
     objetivo: 'Mostrar quem faz e aproximar quem só conhece o balcão.',
-    alt: 'Capa do reel: a padaria acesa de madrugada, com a lua no céu',
+    alt: 'Capa do reel: o balcão da padaria ainda no escuro',
     legenda: [
       'Enquanto a Vila Madalena dorme, aqui já tem luz acesa.',
       'Às 5h o forno liga. Às 6h sai a primeira leva e, dez para as sete, o café.',
@@ -139,7 +139,7 @@ export const POSTS: readonly PostDoMes[] = [
   {
     id: 'p09', dia: 20, hora: '9h', formato: 'Carrossel', titulo: 'Pão bom até quarta',
     objetivo: 'Ensinar a guardar o pão no dia em que mais gente compra.',
-    alt: 'Capa do carrossel: pão comprido dentro de um saco de pano',
+    alt: 'Capa do carrossel: pão redondo com alecrim sobre um pano azul',
     legenda: [
       'Quem compra no sábado pergunta toda semana se pode guardar na geladeira.',
       'Melhor não, porque no frio o miolo endurece mais rápido. Passa para o lado que a gente mostra como fazer o pão chegar bem até quarta.',
@@ -147,9 +147,9 @@ export const POSTS: readonly PostDoMes[] = [
     ],
   },
   {
-    id: 'p10', dia: 23, hora: '18h', formato: 'Post', titulo: 'Como chama este fermento?',
+    id: 'p10', dia: 23, hora: '18h', formato: 'Post', titulo: 'O nosso fermento ainda não tem nome',
     objetivo: 'Fazer o bairro participar e render assunto para os stories.',
-    alt: 'Pote de vidro com fermento natural cheio de bolhas',
+    alt: 'Duas bolas de massa crescendo na bancada',
     legenda: [
       'Ele come duas vezes por dia, reclama do calor e ainda não tem nome.',
       'O nosso fermento precisa ser batizado, e quem escolhe é o bairro. Deixa a sua sugestão nos comentários até sexta.',
@@ -157,9 +157,9 @@ export const POSTS: readonly PostDoMes[] = [
     ],
   },
   {
-    id: 'p11', dia: 25, hora: '18h', formato: 'Reel', titulo: 'Primeira vez aqui?', duracao: '30 s',
+    id: 'p11', dia: 25, hora: '18h', formato: 'Reel', titulo: 'Primeira vez aqui? Pede isto', duracao: '30 s',
     objetivo: 'Ajudar quem nunca foi a chegar sabendo o que pedir.',
-    alt: 'Capa do reel: xícara de café coado com vapor',
+    alt: 'Capa do reel: café com leite num copo de vidro',
     legenda: [
       'Se é a sua primeira vez na Torra, pede nesta ordem.',
       'Pão da casa na chapa com manteiga, um café coado e um pão inteiro para levar.',
@@ -174,9 +174,9 @@ export const POSTS: readonly PostDoMes[] = [
     ],
   },
   {
-    id: 'p12', dia: 27, hora: '9h', formato: 'Post', titulo: 'A cesta de março',
+    id: 'p12', dia: 27, hora: '9h', formato: 'Post', titulo: 'A primeira cesta de março',
     objetivo: 'Fechar o mês com a assinatura e puxar as entregas do próximo.',
-    alt: 'Cesta com três pães na frente de uma porta verde',
+    alt: 'Cestas de pão no balcão da padaria, com a luz acesa',
     legenda: [
       'Março começa na segunda e a primeira cesta sai no sábado, dia 6.',
       'Vai o pão da semana, o café e a manteiga da casa, às 7h, na porta de quem mora na Vila Madalena.',
@@ -188,25 +188,25 @@ export const POSTS: readonly PostDoMes[] = [
 /** Os dois carrosséis: a capa é a arte do post, e as outras telas vêm na sequência. */
 const CARROSSEIS = [
   {
-    post: 'p01', nome: 'Este pão levou 24 horas', linha: 'A bancada é a mesma em todas as telas. O que muda é a luz do dia e o tamanho da massa.',
+    post: 'p01', nome: 'Este pão levou 24 horas', linha: 'O relógio no canto marca a hora de cada etapa, e a luz da foto acompanha.',
     telas: [
       { id: 'p01', alt: 'Tela 1: este pão levou 24 horas' },
-      { id: 'c1-2', alt: 'Tela 2: ontem, 7h. O fermento recebe farinha e água e começa a crescer.' },
+      { id: 'c1-2', alt: 'Tela 2: ontem, 7h. O fermento recebe farinha e água. Ninguém mexe nele até o meio-dia.' },
       { id: 'c1-3', alt: 'Tela 3: ontem, 12h. A massa é dobrada quatro vezes, com meia hora entre uma dobra e outra.' },
       { id: 'c1-4', alt: 'Tela 4: ontem, 18h. Modelada à mão, ela vai para a geladeira e passa a noite lá.' },
       { id: 'c1-5', alt: 'Tela 5: hoje, 5h. O corte na casca e o forno bem quente, com vapor.' },
-      { id: 'c1-6', alt: 'Tela 6: hoje, 7h. No balcão, ainda quente. O seu está separado?' },
+      { id: 'c1-6', alt: 'Tela 6: hoje, 7h. Salva e vem. No balcão, ainda quente. Na sexta a gente conta qual é o pão do sábado.' },
     ],
   },
   {
     post: 'p09', nome: 'Pão bom até quarta', linha: 'Cada tela responde uma dúvida, para a pessoa salvar e voltar quando precisar.',
     telas: [
       { id: 'p09', alt: 'Tela 1: pão bom até quarta' },
-      { id: 'c2-2', alt: 'Tela 2: no primeiro dia, deixa o lado cortado para baixo, direto na tábua. A casca protege o resto.' },
-      { id: 'c2-3', alt: 'Tela 3: do segundo em diante, saco de pano ou de papel, fora da geladeira.' },
-      { id: 'c2-4', alt: 'Tela 4: a geladeira resseca. No frio o miolo endurece mais rápido do que na bancada.' },
+      { id: 'c2-2', alt: 'Tela 2: no primeiro dia, na tábua. Deixa o lado cortado para baixo. A casca protege o resto.' },
+      { id: 'c2-3', alt: 'Tela 3: depois, no pano. Saco de pano ou de papel, fora da geladeira.' },
+      { id: 'c2-4', alt: 'Tela 4: geladeira resseca. No frio o miolo endurece mais rápido do que na bancada.' },
       { id: 'c2-5', alt: 'Tela 5: vai demorar? Congela em fatias. Do congelador para a torradeira, sem descongelar antes.' },
-      { id: 'c2-6', alt: 'Tela 6: ficou duro? Borrifa água e leva ao forno a 180 graus, por uns 8 minutos.' },
+      { id: 'c2-6', alt: 'Tela 6: ficou duro? Salva esta. Borrifa água e leva ao forno a 180 graus, por uns 8 minutos.' },
     ],
   },
 ] as const
@@ -230,7 +230,7 @@ function diaDaSemana(dia: number): number {
  * @param cenas as cenas, na ordem.
  * @returns o `<ol>` com tempo, imagem, fala e texto na tela.
  */
-function roteiro(cenas: readonly Cena[]): string {
+export function roteiro(cenas: readonly Cena[]): string {
   return `<ol class="cenas">${cenas.map((c) => `<li><span class="tempo">${c.tempo}</span><div><p>${c.imagem}</p>${c.fala ? `<p class="fala">“${c.fala}”</p>` : ''}${c.tela ? `<p class="na-tela">Na tela, “${c.tela}”</p>` : ''}</div></li>`).join('')}</ol>`
 }
 
@@ -266,7 +266,8 @@ function calendario(): string {
   }).join('')}</ol>`
 }
 
-const SCRIPT = `(function(){document.addEventListener('click',function(e){var b=e.target.closest('[data-post]');if(b){document.getElementById('post-'+b.dataset.post).showModal();return}
+/** Abre a ficha do post clicado e fecha no fundo, no botão ou no link para o carrossel e o roteiro. */
+export const SCRIPT_DAS_FICHAS = `(function(){document.addEventListener('click',function(e){var b=e.target.closest('[data-post]');if(b){document.getElementById('post-'+b.dataset.post).showModal();return}
 var f=e.target.closest('[data-fecha]');if(f){f.closest('dialog').close();var d=document.querySelector(f.hash);if(d&&d.tagName==='DETAILS')d.open=true;return}
 if(e.target.tagName==='DIALOG')e.target.close()})})()`
 
@@ -376,7 +377,7 @@ export function montarPaginaDasRedes(): string {
 <body>
 <!-- Página montada por src/trabalhos/redes.ts (npm run trabalhos). -->
 <div class="abre"><div class="miolo">
-  <header class="topo"><a href="/trabalhos/arte/">← Arte e design</a><span>exemplo</span></header>
+  <header class="topo"><a href="/trabalhos/redes/">← Redes sociais</a><span>exemplo</span></header>
   <div class="abre-grade">
     <div>
       <h1>Um mês de Instagram, do calendário à legenda</h1>
@@ -392,7 +393,7 @@ ${[...POSTS].reverse().map((p) => `      <li><button type="button" data-post="${
 <main>
   <section class="miolo" id="calendario">
     <h2>Fevereiro, dia por dia</h2>
-    <p class="linha">Os posts saem na terça, na quinta e no sábado. O carnaval entrou no plano, com o horário avisado três dias antes.</p>
+    <p class="linha">Os posts saem na terça, na quinta e no sábado. O relógio de cada arte marca a hora em que aquilo acontece na padaria.</p>
     ${calendario()}
     <p class="conta">São seis posts de imagem, quatro reels e dois carrosséis.</p>
   </section>
@@ -418,11 +419,11 @@ ${reels.map((p, i) => `      <details id="roteiro-${p.id}"${i === 1 ? ' open' : 
   <section class="miolo fim">
     <h2>Com o seu negócio</h2>
     <p class="linha">Uso as fotos e os vídeos que você já tem, e digo o que falta gravar. Se você cuida da captação e da edição, eu fico com o calendário, os textos e o agendamento.</p>
-    <a class="volta" href="/trabalhos/arte/">Ver Arte e design</a>
+    <a class="volta" href="/trabalhos/redes/">Ver todas as redes</a>
   </section>
 </main>
 ${POSTS.map(ficha).join('\n')}
-<script>${SCRIPT}</script>
+<script>${SCRIPT_DAS_FICHAS}</script>
 </body>
 </html>
 `
