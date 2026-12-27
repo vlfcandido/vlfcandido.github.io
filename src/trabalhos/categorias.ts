@@ -468,10 +468,16 @@ export const CATEGORIAS: readonly Categoria[] = [
     // 15/12/2026, dono: "faz uns 6 trabalhos de criação de logo, branding". Marcas inventadas; páginas em marcas.ts.
     id: 'marca', nome: 'Logo e marca', href: '/trabalhos/marca/',
     resolve: 'O desenho do seu nome e tudo o que vem com ele, do cartão à placa da rua.',
-    descricao: 'Logo e identidade visual por Vinicius Candido: a ideia do desenho, versões, cores, letra e aplicações em seis marcas inventadas, de peixaria, construtora, clínica do sono, marcenaria, bordado e elétrica.',
+    descricao: 'Logo e identidade visual por Vinicius Candido: a ideia do desenho, versões, cores, letra e aplicações em sete marcas inventadas, de sorveteria, peixaria, construtora, clínica do sono, marcenaria, bordado e elétrica.',
     miniaturas: ['marca-cardume', 'marca-faisca', 'marca-tijolo'],
     avaliacoes: [],
     trabalhos: [
+      {
+        slug: 'marca-segunda-bola', nome: '2ª Bola', origem: 'exemplo', ramo: 'Sorveteria',
+        href: '/trabalhos/marca/segunda-bola/', botao: 'Ver a marca', foco: 'centro',
+        linha: 'A gota da bola vira o ª.',
+        alt: 'Marca da sorveteria de exemplo 2ª Bola, com a gota da bola formando o ª',
+      },
       {
         slug: 'marca-cardume', nome: 'Cardume', origem: 'exemplo', ramo: 'Peixaria',
         href: '/trabalhos/marca/cardume/', botao: 'Ver a marca', foco: 'centro',
