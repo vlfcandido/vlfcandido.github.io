@@ -1,10 +1,10 @@
-// Faixa de trabalhos da capa (03/12/2026): três trabalhos de cliente, cada um com a tela e os três tempos do
-// case em miniatura, problema, o que fiz e resultado. A tela é o link para a página da peça.
-// Substitui o antigo bloco de destaques com carrossel, que saiu da home no corte de 02/12.
+// Faixa de trabalhos da capa (03/12/2026): seis trabalhos, cada um com a tela, que é o link, e o que foi feito.
+// 27/12/2026, dono: "os mais bonitos mesmo, e deixasse mais bonito essa parte". A imagem vai de ponta a ponta do cartão,
+// inteira, e o texto encurtou para o que fiz e o resultado; o problema fica na página do trabalho.
 import { TelaDoTrabalho } from './TelaDoTrabalho'
 import { telasDaLoja } from './telas'
 
-/** Os três trabalhos da faixa: a tela, o nome, o ramo e os três tempos. */
+/** Os seis trabalhos da faixa: a tela, o ramo, o nome, o que foi feito e o resultado. */
 export function Trabalhos() {
   const { faixa } = telasDaLoja()
   return (
@@ -18,13 +18,9 @@ export function Trabalhos() {
           <li key={t.id}>
             <article className="trabalho">
               <TelaDoTrabalho tela={t} />
-              <h3 className="trabalho-nome">{t.nome}</h3>
               <p className="trabalho-ramo">{t.ramo}</p>
+              <h3 className="trabalho-nome">{t.nome}</h3>
               <dl className="trabalho-tempos">
-                <div>
-                  <dt>O problema</dt>
-                  <dd>{t.problema}</dd>
-                </div>
                 <div>
                   <dt>O que fiz</dt>
                   <dd>{t.feito}</dd>

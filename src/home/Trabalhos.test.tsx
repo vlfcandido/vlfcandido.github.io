@@ -1,4 +1,4 @@
-// Guarda da faixa de trabalhos (03/12/2026): os três, na ordem do dono, cada um com os três tempos do case e o
+// Guarda da faixa de trabalhos (03/12/2026): os três, na ordem do dono, cada um com o que foi feito, o resultado e o
 // caminho para a página do trabalho.
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
@@ -9,15 +9,14 @@ import { telasDaLoja } from './telas'
 const html = renderToStaticMarkup(createElement(Trabalhos))
 
 describe('faixa de trabalhos', () => {
-  it('mostra os seis trabalhos na ordem, com os três tempos', () => {
-    const nomes = ['Limey Atacado', 'Stylehome Impianti', 'Ana Penteado', 'IMOB GLOBAL', 'Brasa Baixa', 'Cardume']
+  it('mostra os seis trabalhos na ordem, com o que foi feito e o resultado', () => {
+    const nomes = ['IMOB GLOBAL', 'Croqui', 'Ponto Cheio', 'Brasa Baixa', 'Ana Penteado', 'O rio sob o Saara']
     let anterior = -1
     for (const nome of nomes) {
       const posicao = html.indexOf(nome)
       expect(posicao, nome).toBeGreaterThan(anterior)
       anterior = posicao
     }
-    expect(html.match(/O problema/g)).toHaveLength(6)
     expect(html.match(/O que fiz/g)).toHaveLength(6)
     expect(html.match(/O resultado/g)).toHaveLength(6)
   })

@@ -1,6 +1,5 @@
 // Conteúdo da abertura e da faixa de trabalhos da capa nova (03/12/2026). Função em vez de constante para nada
-// rodar ao importar. O número da Limey vem da régua do case: número de resultado não se digita duas vezes.
-import { casoDe } from '../casos'
+// rodar ao importar.
 
 /** Uma tela de trabalho na capa: a imagem, a legenda, o destino e se abre fora do site. */
 export interface TelaDaLoja {
@@ -30,78 +29,62 @@ export interface TrabalhoDaLoja extends TelaDaLoja {
  * @returns os seis trabalhos da faixa, na ordem de exibição. A abertura virou desenho (Bancada.tsx, 08/12/2026).
  */
 export function telasDaLoja(): { faixa: readonly TrabalhoDaLoja[] } {
-  const produtosALavenda = casoDe('limey-atacado')?.regua[0]?.valor ?? '1.033'
   return {
     faixa: [
-      // 15/12/2026, dono: "veja por tela se os projetos da primeira página tão bonitos, se dá pra trocar por outros
-      // mais chamativos". A Limey abre, porque tem o resultado mais forte. Entram um vídeo e uma arte, que a capa não
-      // mostrava. Saíram o Acervo (a imagem era só um título) e o Grupo Rocha Fernandes; os dois seguem em /trabalhos/.
+      // 27/12/2026, dono: "pegasse nossos melhores e mais bonitos trabalhos, os mais bonitos mesmo". Escolha pela
+      // imagem: um aplicativo, uma embalagem em vídeo, uma marca, uma rede, um site e um documentário. As capas são
+      // novas, 16:10, com a peça inteira. Limey e Stylehome seguem em /trabalhos/.
       {
-        id: 'limey',
-        nome: 'Limey Atacado',
-        ramo: 'Moda atacado',
-        origem: 'cliente',
-        imagem: 'trabalhos/img/capa/limey.webp',
-        alt: 'Loja Limey Atacado com as dez categorias de moda em foto',
-        href: 'https://limeyatacado.com/',
-        externo: true,
-        problema: 'A loja estava no ar e não vinha vendendo.',
-        feito: 'Estoque ligado na empresa certa, catálogo puxado do outro site, tema próprio e frete no carrinho.',
-        resultado: `${produtosALavenda} produtos à venda, contra 11 no começo.`,
-        legenda: 'Loja de atacado no ar.',
-      },
-      {
-        id: 'stylehome',
-        nome: 'Stylehome Impianti',
-        ramo: 'Instalações e reforma, Itália',
-        origem: 'cliente',
-        imagem: 'trabalhos/img/stylehome-impianti.jpg',
-        alt: 'Site da Stylehome Impianti, com a casa de energia solar e o botão de pedir orçamento',
-        href: 'https://stylehome-previa.vlfcandido.workers.dev/',
-        externo: true,
-        problema: 'Muitos serviços de obra difíceis de explicar num lugar só.',
-        feito: 'Site com energia solar, domótica e hidráulica sob um responsável só e o orçamento a um clique.',
-        resultado: 'Prévia no ar, a caminho do domínio da empresa.',
-        legenda: 'Instalações e reforma, com o orçamento a um clique.',
-      },
-      {
-        id: 'ana-penteado',
-        nome: 'Ana Penteado',
-        ramo: 'Psicóloga',
-        origem: 'cliente',
-        imagem: 'trabalhos/img/ana-penteado.jpg',
-        alt: 'Site da psicóloga Ana Penteado, com o agendamento no WhatsApp',
-        href: 'https://anapenteado.com.br/',
-        externo: true,
-        problema: 'Quem procurava terapia não entendia como cada atendimento funciona.',
-        feito: 'Site com cada atendimento explicado e o agendamento no WhatsApp a um toque.',
-        resultado: 'No ar em anapenteado.com.br.',
-        legenda: 'Psicoterapia explicada, com o agendamento a um toque.',
-      },
-      {
-        // O texto segue o de categorias.ts.
         id: 'imob-global',
         nome: 'IMOB GLOBAL',
-        ramo: 'Rede de imobiliárias',
+        ramo: 'Aplicativo de imóveis',
         origem: 'cliente',
-        imagem: 'trabalhos/img/capa/imob.webp',
-        alt: 'Três telas do aplicativo IMOB GLOBAL: a entrada, a busca e os imóveis',
+        imagem: 'trabalhos/img/home/imob-global.webp',
+        alt: 'Três telas do aplicativo IMOB GLOBAL: a busca, a entrada e os imóveis',
         href: 'https://imob-global-prototipo.pages.dev/',
         externo: true,
         quadro: 'imagem',
         problema: 'Quem procura imóvel não sabe qual corretor está autorizado a atender.',
         feito: 'Protótipo do aplicativo que junta imobiliárias e corretores da cidade, com a busca e a escolha de quem atende.',
-        resultado: 'Protótipo no ar, para abrir e testar.',
+        resultado: 'No ar, para abrir e testar.',
         legenda: 'Imobiliárias e corretores da cidade num app só.',
       },
-      // 15/12/2026, dono: "a home do nosso site ficou bonita? adaptou ou não?". Uma rede e uma marca entram no lugar do
-      // documentário e do vigia, que seguem em /trabalhos/criativo/ e /trabalhos/arte/.
       {
-        id: 'rede',
+        id: 'croqui',
+        nome: 'Croqui',
+        ramo: 'Embalagem e vídeo de exemplo',
+        origem: 'exemplo',
+        imagem: 'trabalhos/img/home/croqui.webp',
+        alt: 'Duas cenas do vídeo dos chips Croqui: o pacote estoura chips de batata-doce e uma pessoa prova um',
+        href: 'trabalhos/criativo/chips-croqui/',
+        externo: false,
+        quadro: 'video',
+        problema: 'Mostrar a crocância de um snack em poucos segundos.',
+        feito: 'A embalagem, as cenas, o som do croc e o cartão da marca, num vídeo de 11 segundos.',
+        resultado: 'O pacote sai igual em todas as cenas.',
+        legenda: 'Vídeo de um snack de batata-doce.',
+      },
+      {
+        id: 'ponto-cheio',
+        nome: 'Ponto Cheio',
+        ramo: 'Logo e marca de exemplo',
+        origem: 'exemplo',
+        imagem: 'trabalhos/img/home/ponto-cheio.webp',
+        alt: 'Logo Ponto Cheio bordado em rosa sobre tecido cru, com a agulha no fim da linha',
+        href: 'trabalhos/marca/ponto-cheio/',
+        externo: false,
+        quadro: 'imagem',
+        problema: 'Ateliê de bordado com o nome escrito numa letra comum.',
+        feito: 'Letras preenchidas fio a fio, com a linha que termina na agulha.',
+        resultado: 'A marca completa, com cores e letra.',
+        legenda: 'Logo e marca de um ateliê de bordado.',
+      },
+      {
+        id: 'brasa-baixa',
         nome: 'Brasa Baixa',
         ramo: 'Rede social de exemplo',
         origem: 'exemplo',
-        imagem: 'trabalhos/img/redes-brasa-baixa.jpg',
+        imagem: 'trabalhos/img/home/brasa-baixa.webp',
         alt: 'Três posts da hamburgueria Brasa Baixa, com hambúrguer na brasa e uma frase em cada um',
         href: 'trabalhos/redes/brasa-baixa/',
         externo: false,
@@ -112,19 +95,34 @@ export function telasDaLoja(): { faixa: readonly TrabalhoDaLoja[] } {
         legenda: 'Instagram de uma hamburgueria.',
       },
       {
-        id: 'marca',
-        nome: 'Cardume',
-        ramo: 'Logo e marca de exemplo',
-        origem: 'exemplo',
-        imagem: 'trabalhos/img/marca-cardume.jpg',
-        alt: 'Logo da peixaria Cardume num cartão branco, sobre papel de embrulho com peixes azuis',
-        href: 'trabalhos/marca/cardume/',
-        externo: false,
+        id: 'ana-penteado',
+        nome: 'Ana Penteado',
+        ramo: 'Site de psicóloga',
+        origem: 'cliente',
+        imagem: 'trabalhos/img/home/ana-penteado.webp',
+        alt: 'Site da psicóloga Ana Penteado, com a foto dela e o botão para falar no WhatsApp',
+        href: 'https://anapenteado.com.br/',
+        externo: true,
         quadro: 'imagem',
-        problema: 'Peixaria quase sempre usa um peixe só, e todas acabam parecidas.',
-        feito: 'Um C desenhado com peixes, o papel de embrulho, a placa, a lista do dia e a sacola.',
-        resultado: 'A marca completa, com cores e letra.',
-        legenda: 'Logo e marca de uma peixaria.',
+        problema: 'Quem procurava terapia não entendia como cada atendimento funciona.',
+        feito: 'Site com cada atendimento explicado e o agendamento no WhatsApp a um toque.',
+        resultado: 'No ar em anapenteado.com.br.',
+        legenda: 'Psicoterapia explicada, com o agendamento a um toque.',
+      },
+      {
+        id: 'rio-saara',
+        nome: 'O rio sob o Saara',
+        ramo: 'Documentário de exemplo',
+        origem: 'exemplo',
+        imagem: 'trabalhos/img/home/rio-saara.webp',
+        alt: 'Homem caminha ao lado de tubos gigantes de concreto no deserto do Saara',
+        href: 'trabalhos/criativo/documentario-rio-saara/',
+        externo: false,
+        quadro: 'video',
+        problema: 'Contar em meio minuto uma obra que quase ninguém conhece.',
+        feito: 'Roteiro, cenas e narração em espanhol, da duna vazia à água chegando à cidade.',
+        resultado: 'Vídeo pronto, com 26 segundos.',
+        legenda: 'Mini documentário narrado em espanhol.',
       },
     ],
   }

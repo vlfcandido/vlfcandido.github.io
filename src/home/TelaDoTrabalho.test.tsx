@@ -6,8 +6,8 @@ import { describe, expect, it } from 'vitest'
 import { TelaDoTrabalho } from './TelaDoTrabalho'
 import { telasDaLoja } from './telas'
 
-// Desde 08/12/2026 a abertura é desenho; a moldura segue na faixa (o cartão da Limey abre fora do site).
-const capa = telasDaLoja().faixa.find((t) => t.id === 'limey')!
+// Desde 08/12/2026 a abertura é desenho; a moldura segue na faixa (o cartão da Ana Penteado abre fora do site).
+const capa = { ...telasDaLoja().faixa.find((t) => t.id === 'ana-penteado')!, quadro: 'navegador' as const }
 const html = renderToStaticMarkup(createElement(TelaDoTrabalho, { tela: capa, prioridade: true }))
 
 describe('moldura da tela', () => {
@@ -22,7 +22,7 @@ describe('moldura da tela', () => {
   })
   it('vídeo e imagem entram sem a barra de navegador, e só o vídeo tem o play', () => {
     // Desde 15/12/2026 a faixa não tem vídeo: o play é conferido com a mesma tela marcada como vídeo.
-    const imagem = telasDaLoja().faixa.find((t) => t.id === 'rede')!
+    const imagem = telasDaLoja().faixa.find((t) => t.id === 'brasa-baixa')!
     const de = (tela: typeof imagem) => renderToStaticMarkup(createElement(TelaDoTrabalho, { tela }))
     const video = { ...imagem, quadro: 'video' as const }
     for (const tela of [imagem, video]) expect(de(tela)).not.toContain('tela-barra')
