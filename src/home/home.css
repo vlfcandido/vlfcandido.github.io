@@ -1582,7 +1582,7 @@ body:has(.home) .flutuante { display: none; }
    27/12/2026, pedido do dono: a seção Trabalhos com os mais bonitos e o cartão melhor. A imagem encosta nas bordas do
    cartão, sem moldura nem corte (capa 16:10 e moldura 16:10), e o texto fica curto embaixo.
    ------------------------------------------------------------------------------------------------------------ */
-.trabalho { overflow: hidden; padding: 0 0 26px; }
+.trabalho { position: relative; overflow: hidden; padding: 0 0 26px; }
 .trabalho .tela-moldura { aspect-ratio: 16 / 10; border: 0; border-radius: 0; }
 .trabalho .tela-imagem { height: 100%; object-fit: cover; transition: scale 500ms var(--mov-ease, ease); }
 .trabalho .tela-legenda { display: none; }
