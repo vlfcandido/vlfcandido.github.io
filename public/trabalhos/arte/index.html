@@ -37,8 +37,6 @@ try{var t=localStorage.getItem('tema');if(t!=='claro')t='escuro';{document.docum
     <button type="button" class="cab-menu" aria-expanded="false" aria-controls="cab-nav"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button>
     <nav id="cab-nav" class="cab-nav" aria-label="Seções" data-aberto="false"><ul>
       <li><a href="../" aria-current="true">Trabalhos</a></li>
-      <li><a href="../../#/projetos">Projetos</a></li>
-      <li><a href="../../#categorias">Categorias</a></li>
       <li><a href="../../#quem">Quem sou</a></li>
     </ul></nav>
     <button type="button" class="cab-tema" aria-label="Usar tema escuro" title="Usar tema escuro"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="currentColor"/></svg></button>
@@ -47,71 +45,60 @@ try{var t=localStorage.getItem('tema');if(t!=='claro')t='escuro';{document.docum
 </header>
 <main id="conteudo" class="wrap">
   <!-- Página montada por src/trabalhos/paginas.ts (npm run trabalhos). Não edite à mão: mude categorias.ts. -->
-  <div class="cat cat-sem-avaliacao">
-    <section class="cat-intro">
-      <a class="volta" href="../"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Todas as categorias</a>
-      <h1>Arte e design</h1>
-      <p class="cat-lede">A imagem que dá cara ao seu livro, à sua marca e ao seu material. Cinco exemplos para abrir e ver.</p>
+  <section class="topo topo-cat">
+    <h1>Arte e design</h1>
+    <p class="topo-lede">A imagem que dá cara ao seu livro, à sua marca e ao seu material. Cinco exemplos para abrir e ver.</p>
+    <a class="btn" href="https://wa.me/5545936180413?text=Oi%2C%20Vinicius!%20Vi%20seus%20trabalhos%20de%20arte%20e%20design%20e%20quero%20conversar%20sobre%20o%20meu." target="_blank" rel="noopener" data-fala><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.4 4.8 5-1.3A9.8 9.8 0 1 0 12 2.2zm0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.8 2c0 1.2.9 2.3 1 2.5.1.2 1.7 2.6 4.2 3.6 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3z"/></svg>Falar com o Vinicius<span class="sr"> (abre o WhatsApp em nova aba)</span></a>
+  </section>
+  <nav class="tipos" aria-label="Tipos de trabalho"><ul>
+      <li><a href="/trabalhos/">Todos</a></li>
+      <li><a href="/trabalhos/ia/">Atendimento com IA</a></li>
+      <li><a href="/trabalhos/loja/">Loja e catálogo</a></li>
+      <li><a href="/trabalhos/sistema/">Sistema e painel</a></li>
+      <li><a href="/trabalhos/site/">Site e página</a></li>
+      <li><a href="/trabalhos/ui-ux/">UI/UX</a></li>
+      <li><a href="/trabalhos/redes/">Redes sociais</a></li>
+      <li><a href="/trabalhos/marca/">Logo e marca</a></li>
+      <li><a href="/trabalhos/criativo/">Vídeo</a></li>
+      <li><a href="/trabalhos/arte/" aria-current="page">Arte e design</a></li>
+    </ul></nav>
+  <nav class="filtro" aria-label="Tipos de arte"><ul><li><a href="#tudo" aria-current="true">Tudo</a></li><li><a href="#ilustracao">Ilustração</a></li><li><a href="#e-book-e-planner">E-book e planner</a></li><li><a href="#apresentacao">Apresentação</a></li></ul></nav>
+    <ul class="obras" aria-label="Trabalhos de arte e design">
+      <li data-tipo="ilustracao"><a class="obra" id="vigia-na-ronda" href="/trabalhos/criativo/vigia-da-noite/">
+        <span class="obra-img"><img src="/trabalhos/img/vitrine/vigia-na-ronda.webp" srcset="/trabalhos/img/vitrine/vigia-na-ronda-p.webp 560w, /trabalhos/img/vitrine/vigia-na-ronda.webp 1000w" sizes="(min-width:900px) 400px, 50vw" width="1000" height="625" alt="O vigia com gibão azul e capuz escuro, erguendo a lanterna na rua de pedra" decoding="async"><span class="play" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M7 4.5v11l9-5.5z" fill="currentColor"/></svg></span></span>
+        <span class="obra-nome">O vigia, na ronda</span>
+        <span class="obra-ramo">Personagem de livro · Exemplo</span>
+        <span class="obra-linha">O personagem de referência: rosto, roupa, chaves e lanterna que se repetem no livro inteiro.</span>
+      </a></li>
+      <li data-tipo="ilustracao"><a class="obra" id="vigia-na-cripta" href="/trabalhos/criativo/vigia-da-noite/">
+        <span class="obra-img"><img src="/trabalhos/img/vitrine/vigia-na-cripta.webp" srcset="/trabalhos/img/vitrine/vigia-na-cripta-p.webp 560w, /trabalhos/img/vitrine/vigia-na-cripta.webp 1000w" sizes="(min-width:900px) 400px, 50vw" width="1000" height="625" alt="O mesmo vigia ajoelhado na beira da escada da cripta, com a lanterna no chão" decoding="async"><span class="play" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M7 4.5v11l9-5.5z" fill="currentColor"/></svg></span></span>
+        <span class="obra-nome">O vigia, na cripta</span>
+        <span class="obra-ramo">Cena de livro · Exemplo</span>
+        <span class="obra-linha">O mesmo homem em outra pose e outra luz, com a mesma cicatriz na testa.</span>
+      </a></li>
+      <li data-tipo="ilustracao"><a class="obra" id="cidade-do-vigia" href="/trabalhos/criativo/vigia-da-noite/">
+        <span class="obra-img"><img src="/trabalhos/img/vitrine/cidade-do-vigia.webp" srcset="/trabalhos/img/vitrine/cidade-do-vigia-p.webp 560w, /trabalhos/img/vitrine/cidade-do-vigia.webp 1000w" sizes="(min-width:900px) 400px, 50vw" width="1000" height="625" alt="Cidade murada à beira do rio, com a torre em obra e uma única janela acesa" decoding="async"><span class="play" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M7 4.5v11l9-5.5z" fill="currentColor"/></svg></span></span>
+        <span class="obra-nome">A cidade do vigia</span>
+        <span class="obra-ramo">Cenário de livro · Exemplo</span>
+        <span class="obra-linha">Uma cidade de 1430 antes do amanhecer: história nas casas e na torre, fantasia no céu.</span>
+      </a></li>
+      <li data-tipo="e-book-e-planner"><a class="obra" id="planner-casa-em-obra" href="/trabalhos/arte/planner-casa-em-obra/">
+        <span class="obra-img"><img src="/trabalhos/img/vitrine/planner-casa-em-obra.webp" srcset="/trabalhos/img/vitrine/planner-casa-em-obra-p.webp 560w, /trabalhos/img/vitrine/planner-casa-em-obra.webp 1000w" sizes="(min-width:900px) 400px, 50vw" width="1000" height="625" alt="Três páginas do planner Casa em Obra: a capa com a planta, o dinheiro e a ordem dos serviços" decoding="async"></span>
+        <span class="obra-nome">Casa em Obra</span>
+        <span class="obra-ramo">Planner em PDF · Exemplo</span>
+        <span class="obra-linha">Oito páginas para organizar a reforma, com as abas da trena funcionando como links.</span>
+      </a></li>
+      <li data-tipo="apresentacao"><a class="obra" id="apresentacao-mare-fria" href="/trabalhos/arte/apresentacao-mare-fria/">
+        <span class="obra-img"><img src="/trabalhos/img/vitrine/apresentacao-mare-fria.webp" srcset="/trabalhos/img/vitrine/apresentacao-mare-fria-p.webp 560w, /trabalhos/img/vitrine/apresentacao-mare-fria.webp 1000w" sizes="(min-width:900px) 400px, 50vw" width="1000" height="625" alt="Três slides da apresentação Maré Fria: a capa com o mar, a comparação de custo e o gráfico de temperatura" decoding="async"></span>
+        <span class="obra-nome">Maré Fria</span>
+        <span class="obra-ramo">Apresentação em PowerPoint · Exemplo</span>
+        <span class="obra-linha">Oito slides editáveis para pedir investimento, ligados por uma linha de maré que não quebra.</span>
+      </a></li>
+  </ul>
+  <section class="duvida">
+      <p>Seu caso não está aqui? Me conta em duas linhas o que você precisa. Eu digo se já fiz parecido e por onde começar.</p>
       <a class="btn" href="https://wa.me/5545936180413?text=Oi%2C%20Vinicius!%20Vi%20seus%20trabalhos%20de%20arte%20e%20design%20e%20quero%20conversar%20sobre%20o%20meu." target="_blank" rel="noopener" data-fala><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.4 4.8 5-1.3A9.8 9.8 0 1 0 12 2.2zm0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.8 2c0 1.2.9 2.3 1 2.5.1.2 1.7 2.6 4.2 3.6 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3z"/></svg>Falar com o Vinicius<span class="sr"> (abre o WhatsApp em nova aba)</span></a>
     </section>
-    <div class="cat-cartoes">
-    <nav class="filtro" aria-label="Tipos de arte"><ul><li><a href="#tudo" aria-current="true">Tudo</a></li><li><a href="#ilustracao">Ilustração</a></li><li><a href="#e-book-e-planner">E-book e planner</a></li><li><a href="#apresentacao">Apresentação</a></li></ul></nav>
-    <ul class="cartoes cartoes-arte" aria-label="Trabalhos de arte e design">
-      <li data-tipo="ilustracao"><article class="cartao" id="vigia-na-ronda">
-        <div class="cartao-img"><picture><img src="/trabalhos/img/mini/vigia-na-ronda.webp" srcset="/trabalhos/img/mini/vigia-na-ronda.webp 480w, /trabalhos/img/vigia-na-ronda.jpg 1000w" sizes="(min-width:900px) 600px, 94vw" width="480" height="300" alt="O vigia com gibão azul e capuz escuro, erguendo a lanterna na rua de pedra" decoding="async" class="foco-centro"></picture></div>
-        <div class="cartao-corpo">
-          <p class="origem"><span class="selo selo-exemplo">Exemplo</span> Personagem de livro</p>
-          <h2>O vigia, na ronda</h2>
-          <p class="cartao-linha">O personagem de referência: rosto, roupa, chaves e lanterna que se repetem no livro inteiro.</p>
-          <a class="btn abre" href="/trabalhos/criativo/vigia-da-noite/">Ver as ilustrações<span class="sr">: O vigia, na ronda</span></a>
-        </div>
-      </article></li>
-      <li data-tipo="ilustracao"><article class="cartao" id="vigia-na-cripta">
-        <div class="cartao-img"><picture><img src="/trabalhos/img/mini/vigia-na-cripta.webp" srcset="/trabalhos/img/mini/vigia-na-cripta.webp 480w, /trabalhos/img/vigia-na-cripta.jpg 1000w" sizes="(min-width:900px) 600px, 94vw" width="480" height="300" alt="O mesmo vigia ajoelhado na beira da escada da cripta, com a lanterna no chão" decoding="async" class="foco-centro"></picture></div>
-        <div class="cartao-corpo">
-          <p class="origem"><span class="selo selo-exemplo">Exemplo</span> Cena de livro</p>
-          <h2>O vigia, na cripta</h2>
-          <p class="cartao-linha">O mesmo homem em outra pose e outra luz, com a mesma cicatriz na testa.</p>
-          <a class="btn abre" href="/trabalhos/criativo/vigia-da-noite/">Comparar as duas cenas<span class="sr">: O vigia, na cripta</span></a>
-        </div>
-      </article></li>
-      <li data-tipo="ilustracao"><article class="cartao" id="cidade-do-vigia">
-        <div class="cartao-img"><picture><img src="/trabalhos/img/mini/cidade-do-vigia.webp" srcset="/trabalhos/img/mini/cidade-do-vigia.webp 480w, /trabalhos/img/cidade-do-vigia.jpg 1000w" sizes="(min-width:900px) 600px, 94vw" width="480" height="300" alt="Cidade murada à beira do rio, com a torre em obra e uma única janela acesa" decoding="async" class="foco-centro"></picture></div>
-        <div class="cartao-corpo">
-          <p class="origem"><span class="selo selo-exemplo">Exemplo</span> Cenário de livro</p>
-          <h2>A cidade do vigia</h2>
-          <p class="cartao-linha">Uma cidade de 1430 antes do amanhecer: história nas casas e na torre, fantasia no céu.</p>
-          <a class="btn abre" href="/trabalhos/criativo/vigia-da-noite/">Ver o cenário inteiro<span class="sr">: A cidade do vigia</span></a>
-        </div>
-      </article></li>
-      <li data-tipo="e-book-e-planner"><article class="cartao" id="planner-casa-em-obra">
-        <div class="cartao-img"><picture><img src="/trabalhos/img/mini/planner-casa-em-obra.webp" srcset="/trabalhos/img/mini/planner-casa-em-obra.webp 480w, /trabalhos/img/planner-casa-em-obra.jpg 1000w" sizes="(min-width:900px) 600px, 94vw" width="480" height="300" alt="Três páginas do planner Casa em Obra: a capa com a planta, o dinheiro e a ordem dos serviços" decoding="async" class="foco-centro"></picture></div>
-        <div class="cartao-corpo">
-          <p class="origem"><span class="selo selo-exemplo">Exemplo</span> Planner em PDF</p>
-          <h2>Casa em Obra</h2>
-          <p class="cartao-linha">Oito páginas para organizar a reforma, com as abas da trena funcionando como links.</p>
-          <a class="btn abre" href="/trabalhos/arte/planner-casa-em-obra/">Folhear o planner<span class="sr">: Casa em Obra</span></a>
-        </div>
-      </article></li>
-      <li data-tipo="apresentacao"><article class="cartao" id="apresentacao-mare-fria">
-        <div class="cartao-img"><picture><img src="/trabalhos/img/mini/apresentacao-mare-fria.webp" srcset="/trabalhos/img/mini/apresentacao-mare-fria.webp 480w, /trabalhos/img/apresentacao-mare-fria.jpg 1000w" sizes="(min-width:900px) 600px, 94vw" width="480" height="300" alt="Três slides da apresentação Maré Fria: a capa com o mar, a comparação de custo e o gráfico de temperatura" decoding="async" class="foco-centro"></picture></div>
-        <div class="cartao-corpo">
-          <p class="origem"><span class="selo selo-exemplo">Exemplo</span> Apresentação em PowerPoint</p>
-          <h2>Maré Fria</h2>
-          <p class="cartao-linha">Oito slides editáveis para pedir investimento, ligados por uma linha de maré que não quebra.</p>
-          <a class="btn abre" href="/trabalhos/arte/apresentacao-mare-fria/">Ver os 8 slides<span class="sr">: Maré Fria</span></a>
-        </div>
-      </article></li>
-      <li><section class="cartao cartao-fala">
-        <div>
-          <h2>Seu caso não está aqui?</h2>
-          <p class="cartao-linha">Me conta em duas linhas o que você precisa. Eu digo se já fiz parecido e por onde começar.</p>
-        </div>
-        <a class="btn btn-tinta" href="https://wa.me/5545936180413?text=Oi%2C%20Vinicius!%20Vi%20seus%20trabalhos%20de%20arte%20e%20design%20e%20quero%20conversar%20sobre%20o%20meu." target="_blank" rel="noopener" data-fala><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.4 4.8 5-1.3A9.8 9.8 0 1 0 12 2.2zm0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.8 2c0 1.2.9 2.3 1 2.5.1.2 1.7 2.6 4.2 3.6 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3z"/></svg>Falar com o Vinicius<span class="sr"> (abre o WhatsApp em nova aba)</span></a>
-      </section></li>
-    </ul>
-    </div>
-  </div>
   <section class="nota">
     <p>Os exemplos usam nomes, marcas e números inventados. Os trabalhos de cliente aparecem com autorização deles.</p>
   </section>
@@ -151,6 +138,7 @@ try{var t=localStorage.getItem('tema');if(t!=='claro')t='escuro';{document.docum
   t.addEventListener('click',function(){var novo=atual()==='escuro'?'claro':'escuro';r.dataset.tema=novo;document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.content=novo==='escuro'?'#10162a':'#f7f4ee'});try{localStorage.setItem('tema',novo)}catch(e){}pintar()});
   pintar();
 })();
+(function(){var u=document.querySelector('.tipos ul'),a=u&&u.querySelector('[aria-current]');if(a)u.scrollLeft=a.offsetLeft-u.offsetLeft-16})();
 </script>
 <script>
 // O convite preso no pé do celular some enquanto outro botão de conversa da página está à vista.

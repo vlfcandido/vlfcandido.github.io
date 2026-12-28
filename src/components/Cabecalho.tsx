@@ -6,7 +6,7 @@ import { perfil } from '../conteudo'
 import { NOME_TRABALHOS } from '../home/conteudo'
 import { caminhoPublico } from '../lib/assets'
 import { irParaSecao } from '../lib/destino'
-import { HASH_PROJETOS, type Rota } from '../lib/rota'
+import { type Rota } from '../lib/rota'
 import { SITE } from '../lib/site'
 import { BotaoTema } from './BotaoTema'
 import { AcaoPrincipal } from '../home/AcaoPrincipal'
@@ -18,8 +18,8 @@ import { ContatosTopo } from './ContatosTopo'
  * de trabalho; a seção passou a se chamar "Projetos", e o item "Projetos" leva à página completa.
  * 26/11/2026: exportada, para o teste conferir que o menu de /trabalhos/ (HTML estático) tem os mesmos itens.
  */
+// 28/12/2026, dono: "categorias acho que poderia tirar e deixar só a trabalhos". Saíram "Categorias" e "Projetos".
 export const SECOES = [
-  { id: 'categorias', rotulo: 'Categorias' },
   { id: 'quem', rotulo: 'Quem sou' },
 ] as const
 
@@ -102,7 +102,7 @@ function mesmaAncora(e: MouseEvent<HTMLAnchorElement>, id: string) {
 }
 
 /**
- * Cabeçalho: o nome em Fraunces com o endereço do site, "Trabalhos", "Projetos", as âncoras da home,
+ * Cabeçalho: o nome em Fraunces com o endereço do site, "Trabalhos", as âncoras da home,
  * o tema, o WhatsApp e o LinkedIn em ícone e o botão principal. Acompanha a rolagem em qualquer tela (sticky, ver
  * casca.css): 15/12/2026, dono: "os menus não aparecem, tem que ficar ativos com a rolagem também, tá precisando
  * subir até em cima". No celular a navegação fica num menu recolhível, aberto no próprio fluxo do cabeçalho
@@ -131,7 +131,7 @@ export function Cabecalho({ rota }: { rota: Rota }) {
   const fechar = () => setAberto(false)
   const lista = useRef<HTMLUListElement>(null)
   const [passando, setPassando] = useState<string | null>(null)
-  useMarcador(lista, rota === 'projetos' ? 'projetos' : secao, passando)
+  useMarcador(lista, rota === 'projetos' ? 'exemplos' : secao, passando)
   return (
     <header className="cabecalho">
       <div className="cabecalho-grade mx-auto max-w-7xl px-4 sm:px-8">
@@ -160,12 +160,6 @@ export function Cabecalho({ rota }: { rota: Rota }) {
             <li>
               <a href={caminhoPublico(import.meta.env.BASE_URL, 'trabalhos/')} data-id="exemplos" onMouseEnter={() => setPassando('exemplos')} onClick={fechar}>
                 {NOME_TRABALHOS}
-              </a>
-            </li>
-            {/* Casos de trabalho real: o nome "Projetos" é o mesmo da seção da home e do título de #/projetos. */}
-            <li>
-              <a href={HASH_PROJETOS} data-id="projetos" onMouseEnter={() => setPassando('projetos')} aria-current={rota === 'projetos' ? 'page' : undefined} onClick={fechar}>
-                Projetos
               </a>
             </li>
             {SECOES.map((s) => (

@@ -1,4 +1,6 @@
-// Monta o HTML de /trabalhos/ (as portas) e de cada página de categoria (02/12/2026).
+// Monta o HTML de /trabalhos/ e de cada página de categoria (02/12/2026).
+// 28/12/2026, dono: "deixar só a trabalhos, que tem as categorias". /trabalhos/ mostra os trabalhos, e os tipos viraram a
+// barra do topo; cada tipo segue no endereço próprio, porque as propostas apontam para ele. Antes: nove portas.
 // A fonte é src/trabalhos/categorias.ts; `npm run trabalhos` grava o resultado em public/trabalhos/ e o teste
 // reprova página escrita à mão que saia do que este módulo monta. Antes: public/trabalhos/index.html era escrito à
 // mão, com o estilo dentro e os 22 cartões, e o teste só conferia nome e link de cada peça.
@@ -13,6 +15,7 @@ import {
   CATEGORIAS, CATEGORIAS_COM_PAGINA, quantosAVista, ROTULO_DA_ORIGEM,
   avaliacoesDaCategoria, composicaoDaCategoria, contagemDaPorta, type Categoria, type Trabalho,
 } from './categorias'
+import { VITRINE, capaEmPe, pecaDaVitrine } from './vitrine'
 
 /** Origem pública do site, para o endereço canônico e a imagem de compartilhamento. */
 const ORIGEM = `https://${SITE}`
@@ -121,7 +124,6 @@ function cabecalho(paraTrabalhos: './' | '../', atual: 'page' | 'true'): string 
   const paraHome = `${paraTrabalhos === './' ? '' : '../'}../`
   const itens = [
     `<li><a href="${paraTrabalhos}" aria-current="${atual}">${NOME_TRABALHOS}</a></li>`,
-    `<li><a href="${paraHome}#/projetos">Projetos</a></li>`,
     ...SECOES.map((s) => `<li><a href="${paraHome}#${s.id}">${esc(s.rotulo)}</a></li>`),
   ]
   const zap = linkWhatsapp('Oi, Vinicius! Vi seus trabalhos no portfólio e quero conversar.')
@@ -184,24 +186,46 @@ const NOTA = `<section class="nota">
     <p>Os exemplos usam nomes, marcas e números inventados. Os trabalhos de cliente aparecem com autorização deles.</p>
   </section>`
 
-/** Fundo de cada porta, na ordem: tinta, papel e sol, como as capas do mural da home. */
-const FUNDO_DA_PORTA: Record<Categoria['id'], 'tinta' | 'papel' | 'sol'> = { ia: 'tinta', loja: 'papel', sistema: 'sol', site: 'papel', ux: 'tinta', redes: 'papel', marca: 'sol', video: 'tinta', arte: 'papel' }
+/** Capa de um trabalho: a pequena para o celular e a cheia; em pé, ocupa duas linhas da grade. */
+function capa(slug: string, alt: string, video: boolean): string {
+  const base = `/trabalhos/img/vitrine/${slug}`
+  const [l, a, lp] = capaEmPe(slug) ? [720, 1280, 450] : [1000, 625, 560]
+  const play = video ? '<span class="play" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M7 4.5v11l9-5.5z" fill="currentColor"/></svg></span>' : ''
+  return `<span class="obra-img"><img src="${base}.webp" srcset="${base}-p.webp ${lp}w, ${base}.webp ${l}w" sizes="(min-width:900px) 400px, 50vw" width="${l}" height="${a}" alt="${esc(alt)}" decoding="async">${play}</span>`
+}
 
-/** Categorias em que a imagem é o trabalho: cartão com a capa larga, uma em cima do texto. */
-const DE_IMAGEM: readonly Categoria['id'][] = ['redes', 'marca', 'arte']
+/** Os dois atributos de quem abre site de fora, e o aviso para leitor de tela. */
+function saida(href: string): { alvo: string; aviso: string } {
+  return href.startsWith('/') ? { alvo: '', aviso: '' } : { alvo: ' target="_blank" rel="noopener"', aviso: '<span class="sr"> (abre em nova aba)</span>' }
+}
 
-/** Uma porta: o link inteiro, com nome, linha, contagem e a pilha de três telas. */
-function porta(c: Categoria): string {
-  const pilha = c.miniaturas.map((m) => `<img src="/trabalhos/img/mini/${m}.webp" width="480" height="300" alt="" decoding="async">`).join('')
-  return `      <li><a class="porta porta-${FUNDO_DA_PORTA[c.id]}" href="${c.href}">
-        <div class="porta-texto">
-          <h2 class="porta-nome"><span>${esc(c.nome)}</span></h2>
-          <p class="porta-resolve">${esc(c.resolve)}</p>
-          <p class="porta-conta">${esc(contagemDaPorta(c))}</p>
-        </div>
-        <div class="porta-pilha" aria-hidden="true">${pilha}</div>
+/** Uma peça de "Todos": a imagem, o nome, o ramo e a origem. O quadro inteiro é o link. */
+function obra(slug: string): string {
+  const p = pecaDaVitrine(slug)
+  const { alvo, aviso } = saida(p.href)
+  return `      <li${p.emPe ? ' class="em-pe"' : ''}><a class="obra" id="${slug}" href="${p.href}"${alvo}>
+        ${capa(slug, p.alt, p.video)}
+        <span class="obra-nome">${esc(p.nome)}</span>
+        <span class="obra-ramo">${esc(p.ramo)} · ${ROTULO_DA_ORIGEM[p.origem]}</span>${aviso}
       </a></li>`
 }
+
+/**
+ * A barra dos tipos, igual em /trabalhos/ e em cada categoria. São links de verdade: funcionam sem script.
+ *
+ * @param atual id da categoria aberta, ou `null` em "Todos".
+ * @returns o `<nav>`.
+ */
+function barraDosTipos(atual: Categoria['id'] | null): string {
+  const item = (href: string, nome: string, aqui: boolean) => `<li><a href="${href}"${aqui ? ' aria-current="page"' : ''}>${esc(nome)}</a></li>`
+  return `<nav class="tipos" aria-label="Tipos de trabalho"><ul>
+      ${[item('/trabalhos/', 'Todos', atual === null), ...CATEGORIAS.map((c) => item(c.href, c.nome, c.id === atual))].join('\n      ')}
+    </ul></nav>`
+}
+
+/** Leva a barra do celular até o tipo aberto, sem mexer na rolagem da página. */
+const SCRIPT_DOS_TIPOS = `(function(){var u=document.querySelector('.tipos ul'),a=u&&u.querySelector('[aria-current]');if(a)u.scrollLeft=a.offsetLeft-u.offsetLeft-16})();
+`
 
 /** Nome das categorias numa frase ("atendimento com IA, loja e catálogo, ... e vídeo e arte" vira lista com ponto). */
 function listaDeCategorias(): string {
@@ -209,15 +233,15 @@ function listaDeCategorias(): string {
 }
 
 /**
- * Monta /trabalhos/: a página de portas, uma por categoria.
+ * Monta /trabalhos/: os trabalhos escolhidos, com a barra dos tipos em cima e o que cada tipo resolve no fim.
  *
  * @returns o HTML inteiro da página.
  */
-export function montarPortas(): string {
+export function montarVitrine(): string {
   const pecas = JSON.stringify(PECAS.map((p) => p.slug))
   return `${cabeca({
-    titulo: `${NOME_TRABALHOS} por categoria · Vinicius Candido`,
-    descricao: `Trabalhos de Vinicius Candido por categoria: ${listaDeCategorias()}. Com trabalhos de cliente e exemplos para abrir.`,
+    titulo: `${NOME_TRABALHOS} · Vinicius Candido`,
+    descricao: `Trabalhos de Vinicius Candido por tipo: ${listaDeCategorias()}. Com trabalhos de cliente e exemplos para abrir.`,
     caminho: '/trabalhos/',
     imagem: '/trabalhos/og.png',
     altDaImagem: 'As categorias de trabalho de Vinicius Candido, com telas de exemplo',
@@ -225,16 +249,20 @@ export function montarPortas(): string {
 <body>
 ${cabecalho('./', 'page')}
 <main id="conteudo" class="wrap">
-  <!-- Página montada por src/trabalhos/paginas.ts (npm run trabalhos). Não edite à mão: mude categorias.ts. -->
+  <!-- Página montada por src/trabalhos/paginas.ts (npm run trabalhos). Não edite à mão: mude vitrine.ts ou categorias.ts. -->
   <section class="topo">
-    <h1>Escolha o que você precisa</h1>
-    <p class="topo-lede">Nove tipos de trabalho. Em cada um, o que já fiz para cliente e exemplos para você abrir e testar.</p>
+    <h1>${NOME_TRABALHOS}</h1>
   </section>
-  <nav aria-label="Trabalhos por categoria">
-    <ul class="portas">
-${CATEGORIAS.map(porta).join('\n')}
+  ${barraDosTipos(null)}
+  <ul class="obras obras-todos" aria-label="Trabalhos escolhidos">
+${VITRINE.map(obra).join('\n')}
+  </ul>
+  <section class="por-tipo" aria-labelledby="por-tipo-titulo">
+    <h2 id="por-tipo-titulo">Procure pelo que você precisa</h2>
+    <ul>
+${CATEGORIAS.map((c) => `      <li><a class="tipo" href="${c.href}"><span class="tipo-nome">${esc(c.nome)}</span> <span class="tipo-linha">${esc(c.resolve)}</span> <span class="tipo-conta">${esc(contagemDaPorta(c))}</span></a></li>`).join('\n')}
     </ul>
-  </nav>
+  </section>
   <section class="duvida">
     <p>Não sabe em qual tipo o seu projeto entra? Me conta em duas linhas o que você precisa.</p>
     ${botaoFalar('Oi, Vinicius! Vi seus trabalhos e não sei em qual tipo o meu projeto entra.', 'btn', 'data-fala')}
@@ -243,9 +271,9 @@ ${CATEGORIAS.map(porta).join('\n')}
 </main>
 ${rodape('../')}
 <script>
-${SCRIPT_MENU}</script>
+${SCRIPT_MENU}${SCRIPT_DOS_TIPOS}</script>
 <script>
-// Link antigo com âncora (/trabalhos/#<peça>) levava ao cartão; a página virou portas, então abre a peça direto.
+// Link antigo com âncora (/trabalhos/#<peça>) levava ao cartão; abre a peça direto.
 (function(){var p=${pecas},h=location.hash.slice(1);if(p.indexOf(h)>-1)location.replace('/trabalhos/'+h+'/')})();
 </script>
 ${medicao('trabalhos')}
@@ -280,24 +308,18 @@ addEventListener('hashchange',aplicar);aplicar()})();
 `
 
 /**
- * Um cartão baixo: miniatura, selo de origem, nome, a linha do problema e o botão que abre o cartão inteiro.
- * 08/12/2026, dono: no celular a versão alta numa coluna de 112 px deixava o aparelho "comprido". Agora o cartão
- * empilha e a miniatura de 480 x 300 vai inteira em cima do texto, igual no PC. Antes (07/12): `<source>` com a
- * versão alta (`<slug>-alto.webp`) até 899 px.
+ * Um trabalho da categoria: a imagem grande, o nome, a origem e a linha do problema. O quadro inteiro é o link.
+ * 28/12/2026: antes era um cartão com a miniatura num quarto da largura, selo e botão.
  */
-function cartao(t: Trabalho, grande = false): string {
-  const externo = !t.href.startsWith('/')
-  const alvo = externo ? ' target="_blank" rel="noopener"' : ''
-  const foco = t.foco === 'centro' ? ' class="foco-centro"' : ''
-  return `      <li${t.tipo ? ` data-tipo="${ancoraDoTipo(t.tipo)}"` : ''}><article class="cartao" id="${t.slug}">
-        <div class="cartao-img"><picture><img src="/trabalhos/img/mini/${t.slug}.webp"${grande ? ` srcset="/trabalhos/img/mini/${t.slug}.webp 480w, /trabalhos/img/${t.slug}.jpg 1000w" sizes="(min-width:900px) 600px, 94vw"` : ''} width="480" height="300" alt="${esc(t.alt)}" decoding="async"${foco}></picture></div>
-        <div class="cartao-corpo">
-          <p class="origem"><span class="selo selo-${t.origem}">${ROTULO_DA_ORIGEM[t.origem]}</span> ${esc(t.ramo)}</p>
-          <h2>${esc(t.nome)}</h2>
-          <p class="cartao-linha">${esc(t.linha)}</p>
-          <a class="btn abre" href="${t.href}"${alvo}>${esc(t.botao)}<span class="sr">: ${esc(t.nome)}${externo ? ' (abre em nova aba)' : ''}</span></a>
-        </div>
-      </article></li>`
+function cartao(t: Trabalho): string {
+  const { alvo, aviso } = saida(t.href)
+  const classe = capaEmPe(t.slug) ? ' class="em-pe"' : ''
+  return `      <li${classe}${t.tipo ? ` data-tipo="${ancoraDoTipo(t.tipo)}"` : ''}><a class="obra" id="${t.slug}" href="${t.href}"${alvo}>
+        ${capa(t.slug, t.alt, t.href.startsWith('/trabalhos/criativo/'))}
+        <span class="obra-nome">${esc(t.nome)}</span>
+        <span class="obra-ramo">${esc(t.ramo)} · ${ROTULO_DA_ORIGEM[t.origem]}</span>
+        <span class="obra-linha">${esc(t.linha)}</span>${aviso}
+      </a></li>`
 }
 
 const ESTRELA = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.3L8 11.4l-3.9 2.1.8-4.3-3.2-3 4.4-.6z"/></svg>'
@@ -332,28 +354,20 @@ export function montarCategoria(c: Categoria): string {
   const corte = quantosAVista(c.trabalhos.length)
   const aVista = c.trabalhos.slice(0, corte)
   const resto = c.trabalhos.slice(corte)
-  const deImagem = DE_IMAGEM.includes(c.id)
-  // O convite fecha a grade. Com número ímpar de cartões e nada em "Ver todos", ele ocupa o quadro que sobraria
-  // vazio; nos outros casos vira uma faixa na largura inteira, depois de todos os cartões.
-  const emQuadro = aVista.length % 2 === 1 && resto.length === 0
-  const convite = `<section class="cartao cartao-fala${emQuadro ? '' : ' cartao-fala-larga'}">
-        <div>
-          <h2>Seu caso não está aqui?</h2>
-          <p class="cartao-linha">Me conta em duas linhas o que você precisa. Eu digo se já fiz parecido e por onde começar.</p>
-        </div>
-        ${botaoFalar(mensagem, 'btn btn-tinta', 'data-fala')}
-      </section>`
+  const convite = `<section class="duvida">
+      <p>Seu caso não está aqui? Me conta em duas linhas o que você precisa. Eu digo se já fiz parecido e por onde começar.</p>
+      ${botaoFalar(mensagem, 'btn', 'data-fala')}
+    </section>`
   // "Ver todos" abre o resto na mesma página, sem navegar e sem script: é um <details>.
   const verTodos = resto.length
     ? `
     <details class="mais">
       <summary><span class="btn btn-borda">Ver todos os ${c.trabalhos.length} trabalhos</span></summary>
-      <ul class="cartoes" aria-label="Mais trabalhos de ${esc(nome)}">
-${resto.map((t) => cartao(t, deImagem)).join('\n')}
+      <ul class="obras" aria-label="Mais trabalhos de ${esc(nome)}">
+${resto.map(cartao).join('\n')}
       </ul>
     </details>`
     : ''
-  const temAvaliacao = c.avaliacoes.length > 0
   return `${cabeca({
     titulo: `${c.nome} · Vinicius Candido`,
     descricao: c.descricao,
@@ -365,25 +379,22 @@ ${resto.map((t) => cartao(t, deImagem)).join('\n')}
 ${cabecalho('../', 'true')}
 <main id="conteudo" class="wrap">
   <!-- Página montada por src/trabalhos/paginas.ts (npm run trabalhos). Não edite à mão: mude categorias.ts. -->
-  <div class="cat${temAvaliacao ? '' : ' cat-sem-avaliacao'}">
-    <section class="cat-intro">
-      <a class="volta" href="../"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Todas as categorias</a>
-      <h1>${esc(c.nome)}</h1>
-      <p class="cat-lede">${esc(c.resolve)} ${esc(composicaoDaCategoria(c))}</p>
-      ${botaoFalar(mensagem, 'btn', 'data-fala')}
-    </section>
-    <div class="cat-cartoes">
-    ${filtroPorTipo(c.trabalhos)}<ul class="cartoes${deImagem ? ' cartoes-arte' : ''}" aria-label="Trabalhos de ${esc(nome)}">
-${aVista.map((t) => cartao(t, deImagem)).join('\n')}${emQuadro ? `\n      <li>${convite}</li>` : ''}
-    </ul>${verTodos}${emQuadro ? '' : `\n      ${convite}`}
-    </div>${avaliacoes(c)}
-  </div>
+  <section class="topo topo-cat">
+    <h1>${esc(c.nome)}</h1>
+    <p class="topo-lede">${esc(c.resolve)} ${esc(composicaoDaCategoria(c))}</p>
+    ${botaoFalar(mensagem, 'btn', 'data-fala')}
+  </section>
+  ${barraDosTipos(c.id)}
+  ${filtroPorTipo(c.trabalhos)}<ul class="obras" aria-label="Trabalhos de ${esc(nome)}">
+${aVista.map(cartao).join('\n')}
+  </ul>${verTodos}${avaliacoes(c)}
+  ${convite}
   ${NOTA}
 </main>
 ${rodape('../../')}
 ${botaoFalar(mensagem, 'btn btn-tinta fala-fixa', 'data-flutuante')}
 <script>
-${SCRIPT_MENU}</script>
+${SCRIPT_MENU}${SCRIPT_DOS_TIPOS}</script>
 <script>
 // O convite preso no pé do celular some enquanto outro botão de conversa da página está à vista.
 (function(){var f=document.querySelector('.fala-fixa'),a=document.querySelectorAll('[data-fala]');if(!f||!('IntersectionObserver' in window))return;
@@ -403,7 +414,7 @@ ${medicao(`trabalhos-${c.id}`)}
  */
 export function montarPaginas(): PaginaMontada[] {
   return [
-    { arquivo: 'public/trabalhos/index.html', html: montarPortas() },
+    { arquivo: 'public/trabalhos/index.html', html: montarVitrine() },
     ...CATEGORIAS_COM_PAGINA.map((c) => ({ arquivo: `public${c.href}index.html`, html: montarCategoria(c) })),
   ]
 }

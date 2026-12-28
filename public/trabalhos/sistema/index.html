@@ -37,8 +37,6 @@ try{var t=localStorage.getItem('tema');if(t!=='claro')t='escuro';{document.docum
     <button type="button" class="cab-menu" aria-expanded="false" aria-controls="cab-nav"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button>
     <nav id="cab-nav" class="cab-nav" aria-label="Seções" data-aberto="false"><ul>
       <li><a href="../" aria-current="true">Trabalhos</a></li>
-      <li><a href="../../#/projetos">Projetos</a></li>
-      <li><a href="../../#categorias">Categorias</a></li>
       <li><a href="../../#quem">Quem sou</a></li>
     </ul></nav>
     <button type="button" class="cab-tema" aria-label="Usar tema escuro" title="Usar tema escuro"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="currentColor"/></svg></button>
@@ -47,155 +45,114 @@ try{var t=localStorage.getItem('tema');if(t!=='claro')t='escuro';{document.docum
 </header>
 <main id="conteudo" class="wrap">
   <!-- Página montada por src/trabalhos/paginas.ts (npm run trabalhos). Não edite à mão: mude categorias.ts. -->
-  <div class="cat">
-    <section class="cat-intro">
-      <a class="volta" href="../"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Todas as categorias</a>
-      <h1>Sistema e painel</h1>
-      <p class="cat-lede">O controle que hoje vive na planilha e no caderno, numa tela só. Catorze exemplos para abrir e ver.</p>
-      <a class="btn" href="https://wa.me/5545936180413?text=Oi%2C%20Vinicius!%20Vi%20seus%20trabalhos%20de%20sistema%20e%20painel%20e%20quero%20conversar%20sobre%20o%20meu." target="_blank" rel="noopener" data-fala><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.4 4.8 5-1.3A9.8 9.8 0 1 0 12 2.2zm0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.8 2c0 1.2.9 2.3 1 2.5.1.2 1.7 2.6 4.2 3.6 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3z"/></svg>Falar com o Vinicius<span class="sr"> (abre o WhatsApp em nova aba)</span></a>
-    </section>
-    <div class="cat-cartoes">
-    <ul class="cartoes" aria-label="Trabalhos de sistema e painel">
-      <li><article class="cartao" id="sistema-ingressos-exemplo">
-        <div class="cartao-img"><picture><img src="/trabalhos/img/mini/sistema-ingressos-exemplo.webp" width="480" height="300" alt="Plataforma de ingressos de exemplo Catraca, com o ingresso de QR Code liberado na entrada" decoding="async"></picture></div>
-        <div class="cartao-corpo">
-          <p class="origem"><span class="selo selo-exemplo">Exemplo</span> Venda de ingressos</p>
-          <h2>Catraca</h2>
-          <p class="cartao-linha">Do lote à portaria: a pessoa compra, recebe o QR Code no celular e a entrada só vale uma vez.</p>
-          <a class="btn abre" href="/trabalhos/sistema-ingressos-exemplo/">Abrir e testar<span class="sr">: Catraca</span></a>
-        </div>
-      </article></li>
-      <li><article class="cartao" id="sistema-fretes-exemplo">
-        <div class="cartao-img"><picture><img src="/trabalhos/img/mini/sistema-fretes-exemplo.webp" width="480" height="300" alt="Sistema de fretes de exemplo Baú Cheio, com o caminhão desenhado e os móveis dentro do baú" decoding="async"></picture></div>
-        <div class="cartao-corpo">
-          <p class="origem"><span class="selo selo-exemplo">Exemplo</span> Fretes e mudanças</p>
-          <h2>Baú Cheio</h2>
-          <p class="cartao-linha">A pessoa toca no que vai levar, o baú enche na tela e o veículo certo aparece. Os prestadores mandam o preço.</p>
-          <a class="btn abre" href="/trabalhos/sistema-fretes-exemplo/">Abrir e testar<span class="sr">: Baú Cheio</span></a>
-        </div>
-      </article></li>
-      <li><article class="cartao" id="app-condominio-exemplo">
-        <div class="cartao-img"><picture><img src="/trabalhos/img/mini/app-condominio-exemplo.webp" width="480" height="300" alt="Sistema de condomínio de exemplo Prédio em Dia, com o prédio desenhado e a entrada do morador" decoding="async"></picture></div>
-        <div class="cartao-corpo">
-          <p class="origem"><span class="selo selo-exemplo">Exemplo</span> Condomínio</p>
-          <h2>Prédio em Dia</h2>
-          <p class="cartao-linha">Boleto, negociação, debates com votação, assembleia e relatos anônimos do prédio, com a visão da síndica, do contador e do morador.</p>
-          <a class="btn abre" href="/trabalhos/app-condominio-exemplo/">Abrir e testar<span class="sr">: Prédio em Dia</span></a>
-        </div>
-      </article></li>
-      <li><article class="cartao" id="plataforma-nautica-exemplo">
-        <div class="cartao-img"><picture><img src="/trabalhos/img/mini/plataforma-nautica-exemplo.webp" width="480" height="300" alt="Plataforma náutica de exemplo Través, com a trilha do curso desenhada como carta de navegação" decoding="async"></picture></div>
-        <div class="cartao-corpo">
-          <p class="origem"><span class="selo selo-exemplo">Exemplo</span> Escola náutica</p>
-          <h2>Través</h2>
-          <p class="cartao-linha">Curso de arrais numa carta náutica: cada boia é um módulo, com simulado, rota, vitrine de serviços e gestão.</p>
-          <a class="btn abre" href="/trabalhos/plataforma-nautica-exemplo/">Abrir e testar<span class="sr">: Través</span></a>
-        </div>
-      </article></li>
-      <li><article class="cartao" id="jogos-sessao-exemplo">
-        <div class="cartao-img"><picture><img src="/trabalhos/img/mini/jogos-sessao-exemplo.webp" width="480" height="300" alt="Plataforma de jogos de exemplo Quintal, com a coruja carteira e o jogo das caixas de correio" decoding="async"></picture></div>
-        <div class="cartao-corpo">
-          <p class="origem"><span class="selo selo-exemplo">Exemplo</span> Jogos para psicólogas</p>
-          <h2>Quintal</h2>
-          <p class="cartao-linha">Jogos para usar na sessão de terapia infantil, com três níveis, painel de condução e sala por link.</p>
-          <a class="btn abre" href="/trabalhos/jogos-sessao-exemplo/">Abrir e testar<span class="sr">: Quintal</span></a>
-        </div>
-      </article></li>
-      <li><article class="cartao" id="crm-imobiliaria-exemplo">
-        <div class="cartao-img"><picture><img src="/trabalhos/img/mini/crm-imobiliaria-exemplo.webp" width="480" height="300" alt="CRM de imobiliária de exemplo Vila Ipê, com os compradores que responderam e o funil do mês" decoding="async"></picture></div>
-        <div class="cartao-corpo">
-          <p class="origem"><span class="selo selo-exemplo">Exemplo</span> Imobiliária</p>
-          <h2>Vila Ipê</h2>
-          <p class="cartao-linha">CRM com o WhatsApp oficial: funil de vendas, cinco follow-ups que param quando o comprador responde e reativação.</p>
-          <a class="btn abre" href="/trabalhos/crm-imobiliaria-exemplo/">Abrir e testar<span class="sr">: Vila Ipê</span></a>
-        </div>
-      </article></li>
-    </ul>
+  <section class="topo topo-cat">
+    <h1>Sistema e painel</h1>
+    <p class="topo-lede">O controle que hoje vive na planilha e no caderno, numa tela só. Catorze exemplos para abrir e ver.</p>
+    <a class="btn" href="https://wa.me/5545936180413?text=Oi%2C%20Vinicius!%20Vi%20seus%20trabalhos%20de%20sistema%20e%20painel%20e%20quero%20conversar%20sobre%20o%20meu." target="_blank" rel="noopener" data-fala><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.4 4.8 5-1.3A9.8 9.8 0 1 0 12 2.2zm0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.8 2c0 1.2.9 2.3 1 2.5.1.2 1.7 2.6 4.2 3.6 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3z"/></svg>Falar com o Vinicius<span class="sr"> (abre o WhatsApp em nova aba)</span></a>
+  </section>
+  <nav class="tipos" aria-label="Tipos de trabalho"><ul>
+      <li><a href="/trabalhos/">Todos</a></li>
+      <li><a href="/trabalhos/ia/">Atendimento com IA</a></li>
+      <li><a href="/trabalhos/loja/">Loja e catálogo</a></li>
+      <li><a href="/trabalhos/sistema/" aria-current="page">Sistema e painel</a></li>
+      <li><a href="/trabalhos/site/">Site e página</a></li>
+      <li><a href="/trabalhos/ui-ux/">UI/UX</a></li>
+      <li><a href="/trabalhos/redes/">Redes sociais</a></li>
+      <li><a href="/trabalhos/marca/">Logo e marca</a></li>
+      <li><a href="/trabalhos/criativo/">Vídeo</a></li>
+      <li><a href="/trabalhos/arte/">Arte e design</a></li>
+    </ul></nav>
+  <ul class="obras" aria-label="Trabalhos de sistema e painel">
+      <li><a class="obra" id="sistema-fretes-exemplo" href="/trabalhos/sistema-fretes-exemplo/">
+        <span class="obra-img"><img src="/trabalhos/img/vitrine/sistema-fretes-exemplo.webp" srcset="/trabalhos/img/vitrine/sistema-fretes-exemplo-p.webp 560w, /trabalhos/img/vitrine/sistema-fretes-exemplo.webp 1000w" sizes="(min-width:900px) 400px, 50vw" width="1000" height="625" alt="Sistema de fretes de exemplo Baú Cheio, com o caminhão desenhado e os móveis dentro do baú" decoding="async"></span>
+        <span class="obra-nome">Baú Cheio</span>
+        <span class="obra-ramo">Fretes e mudanças · Exemplo</span>
+        <span class="obra-linha">A pessoa toca no que vai levar, o baú enche na tela e o veículo certo aparece. Os prestadores mandam o preço.</span>
+      </a></li>
+      <li><a class="obra" id="sistema-ingressos-exemplo" href="/trabalhos/sistema-ingressos-exemplo/">
+        <span class="obra-img"><img src="/trabalhos/img/vitrine/sistema-ingressos-exemplo.webp" srcset="/trabalhos/img/vitrine/sistema-ingressos-exemplo-p.webp 560w, /trabalhos/img/vitrine/sistema-ingressos-exemplo.webp 1000w" sizes="(min-width:900px) 400px, 50vw" width="1000" height="625" alt="Plataforma de ingressos de exemplo Catraca, com o ingresso de QR Code liberado na entrada" decoding="async"></span>
+        <span class="obra-nome">Catraca</span>
+        <span class="obra-ramo">Venda de ingressos · Exemplo</span>
+        <span class="obra-linha">Do lote à portaria: a pessoa compra, recebe o QR Code no celular e a entrada só vale uma vez.</span>
+      </a></li>
+      <li><a class="obra" id="atletica-associados-exemplo" href="/trabalhos/atletica-associados-exemplo/">
+        <span class="obra-img"><img src="/trabalhos/img/vitrine/atletica-associados-exemplo.webp" srcset="/trabalhos/img/vitrine/atletica-associados-exemplo-p.webp 560w, /trabalhos/img/vitrine/atletica-associados-exemplo.webp 1000w" sizes="(min-width:900px) 400px, 50vw" width="1000" height="625" alt="Carteirinha digital da Atlética Maré Alta com QR code e validade" decoding="async"></span>
+        <span class="obra-nome">Atlética Maré Alta</span>
+        <span class="obra-ramo">Associação atlética · Exemplo</span>
+        <span class="obra-linha">Carteirinha com QR que muda sozinho e Pix que renova a validade do associado.</span>
+      </a></li>
+      <li><a class="obra" id="plataforma-nautica-exemplo" href="/trabalhos/plataforma-nautica-exemplo/">
+        <span class="obra-img"><img src="/trabalhos/img/vitrine/plataforma-nautica-exemplo.webp" srcset="/trabalhos/img/vitrine/plataforma-nautica-exemplo-p.webp 560w, /trabalhos/img/vitrine/plataforma-nautica-exemplo.webp 1000w" sizes="(min-width:900px) 400px, 50vw" width="1000" height="625" alt="Plataforma náutica de exemplo Través, com a trilha do curso desenhada como carta de navegação" decoding="async"></span>
+        <span class="obra-nome">Través</span>
+        <span class="obra-ramo">Escola náutica · Exemplo</span>
+        <span class="obra-linha">Curso de arrais numa carta náutica: cada boia é um módulo, com simulado, rota, vitrine de serviços e gestão.</span>
+      </a></li>
+      <li><a class="obra" id="app-condominio-exemplo" href="/trabalhos/app-condominio-exemplo/">
+        <span class="obra-img"><img src="/trabalhos/img/vitrine/app-condominio-exemplo.webp" srcset="/trabalhos/img/vitrine/app-condominio-exemplo-p.webp 560w, /trabalhos/img/vitrine/app-condominio-exemplo.webp 1000w" sizes="(min-width:900px) 400px, 50vw" width="1000" height="625" alt="Sistema de condomínio de exemplo Prédio em Dia, com o prédio desenhado e a entrada do morador" decoding="async"></span>
+        <span class="obra-nome">Prédio em Dia</span>
+        <span class="obra-ramo">Condomínio · Exemplo</span>
+        <span class="obra-linha">Boleto, negociação, debates com votação, assembleia e relatos anônimos do prédio, com a visão da síndica, do contador e do morador.</span>
+      </a></li>
+      <li><a class="obra" id="jogos-sessao-exemplo" href="/trabalhos/jogos-sessao-exemplo/">
+        <span class="obra-img"><img src="/trabalhos/img/vitrine/jogos-sessao-exemplo.webp" srcset="/trabalhos/img/vitrine/jogos-sessao-exemplo-p.webp 560w, /trabalhos/img/vitrine/jogos-sessao-exemplo.webp 1000w" sizes="(min-width:900px) 400px, 50vw" width="1000" height="625" alt="Plataforma de jogos de exemplo Quintal, com a coruja carteira e o jogo das caixas de correio" decoding="async"></span>
+        <span class="obra-nome">Quintal</span>
+        <span class="obra-ramo">Jogos para psicólogas · Exemplo</span>
+        <span class="obra-linha">Jogos para usar na sessão de terapia infantil, com três níveis, painel de condução e sala por link.</span>
+      </a></li>
+  </ul>
     <details class="mais">
       <summary><span class="btn btn-borda">Ver todos os 14 trabalhos</span></summary>
-      <ul class="cartoes" aria-label="Mais trabalhos de sistema e painel">
-      <li><article class="cartao" id="plataforma-ead-exemplo">
-        <div class="cartao-img"><picture><img src="/trabalhos/img/mini/plataforma-ead-exemplo.webp" width="480" height="300" alt="Plataforma de cursos de exemplo Trajeto, com as áreas desenhadas como linhas de metrô" decoding="async"></picture></div>
-        <div class="cartao-corpo">
-          <p class="origem"><span class="selo selo-exemplo">Exemplo</span> Escola online</p>
-          <h2>Trajeto</h2>
-          <p class="cartao-linha">Escola online com curso, aula, quiz e certificado. Troque o nome e a cor e a página inteira muda na hora.</p>
-          <a class="btn abre" href="/trabalhos/plataforma-ead-exemplo/">Abrir e testar<span class="sr">: Trajeto</span></a>
-        </div>
-      </article></li>
-      <li><article class="cartao" id="app-motorista-exemplo">
-        <div class="cartao-img"><picture><img src="/trabalhos/img/mini/app-motorista-exemplo.webp" width="480" height="300" alt="App de exemplo Rodagem, com o lucro do dia do motorista na tela do celular" decoding="async"></picture></div>
-        <div class="cartao-corpo">
-          <p class="origem"><span class="selo selo-exemplo">Exemplo</span> Motoristas de aplicativo</p>
-          <h2>Rodagem</h2>
-          <p class="cartao-linha">App instalável para o motorista lançar ganhos e gastos, com 7 dias grátis, assinatura por Pix ou cartão e o painel do dono.</p>
-          <a class="btn abre" href="/trabalhos/app-motorista-exemplo/">Abrir e testar<span class="sr">: Rodagem</span></a>
-        </div>
-      </article></li>
-      <li><article class="cartao" id="app-arquivos-exemplo">
-        <div class="cartao-img"><picture><img src="/trabalhos/img/mini/app-arquivos-exemplo.webp" width="480" height="300" alt="App de arquivos de exemplo Gaveta, com notas fiscais, plantas e fotos de obra filtradas por pasta" decoding="async"></picture></div>
-        <div class="cartao-corpo">
-          <p class="origem"><span class="selo selo-exemplo">Exemplo</span> Empresa de reforma</p>
-          <h2>Gaveta</h2>
-          <p class="cartao-linha">App para anexar arquivos e fotos de obra, pôr etiquetas e achar qualquer documento com filtros.</p>
-          <a class="btn abre" href="/trabalhos/app-arquivos-exemplo/">Abrir e testar<span class="sr">: Gaveta</span></a>
-        </div>
-      </article></li>
-      <li><article class="cartao" id="app-videos-ia-exemplo">
-        <div class="cartao-img"><picture><img src="/trabalhos/img/mini/app-videos-ia-exemplo.webp" width="480" height="300" alt="App de exemplo Mímica, com os vídeos de personagem gerados por IA e a tela de entrada da equipe" decoding="async"></picture></div>
-        <div class="cartao-corpo">
-          <p class="origem"><span class="selo selo-exemplo">Exemplo</span> Produtora de conteúdo</p>
-          <h2>Mímica</h2>
-          <p class="cartao-linha">App da equipe para gerar vídeos curtos com IA a partir de uma foto e de um vídeo de referência, com fila e histórico.</p>
-          <a class="btn abre" href="/trabalhos/app-videos-ia-exemplo/">Abrir e testar<span class="sr">: Mímica</span></a>
-        </div>
-      </article></li>
-      <li><article class="cartao" id="atletica-associados-exemplo">
-        <div class="cartao-img"><picture><img src="/trabalhos/img/mini/atletica-associados-exemplo.webp" width="480" height="300" alt="Carteirinha digital da Atlética Maré Alta com QR code e validade" decoding="async"></picture></div>
-        <div class="cartao-corpo">
-          <p class="origem"><span class="selo selo-exemplo">Exemplo</span> Associação atlética</p>
-          <h2>Atlética Maré Alta</h2>
-          <p class="cartao-linha">Carteirinha com QR que muda sozinho e Pix que renova a validade do associado.</p>
-          <a class="btn abre" href="/trabalhos/atletica-associados-exemplo/">Abrir e testar<span class="sr">: Atlética Maré Alta</span></a>
-        </div>
-      </article></li>
-      <li><article class="cartao" id="consultorio-exemplo">
-        <div class="cartao-img"><picture><img src="/trabalhos/img/mini/consultorio-exemplo.webp" width="480" height="300" alt="Página inicial do Consultório Exemplo, com a busca de psicólogos" decoding="async"></picture></div>
-        <div class="cartao-corpo">
-          <p class="origem"><span class="selo selo-exemplo">Exemplo</span> Terapia online</p>
-          <h2>Consultório Exemplo</h2>
-          <p class="cartao-linha">Terapia online em que perfil com CRP irregular sai da busca.</p>
-          <a class="btn abre" href="/trabalhos/consultorio-exemplo/">Abrir e testar<span class="sr">: Consultório Exemplo</span></a>
-        </div>
-      </article></li>
-      <li><article class="cartao" id="escritorio-arquitetura-exemplo">
-        <div class="cartao-img"><picture><img src="/trabalhos/img/mini/escritorio-arquitetura-exemplo.webp" width="480" height="300" alt="Painel do Atelier Linha com os projetos por etapa e a margem de cada um" decoding="async"></picture></div>
-        <div class="cartao-corpo">
-          <p class="origem"><span class="selo selo-exemplo">Exemplo</span> Escritório de arquitetura</p>
-          <h2>Atelier Linha</h2>
-          <p class="cartao-linha">Revisão fora do contrato vira hora sem cobrança, e aqui ela fica registrada.</p>
-          <a class="btn abre" href="/trabalhos/escritorio-arquitetura-exemplo/">Abrir e testar<span class="sr">: Atelier Linha</span></a>
-        </div>
-      </article></li>
-      <li><article class="cartao" id="sistema-gestao-exemplo">
-        <div class="cartao-img"><picture><img src="/trabalhos/img/mini/sistema-gestao-exemplo.webp" width="480" height="300" alt="Sistema de gestão Friagem com as visitas do dia e o que está esperando pagamento" decoding="async"></picture></div>
-        <div class="cartao-corpo">
-          <p class="origem"><span class="selo selo-exemplo">Exemplo</span> Ar-condicionado</p>
-          <h2>Friagem</h2>
-          <p class="cartao-linha">Agenda de visitas, clientes, caixa e relatório da empresa de serviços, com permissão por usuário.</p>
-          <a class="btn abre" href="/trabalhos/sistema-gestao-exemplo/">Abrir e testar<span class="sr">: Friagem</span></a>
-        </div>
-      </article></li>
+      <ul class="obras" aria-label="Mais trabalhos de sistema e painel">
+      <li><a class="obra" id="crm-imobiliaria-exemplo" href="/trabalhos/crm-imobiliaria-exemplo/">
+        <span class="obra-img"><img src="/trabalhos/img/vitrine/crm-imobiliaria-exemplo.webp" srcset="/trabalhos/img/vitrine/crm-imobiliaria-exemplo-p.webp 560w, /trabalhos/img/vitrine/crm-imobiliaria-exemplo.webp 1000w" sizes="(min-width:900px) 400px, 50vw" width="1000" height="625" alt="CRM de imobiliária de exemplo Vila Ipê, com os compradores que responderam e o funil do mês" decoding="async"></span>
+        <span class="obra-nome">Vila Ipê</span>
+        <span class="obra-ramo">Imobiliária · Exemplo</span>
+        <span class="obra-linha">CRM com o WhatsApp oficial: funil de vendas, cinco follow-ups que param quando o comprador responde e reativação.</span>
+      </a></li>
+      <li><a class="obra" id="plataforma-ead-exemplo" href="/trabalhos/plataforma-ead-exemplo/">
+        <span class="obra-img"><img src="/trabalhos/img/vitrine/plataforma-ead-exemplo.webp" srcset="/trabalhos/img/vitrine/plataforma-ead-exemplo-p.webp 560w, /trabalhos/img/vitrine/plataforma-ead-exemplo.webp 1000w" sizes="(min-width:900px) 400px, 50vw" width="1000" height="625" alt="Plataforma de cursos de exemplo Trajeto, com as áreas desenhadas como linhas de metrô" decoding="async"></span>
+        <span class="obra-nome">Trajeto</span>
+        <span class="obra-ramo">Escola online · Exemplo</span>
+        <span class="obra-linha">Escola online com curso, aula, quiz e certificado. Troque o nome e a cor e a página inteira muda na hora.</span>
+      </a></li>
+      <li><a class="obra" id="app-motorista-exemplo" href="/trabalhos/app-motorista-exemplo/">
+        <span class="obra-img"><img src="/trabalhos/img/vitrine/app-motorista-exemplo.webp" srcset="/trabalhos/img/vitrine/app-motorista-exemplo-p.webp 560w, /trabalhos/img/vitrine/app-motorista-exemplo.webp 1000w" sizes="(min-width:900px) 400px, 50vw" width="1000" height="625" alt="App de exemplo Rodagem, com o lucro do dia do motorista na tela do celular" decoding="async"></span>
+        <span class="obra-nome">Rodagem</span>
+        <span class="obra-ramo">Motoristas de aplicativo · Exemplo</span>
+        <span class="obra-linha">App instalável para o motorista lançar ganhos e gastos, com 7 dias grátis, assinatura por Pix ou cartão e o painel do dono.</span>
+      </a></li>
+      <li><a class="obra" id="app-videos-ia-exemplo" href="/trabalhos/app-videos-ia-exemplo/">
+        <span class="obra-img"><img src="/trabalhos/img/vitrine/app-videos-ia-exemplo.webp" srcset="/trabalhos/img/vitrine/app-videos-ia-exemplo-p.webp 560w, /trabalhos/img/vitrine/app-videos-ia-exemplo.webp 1000w" sizes="(min-width:900px) 400px, 50vw" width="1000" height="625" alt="App de exemplo Mímica, com os vídeos de personagem gerados por IA e a tela de entrada da equipe" decoding="async"></span>
+        <span class="obra-nome">Mímica</span>
+        <span class="obra-ramo">Produtora de conteúdo · Exemplo</span>
+        <span class="obra-linha">App da equipe para gerar vídeos curtos com IA a partir de uma foto e de um vídeo de referência, com fila e histórico.</span>
+      </a></li>
+      <li><a class="obra" id="escritorio-arquitetura-exemplo" href="/trabalhos/escritorio-arquitetura-exemplo/">
+        <span class="obra-img"><img src="/trabalhos/img/vitrine/escritorio-arquitetura-exemplo.webp" srcset="/trabalhos/img/vitrine/escritorio-arquitetura-exemplo-p.webp 560w, /trabalhos/img/vitrine/escritorio-arquitetura-exemplo.webp 1000w" sizes="(min-width:900px) 400px, 50vw" width="1000" height="625" alt="Painel do Atelier Linha com os projetos por etapa e a margem de cada um" decoding="async"></span>
+        <span class="obra-nome">Atelier Linha</span>
+        <span class="obra-ramo">Escritório de arquitetura · Exemplo</span>
+        <span class="obra-linha">Revisão fora do contrato vira hora sem cobrança, e aqui ela fica registrada.</span>
+      </a></li>
+      <li><a class="obra" id="sistema-gestao-exemplo" href="/trabalhos/sistema-gestao-exemplo/">
+        <span class="obra-img"><img src="/trabalhos/img/vitrine/sistema-gestao-exemplo.webp" srcset="/trabalhos/img/vitrine/sistema-gestao-exemplo-p.webp 560w, /trabalhos/img/vitrine/sistema-gestao-exemplo.webp 1000w" sizes="(min-width:900px) 400px, 50vw" width="1000" height="625" alt="Sistema de gestão Friagem com as visitas do dia e o que está esperando pagamento" decoding="async"></span>
+        <span class="obra-nome">Friagem</span>
+        <span class="obra-ramo">Ar-condicionado · Exemplo</span>
+        <span class="obra-linha">Agenda de visitas, clientes, caixa e relatório da empresa de serviços, com permissão por usuário.</span>
+      </a></li>
+      <li><a class="obra" id="app-arquivos-exemplo" href="/trabalhos/app-arquivos-exemplo/">
+        <span class="obra-img"><img src="/trabalhos/img/vitrine/app-arquivos-exemplo.webp" srcset="/trabalhos/img/vitrine/app-arquivos-exemplo-p.webp 560w, /trabalhos/img/vitrine/app-arquivos-exemplo.webp 1000w" sizes="(min-width:900px) 400px, 50vw" width="1000" height="625" alt="App de arquivos de exemplo Gaveta, com notas fiscais, plantas e fotos de obra filtradas por pasta" decoding="async"></span>
+        <span class="obra-nome">Gaveta</span>
+        <span class="obra-ramo">Empresa de reforma · Exemplo</span>
+        <span class="obra-linha">App para anexar arquivos e fotos de obra, pôr etiquetas e achar qualquer documento com filtros.</span>
+      </a></li>
+      <li><a class="obra" id="consultorio-exemplo" href="/trabalhos/consultorio-exemplo/">
+        <span class="obra-img"><img src="/trabalhos/img/vitrine/consultorio-exemplo.webp" srcset="/trabalhos/img/vitrine/consultorio-exemplo-p.webp 560w, /trabalhos/img/vitrine/consultorio-exemplo.webp 1000w" sizes="(min-width:900px) 400px, 50vw" width="1000" height="625" alt="Página inicial do Consultório Exemplo, com a busca de psicólogos" decoding="async"></span>
+        <span class="obra-nome">Consultório Exemplo</span>
+        <span class="obra-ramo">Terapia online · Exemplo</span>
+        <span class="obra-linha">Terapia online em que perfil com CRP irregular sai da busca.</span>
+      </a></li>
       </ul>
     </details>
-      <section class="cartao cartao-fala cartao-fala-larga">
-        <div>
-          <h2>Seu caso não está aqui?</h2>
-          <p class="cartao-linha">Me conta em duas linhas o que você precisa. Eu digo se já fiz parecido e por onde começar.</p>
-        </div>
-        <a class="btn btn-tinta" href="https://wa.me/5545936180413?text=Oi%2C%20Vinicius!%20Vi%20seus%20trabalhos%20de%20sistema%20e%20painel%20e%20quero%20conversar%20sobre%20o%20meu." target="_blank" rel="noopener" data-fala><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.4 4.8 5-1.3A9.8 9.8 0 1 0 12 2.2zm0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.8 2c0 1.2.9 2.3 1 2.5.1.2 1.7 2.6 4.2 3.6 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3z"/></svg>Falar com o Vinicius<span class="sr"> (abre o WhatsApp em nova aba)</span></a>
-      </section>
-    </div>
     <!-- Avaliações do perfil público no 99Freelas, copiadas como cada cliente escreveu (as mesmas frases da home).
          O perfil não mostra quem avaliou, então não há nome. Sem link para o perfil, por decisão do dono. -->
     <ul class="avaliacoes" aria-label="Avaliações de clientes no 99Freelas">
@@ -208,7 +165,10 @@ try{var t=localStorage.getItem('tema');if(t!=='claro')t='escuro';{document.docum
         <figcaption><span class="avaliacao-nota"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.3L8 11.4l-3.9 2.1.8-4.3-3.2-3 4.4-.6z"/></svg><span class="sr">Nota </span>5,0</span><span class="avaliacao-projeto">Planilha online com acesso restrito</span><span>nov/2026</span><span class="avaliacao-selo">Avaliação no 99Freelas</span></figcaption>
       </figure></li>
     </ul>
-  </div>
+  <section class="duvida">
+      <p>Seu caso não está aqui? Me conta em duas linhas o que você precisa. Eu digo se já fiz parecido e por onde começar.</p>
+      <a class="btn" href="https://wa.me/5545936180413?text=Oi%2C%20Vinicius!%20Vi%20seus%20trabalhos%20de%20sistema%20e%20painel%20e%20quero%20conversar%20sobre%20o%20meu." target="_blank" rel="noopener" data-fala><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.4 4.8 5-1.3A9.8 9.8 0 1 0 12 2.2zm0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.8 2c0 1.2.9 2.3 1 2.5.1.2 1.7 2.6 4.2 3.6 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3z"/></svg>Falar com o Vinicius<span class="sr"> (abre o WhatsApp em nova aba)</span></a>
+    </section>
   <section class="nota">
     <p>Os exemplos usam nomes, marcas e números inventados. Os trabalhos de cliente aparecem com autorização deles.</p>
   </section>
@@ -248,6 +208,7 @@ try{var t=localStorage.getItem('tema');if(t!=='claro')t='escuro';{document.docum
   t.addEventListener('click',function(){var novo=atual()==='escuro'?'claro':'escuro';r.dataset.tema=novo;document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.content=novo==='escuro'?'#10162a':'#f7f4ee'});try{localStorage.setItem('tema',novo)}catch(e){}pintar()});
   pintar();
 })();
+(function(){var u=document.querySelector('.tipos ul'),a=u&&u.querySelector('[aria-current]');if(a)u.scrollLeft=a.offsetLeft-u.offsetLeft-16})();
 </script>
 <script>
 // O convite preso no pé do celular some enquanto outro botão de conversa da página está à vista.

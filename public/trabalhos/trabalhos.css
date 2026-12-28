@@ -91,140 +91,67 @@ img{display:block;max-width:100%}
 .nota{padding-block:0 40px;color:var(--suave);font-size:.9rem}
 .nota p{max-width:78ch;padding-top:20px;border-top:1px solid var(--linha)}
 
-/* ---------- /trabalhos/: a página de portas ----------
-   No PC as seis portas ficam em duas linhas de três, com a pilha de telas sangrando por baixo,
-   como o desenho das capas do mural. No celular cada porta é uma faixa baixa, texto à esquerda e pilha à direita.
-   Os fundos alternam tinta, papel e sol, na ordem das portas, com os mesmos tokens das capas. */
-.topo{display:grid;gap:8px;padding-block:28px 18px}
-.topo h1{font-size:clamp(2rem,4.6vw,3rem);line-height:1.05;letter-spacing:-.02em}
-.topo-lede{max-width:54ch;color:var(--suave);line-height:1.5}
-@media(min-width:1024px){.topo{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;column-gap:48px;padding-block:44px 24px}}
+/* ---------- /trabalhos/ e categorias (28/12/2026) ----------
+   Imagem grande, nome e uma linha, sem caixa em volta. A barra dos tipos é a mesma em todas as páginas e acompanha a
+   rolagem, logo abaixo do cabeçalho. Antes: portas com pilha de miniaturas e cartões com a tela num quarto da largura. */
+.topo{padding-block:40px 20px}
+.topo h1{font-size:clamp(2.5rem,6vw,4.25rem);line-height:1;letter-spacing:-.02em}
+.topo-cat{display:grid;gap:16px;justify-items:start}
+.topo-lede{max-width:58ch;color:var(--suave);line-height:1.5}
+@media(min-width:900px){.topo-cat{grid-template-columns:minmax(0,1fr) auto;align-items:end}.topo-cat h1{grid-column:1/-1}}
+.tipos{position:sticky;top:57px;z-index:10;margin-inline:-16px;background:var(--papel);border-bottom:1px solid var(--linha)}
+.tipos ul{list-style:none;margin:0;padding:0 8px;display:flex;overflow-x:auto;scrollbar-width:none}
+.tipos ul::-webkit-scrollbar{display:none}
+.tipos a{display:flex;align-items:center;min-height:52px;padding:0 10px;color:var(--suave);font-weight:500;font-size:1rem;white-space:nowrap;text-decoration:none;box-shadow:inset 0 -3px 0 transparent}
+.tipos a[aria-current]{color:var(--tinta);font-weight:700;box-shadow:inset 0 -3px 0 var(--sol)}
+.tipos a:focus-visible{outline-offset:-4px}
+@media(min-width:640px){.tipos{margin-inline:-32px}.tipos ul{padding:0 22px}}
+@media(min-width:768px){.tipos{top:105px}}
+@media(min-width:1024px){.tipos{top:65px}}
+@media(hover:hover){.tipos a:hover{color:var(--tinta)}}
 
-.portas{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.porta{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 132px;column-gap:12px;min-height:162px;height:100%;padding:16px;border-radius:18px;overflow:hidden;text-decoration:none;background:var(--p-fundo);color:var(--p-texto);transition:transform .22s var(--mola);-webkit-tap-highlight-color:transparent}
-.porta-tinta{--p-fundo:var(--tinta);--p-texto:var(--papel);--p-suave:color-mix(in srgb,var(--papel) 74%,var(--tinta));--p-grifo:var(--sol);--p-conta:var(--sol);--p-on-conta:var(--on-sol)}
-.porta-papel{--p-fundo:var(--alto);--p-texto:var(--tinta);--p-suave:var(--suave);--p-grifo:var(--sol);--p-conta:var(--tinta);--p-on-conta:var(--papel);box-shadow:inset 0 0 0 1px var(--linha)}
-.porta-sol{--p-fundo:var(--sol);--p-texto:var(--on-sol);--p-suave:color-mix(in srgb,var(--on-sol) 80%,var(--sol));--p-grifo:#fffdf8;--p-conta:var(--on-sol);--p-on-conta:#fffdf8}
-.porta-texto{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0}
-.porta-nome{font-size:1.35rem;line-height:1.1;letter-spacing:-.01em;color:inherit}
-/* O grifo de marca-texto do site aparece quando a pessoa aponta a porta: responde ao gesto, não enfeita parado. */
-.porta-nome span{background:linear-gradient(var(--p-grifo),var(--p-grifo)) no-repeat 0 94%/0 .26em;transition:background-size .3s var(--mola)}
-.porta-sol .porta-nome span,.porta-papel .porta-nome span{background-position:0 90%}
-.porta-resolve{font-size:.92rem;line-height:1.4;color:var(--p-suave)}
-.porta-conta{margin-top:auto;display:inline-flex;align-items:center;min-height:28px;padding:0 11px;border-radius:999px;background:var(--p-conta);color:var(--p-on-conta);font:600 .8rem/1.2 Inter,system-ui,sans-serif;white-space:nowrap}
-/* A pilha: três telas de trabalhos da categoria, em cascata. */
-.porta-pilha{position:relative;display:block}
-.porta-pilha img{position:absolute;width:104px;height:65px;object-fit:cover;object-position:top left;border-radius:8px;background:var(--raso);box-shadow:0 0 0 1px rgba(23,21,15,.22),0 10px 18px -10px rgba(0,0,0,.55);transition:transform .25s var(--mola)}
-.porta-pilha img:nth-child(1){left:0;top:0}
-.porta-pilha img:nth-child(2){left:14px;top:33px}
-.porta-pilha img:nth-child(3){left:28px;top:66px}
-@media(hover:hover){
-  .porta:hover{transform:translateY(-4px)}
-  .porta:hover .porta-nome span{background-size:100% .26em}
-  .porta:hover .porta-pilha img:nth-child(2){transform:translate(3px,-5px)}
-  .porta:hover .porta-pilha img:nth-child(3){transform:translate(6px,-10px)}
-}
-.porta:active{transform:scale(.985)}
-.porta:focus-visible{outline:3px solid var(--sol);outline-offset:3px;box-shadow:0 0 0 3px var(--tinta);border-radius:18px}
-@media(min-width:700px){
-  .portas{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .portas>li:last-child:nth-child(odd){grid-column:1/-1}
-}
-@media(min-width:1100px){
-  /* 15/12/2026: nove portas, três por linha. Antes eram sete, quatro em cima, com Arte e design em dobro de largura. */
-  .portas{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-  .portas>li:last-child:nth-child(odd){grid-column:auto}
-  /* Texto de um lado e telas do outro: as nove portas cabem em uma tela e pouco. Antes o cartão era alto, com as telas embaixo. */
-  .porta{grid-template-columns:minmax(0,1fr) 172px;column-gap:16px;min-height:228px;padding:20px}
-  .porta-texto{gap:8px}
-  .porta-nome{font-size:1.5rem;line-height:1.08}
-  .porta-pilha img{width:144px;height:90px;border-radius:9px}
-  .porta-pilha img:nth-child(2){left:14px;top:48px}
-  .porta-pilha img:nth-child(3){left:28px;top:96px}
-}
-.duvida{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-block:16px 40px;padding:14px 16px 14px 20px;border-radius:18px;background:var(--raso)}
-.duvida p{max-width:60ch;line-height:1.45}
-
-/* ---------- Página de categoria ----------
-   Ordem no celular: título e botão, os cartões, depois as avaliações. No PC as avaliações sobem para o lado do
-   título, no espaço que ficaria vazio à direita. */
-.cat{display:grid;gap:22px;padding-block:14px 40px;grid-template-areas:"intro" "cartoes" "avaliacoes"}
-.cat-intro{grid-area:intro;display:grid;gap:8px;justify-items:start}
-.volta{display:inline-flex;align-items:center;gap:6px;min-height:44px;font:600 .92rem/1.2 Inter,system-ui,sans-serif;color:var(--suave);text-decoration:none}
-.volta svg{width:16px;height:16px;flex:none}
-@media(hover:hover){.volta:hover{color:var(--tinta)}}
-.cat-intro h1{font-size:clamp(2rem,4.6vw,3rem);line-height:1.05;letter-spacing:-.02em}
-.cat-lede{max-width:52ch;color:var(--suave);line-height:1.5}
-.cat-intro .btn{margin-top:8px}
-@media(min-width:1024px){
-  .cat{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"intro avaliacoes" "cartoes cartoes";column-gap:32px;row-gap:28px;align-items:end;padding-block:24px 48px}
-}
-
-/* Cartão baixo: a miniatura ocupa a altura inteira à esquerda e o cartão todo abre o trabalho (o botão estica). */
-.cat-cartoes{grid-area:cartoes;min-width:0}
-.cartoes{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.cartao{position:relative;display:grid;grid-template-columns:112px minmax(0,1fr);min-height:172px;height:100%;border:1px solid var(--linha);border-radius:18px;overflow:hidden;background:var(--alto);transition:transform .22s var(--mola),border-color .2s}
-.cartao-img{background:var(--raso);border-right:1px solid var(--linha)}
-/* 07/12/2026: a miniatura é um aparelho desenhado no meio de um quadro de fundo transparente
-   (scripts/compor-miniaturas.py), então o recorte é pelo centro. Antes: object-position:top left. */
-.cartao-img img{width:100%;height:100%;object-fit:cover;object-position:center top}
-.cartao-img .foco-centro{object-position:center top}
-/* No celular a coluna da imagem tem 112 px e o cartão cresce com o texto. A imagem é a versão alta (o aparelho na
-   largura da coluna, preso no topo e sangrando pelo pé), então ela cobre a coluna inteira sem sobrar espaço em cima.
-   Antes, no mesmo dia: a de 480 x 300 com largura fixa, encostada no pé, que deixava um vão em cima. */
-.cartao-img picture{display:block;width:100%;height:100%}
-.cartao-corpo{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:14px 14px 14px 16px;min-width:0}
-.origem{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font:500 .78rem/1.2 Inter,system-ui,sans-serif;color:var(--suave)}
-.selo{display:inline-flex;align-items:center;min-height:22px;padding:0 9px;border-radius:999px;font-weight:600;white-space:nowrap}
-.selo-cliente{background:var(--tinta);color:var(--papel)}
-.selo-exemplo{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--suave) 55%,transparent);color:var(--suave)}
-.cartao h2{font-size:1.25rem;line-height:1.12;letter-spacing:-.01em}
-.cartao-linha{font-size:.92rem;line-height:1.4;color:var(--suave)}
-.cartao .btn{margin-top:auto;min-height:40px;padding:8px 16px;font-size:.9rem}
-.cartao-corpo>.cartao-linha{margin-bottom:6px}
-.abre::after{content:"";position:absolute;inset:0;border-radius:18px}
-.abre:focus-visible{outline:none}
-.abre:focus-visible::after{outline:3px solid var(--sol);outline-offset:-3px}
-@media(hover:hover){.cartao:hover{transform:translateY(-3px);border-color:var(--tinta)}.cartao:hover .btn:not(.btn-tinta){background:var(--sol-forte)}}
-/* O último quadro da grade é o convite: mesma medida de um cartão, no amarelo do site. */
-.cartao-fala{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:8px;padding:18px 20px;border-color:transparent;background:var(--sol);color:var(--on-sol)}
-.cartao-fala>div{display:grid;gap:6px}
-/* Faixa na largura inteira, quando o convite não cabe como quadro da grade: texto à esquerda e botão à direita no PC. */
-.cartao-fala-larga{min-height:0;height:auto;margin-top:12px}
-.cartao-fala .cartao-linha{color:color-mix(in srgb,var(--on-sol) 82%,var(--sol));max-width:44ch}
-.cartao-fala .btn{margin-top:6px;min-height:44px}
-@media(hover:hover){.cartao-fala:hover{transform:none;border-color:transparent}}
+.obras{list-style:none;margin:0;padding:24px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px;grid-auto-flow:dense}
+.obras li{display:flex;min-width:0}
+.obras li[hidden]{display:none}
+.obras .em-pe{grid-row:span 2}
+.obra{display:flex;flex-direction:column;flex:1;min-width:0;color:inherit;text-decoration:none;scroll-margin-top:130px}
+.obra-img{position:relative;display:block;overflow:hidden;border-radius:6px;aspect-ratio:16/10;background:var(--raso)}
+.em-pe .obra-img{flex:1;aspect-ratio:auto}
+.obra-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s var(--mola)}
+.play{position:absolute;left:10px;bottom:10px;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:rgba(12,14,20,.72);color:#fff}
+.play svg{width:16px;height:16px}
+.obra-nome{padding-top:8px;font-weight:700;line-height:1.3}
+.obra-ramo{color:var(--suave);font-size:.875rem;line-height:1.4}
+.obra-linha{display:none}
+/* Com duas colunas, a última peça ficaria sozinha na linha. */
+@media(max-width:899px){.obras-todos li:last-child{display:none}}
 @media(min-width:900px){
-  .cartoes{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-  .cartao{grid-template-columns:216px minmax(0,1fr);min-height:178px}
-  .cartao-corpo{padding:18px 20px;gap:7px}
-  .cartao h2{font-size:1.4rem}
-  .cartao-fala{padding:22px 28px}
-  .cartao-fala-larga{min-height:0;flex-direction:row;align-items:center;justify-content:space-between;gap:16px 32px;margin-top:16px;padding:20px 28px}
-  .cartao-fala-larga .btn{margin-top:0;flex:none}
+  .obras{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 24px;padding-top:32px}
+  .obra-nome{padding-top:12px;font-size:1.0625rem}
+  .obra-ramo{font-size:.9375rem}
+  .obra-linha{display:block;margin-top:6px;color:var(--suave);font-size:.9375rem;line-height:1.5}
 }
-
-/* "Ver todos": até seis cartões ficam à vista; o resto abre aqui, na mesma página, sem navegar e sem script.
-   Aberto, o botão some e os cartões continuam a grade de cima. */
-.mais{margin-top:12px}
-.mais summary{display:flex;justify-content:center;list-style:none;cursor:pointer;border-radius:999px}
+@media(hover:hover){.obra:hover img{transform:scale(1.025)}.obra:hover .obra-nome{text-decoration:underline;text-decoration-color:var(--sol);text-decoration-thickness:2px;text-underline-offset:4px}}
+.mais{margin-top:32px}
+.mais summary{display:inline-block;list-style:none;cursor:pointer;border-radius:999px}
 .mais summary::-webkit-details-marker{display:none}
-.mais summary:focus-visible{outline:none}
-.mais summary:focus-visible .btn{outline:3px solid var(--sol);outline-offset:3px}
 .mais[open] summary{display:none}
-@media(min-width:900px){.mais{margin-top:16px}}
+.mais .obras{padding-top:0}
 
-/* Categoria sem avaliação que caiba: o título ocupa a largura e o convite vai para a direita, no PC. */
-@media(min-width:1024px){
-  .cat-sem-avaliacao{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "cartoes"}
-  .cat-sem-avaliacao .cat-intro{grid-template-columns:minmax(0,1fr) auto;column-gap:32px;align-items:end}
-  .cat-sem-avaliacao .cat-intro>*{grid-column:1}
-  .cat-sem-avaliacao .cat-intro>.btn{grid-column:2;grid-row:1/span 3;align-self:end;margin:0}
-}
-
+.por-tipo{margin-top:64px}
+.por-tipo h2{font-size:clamp(1.625rem,3.4vw,2.25rem);line-height:1.1;margin-bottom:16px}
+.por-tipo ul{list-style:none;margin:0;padding:0}
+.tipo{display:grid;gap:2px 24px;padding:16px 0;border-top:1px solid var(--linha);color:inherit;text-decoration:none}
+.tipo-nome{font:600 1.25rem/1.3 Fraunces,Georgia,serif}
+.tipo-linha,.tipo-conta{color:var(--suave);line-height:1.45}
+.tipo-conta{font-size:.9375rem}
+@media(min-width:900px){.tipo{grid-template-columns:3fr 6fr 2.6fr;align-items:baseline}.tipo-conta{text-align:right}}
+@media(hover:hover){.tipo:hover .tipo-nome{text-decoration:underline;text-decoration-color:var(--sol);text-decoration-thickness:2px;text-underline-offset:4px}}
+.duvida{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;margin-block:56px 40px;padding:24px 0;border-block:1px solid var(--linha)}
+.duvida p{max-width:60ch;font-size:1.125rem;line-height:1.45}
 /* Avaliações do 99Freelas: a frase como o cliente escreveu, a nota e de onde veio. O markup acompanha o bloco
    de depoimentos da home (figure, blockquote, figcaption). */
-.avaliacoes{grid-area:avaliacoes;list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.avaliacoes{list-style:none;margin:56px 0 0;padding:0;display:grid;gap:10px}
 .avaliacao{margin:0;padding:14px 16px;border-radius:14px;background:var(--raso);display:grid;gap:8px}
 .avaliacao blockquote{margin:0}
 .avaliacao blockquote p{font-size:.95rem;line-height:1.45;text-wrap:pretty}
@@ -243,20 +170,9 @@ img{display:block;max-width:100%}
 .com-barra{padding-bottom:72px}
 @media(min-width:768px){.fala-fixa{display:none}.com-barra{padding-bottom:0}}
 
-@media(prefers-reduced-motion:reduce){.porta,.porta-nome span,.porta-pilha img,.cartao,.btn,.fala-fixa{transition:none}.porta:hover,.cartao:hover{transform:none}}
-/* 08/12/2026, dono no celular: "os celulares parecem compridos". Até 899 px o cartão empilha: a miniatura de
-   480 x 300 vai inteira em cima, com o aparelho do tamanho certo, e o texto embaixo. */
-@media(max-width:899px){
-  .cartao{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;min-height:0}
-  .cartao-img{aspect-ratio:16/10;border-right:0;border-bottom:1px solid var(--linha)}
-  .cartao-img img{object-fit:cover;object-position:center}
-  .cartao-corpo{padding:16px 18px 18px}
-}
-/* 11/12/2026, Arte e design: a imagem vai grande em cima, e o filtro por tipo fica logo antes da grade. */
-.cartoes-arte .cartao{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;min-height:0}
-.cartoes-arte .cartao-img{aspect-ratio:16/10;border-right:0;border-bottom:1px solid var(--linha)}
-.cartoes-arte .cartao-img img{object-position:center}
-.cartoes li[hidden]{display:none}
+@media(min-width:900px){.avaliacoes{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}}
+.filtro{margin-top:20px}
+@media(prefers-reduced-motion:reduce){.obra-img img,.btn,.fala-fixa{transition:none}.obra:hover img{transform:none}}
 .filtro ul{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .filtro a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--linha);background:var(--alto);color:var(--tinta);font-weight:600;font-size:.95rem;text-decoration:none}
 .filtro a[aria-current]{background:var(--sol);border-color:transparent;color:var(--on-sol)}

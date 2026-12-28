@@ -37,8 +37,6 @@ try{var t=localStorage.getItem('tema');if(t!=='claro')t='escuro';{document.docum
     <button type="button" class="cab-menu" aria-expanded="false" aria-controls="cab-nav"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button>
     <nav id="cab-nav" class="cab-nav" aria-label="Seções" data-aberto="false"><ul>
       <li><a href="../" aria-current="true">Trabalhos</a></li>
-      <li><a href="../../#/projetos">Projetos</a></li>
-      <li><a href="../../#categorias">Categorias</a></li>
       <li><a href="../../#quem">Quem sou</a></li>
     </ul></nav>
     <button type="button" class="cab-tema" aria-label="Usar tema escuro" title="Usar tema escuro"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="currentColor"/></svg></button>
@@ -47,147 +45,112 @@ try{var t=localStorage.getItem('tema');if(t!=='claro')t='escuro';{document.docum
 </header>
 <main id="conteudo" class="wrap">
   <!-- Página montada por src/trabalhos/paginas.ts (npm run trabalhos). Não edite à mão: mude categorias.ts. -->
-  <div class="cat cat-sem-avaliacao">
-    <section class="cat-intro">
-      <a class="volta" href="../"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Todas as categorias</a>
-      <h1>Site e página</h1>
-      <p class="cat-lede">Rápido no celular, com o assunto na primeira tela e o contato a dois toques. Quatro trabalhos de cliente e nove exemplos para abrir e ver.</p>
-      <a class="btn" href="https://wa.me/5545936180413?text=Oi%2C%20Vinicius!%20Vi%20seus%20trabalhos%20de%20site%20e%20p%C3%A1gina%20e%20quero%20conversar%20sobre%20o%20meu." target="_blank" rel="noopener" data-fala><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.4 4.8 5-1.3A9.8 9.8 0 1 0 12 2.2zm0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.8 2c0 1.2.9 2.3 1 2.5.1.2 1.7 2.6 4.2 3.6 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3z"/></svg>Falar com o Vinicius<span class="sr"> (abre o WhatsApp em nova aba)</span></a>
-    </section>
-    <div class="cat-cartoes">
-    <ul class="cartoes" aria-label="Trabalhos de site e página">
-      <li><article class="cartao" id="ana-penteado">
-        <div class="cartao-img"><picture><img src="/trabalhos/img/mini/ana-penteado.webp" width="480" height="300" alt="Site da psicóloga Ana Penteado, com a chamada para falar no WhatsApp" decoding="async"></picture></div>
-        <div class="cartao-corpo">
-          <p class="origem"><span class="selo selo-cliente">Cliente real</span> Psicóloga</p>
-          <h2>Ana Penteado</h2>
-          <p class="cartao-linha">Site de psicoterapia com cada atendimento explicado e o agendamento no WhatsApp a um toque.</p>
-          <a class="btn abre" href="https://anapenteado.com.br/" target="_blank" rel="noopener">Abrir o site<span class="sr">: Ana Penteado (abre em nova aba)</span></a>
-        </div>
-      </article></li>
-      <li><article class="cartao" id="rocha-fernandes">
-        <div class="cartao-img"><picture><img src="/trabalhos/img/mini/rocha-fernandes.webp" width="480" height="300" alt="Site do Grupo Rocha Fernandes, com as áreas de atuação e o botão do WhatsApp" decoding="async"></picture></div>
-        <div class="cartao-corpo">
-          <p class="origem"><span class="selo selo-cliente">Cliente real</span> Advocacia</p>
-          <h2>Grupo Rocha Fernandes</h2>
-          <p class="cartao-linha">Site de escritório de advocacia com as áreas de atuação e a chamada no WhatsApp na primeira tela.</p>
-          <a class="btn abre" href="https://gruporochafernandes.adv.br/" target="_blank" rel="noopener">Abrir o site<span class="sr">: Grupo Rocha Fernandes (abre em nova aba)</span></a>
-        </div>
-      </article></li>
-      <li><article class="cartao" id="viveras-life-site">
-        <div class="cartao-img"><picture><img src="/trabalhos/img/mini/viveras-life-site.webp" width="480" height="300" alt="Site do Viveras Life, residência universitária em Dalmine, com o botão de pedir uma vaga" decoding="async"></picture></div>
-        <div class="cartao-corpo">
-          <p class="origem"><span class="selo selo-cliente">Cliente real</span> Residência de estudantes, Itália</p>
-          <h2>Viveras Life</h2>
-          <p class="cartao-linha">Residência para estudantes perto da universidade: o aluno escolhe o quarto na planta e pede a vaga, em italiano ou inglês.</p>
-          <a class="btn abre" href="https://viveras-previa.vlfcandido.workers.dev/" target="_blank" rel="noopener">Ver o site<span class="sr">: Viveras Life (abre em nova aba)</span></a>
-        </div>
-      </article></li>
-      <li><article class="cartao" id="stylehome-impianti">
-        <div class="cartao-img"><picture><img src="/trabalhos/img/mini/stylehome-impianti.webp" width="480" height="300" alt="Site da Stylehome Impianti, com a casa de energia solar e o botão de pedir orçamento" decoding="async"></picture></div>
-        <div class="cartao-corpo">
-          <p class="origem"><span class="selo selo-cliente">Cliente real</span> Instalações e reforma, Itália</p>
-          <h2>Stylehome Impianti</h2>
-          <p class="cartao-linha">Empresa de instalações e reforma: energia solar, domótica e hidráulica com um responsável só e o orçamento a um clique.</p>
-          <a class="btn abre" href="https://stylehome-previa.vlfcandido.workers.dev/" target="_blank" rel="noopener">Ver o site<span class="sr">: Stylehome Impianti (abre em nova aba)</span></a>
-        </div>
-      </article></li>
-      <li><article class="cartao" id="landing-pintura-exemplo">
-        <div class="cartao-img"><picture><img src="/trabalhos/img/mini/landing-pintura-exemplo.webp" width="480" height="300" alt="Página de pintura residencial de exemplo Duas Demãos, com a sala desenhada e as cores da parede" decoding="async"></picture></div>
-        <div class="cartao-corpo">
-          <p class="origem"><span class="selo selo-exemplo">Exemplo</span> Pintura residencial</p>
-          <h2>Duas Demãos</h2>
-          <p class="cartao-linha">A pessoa escolhe a cor, vê a parede mudar e já recebe a faixa de preço antes de pedir a visita.</p>
-          <a class="btn abre" href="/trabalhos/landing-pintura-exemplo/">Abrir e testar<span class="sr">: Duas Demãos</span></a>
-        </div>
-      </article></li>
-      <li><article class="cartao" id="site-neurologista-exemplo">
-        <div class="cartao-img"><picture><img src="/trabalhos/img/mini/site-neurologista-exemplo.webp" width="480" height="300" alt="Página da neurologista de exemplo Renata Viana, com a foto da médica e o botão de agendar" decoding="async"></picture></div>
-        <div class="cartao-corpo">
-          <p class="origem"><span class="selo selo-exemplo">Exemplo</span> Neurologista</p>
-          <h2>Dra. Renata Viana</h2>
-          <p class="cartao-linha">Página de médica com o que ela atende em adultos e crianças, o próximo horário livre e o agendamento na própria tela.</p>
-          <a class="btn abre" href="/trabalhos/site-neurologista-exemplo/">Abrir e testar<span class="sr">: Dra. Renata Viana</span></a>
-        </div>
-      </article></li>
-    </ul>
+  <section class="topo topo-cat">
+    <h1>Site e página</h1>
+    <p class="topo-lede">Rápido no celular, com o assunto na primeira tela e o contato a dois toques. Quatro trabalhos de cliente e nove exemplos para abrir e ver.</p>
+    <a class="btn" href="https://wa.me/5545936180413?text=Oi%2C%20Vinicius!%20Vi%20seus%20trabalhos%20de%20site%20e%20p%C3%A1gina%20e%20quero%20conversar%20sobre%20o%20meu." target="_blank" rel="noopener" data-fala><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.4 4.8 5-1.3A9.8 9.8 0 1 0 12 2.2zm0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.8 2c0 1.2.9 2.3 1 2.5.1.2 1.7 2.6 4.2 3.6 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3z"/></svg>Falar com o Vinicius<span class="sr"> (abre o WhatsApp em nova aba)</span></a>
+  </section>
+  <nav class="tipos" aria-label="Tipos de trabalho"><ul>
+      <li><a href="/trabalhos/">Todos</a></li>
+      <li><a href="/trabalhos/ia/">Atendimento com IA</a></li>
+      <li><a href="/trabalhos/loja/">Loja e catálogo</a></li>
+      <li><a href="/trabalhos/sistema/">Sistema e painel</a></li>
+      <li><a href="/trabalhos/site/" aria-current="page">Site e página</a></li>
+      <li><a href="/trabalhos/ui-ux/">UI/UX</a></li>
+      <li><a href="/trabalhos/redes/">Redes sociais</a></li>
+      <li><a href="/trabalhos/marca/">Logo e marca</a></li>
+      <li><a href="/trabalhos/criativo/">Vídeo</a></li>
+      <li><a href="/trabalhos/arte/">Arte e design</a></li>
+    </ul></nav>
+  <ul class="obras" aria-label="Trabalhos de site e página">
+      <li><a class="obra" id="viveras-life-site" href="https://viveras-previa.vlfcandido.workers.dev/" target="_blank" rel="noopener">
+        <span class="obra-img"><img src="/trabalhos/img/vitrine/viveras-life-site.webp" srcset="/trabalhos/img/vitrine/viveras-life-site-p.webp 560w, /trabalhos/img/vitrine/viveras-life-site.webp 1000w" sizes="(min-width:900px) 400px, 50vw" width="1000" height="625" alt="Site do Viveras Life, residência universitária em Dalmine, com o botão de pedir uma vaga" decoding="async"></span>
+        <span class="obra-nome">Viveras Life</span>
+        <span class="obra-ramo">Residência de estudantes, Itália · Cliente real</span>
+        <span class="obra-linha">Residência para estudantes perto da universidade: o aluno escolhe o quarto na planta e pede a vaga, em italiano ou inglês.</span><span class="sr"> (abre em nova aba)</span>
+      </a></li>
+      <li><a class="obra" id="ana-penteado" href="https://anapenteado.com.br/" target="_blank" rel="noopener">
+        <span class="obra-img"><img src="/trabalhos/img/vitrine/ana-penteado.webp" srcset="/trabalhos/img/vitrine/ana-penteado-p.webp 560w, /trabalhos/img/vitrine/ana-penteado.webp 1000w" sizes="(min-width:900px) 400px, 50vw" width="1000" height="625" alt="Site da psicóloga Ana Penteado, com a chamada para falar no WhatsApp" decoding="async"></span>
+        <span class="obra-nome">Ana Penteado</span>
+        <span class="obra-ramo">Psicóloga · Cliente real</span>
+        <span class="obra-linha">Site de psicoterapia com cada atendimento explicado e o agendamento no WhatsApp a um toque.</span><span class="sr"> (abre em nova aba)</span>
+      </a></li>
+      <li><a class="obra" id="stylehome-impianti" href="https://stylehome-previa.vlfcandido.workers.dev/" target="_blank" rel="noopener">
+        <span class="obra-img"><img src="/trabalhos/img/vitrine/stylehome-impianti.webp" srcset="/trabalhos/img/vitrine/stylehome-impianti-p.webp 560w, /trabalhos/img/vitrine/stylehome-impianti.webp 1000w" sizes="(min-width:900px) 400px, 50vw" width="1000" height="625" alt="Site da Stylehome Impianti, com a casa de energia solar e o botão de pedir orçamento" decoding="async"></span>
+        <span class="obra-nome">Stylehome Impianti</span>
+        <span class="obra-ramo">Instalações e reforma, Itália · Cliente real</span>
+        <span class="obra-linha">Empresa de instalações e reforma: energia solar, domótica e hidráulica com um responsável só e o orçamento a um clique.</span><span class="sr"> (abre em nova aba)</span>
+      </a></li>
+      <li><a class="obra" id="landing-nutricionista-exemplo" href="https://prototipos.vlfcandido.workers.dev/nutricionista/" target="_blank" rel="noopener">
+        <span class="obra-img"><img src="/trabalhos/img/vitrine/landing-nutricionista-exemplo.webp" srcset="/trabalhos/img/vitrine/landing-nutricionista-exemplo-p.webp 560w, /trabalhos/img/vitrine/landing-nutricionista-exemplo.webp 1000w" sizes="(min-width:900px) 400px, 50vw" width="1000" height="625" alt="Página da nutricionista de exemplo Helena Prado, com o botão de agendar pelo WhatsApp" decoding="async"></span>
+        <span class="obra-nome">Helena Prado</span>
+        <span class="obra-ramo">Nutricionista · Exemplo</span>
+        <span class="obra-linha">Página de nutricionista que apresenta quem atende, explica a consulta e leva a paciente a agendar no WhatsApp.</span><span class="sr"> (abre em nova aba)</span>
+      </a></li>
+      <li><a class="obra" id="landing-pintura-exemplo" href="/trabalhos/landing-pintura-exemplo/">
+        <span class="obra-img"><img src="/trabalhos/img/vitrine/landing-pintura-exemplo.webp" srcset="/trabalhos/img/vitrine/landing-pintura-exemplo-p.webp 560w, /trabalhos/img/vitrine/landing-pintura-exemplo.webp 1000w" sizes="(min-width:900px) 400px, 50vw" width="1000" height="625" alt="Página de pintura residencial de exemplo Duas Demãos, com a sala desenhada e as cores da parede" decoding="async"></span>
+        <span class="obra-nome">Duas Demãos</span>
+        <span class="obra-ramo">Pintura residencial · Exemplo</span>
+        <span class="obra-linha">A pessoa escolhe a cor, vê a parede mudar e já recebe a faixa de preço antes de pedir a visita.</span>
+      </a></li>
+      <li><a class="obra" id="site-neurologista-exemplo" href="/trabalhos/site-neurologista-exemplo/">
+        <span class="obra-img"><img src="/trabalhos/img/vitrine/site-neurologista-exemplo.webp" srcset="/trabalhos/img/vitrine/site-neurologista-exemplo-p.webp 560w, /trabalhos/img/vitrine/site-neurologista-exemplo.webp 1000w" sizes="(min-width:900px) 400px, 50vw" width="1000" height="625" alt="Página da neurologista de exemplo Renata Viana, com a foto da médica e o botão de agendar" decoding="async"></span>
+        <span class="obra-nome">Dra. Renata Viana</span>
+        <span class="obra-ramo">Neurologista · Exemplo</span>
+        <span class="obra-linha">Página de médica com o que ela atende em adultos e crianças, o próximo horário livre e o agendamento na própria tela.</span>
+      </a></li>
+  </ul>
     <details class="mais">
       <summary><span class="btn btn-borda">Ver todos os 13 trabalhos</span></summary>
-      <ul class="cartoes" aria-label="Mais trabalhos de site e página">
-      <li><article class="cartao" id="site-consultoria-imagem-exemplo">
-        <div class="cartao-img"><picture><img src="/trabalhos/img/mini/site-consultoria-imagem-exemplo.webp" width="480" height="300" alt="Site de consultoria de imagem de exemplo Lívia Moraes, com a arara de roupas e a cartela de cores" decoding="async"></picture></div>
-        <div class="cartao-corpo">
-          <p class="origem"><span class="selo selo-exemplo">Exemplo</span> Consultoria de imagem</p>
-          <h2>Lívia Moraes</h2>
-          <p class="cartao-linha">Site com área da cliente: ela entra com um código, responde o questionário, e a consultora edita tudo no painel.</p>
-          <a class="btn abre" href="/trabalhos/site-consultoria-imagem-exemplo/">Abrir e testar<span class="sr">: Lívia Moraes</span></a>
-        </div>
-      </article></li>
-      <li><article class="cartao" id="landing-advocacia-exemplo">
-        <div class="cartao-img"><picture><img src="/trabalhos/img/mini/landing-advocacia-exemplo.webp" width="480" height="300" alt="Página de exemplo do escritório Brandão &amp; Seixas, com a balança da justiça e o botão de falar pelo WhatsApp" decoding="async"></picture></div>
-        <div class="cartao-corpo">
-          <p class="origem"><span class="selo selo-exemplo">Exemplo</span> Advocacia</p>
-          <h2>Brandão e Seixas</h2>
-          <p class="cartao-linha">Página de escritório de advocacia com as áreas de atuação, a equipe com OAB, como é o atendimento e o WhatsApp de cada área.</p>
-          <a class="btn abre" href="/trabalhos/landing-advocacia-exemplo/">Abrir e testar<span class="sr">: Brandão e Seixas</span></a>
-        </div>
-      </article></li>
-      <li><article class="cartao" id="landing-nutricionista-exemplo">
-        <div class="cartao-img"><picture><img src="/trabalhos/img/mini/landing-nutricionista-exemplo.webp" width="480" height="300" alt="Página da nutricionista de exemplo Helena Prado, com o botão de agendar pelo WhatsApp" decoding="async"></picture></div>
-        <div class="cartao-corpo">
-          <p class="origem"><span class="selo selo-exemplo">Exemplo</span> Nutricionista</p>
-          <h2>Helena Prado</h2>
-          <p class="cartao-linha">Página de nutricionista que apresenta quem atende, explica a consulta e leva a paciente a agendar no WhatsApp.</p>
-          <a class="btn abre" href="https://prototipos.vlfcandido.workers.dev/nutricionista/" target="_blank" rel="noopener">Abrir e testar<span class="sr">: Helena Prado (abre em nova aba)</span></a>
-        </div>
-      </article></li>
-      <li><article class="cartao" id="plataforma-psicologia-exemplo">
-        <div class="cartao-img"><picture><img src="/trabalhos/img/mini/plataforma-psicologia-exemplo.webp" width="480" height="300" alt="Plataforma de terapia online de exemplo, com a busca por tema e horário na primeira tela" decoding="async"></picture></div>
-        <div class="cartao-corpo">
-          <p class="origem"><span class="selo selo-exemplo">Exemplo</span> Psicologia</p>
-          <h2>Plataforma de terapia online</h2>
-          <p class="cartao-linha">Plataforma em que o paciente acha psicólogo com CRP conferido, marca, paga e faz a sessão por vídeo no WhatsApp.</p>
-          <a class="btn abre" href="https://prototipos.vlfcandido.workers.dev/psicologia/" target="_blank" rel="noopener">Abrir e testar<span class="sr">: Plataforma de terapia online (abre em nova aba)</span></a>
-        </div>
-      </article></li>
-      <li><article class="cartao" id="site-contabilidade-exemplo">
-        <div class="cartao-img"><picture><img src="/trabalhos/img/mini/site-contabilidade-exemplo.webp" width="480" height="300" alt="Site da Doze Avos Contabilidade com os quatro assuntos mais pedidos na primeira tela" decoding="async"></picture></div>
-        <div class="cartao-corpo">
-          <p class="origem"><span class="selo selo-exemplo">Exemplo</span> Escritório de contabilidade</p>
-          <h2>Doze Avos Contabilidade</h2>
-          <p class="cartao-linha">Site de escritório contábil em que o pedido de contato chega com o assunto e a origem.</p>
-          <a class="btn abre" href="/trabalhos/site-contabilidade-exemplo/">Abrir e testar<span class="sr">: Doze Avos Contabilidade</span></a>
-        </div>
-      </article></li>
-      <li><article class="cartao" id="liga-varzea">
-        <div class="cartao-img"><picture><img src="/trabalhos/img/mini/liga-varzea.webp" width="480" height="300" alt="Tela inicial da Liga Várzea FC, com o painel de dados" decoding="async"></picture></div>
-        <div class="cartao-corpo">
-          <p class="origem"><span class="selo selo-exemplo">Exemplo</span> Portal de futebol</p>
-          <h2>Liga Várzea FC</h2>
-          <p class="cartao-linha">Portal de futebol em que a correção feita à mão não some na atualização.</p>
-          <a class="btn abre" href="/trabalhos/liga-varzea/">Abrir e testar<span class="sr">: Liga Várzea FC</span></a>
-        </div>
-      </article></li>
-      <li><article class="cartao" id="plataforma-astrologia-exemplo">
-        <div class="cartao-img"><picture><img src="/trabalhos/img/mini/plataforma-astrologia-exemplo.webp" width="480" height="300" alt="Capa do parecer Céu Interior, com o mapa astral de exemplo e a nota da jornada" decoding="async"></picture></div>
-        <div class="cartao-corpo">
-          <p class="origem"><span class="selo selo-exemplo">Exemplo</span> Plataforma de astrologia</p>
-          <h2>Céu Interior</h2>
-          <p class="cartao-linha">Parecer de produto que mostra onde a venda de uma plataforma de astrologia trava.</p>
-          <a class="btn abre" href="/trabalhos/plataforma-astrologia-exemplo/">Abrir e testar<span class="sr">: Céu Interior</span></a>
-        </div>
-      </article></li>
+      <ul class="obras" aria-label="Mais trabalhos de site e página">
+      <li><a class="obra" id="site-consultoria-imagem-exemplo" href="/trabalhos/site-consultoria-imagem-exemplo/">
+        <span class="obra-img"><img src="/trabalhos/img/vitrine/site-consultoria-imagem-exemplo.webp" srcset="/trabalhos/img/vitrine/site-consultoria-imagem-exemplo-p.webp 560w, /trabalhos/img/vitrine/site-consultoria-imagem-exemplo.webp 1000w" sizes="(min-width:900px) 400px, 50vw" width="1000" height="625" alt="Site de consultoria de imagem de exemplo Lívia Moraes, com a arara de roupas e a cartela de cores" decoding="async"></span>
+        <span class="obra-nome">Lívia Moraes</span>
+        <span class="obra-ramo">Consultoria de imagem · Exemplo</span>
+        <span class="obra-linha">Site com área da cliente: ela entra com um código, responde o questionário, e a consultora edita tudo no painel.</span>
+      </a></li>
+      <li><a class="obra" id="landing-advocacia-exemplo" href="/trabalhos/landing-advocacia-exemplo/">
+        <span class="obra-img"><img src="/trabalhos/img/vitrine/landing-advocacia-exemplo.webp" srcset="/trabalhos/img/vitrine/landing-advocacia-exemplo-p.webp 560w, /trabalhos/img/vitrine/landing-advocacia-exemplo.webp 1000w" sizes="(min-width:900px) 400px, 50vw" width="1000" height="625" alt="Página de exemplo do escritório Brandão &amp; Seixas, com a balança da justiça e o botão de falar pelo WhatsApp" decoding="async"></span>
+        <span class="obra-nome">Brandão e Seixas</span>
+        <span class="obra-ramo">Advocacia · Exemplo</span>
+        <span class="obra-linha">Página de escritório de advocacia com as áreas de atuação, a equipe com OAB, como é o atendimento e o WhatsApp de cada área.</span>
+      </a></li>
+      <li><a class="obra" id="plataforma-psicologia-exemplo" href="https://prototipos.vlfcandido.workers.dev/psicologia/" target="_blank" rel="noopener">
+        <span class="obra-img"><img src="/trabalhos/img/vitrine/plataforma-psicologia-exemplo.webp" srcset="/trabalhos/img/vitrine/plataforma-psicologia-exemplo-p.webp 560w, /trabalhos/img/vitrine/plataforma-psicologia-exemplo.webp 1000w" sizes="(min-width:900px) 400px, 50vw" width="1000" height="625" alt="Plataforma de terapia online de exemplo, com a busca por tema e horário na primeira tela" decoding="async"></span>
+        <span class="obra-nome">Plataforma de terapia online</span>
+        <span class="obra-ramo">Psicologia · Exemplo</span>
+        <span class="obra-linha">Plataforma em que o paciente acha psicólogo com CRP conferido, marca, paga e faz a sessão por vídeo no WhatsApp.</span><span class="sr"> (abre em nova aba)</span>
+      </a></li>
+      <li><a class="obra" id="site-contabilidade-exemplo" href="/trabalhos/site-contabilidade-exemplo/">
+        <span class="obra-img"><img src="/trabalhos/img/vitrine/site-contabilidade-exemplo.webp" srcset="/trabalhos/img/vitrine/site-contabilidade-exemplo-p.webp 560w, /trabalhos/img/vitrine/site-contabilidade-exemplo.webp 1000w" sizes="(min-width:900px) 400px, 50vw" width="1000" height="625" alt="Site da Doze Avos Contabilidade com os quatro assuntos mais pedidos na primeira tela" decoding="async"></span>
+        <span class="obra-nome">Doze Avos Contabilidade</span>
+        <span class="obra-ramo">Escritório de contabilidade · Exemplo</span>
+        <span class="obra-linha">Site de escritório contábil em que o pedido de contato chega com o assunto e a origem.</span>
+      </a></li>
+      <li><a class="obra" id="liga-varzea" href="/trabalhos/liga-varzea/">
+        <span class="obra-img"><img src="/trabalhos/img/vitrine/liga-varzea.webp" srcset="/trabalhos/img/vitrine/liga-varzea-p.webp 560w, /trabalhos/img/vitrine/liga-varzea.webp 1000w" sizes="(min-width:900px) 400px, 50vw" width="1000" height="625" alt="Tela inicial da Liga Várzea FC, com o painel de dados" decoding="async"></span>
+        <span class="obra-nome">Liga Várzea FC</span>
+        <span class="obra-ramo">Portal de futebol · Exemplo</span>
+        <span class="obra-linha">Portal de futebol em que a correção feita à mão não some na atualização.</span>
+      </a></li>
+      <li><a class="obra" id="plataforma-astrologia-exemplo" href="/trabalhos/plataforma-astrologia-exemplo/">
+        <span class="obra-img"><img src="/trabalhos/img/vitrine/plataforma-astrologia-exemplo.webp" srcset="/trabalhos/img/vitrine/plataforma-astrologia-exemplo-p.webp 560w, /trabalhos/img/vitrine/plataforma-astrologia-exemplo.webp 1000w" sizes="(min-width:900px) 400px, 50vw" width="1000" height="625" alt="Capa do parecer Céu Interior, com o mapa astral de exemplo e a nota da jornada" decoding="async"></span>
+        <span class="obra-nome">Céu Interior</span>
+        <span class="obra-ramo">Plataforma de astrologia · Exemplo</span>
+        <span class="obra-linha">Parecer de produto que mostra onde a venda de uma plataforma de astrologia trava.</span>
+      </a></li>
+      <li><a class="obra" id="rocha-fernandes" href="https://gruporochafernandes.adv.br/" target="_blank" rel="noopener">
+        <span class="obra-img"><img src="/trabalhos/img/vitrine/rocha-fernandes.webp" srcset="/trabalhos/img/vitrine/rocha-fernandes-p.webp 560w, /trabalhos/img/vitrine/rocha-fernandes.webp 1000w" sizes="(min-width:900px) 400px, 50vw" width="1000" height="625" alt="Site do Grupo Rocha Fernandes, com as áreas de atuação e o botão do WhatsApp" decoding="async"></span>
+        <span class="obra-nome">Grupo Rocha Fernandes</span>
+        <span class="obra-ramo">Advocacia · Cliente real</span>
+        <span class="obra-linha">Site de escritório de advocacia com as áreas de atuação e a chamada no WhatsApp na primeira tela.</span><span class="sr"> (abre em nova aba)</span>
+      </a></li>
       </ul>
     </details>
-      <section class="cartao cartao-fala cartao-fala-larga">
-        <div>
-          <h2>Seu caso não está aqui?</h2>
-          <p class="cartao-linha">Me conta em duas linhas o que você precisa. Eu digo se já fiz parecido e por onde começar.</p>
-        </div>
-        <a class="btn btn-tinta" href="https://wa.me/5545936180413?text=Oi%2C%20Vinicius!%20Vi%20seus%20trabalhos%20de%20site%20e%20p%C3%A1gina%20e%20quero%20conversar%20sobre%20o%20meu." target="_blank" rel="noopener" data-fala><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.4 4.8 5-1.3A9.8 9.8 0 1 0 12 2.2zm0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.8 2c0 1.2.9 2.3 1 2.5.1.2 1.7 2.6 4.2 3.6 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3z"/></svg>Falar com o Vinicius<span class="sr"> (abre o WhatsApp em nova aba)</span></a>
-      </section>
-    </div>
-  </div>
+  <section class="duvida">
+      <p>Seu caso não está aqui? Me conta em duas linhas o que você precisa. Eu digo se já fiz parecido e por onde começar.</p>
+      <a class="btn" href="https://wa.me/5545936180413?text=Oi%2C%20Vinicius!%20Vi%20seus%20trabalhos%20de%20site%20e%20p%C3%A1gina%20e%20quero%20conversar%20sobre%20o%20meu." target="_blank" rel="noopener" data-fala><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.4 4.8 5-1.3A9.8 9.8 0 1 0 12 2.2zm0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.8 2c0 1.2.9 2.3 1 2.5.1.2 1.7 2.6 4.2 3.6 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3z"/></svg>Falar com o Vinicius<span class="sr"> (abre o WhatsApp em nova aba)</span></a>
+    </section>
   <section class="nota">
     <p>Os exemplos usam nomes, marcas e números inventados. Os trabalhos de cliente aparecem com autorização deles.</p>
   </section>
@@ -227,6 +190,7 @@ try{var t=localStorage.getItem('tema');if(t!=='claro')t='escuro';{document.docum
   t.addEventListener('click',function(){var novo=atual()==='escuro'?'claro':'escuro';r.dataset.tema=novo;document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.content=novo==='escuro'?'#10162a':'#f7f4ee'});try{localStorage.setItem('tema',novo)}catch(e){}pintar()});
   pintar();
 })();
+(function(){var u=document.querySelector('.tipos ul'),a=u&&u.querySelector('[aria-current]');if(a)u.scrollLeft=a.offsetLeft-u.offsetLeft-16})();
 </script>
 <script>
 // O convite preso no pé do celular some enquanto outro botão de conversa da página está à vista.

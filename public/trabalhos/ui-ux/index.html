@@ -37,8 +37,6 @@ try{var t=localStorage.getItem('tema');if(t!=='claro')t='escuro';{document.docum
     <button type="button" class="cab-menu" aria-expanded="false" aria-controls="cab-nav"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button>
     <nav id="cab-nav" class="cab-nav" aria-label="Seções" data-aberto="false"><ul>
       <li><a href="../" aria-current="true">Trabalhos</a></li>
-      <li><a href="../../#/projetos">Projetos</a></li>
-      <li><a href="../../#categorias">Categorias</a></li>
       <li><a href="../../#quem">Quem sou</a></li>
     </ul></nav>
     <button type="button" class="cab-tema" aria-label="Usar tema escuro" title="Usar tema escuro"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="currentColor"/></svg></button>
@@ -47,52 +45,47 @@ try{var t=localStorage.getItem('tema');if(t!=='claro')t='escuro';{document.docum
 </header>
 <main id="conteudo" class="wrap">
   <!-- Página montada por src/trabalhos/paginas.ts (npm run trabalhos). Não edite à mão: mude categorias.ts. -->
-  <div class="cat cat-sem-avaliacao">
-    <section class="cat-intro">
-      <a class="volta" href="../"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Todas as categorias</a>
-      <h1>UI/UX</h1>
-      <p class="cat-lede">A tela que o cliente entende sem explicação, do primeiro rascunho ao protótipo clicável. Três trabalhos de cliente para abrir e ver.</p>
+  <section class="topo topo-cat">
+    <h1>UI/UX</h1>
+    <p class="topo-lede">A tela que o cliente entende sem explicação, do primeiro rascunho ao protótipo clicável. Três trabalhos de cliente para abrir e ver.</p>
+    <a class="btn" href="https://wa.me/5545936180413?text=Oi%2C%20Vinicius!%20Vi%20seus%20trabalhos%20de%20ui%2Fux%20e%20quero%20conversar%20sobre%20o%20meu." target="_blank" rel="noopener" data-fala><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.4 4.8 5-1.3A9.8 9.8 0 1 0 12 2.2zm0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.8 2c0 1.2.9 2.3 1 2.5.1.2 1.7 2.6 4.2 3.6 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3z"/></svg>Falar com o Vinicius<span class="sr"> (abre o WhatsApp em nova aba)</span></a>
+  </section>
+  <nav class="tipos" aria-label="Tipos de trabalho"><ul>
+      <li><a href="/trabalhos/">Todos</a></li>
+      <li><a href="/trabalhos/ia/">Atendimento com IA</a></li>
+      <li><a href="/trabalhos/loja/">Loja e catálogo</a></li>
+      <li><a href="/trabalhos/sistema/">Sistema e painel</a></li>
+      <li><a href="/trabalhos/site/">Site e página</a></li>
+      <li><a href="/trabalhos/ui-ux/" aria-current="page">UI/UX</a></li>
+      <li><a href="/trabalhos/redes/">Redes sociais</a></li>
+      <li><a href="/trabalhos/marca/">Logo e marca</a></li>
+      <li><a href="/trabalhos/criativo/">Vídeo</a></li>
+      <li><a href="/trabalhos/arte/">Arte e design</a></li>
+    </ul></nav>
+  <ul class="obras" aria-label="Trabalhos de ui/ux">
+      <li><a class="obra" id="imob-global" href="https://imob-global-prototipo.pages.dev/" target="_blank" rel="noopener">
+        <span class="obra-img"><img src="/trabalhos/img/vitrine/imob-global.webp" srcset="/trabalhos/img/vitrine/imob-global-p.webp 560w, /trabalhos/img/vitrine/imob-global.webp 1000w" sizes="(min-width:900px) 400px, 50vw" width="1000" height="625" alt="Tela inicial do aplicativo IMOB GLOBAL, com a busca de imóveis" decoding="async"></span>
+        <span class="obra-nome">IMOB GLOBAL</span>
+        <span class="obra-ramo">Rede de imobiliárias · Cliente real</span>
+        <span class="obra-linha">Imobiliárias e corretores da cidade num app só: quem procura acha o imóvel autorizado e escolhe quem atende.</span><span class="sr"> (abre em nova aba)</span>
+      </a></li>
+      <li><a class="obra" id="viveras-life" href="/trabalhos/criativo/viveras-life/">
+        <span class="obra-img"><img src="/trabalhos/img/vitrine/viveras-life.webp" srcset="/trabalhos/img/vitrine/viveras-life-p.webp 560w, /trabalhos/img/vitrine/viveras-life.webp 1000w" sizes="(min-width:900px) 400px, 50vw" width="1000" height="625" alt="Viveras Life: o apartamento em 3D e o simulador de preço" decoding="async"><span class="play" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M7 4.5v11l9-5.5z" fill="currentColor"/></svg></span></span>
+        <span class="obra-nome">Viveras Life</span>
+        <span class="obra-ramo">Imóveis para estudantes · Cliente real</span>
+        <span class="obra-linha">Quem procura quarto na Itália vê o apartamento em 3D, simula o preço com as datas e pede a reserva.</span>
+      </a></li>
+      <li><a class="obra" id="acervo-da-familia" href="/trabalhos/criativo/acervo-da-familia/">
+        <span class="obra-img"><img src="/trabalhos/img/vitrine/acervo-da-familia.webp" srcset="/trabalhos/img/vitrine/acervo-da-familia-p.webp 560w, /trabalhos/img/vitrine/acervo-da-familia.webp 1000w" sizes="(min-width:900px) 400px, 50vw" width="1000" height="625" alt="Acervo: o livro da família aberto no sistema" decoding="async"><span class="play" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M7 4.5v11l9-5.5z" fill="currentColor"/></svg></span></span>
+        <span class="obra-nome">Acervo</span>
+        <span class="obra-ramo">Livro de família · Cliente real</span>
+        <span class="obra-linha">Conversas, fotos e documentos da família viram capítulos de um livro, sem perder ninguém em menus.</span>
+      </a></li>
+  </ul>
+  <section class="duvida">
+      <p>Seu caso não está aqui? Me conta em duas linhas o que você precisa. Eu digo se já fiz parecido e por onde começar.</p>
       <a class="btn" href="https://wa.me/5545936180413?text=Oi%2C%20Vinicius!%20Vi%20seus%20trabalhos%20de%20ui%2Fux%20e%20quero%20conversar%20sobre%20o%20meu." target="_blank" rel="noopener" data-fala><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.4 4.8 5-1.3A9.8 9.8 0 1 0 12 2.2zm0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.8 2c0 1.2.9 2.3 1 2.5.1.2 1.7 2.6 4.2 3.6 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3z"/></svg>Falar com o Vinicius<span class="sr"> (abre o WhatsApp em nova aba)</span></a>
     </section>
-    <div class="cat-cartoes">
-    <ul class="cartoes" aria-label="Trabalhos de ui/ux">
-      <li><article class="cartao" id="imob-global">
-        <div class="cartao-img"><picture><img src="/trabalhos/img/mini/imob-global.webp" width="480" height="300" alt="Tela inicial do aplicativo IMOB GLOBAL, com a busca de imóveis" decoding="async" class="foco-centro"></picture></div>
-        <div class="cartao-corpo">
-          <p class="origem"><span class="selo selo-cliente">Cliente real</span> Rede de imobiliárias</p>
-          <h2>IMOB GLOBAL</h2>
-          <p class="cartao-linha">Imobiliárias e corretores da cidade num app só: quem procura acha o imóvel autorizado e escolhe quem atende.</p>
-          <a class="btn abre" href="https://imob-global-prototipo.pages.dev/" target="_blank" rel="noopener">Abrir o protótipo<span class="sr">: IMOB GLOBAL (abre em nova aba)</span></a>
-        </div>
-      </article></li>
-      <li><article class="cartao" id="viveras-life">
-        <div class="cartao-img"><picture><img src="/trabalhos/img/mini/viveras-life.webp" width="480" height="300" alt="Viveras Life: o apartamento em 3D e o simulador de preço" decoding="async"></picture></div>
-        <div class="cartao-corpo">
-          <p class="origem"><span class="selo selo-cliente">Cliente real</span> Imóveis para estudantes</p>
-          <h2>Viveras Life</h2>
-          <p class="cartao-linha">Quem procura quarto na Itália vê o apartamento em 3D, simula o preço com as datas e pede a reserva.</p>
-          <a class="btn abre" href="/trabalhos/criativo/viveras-life/">Ver o vídeo de 28 s<span class="sr">: Viveras Life</span></a>
-        </div>
-      </article></li>
-      <li><article class="cartao" id="acervo-da-familia">
-        <div class="cartao-img"><picture><img src="/trabalhos/img/mini/acervo-da-familia.webp" width="480" height="300" alt="Acervo: o livro da família aberto no sistema" decoding="async"></picture></div>
-        <div class="cartao-corpo">
-          <p class="origem"><span class="selo selo-cliente">Cliente real</span> Livro de família</p>
-          <h2>Acervo</h2>
-          <p class="cartao-linha">Conversas, fotos e documentos da família viram capítulos de um livro, sem perder ninguém em menus.</p>
-          <a class="btn abre" href="/trabalhos/criativo/acervo-da-familia/">Ver o vídeo de 30 s<span class="sr">: Acervo</span></a>
-        </div>
-      </article></li>
-      <li><section class="cartao cartao-fala">
-        <div>
-          <h2>Seu caso não está aqui?</h2>
-          <p class="cartao-linha">Me conta em duas linhas o que você precisa. Eu digo se já fiz parecido e por onde começar.</p>
-        </div>
-        <a class="btn btn-tinta" href="https://wa.me/5545936180413?text=Oi%2C%20Vinicius!%20Vi%20seus%20trabalhos%20de%20ui%2Fux%20e%20quero%20conversar%20sobre%20o%20meu." target="_blank" rel="noopener" data-fala><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.4 4.8 5-1.3A9.8 9.8 0 1 0 12 2.2zm0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.8 2c0 1.2.9 2.3 1 2.5.1.2 1.7 2.6 4.2 3.6 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3z"/></svg>Falar com o Vinicius<span class="sr"> (abre o WhatsApp em nova aba)</span></a>
-      </section></li>
-    </ul>
-    </div>
-  </div>
   <section class="nota">
     <p>Os exemplos usam nomes, marcas e números inventados. Os trabalhos de cliente aparecem com autorização deles.</p>
   </section>
@@ -132,6 +125,7 @@ try{var t=localStorage.getItem('tema');if(t!=='claro')t='escuro';{document.docum
   t.addEventListener('click',function(){var novo=atual()==='escuro'?'claro':'escuro';r.dataset.tema=novo;document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.content=novo==='escuro'?'#10162a':'#f7f4ee'});try{localStorage.setItem('tema',novo)}catch(e){}pintar()});
   pintar();
 })();
+(function(){var u=document.querySelector('.tipos ul'),a=u&&u.querySelector('[aria-current]');if(a)u.scrollLeft=a.offsetLeft-u.offsetLeft-16})();
 </script>
 <script>
 // O convite preso no pé do celular some enquanto outro botão de conversa da página está à vista.
