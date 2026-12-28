@@ -3,7 +3,7 @@
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
-import { Bancada, PASSOS_DA_BANCADA } from './Bancada'
+import { Bancada, PARTES, PASSOS_DA_BANCADA } from './Bancada'
 
 const html = renderToStaticMarkup(createElement(Bancada))
 
@@ -33,5 +33,10 @@ describe('Bancada', () => {
   it('o leitor de tela ouve uma frase só, não o texto de enfeite', () => {
     expect(html).toContain('role="img"')
     expect(html).toMatch(/aria-label="[^"]*WhatsApp[^"]*"/)
+  })
+
+  it('cada parte é um botão de verdade, com nome, para toque, mouse e teclado (dono, 28/12/2026)', () => {
+    for (const parte of PARTES) expect(html, parte.id).toContain(`aria-label="${parte.nome}: `)
+    expect(html.match(/<button/g)).toHaveLength(PARTES.length)
   })
 })

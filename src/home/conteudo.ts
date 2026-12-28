@@ -153,12 +153,13 @@ export const PROVA_99 = { nota: '5,0', avaliacoes: 20, concluidos: 20, selo: 'Ta
 // a quebra cair entre as duas e não no meio de "construo ela".
 // 15/12/2026, pedido do dono ("impacto, qualidade, primeira vista"): a frase diz o que ele entrega, sem rodeio.
 // Antes: 'A ferramenta certa muda o seu negócio.' e 'Eu construo ela, do zero ao ar.', que serviam para qualquer um.
-const LINHAS_DA_ABERTURA = ['Eu faço o site, a loja', 'e o sistema do seu negócio.'] as const
+// 28/12/2026, escolha do dono; antes: 'Eu faço o site, a loja e o sistema do seu negócio.'
+const LINHAS_DA_ABERTURA = ['Da sua ideia ao', 'negócio vendendo.'] as const
 
 export const ABERTURA = {
   linhas: LINHAS_DA_ABERTURA,
   titulo: LINHAS_DA_ABERTURA.join(' '),
-  subtitulo: 'Com IA no WhatsApp, integração e vídeo, do primeiro rascunho até estar no ar.',
+  subtitulo: 'Crio a marca, faço o site e a loja, e ligo o atendimento com IA no WhatsApp.',
 } as const
 
 /** Título do bloco das cinco portas, usado na capa e no catálogo do JSON-LD. */

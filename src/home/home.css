@@ -1280,12 +1280,91 @@ body:has(.home) .flutuante { display: none; }
   .bancada-svg .b-digitando .b-ponto, .bancada-svg .b-toque .b-anel, .bancada-svg .b-viajante { animation: none; }
   .bancada-svg .b-toque { transition: none; }
 }
-/* 28/12/2026: as etapas do começo do trabalho, no mesmo traço. */
-.bancada-svg .b-traco-sol { stroke: var(--capa-sol); stroke-width: 2; }
+/* 28/12/2026, dono: "mais bonito, mais interativo, mais visual". O que ainda não aconteceu fica apagado, nunca vazio; cada
+   parte acende na vez dela e cresce quando é escolhida. A cor da marca é --capa-sol, e tocar na Marca troca ela no desenho. */
+.bancada-legenda { max-width: 560px; margin: 0 auto 10px; padding-inline: 4%; display: grid; gap: 2px; min-height: 3.4em; }
+.bancada-legenda strong { font-size: 1.125rem; line-height: 1.3; color: var(--capa-tinta); }
+.bancada-legenda span { font-size: 1rem; line-height: 1.4; color: var(--capa-suave); }
+.bancada-quadro { position: relative; max-width: 560px; margin-inline: auto; --cor-do-site: var(--capa-sol); }
+.bancada-parte { position: absolute; margin: 0; padding: 0; border: 0; border-radius: 14px; background: none; cursor: pointer;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.bancada-parte:focus-visible { outline: 3px solid var(--capa-sol); outline-offset: 3px; }
+.bancada-svg .b-aparelho { fill: url(#b-vidro); transition: stroke 260ms, stroke-width 260ms; }
+.bancada-svg .b-vidro-alto { stop-color: var(--capa-cartao); }
+.bancada-svg .b-vidro-baixo { stop-color: var(--capa-fundo); }
+.bancada-svg .b-parte { transform-box: fill-box; transform-origin: center; transition: opacity 260ms, transform 320ms var(--mov-ease, ease); }
+.bancada-svg .b-parte[data-vez] .b-aparelho, .bancada-svg .b-parte[data-escolhida] .b-aparelho { stroke: var(--capa-sol); stroke-width: 2.6; }
+.bancada-svg .b-parte[data-escolhida] { transform: scale(1.035); }
+.bancada-svg .b-parte[data-apagada] { opacity: .42; }
+.bancada-svg .b-surge { opacity: .4; transform: none; }
+.bancada-svg .b-surge[data-on] { opacity: 1; animation: b-chega 420ms var(--mov-ease, ease); }
+.bancada-svg .b-surge[data-some], .bancada-svg .b-digitando { opacity: 0; }
+.bancada-svg .b-digitando[data-on] { opacity: 1; }
+@keyframes b-chega { from { transform: translateY(7px) scale(.96); } to { transform: none; } }
+.bancada-svg .b-cor { fill: var(--c); }
+.bancada-svg .b-meio { opacity: .3; }
+.bancada-svg .b-mancha { fill: var(--c); opacity: .13; }
+.bancada-svg .b-mancha-forte { opacity: .2; }
+.bancada-svg .b-folha, .bancada-svg .b-vitrine { fill: var(--capa-faixa); stroke: var(--capa-linha); stroke-width: 1; }
+.bancada-svg .b-bolha { fill: var(--capa-faixa); stroke: var(--capa-linha); stroke-width: 1; }
+.bancada-svg .b-trilho, .bancada-svg .b-coluna { fill: var(--capa-linha); }
+.bancada-svg .b-traco-cor { stroke: var(--c); stroke-width: 1.8; }
+.bancada-svg .b-fraco { stroke: var(--capa-suave); opacity: .7; }
+.bancada-svg .b-fino { stroke-width: 1.3; }
+.bancada-svg .b-cheio { fill: var(--capa-fundo); }
+.bancada-svg .b-seta { stroke-width: 1.8; }
+.bancada-svg .b-caixinha, .bancada-svg .b-vaga { fill: none; stroke: var(--capa-suave); stroke-width: 1.2; opacity: .6; }
+.bancada-svg .b-vaga { stroke-dasharray: 2.4 2.4; }
 .bancada-svg .b-tracejado { stroke-dasharray: 3 3.6; }
 .bancada-svg .b-guia { stroke: var(--capa-linha); stroke-width: 1; }
-.bancada-svg .b-tenis-sol { fill: var(--capa-sol); }
-.bancada-svg .b-video { stroke: var(--capa-tinta); }
+.bancada-svg .b-linha { stroke: var(--capa-tinta); stroke-width: 1.6; }
+.bancada-svg .b-risca { fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1;
+  stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset 340ms ease-out; }
+.bancada-svg .b-risca[data-on] { stroke-dashoffset: 0; opacity: 1; }
+.bancada-svg .b-toca { stroke: var(--capa-sol); transition-duration: 1500ms; }
+.bancada-svg .b-anda { fill: var(--c); offset-distance: 0%; offset-rotate: 0deg; }
+.bancada-svg .b-anda[data-on] { offset-distance: 100%; transition: offset-distance 800ms ease-in-out; }
+.bancada-svg .b-clarao { fill: var(--c); opacity: 0; transition: opacity 400ms; }
+.bancada-svg .b-clarao[data-on] { opacity: .26; }
+.bancada-svg .b-lampada { fill: var(--capa-fundo); stroke: var(--capa-tinta); stroke-width: 1.6; stroke-linejoin: round; transition: fill 300ms; }
+.bancada-svg .b-lampada[data-on] { fill: #f5b544; }
+.bancada-svg .b-lampada[data-on] + .b-fraco { stroke: #15140f; }
+.bancada-svg .b-amostra { stroke: var(--capa-fundo); stroke-width: 1.2; }
+.bancada-svg .b-amostra[data-on] { stroke: var(--capa-tinta); stroke-width: 2; }
+.bancada-svg .b-video { fill: var(--capa-fundo); stroke: var(--capa-tinta); stroke-width: 1.6; }
+.bancada-svg .b-tenis { stroke: var(--capa-tinta); fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.bancada-svg .b-tenis path { transition: fill 380ms; fill: transparent; }
+.bancada-svg .b-tenis[data-cor] { stroke: #15140f; }
+.bancada-svg .b-tenis[data-cor] .b-tenis-corpo, .bancada-svg .b-tenis[data-cor] .b-tenis-sola { fill: #fffdf9; }
+.bancada-svg .b-tenis[data-cor] .b-tenis-faixa { fill: var(--capa-sol); }
+.bancada-svg .b-tenis .b-tenis-risco { fill: none; }
+.bancada-svg .b-palco { fill: var(--capa-sol); opacity: .12; transition: opacity 400ms; }
+.bancada-svg .b-palco[data-on] { opacity: .34; }
+.bancada-svg .b-sombra { fill: #000; opacity: .18; }
+.bancada-svg .b-pago, .bancada-svg .b-ok { fill: var(--b-whats); }
+.bancada-svg .b-t-on-sol { fill: var(--capa-on-sol); }
+.bancada-svg .b-t-sol { fill: var(--capa-tinta); text-decoration: underline; text-decoration-color: var(--capa-sol); }
+.bancada-svg .b-espera { fill: var(--capa-suave); }
+.bancada-svg .b-fio-base { fill: none; stroke: var(--capa-linha); stroke-width: 2.4; stroke-linecap: round; }
+.bancada-svg .b-fio-curto { stroke: var(--capa-linha); transition: stroke 260ms; }
+.bancada-svg .b-fio-curto[data-on] { stroke: var(--capa-sol); }
+.bancada-svg .b-cartao { transition: stroke 260ms; }
+.bancada-svg .b-cartao[data-on] { stroke: var(--capa-sol); }
+.bancada-svg .b-estala { opacity: 0; transform: scale(.3); transform-box: fill-box; transform-origin: center;
+  transition: opacity 160ms, transform 380ms cubic-bezier(.3, 1.7, .5, 1); }
+.bancada-svg .b-estala[data-on] { opacity: 1; transform: none; }
+.bancada-svg .b-botao { transform-box: fill-box; transform-origin: center; }
+@media (prefers-reduced-motion: no-preference) {
+  .bancada-svg .b-flutua[data-on] { animation: b-flutua 3.2s ease-in-out infinite; }
+  .bancada-svg .b-botao[data-on] { animation: b-aperta 360ms ease-in-out 420ms; }
+}
+@keyframes b-flutua { 50% { transform: translateY(-4px); } }
+@keyframes b-aperta { 50% { transform: scale(.93); } }
+@media (prefers-reduced-motion: reduce) {
+  .bancada-svg :is(.b-surge, .b-parte, .b-estala, .b-risca, .b-anda, .b-clarao, .b-lampada, .b-tenis path) { transition: none; animation: none; }
+}
+/* No PC a abertura sobe um pouco, para o desenho com a legenda caber na primeira tela. */
+@media (min-width: 1024px) { .home > .secao.abertura { padding-block: 32px 72px; } }
 /* No celular a animação usa a largura inteira (o desenho já tem margem própria): no recuo de 20 px da seção a letra
    pequena caía para 7 px numa tela de 390 px. */
 @media (max-width: 899px) { .abertura .bancada { margin-inline: -16px; } .bancada-svg { max-width: none; } }
