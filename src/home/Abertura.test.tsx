@@ -15,9 +15,10 @@ describe('Abertura', () => {
     expect(html).toContain(ABERTURA.subtitulo)
   })
 
-  it('a prova entra logo depois do botão e antes dos trabalhos', () => {
+  it('a prova entra logo depois do botão e antes da animação, sem foto', () => {
     const botao = html.indexOf('abertura-acao')
-    const tela = html.indexOf('vt-mosaico')
+    const tela = html.indexOf('bancada-svg')
+    expect(html).not.toContain('tela-moldura')
     const prova = html.indexOf('prova-linha')
     expect(botao).toBeGreaterThan(-1)
     expect(prova).toBeGreaterThan(botao)
@@ -31,5 +32,9 @@ describe('Abertura', () => {
     expect(html).not.toContain('class="marcacao')
     // O Sicoob é o emprego de hoje, não passado.
     expect(html).toMatch(/Hoje no<\/span><img[^>]*data-slug="sicoob"/)
+  })
+
+  it('a seção é a número 01 da capa', () => {
+    expect(html).toContain('data-numero="01"')
   })
 })

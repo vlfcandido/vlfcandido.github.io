@@ -1,15 +1,17 @@
-// Abertura da home. 02/12/2026: o resultado no título, um botão só e a prova de credencial.
-// 28/12/2026, dono: "refazer a tela principal, tem muita coisa feia". O desenho de telas (Bancada) saiu e entram três
-// trabalhos de verdade, de tipos diferentes: vídeo, rede social e marca.
+// Abertura da capa (02/12/2026, decisão do dono: "o problema primeiro"; revista em 03/12/2026).
+// O h1 é a dor do cliente, o subtítulo lista o que eu faço, um botão só e a prova de credencial. Ao lado, a tela
+// real do Pelo Solto, em moldura de navegador, clicável: a primeira dobra prova trabalho em vez de prometer.
+// Os quatro cartões que giram saíram em 03/12; as categorias logo abaixo fazem o papel de porta.
+// 15/12/2026: a prova sobe para logo depois do botão. No celular ela ficava abaixo da animação, fora da 1ª tela.
+// 08/12/2026, pedido do dono: a foto do IMOB GLOBAL sai e entra a animação desenhada do que a gente constrói.
 import { empresasDiretas } from '../clientes'
 import { logoClara } from '../components/Logo'
 import { caminhoPublico } from '../lib/assets'
 import { AcaoPrincipal } from './AcaoPrincipal'
-import { NA_ABERTURA } from '../trabalhos/vitrine'
-import { Quadro } from './Quadro'
+import { Bancada } from './Bancada'
 import { ABERTURA, MARCAS_TOPO, PROVA_99, numerosDeProva } from './conteudo'
 
-/** Abertura: o resultado, um botão só, a prova de credencial e três trabalhos. */
+/** Abertura: o resultado, um botão só, a prova de credencial e a animação do que a gente constrói. */
 export function Abertura() {
   const numeros = numerosDeProva()
   const base = import.meta.env.BASE_URL
@@ -17,9 +19,8 @@ export function Abertura() {
     (e): e is (typeof empresasDiretas)[number] & { logo: string } => Boolean(e?.logo),
   )
   return (
-    <section id="inicio" className="vt-abertura">
-      <div className="vt-texto">
-      <div>
+    <section id="inicio" data-numero="01" data-secao="abertura" className="secao abertura">
+      <div className="abertura-texto">
         <h1 className="abertura-titulo">
           {ABERTURA.linhas.map((linha) => (
             <span key={linha} className="abertura-linha">
@@ -61,14 +62,9 @@ export function Abertura() {
           ))}
         </p>
       </div>
+      <div className="abertura-tela">
+        <Bancada />
       </div>
-      <ul className="vt-mosaico" aria-label="Alguns trabalhos">
-        {NA_ABERTURA.map((slug) => (
-          <li key={slug}>
-            <Quadro slug={slug} tamanhos="(min-width: 1024px) 34vw, 60vw" prioridade semLegenda />
-          </li>
-        ))}
-      </ul>
     </section>
   )
 }

@@ -45,71 +45,88 @@ try{var t=localStorage.getItem('tema');if(t!=='claro')t='escuro';{document.docum
 </header>
 <main id="conteudo" class="wrap">
   <!-- Página montada por src/trabalhos/paginas.ts (npm run trabalhos). Não edite à mão: mude categorias.ts. -->
-  <section class="topo topo-cat">
-    <h1>Logo e marca</h1>
-    <p class="topo-lede">O desenho do seu nome e tudo o que vem com ele, do cartão à placa da rua. Sete exemplos para abrir e ver.</p>
-    <a class="btn" href="https://wa.me/5545936180413?text=Oi%2C%20Vinicius!%20Vi%20seus%20trabalhos%20de%20logo%20e%20marca%20e%20quero%20conversar%20sobre%20o%20meu." target="_blank" rel="noopener" data-fala><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.4 4.8 5-1.3A9.8 9.8 0 1 0 12 2.2zm0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.8 2c0 1.2.9 2.3 1 2.5.1.2 1.7 2.6 4.2 3.6 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3z"/></svg>Falar com o Vinicius<span class="sr"> (abre o WhatsApp em nova aba)</span></a>
-  </section>
-  <nav class="tipos" aria-label="Tipos de trabalho"><ul>
-      <li><a href="/trabalhos/">Todos</a></li>
-      <li><a href="/trabalhos/ia/">Atendimento com IA</a></li>
-      <li><a href="/trabalhos/loja/">Loja e catálogo</a></li>
-      <li><a href="/trabalhos/sistema/">Sistema e painel</a></li>
-      <li><a href="/trabalhos/site/">Site e página</a></li>
-      <li><a href="/trabalhos/ui-ux/">UI/UX</a></li>
-      <li><a href="/trabalhos/redes/">Redes sociais</a></li>
-      <li><a href="/trabalhos/marca/" aria-current="page">Logo e marca</a></li>
-      <li><a href="/trabalhos/criativo/">Vídeo</a></li>
-      <li><a href="/trabalhos/arte/">Arte e design</a></li>
-    </ul></nav>
-  <ul class="obras" aria-label="Trabalhos de logo e marca">
-      <li><a class="obra" id="marca-cardume" href="/trabalhos/marca/cardume/">
-        <span class="obra-img"><img src="/trabalhos/img/vitrine/marca-cardume.webp" srcset="/trabalhos/img/vitrine/marca-cardume-p.webp 560w, /trabalhos/img/vitrine/marca-cardume.webp 1000w" sizes="(min-width:900px) 400px, 50vw" width="1000" height="625" alt="Papel de embrulho da Cardume, com peixes azuis em fileira e a etiqueta da marca" decoding="async"></span>
-        <span class="obra-nome">Cardume</span>
-        <span class="obra-ramo">Peixaria · Exemplo</span>
-        <span class="obra-linha">O C é um cardume, e o peixe do dia nada para o outro lado.</span>
-      </a></li>
-      <li><a class="obra" id="marca-ponto-cheio" href="/trabalhos/marca/ponto-cheio/">
-        <span class="obra-img"><img src="/trabalhos/img/vitrine/marca-ponto-cheio.webp" srcset="/trabalhos/img/vitrine/marca-ponto-cheio-p.webp 560w, /trabalhos/img/vitrine/marca-ponto-cheio.webp 1000w" sizes="(min-width:900px) 400px, 50vw" width="1000" height="625" alt="Logo Ponto Cheio bordado em rosa sobre tecido cru" decoding="async"></span>
-        <span class="obra-nome">Ponto Cheio</span>
-        <span class="obra-ramo">Ateliê de bordado · Exemplo</span>
-        <span class="obra-linha">Letras preenchidas fio a fio, com a linha que termina na agulha.</span>
-      </a></li>
-      <li><a class="obra" id="marca-segunda-bola" href="/trabalhos/marca/segunda-bola/">
-        <span class="obra-img"><img src="/trabalhos/img/vitrine/marca-segunda-bola.webp" srcset="/trabalhos/img/vitrine/marca-segunda-bola-p.webp 560w, /trabalhos/img/vitrine/marca-segunda-bola.webp 1000w" sizes="(min-width:900px) 400px, 50vw" width="1000" height="625" alt="Marca da sorveteria de exemplo 2ª Bola, com a gota da bola formando o ª" decoding="async"></span>
-        <span class="obra-nome">2ª Bola</span>
-        <span class="obra-ramo">Sorveteria · Exemplo</span>
-        <span class="obra-linha">A gota da bola vira o ª.</span>
-      </a></li>
-      <li><a class="obra" id="marca-faisca" href="/trabalhos/marca/faisca/">
-        <span class="obra-img"><img src="/trabalhos/img/vitrine/marca-faisca.webp" srcset="/trabalhos/img/vitrine/marca-faisca-p.webp 560w, /trabalhos/img/vitrine/marca-faisca.webp 1000w" sizes="(min-width:900px) 400px, 50vw" width="1000" height="625" alt="Dois cartões da Faísca, um preto e um amarelo, sobre concreto" decoding="async"></span>
-        <span class="obra-nome">Faísca</span>
-        <span class="obra-ramo">Elétrica residencial · Exemplo</span>
-        <span class="obra-linha">O acento e a cedilha do nome viraram dois raios.</span>
-      </a></li>
-      <li><a class="obra" id="marca-encaixe" href="/trabalhos/marca/encaixe/">
-        <span class="obra-img"><img src="/trabalhos/img/vitrine/marca-encaixe.webp" srcset="/trabalhos/img/vitrine/marca-encaixe-p.webp 560w, /trabalhos/img/vitrine/marca-encaixe.webp 1000w" sizes="(min-width:900px) 400px, 50vw" width="1000" height="625" alt="Placa de madeira da Encaixe pendurada na oficina" decoding="async"></span>
-        <span class="obra-nome">Encaixe</span>
-        <span class="obra-ramo">Marcenaria · Exemplo</span>
-        <span class="obra-linha">O E é uma junta de madeira, e o cartão se parte em dois e encaixa.</span>
-      </a></li>
-      <li><a class="obra" id="marca-pausa" href="/trabalhos/marca/pausa/">
-        <span class="obra-img"><img src="/trabalhos/img/vitrine/marca-pausa.webp" srcset="/trabalhos/img/vitrine/marca-pausa-p.webp 560w, /trabalhos/img/vitrine/marca-pausa.webp 1000w" sizes="(min-width:900px) 400px, 50vw" width="1000" height="625" alt="Aviso de porta da clínica Pausa, com um rosto de olhos fechados" decoding="async"></span>
-        <span class="obra-nome">Pausa</span>
-        <span class="obra-ramo">Clínica do sono · Exemplo</span>
-        <span class="obra-linha">O U é o botão de pausa e também um rosto dormindo.</span>
-      </a></li>
-      <li><a class="obra" id="marca-tijolo" href="/trabalhos/marca/tijolo/">
-        <span class="obra-img"><img src="/trabalhos/img/vitrine/marca-tijolo.webp" srcset="/trabalhos/img/vitrine/marca-tijolo-p.webp 560w, /trabalhos/img/vitrine/marca-tijolo.webp 1000w" sizes="(min-width:900px) 400px, 50vw" width="1000" height="625" alt="Logo Tijolo pintado num muro de tijolo aparente" decoding="async"></span>
-        <span class="obra-nome">Tijolo</span>
-        <span class="obra-ramo">Reforma e construção · Exemplo</span>
-        <span class="obra-linha">Cada letra foi assentada como parede, com a amarração certa.</span>
-      </a></li>
-  </ul>
-  <section class="duvida">
-      <p>Seu caso não está aqui? Me conta em duas linhas o que você precisa. Eu digo se já fiz parecido e por onde começar.</p>
+  <div class="cat cat-sem-avaliacao">
+    <section class="cat-intro">
+      <a class="volta" href="../"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Todas as categorias</a>
+      <h1>Logo e marca</h1>
+      <p class="cat-lede">O desenho do seu nome e tudo o que vem com ele, do cartão à placa da rua. Sete exemplos para abrir e ver.</p>
       <a class="btn" href="https://wa.me/5545936180413?text=Oi%2C%20Vinicius!%20Vi%20seus%20trabalhos%20de%20logo%20e%20marca%20e%20quero%20conversar%20sobre%20o%20meu." target="_blank" rel="noopener" data-fala><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.4 4.8 5-1.3A9.8 9.8 0 1 0 12 2.2zm0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.8 2c0 1.2.9 2.3 1 2.5.1.2 1.7 2.6 4.2 3.6 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3z"/></svg>Falar com o Vinicius<span class="sr"> (abre o WhatsApp em nova aba)</span></a>
     </section>
+    <div class="cat-cartoes">
+    <ul class="cartoes cartoes-arte" aria-label="Trabalhos de logo e marca">
+      <li><article class="cartao" id="marca-segunda-bola">
+        <div class="cartao-img"><picture><img src="/trabalhos/img/mini/marca-segunda-bola.webp" srcset="/trabalhos/img/mini/marca-segunda-bola.webp 480w, /trabalhos/img/marca-segunda-bola.jpg 1000w" sizes="(min-width:900px) 600px, 94vw" width="480" height="300" alt="Marca da sorveteria de exemplo 2ª Bola, com a gota da bola formando o ª" decoding="async" class="foco-centro"></picture></div>
+        <div class="cartao-corpo">
+          <p class="origem"><span class="selo selo-exemplo">Exemplo</span> Sorveteria</p>
+          <h2>2ª Bola</h2>
+          <p class="cartao-linha">A gota da bola vira o ª.</p>
+          <a class="btn abre" href="/trabalhos/marca/segunda-bola/">Ver a marca<span class="sr">: 2ª Bola</span></a>
+        </div>
+      </article></li>
+      <li><article class="cartao" id="marca-cardume">
+        <div class="cartao-img"><picture><img src="/trabalhos/img/mini/marca-cardume.webp" srcset="/trabalhos/img/mini/marca-cardume.webp 480w, /trabalhos/img/marca-cardume.jpg 1000w" sizes="(min-width:900px) 600px, 94vw" width="480" height="300" alt="Papel de embrulho da Cardume, com peixes azuis em fileira e a etiqueta da marca" decoding="async" class="foco-centro"></picture></div>
+        <div class="cartao-corpo">
+          <p class="origem"><span class="selo selo-exemplo">Exemplo</span> Peixaria</p>
+          <h2>Cardume</h2>
+          <p class="cartao-linha">O C é um cardume, e o peixe do dia nada para o outro lado.</p>
+          <a class="btn abre" href="/trabalhos/marca/cardume/">Ver a marca<span class="sr">: Cardume</span></a>
+        </div>
+      </article></li>
+      <li><article class="cartao" id="marca-tijolo">
+        <div class="cartao-img"><picture><img src="/trabalhos/img/mini/marca-tijolo.webp" srcset="/trabalhos/img/mini/marca-tijolo.webp 480w, /trabalhos/img/marca-tijolo.jpg 1000w" sizes="(min-width:900px) 600px, 94vw" width="480" height="300" alt="Logo Tijolo pintado num muro de tijolo aparente" decoding="async" class="foco-centro"></picture></div>
+        <div class="cartao-corpo">
+          <p class="origem"><span class="selo selo-exemplo">Exemplo</span> Reforma e construção</p>
+          <h2>Tijolo</h2>
+          <p class="cartao-linha">Cada letra foi assentada como parede, com a amarração certa.</p>
+          <a class="btn abre" href="/trabalhos/marca/tijolo/">Ver a marca<span class="sr">: Tijolo</span></a>
+        </div>
+      </article></li>
+      <li><article class="cartao" id="marca-pausa">
+        <div class="cartao-img"><picture><img src="/trabalhos/img/mini/marca-pausa.webp" srcset="/trabalhos/img/mini/marca-pausa.webp 480w, /trabalhos/img/marca-pausa.jpg 1000w" sizes="(min-width:900px) 600px, 94vw" width="480" height="300" alt="Aviso de porta da clínica Pausa, com um rosto de olhos fechados" decoding="async" class="foco-centro"></picture></div>
+        <div class="cartao-corpo">
+          <p class="origem"><span class="selo selo-exemplo">Exemplo</span> Clínica do sono</p>
+          <h2>Pausa</h2>
+          <p class="cartao-linha">O U é o botão de pausa e também um rosto dormindo.</p>
+          <a class="btn abre" href="/trabalhos/marca/pausa/">Ver a marca<span class="sr">: Pausa</span></a>
+        </div>
+      </article></li>
+      <li><article class="cartao" id="marca-encaixe">
+        <div class="cartao-img"><picture><img src="/trabalhos/img/mini/marca-encaixe.webp" srcset="/trabalhos/img/mini/marca-encaixe.webp 480w, /trabalhos/img/marca-encaixe.jpg 1000w" sizes="(min-width:900px) 600px, 94vw" width="480" height="300" alt="Placa de madeira da Encaixe pendurada na oficina" decoding="async" class="foco-centro"></picture></div>
+        <div class="cartao-corpo">
+          <p class="origem"><span class="selo selo-exemplo">Exemplo</span> Marcenaria</p>
+          <h2>Encaixe</h2>
+          <p class="cartao-linha">O E é uma junta de madeira, e o cartão se parte em dois e encaixa.</p>
+          <a class="btn abre" href="/trabalhos/marca/encaixe/">Ver a marca<span class="sr">: Encaixe</span></a>
+        </div>
+      </article></li>
+      <li><article class="cartao" id="marca-ponto-cheio">
+        <div class="cartao-img"><picture><img src="/trabalhos/img/mini/marca-ponto-cheio.webp" srcset="/trabalhos/img/mini/marca-ponto-cheio.webp 480w, /trabalhos/img/marca-ponto-cheio.jpg 1000w" sizes="(min-width:900px) 600px, 94vw" width="480" height="300" alt="Logo Ponto Cheio bordado em rosa sobre tecido cru" decoding="async" class="foco-centro"></picture></div>
+        <div class="cartao-corpo">
+          <p class="origem"><span class="selo selo-exemplo">Exemplo</span> Ateliê de bordado</p>
+          <h2>Ponto Cheio</h2>
+          <p class="cartao-linha">Letras preenchidas fio a fio, com a linha que termina na agulha.</p>
+          <a class="btn abre" href="/trabalhos/marca/ponto-cheio/">Ver a marca<span class="sr">: Ponto Cheio</span></a>
+        </div>
+      </article></li>
+      <li><article class="cartao" id="marca-faisca">
+        <div class="cartao-img"><picture><img src="/trabalhos/img/mini/marca-faisca.webp" srcset="/trabalhos/img/mini/marca-faisca.webp 480w, /trabalhos/img/marca-faisca.jpg 1000w" sizes="(min-width:900px) 600px, 94vw" width="480" height="300" alt="Dois cartões da Faísca, um preto e um amarelo, sobre concreto" decoding="async" class="foco-centro"></picture></div>
+        <div class="cartao-corpo">
+          <p class="origem"><span class="selo selo-exemplo">Exemplo</span> Elétrica residencial</p>
+          <h2>Faísca</h2>
+          <p class="cartao-linha">O acento e a cedilha do nome viraram dois raios.</p>
+          <a class="btn abre" href="/trabalhos/marca/faisca/">Ver a marca<span class="sr">: Faísca</span></a>
+        </div>
+      </article></li>
+      <li><section class="cartao cartao-fala">
+        <div>
+          <h2>Seu caso não está aqui?</h2>
+          <p class="cartao-linha">Me conta em duas linhas o que você precisa. Eu digo se já fiz parecido e por onde começar.</p>
+        </div>
+        <a class="btn btn-tinta" href="https://wa.me/5545936180413?text=Oi%2C%20Vinicius!%20Vi%20seus%20trabalhos%20de%20logo%20e%20marca%20e%20quero%20conversar%20sobre%20o%20meu." target="_blank" rel="noopener" data-fala><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.4 4.8 5-1.3A9.8 9.8 0 1 0 12 2.2zm0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.8 2c0 1.2.9 2.3 1 2.5.1.2 1.7 2.6 4.2 3.6 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3z"/></svg>Falar com o Vinicius<span class="sr"> (abre o WhatsApp em nova aba)</span></a>
+      </section></li>
+    </ul>
+    </div>
+  </div>
   <section class="nota">
     <p>Os exemplos usam nomes, marcas e números inventados. Os trabalhos de cliente aparecem com autorização deles.</p>
   </section>
@@ -149,7 +166,6 @@ try{var t=localStorage.getItem('tema');if(t!=='claro')t='escuro';{document.docum
   t.addEventListener('click',function(){var novo=atual()==='escuro'?'claro':'escuro';r.dataset.tema=novo;document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.content=novo==='escuro'?'#10162a':'#f7f4ee'});try{localStorage.setItem('tema',novo)}catch(e){}pintar()});
   pintar();
 })();
-(function(){var u=document.querySelector('.tipos ul'),a=u&&u.querySelector('[aria-current]');if(a)u.scrollLeft=a.offsetLeft-u.offsetLeft-16})();
 </script>
 <script>
 // O convite preso no pé do celular some enquanto outro botão de conversa da página está à vista.

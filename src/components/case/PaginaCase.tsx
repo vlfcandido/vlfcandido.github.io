@@ -18,14 +18,14 @@ interface Props {
   aoVoltar: () => void
 }
 
-/** Botão de voltar para /trabalhos/, com a seta desenhada (não um caractere). */
+/** Botão de voltar para a galeria, com a seta desenhada (não um caractere). */
 function Voltar({ aoVoltar }: { aoVoltar: () => void }) {
   return (
     <button type="button" onClick={aoVoltar} className="inline-flex items-center gap-2 text-[0.98rem] text-grafite hover:text-tinta">
       <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
         <path d="M16 10H4M9 5l-5 5 5 5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
-      <span className="sublinha">Todos os trabalhos</span>
+      <span className="sublinha">Todos os projetos</span>
     </button>
   )
 }

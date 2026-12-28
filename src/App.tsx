@@ -3,7 +3,6 @@ import { Cabecalho } from './components/Cabecalho'
 import { ContatoFixo } from './components/ContatoFixo'
 import { Rodape } from './components/Rodape'
 import { HASH_PROJETOS, chaveDaPagina, hashAtual, movimentoDaTroca, projetoDoHash, rotaDoHash, secaoDoHash, separarConsultaDoHash, type Rota } from './lib/rota'
-import { caminhoPublico } from './lib/assets'
 import { irParaSecao } from './lib/destino'
 import { iniciarRevelacao } from './lib/revelar'
 import { iniciarVida } from './lib/vida'
@@ -24,10 +23,6 @@ function normalizarHash(): string {
   }
   const novo = hashAtual(window.location.hash)
   if (novo) history.replaceState(null, '', novo)
-  // 28/12/2026: a galeria #/projetos saiu do ar e o endereço antigo leva a /trabalhos/. O case (#/projetos/<slug>) segue aqui.
-  if (rotaDoHash(window.location.hash) === 'projetos' && !projetoDoHash(window.location.hash)) {
-    window.location.replace(caminhoPublico(import.meta.env.BASE_URL, 'trabalhos/'))
-  }
   return window.location.hash
 }
 
@@ -116,7 +111,7 @@ function useDestino(hash: string, rota: Rota, posicoes: RefObject<Posicoes>) {
   }, [hash, rota, posicoes])
 }
 
-/** A página principal e os cases de projeto; /trabalhos/ é HTML estático, fora do React. */
+/** Site com duas páginas: a principal, comercial, e a de projetos, com o detalhe técnico. */
 export function App() {
   const posicoes = useRef<Posicoes>(new Map())
   const hash = useHash(posicoes)

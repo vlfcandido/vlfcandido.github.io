@@ -57,7 +57,7 @@ export interface Categoria {
   /** Descrição da página para buscador e para o cartão de link (meta description). Só para página montada aqui. */
   descricao?: string
   /**
-   * Os trabalhos da categoria, pela imagem, do melhor para o resto (28/12/2026). A página mostra os
+   * Os trabalhos da categoria, do melhor para o resto, com os de cliente na frente. A página mostra os
    * `MAXIMO_VISIVEL` primeiros; os outros abrem em "Ver todos", na mesma página.
    */
   trabalhos: readonly Trabalho[]
@@ -125,6 +125,11 @@ export const CATEGORIAS: readonly Categoria[] = [
     miniaturas: ['pet-shop-whatsapp-ia-exemplo', 'seu-buscador', 'anuncio-temagente'],
     avaliacoes: [{ projeto: 'Agentes de IA em Python', nota: '5,0' }],
     trabalhos: [
+      video('seu-buscador', {
+        nome: 'Seu Buscador', origem: 'cliente', ramo: 'Preço de fornecedor', botao: 'Ver o vídeo de 30 s',
+        linha: 'A lista que chega no WhatsApp é lida e o mesmo item aparece lado a lado, com o preço de cada fornecedor.',
+        alt: 'Seu Buscador: a lista do fornecedor lida e o preço comparado no site',
+      }),
       exemplo('pet-shop-whatsapp-ia-exemplo', 'Pet shop'),
       video('tutorial-petshop', {
         nome: 'Pelo Solto em 30 segundos', origem: 'exemplo', ramo: 'Pet shop', botao: 'Ver o vídeo de 30 s',
@@ -135,11 +140,6 @@ export const CATEGORIAS: readonly Categoria[] = [
         nome: 'Tem Agente', origem: 'proprio', ramo: 'Agente de atendimento', botao: 'Ver o vídeo de 21 s',
         linha: 'A mesma mensagem duas vezes: sem resposta o cliente vai embora; com o agente, o horário fica marcado.',
         alt: 'Anúncio do Tem Agente com a conversa no WhatsApp respondida em 3 segundos',
-      }),
-      video('seu-buscador', {
-        nome: 'Seu Buscador', origem: 'cliente', ramo: 'Preço de fornecedor', botao: 'Ver o vídeo de 30 s',
-        linha: 'A lista que chega no WhatsApp é lida e o mesmo item aparece lado a lado, com o preço de cada fornecedor.',
-        alt: 'Seu Buscador: a lista do fornecedor lida e o preço comparado no site',
       }),
     ],
   },
@@ -210,13 +210,6 @@ export const CATEGORIAS: readonly Categoria[] = [
       { projeto: 'Planilha online com acesso restrito', nota: '5,0' },
     ],
     trabalhos: [
-      {
-        slug: 'sistema-fretes-exemplo', nome: 'Baú Cheio', origem: 'exemplo', ramo: 'Fretes e mudanças',
-        href: '/trabalhos/sistema-fretes-exemplo/', botao: 'Abrir e testar',
-        linha: 'A pessoa toca no que vai levar, o baú enche na tela e o veículo certo aparece. Os prestadores mandam o preço.',
-        alt: 'Sistema de fretes de exemplo Baú Cheio, com o caminhão desenhado e os móveis dentro do baú',
-        feito: '2026-12-11T15:57',
-      },
       // 15/12/2026: protótipos de 08 a 15/12 com marca inventada, escolhidos pelo dono e sem o que era conversa com o cliente.
       {
         slug: 'sistema-ingressos-exemplo', nome: 'Catraca', origem: 'exemplo', ramo: 'Venda de ingressos',
@@ -225,14 +218,12 @@ export const CATEGORIAS: readonly Categoria[] = [
         alt: 'Plataforma de ingressos de exemplo Catraca, com o ingresso de QR Code liberado na entrada',
         feito: '2026-12-11T20:26',
       },
-      // Os exemplos seguem a ordem de PECAS (as mais bonitas na frente). O Friagem é o mais novo e abre em "Ver todos".
-      exemplo('atletica-associados-exemplo', 'Associação atlética'),
       {
-        slug: 'plataforma-nautica-exemplo', nome: 'Través', origem: 'exemplo', ramo: 'Escola náutica',
-        href: '/trabalhos/plataforma-nautica-exemplo/', botao: 'Abrir e testar',
-        linha: 'Curso de arrais numa carta náutica: cada boia é um módulo, com simulado, rota, vitrine de serviços e gestão.',
-        alt: 'Plataforma náutica de exemplo Través, com a trilha do curso desenhada como carta de navegação',
-        feito: '2026-12-10T22:40',
+        slug: 'sistema-fretes-exemplo', nome: 'Baú Cheio', origem: 'exemplo', ramo: 'Fretes e mudanças',
+        href: '/trabalhos/sistema-fretes-exemplo/', botao: 'Abrir e testar',
+        linha: 'A pessoa toca no que vai levar, o baú enche na tela e o veículo certo aparece. Os prestadores mandam o preço.',
+        alt: 'Sistema de fretes de exemplo Baú Cheio, com o caminhão desenhado e os móveis dentro do baú',
+        feito: '2026-12-11T15:57',
       },
       // 09/12/2026: protótipo de 08/12 que entrou no portfólio (nenhum dos clientes respondeu). Nomes e dados inventados;
       // a marca que o cliente deu ao produto saiu da cópia.
@@ -242,6 +233,13 @@ export const CATEGORIAS: readonly Categoria[] = [
         linha: 'Boleto, negociação, debates com votação, assembleia e relatos anônimos do prédio, com a visão da síndica, do contador e do morador.',
         alt: 'Sistema de condomínio de exemplo Prédio em Dia, com o prédio desenhado e a entrada do morador',
         feito: '2026-12-08T19:42',
+      },
+      {
+        slug: 'plataforma-nautica-exemplo', nome: 'Través', origem: 'exemplo', ramo: 'Escola náutica',
+        href: '/trabalhos/plataforma-nautica-exemplo/', botao: 'Abrir e testar',
+        linha: 'Curso de arrais numa carta náutica: cada boia é um módulo, com simulado, rota, vitrine de serviços e gestão.',
+        alt: 'Plataforma náutica de exemplo Través, com a trilha do curso desenhada como carta de navegação',
+        feito: '2026-12-10T22:40',
       },
       {
         slug: 'jogos-sessao-exemplo', nome: 'Quintal', origem: 'exemplo', ramo: 'Jogos para psicólogas',
@@ -272,12 +270,22 @@ export const CATEGORIAS: readonly Categoria[] = [
         feito: '2026-12-08T19:05',
       },
       {
+        slug: 'app-arquivos-exemplo', nome: 'Gaveta', origem: 'exemplo', ramo: 'Empresa de reforma',
+        href: '/trabalhos/app-arquivos-exemplo/', botao: 'Abrir e testar',
+        linha: 'App para anexar arquivos e fotos de obra, pôr etiquetas e achar qualquer documento com filtros.',
+        alt: 'App de arquivos de exemplo Gaveta, com notas fiscais, plantas e fotos de obra filtradas por pasta',
+        feito: '2026-12-08T20:21',
+      },
+      {
         slug: 'app-videos-ia-exemplo', nome: 'Mímica', origem: 'exemplo', ramo: 'Produtora de conteúdo',
         href: '/trabalhos/app-videos-ia-exemplo/', botao: 'Abrir e testar',
         linha: 'App da equipe para gerar vídeos curtos com IA a partir de uma foto e de um vídeo de referência, com fila e histórico.',
         alt: 'App de exemplo Mímica, com os vídeos de personagem gerados por IA e a tela de entrada da equipe',
         feito: '2026-12-08T19:31',
       },
+      // Os exemplos seguem a ordem de PECAS (as mais bonitas na frente). O Friagem é o mais novo e abre em "Ver todos".
+      exemplo('atletica-associados-exemplo', 'Associação atlética'),
+      exemplo('consultorio-exemplo', 'Terapia online'),
       exemplo('escritorio-arquitetura-exemplo', 'Escritório de arquitetura'),
       {
         slug: 'sistema-gestao-exemplo', nome: 'Friagem', origem: 'exemplo', ramo: 'Ar-condicionado',
@@ -285,14 +293,6 @@ export const CATEGORIAS: readonly Categoria[] = [
         linha: 'Agenda de visitas, clientes, caixa e relatório da empresa de serviços, com permissão por usuário.',
         alt: 'Sistema de gestão Friagem com as visitas do dia e o que está esperando pagamento',
       },
-      {
-        slug: 'app-arquivos-exemplo', nome: 'Gaveta', origem: 'exemplo', ramo: 'Empresa de reforma',
-        href: '/trabalhos/app-arquivos-exemplo/', botao: 'Abrir e testar',
-        linha: 'App para anexar arquivos e fotos de obra, pôr etiquetas e achar qualquer documento com filtros.',
-        alt: 'App de arquivos de exemplo Gaveta, com notas fiscais, plantas e fotos de obra filtradas por pasta',
-        feito: '2026-12-08T20:21',
-      },
-      exemplo('consultorio-exemplo', 'Terapia online'),
     ],
   },
   {
@@ -305,6 +305,18 @@ export const CATEGORIAS: readonly Categoria[] = [
     // Nenhuma das avaliações da home fala de site: o lugar fica vazio (docs/categorias.md).
     avaliacoes: [],
     trabalhos: [
+      {
+        slug: 'ana-penteado', nome: 'Ana Penteado', origem: 'cliente', ramo: 'Psicóloga',
+        href: 'https://anapenteado.com.br/', botao: 'Abrir o site',
+        linha: 'Site de psicoterapia com cada atendimento explicado e o agendamento no WhatsApp a um toque.',
+        alt: 'Site da psicóloga Ana Penteado, com a chamada para falar no WhatsApp',
+      },
+      {
+        slug: 'rocha-fernandes', nome: 'Grupo Rocha Fernandes', origem: 'cliente', ramo: 'Advocacia',
+        href: 'https://gruporochafernandes.adv.br/', botao: 'Abrir o site',
+        linha: 'Site de escritório de advocacia com as áreas de atuação e a chamada no WhatsApp na primeira tela.',
+        alt: 'Site do Grupo Rocha Fernandes, com as áreas de atuação e o botão do WhatsApp',
+      },
       // Dono, 07/12/2026: Viveras Life e Style Home entram pela prévia, antes de ir para o domínio da cliente
       // (Silvana C.). O print sai sem a faixa de prévia e sem o aviso de cookies. O vídeo do Viveras segue em UI/UX.
       {
@@ -314,24 +326,10 @@ export const CATEGORIAS: readonly Categoria[] = [
         alt: 'Site do Viveras Life, residência universitária em Dalmine, com o botão de pedir uma vaga',
       },
       {
-        slug: 'ana-penteado', nome: 'Ana Penteado', origem: 'cliente', ramo: 'Psicóloga',
-        href: 'https://anapenteado.com.br/', botao: 'Abrir o site',
-        linha: 'Site de psicoterapia com cada atendimento explicado e o agendamento no WhatsApp a um toque.',
-        alt: 'Site da psicóloga Ana Penteado, com a chamada para falar no WhatsApp',
-      },
-      {
         slug: 'stylehome-impianti', nome: 'Stylehome Impianti', origem: 'cliente', ramo: 'Instalações e reforma, Itália',
         href: 'https://stylehome-previa.vlfcandido.workers.dev/', botao: 'Ver o site',
         linha: 'Empresa de instalações e reforma: energia solar, domótica e hidráulica com um responsável só e o orçamento a um clique.',
         alt: 'Site da Stylehome Impianti, com a casa de energia solar e o botão de pedir orçamento',
-      },
-      // Exemplo de 07/12/2026 com profissional inventada: mora no domínio dos protótipos, por isso abre em nova aba.
-      {
-        slug: 'landing-nutricionista-exemplo', nome: 'Helena Prado', origem: 'exemplo', ramo: 'Nutricionista',
-        href: 'https://prototipos.vlfcandido.workers.dev/nutricionista/', botao: 'Abrir e testar',
-        linha: 'Página de nutricionista que apresenta quem atende, explica a consulta e leva a paciente a agendar no WhatsApp.',
-        alt: 'Página da nutricionista de exemplo Helena Prado, com o botão de agendar pelo WhatsApp',
-        feito: '2026-12-07T21:09',
       },
       // 15/12/2026: protótipos de 08 a 15/12 com marca inventada, escolhidos pelo dono e sem o que era conversa com o cliente.
       {
@@ -364,6 +362,14 @@ export const CATEGORIAS: readonly Categoria[] = [
         alt: 'Página de exemplo do escritório Brandão & Seixas, com a balança da justiça e o botão de falar pelo WhatsApp',
         feito: '2026-12-08T19:56',
       },
+      // Exemplo de 07/12/2026 com profissional inventada: mora no domínio dos protótipos, por isso abre em nova aba.
+      {
+        slug: 'landing-nutricionista-exemplo', nome: 'Helena Prado', origem: 'exemplo', ramo: 'Nutricionista',
+        href: 'https://prototipos.vlfcandido.workers.dev/nutricionista/', botao: 'Abrir e testar',
+        linha: 'Página de nutricionista que apresenta quem atende, explica a consulta e leva a paciente a agendar no WhatsApp.',
+        alt: 'Página da nutricionista de exemplo Helena Prado, com o botão de agendar pelo WhatsApp',
+        feito: '2026-12-07T21:09',
+      },
       // Exemplo de 07/12/2026 sem marca (a página diz "[nome da sua plataforma]"): psicólogos e pacientes são
       // inventados. Fica depois da Ana Penteado, que é cliente real do mesmo ramo, e abre em nova aba.
       {
@@ -375,12 +381,6 @@ export const CATEGORIAS: readonly Categoria[] = [
       exemplo('site-contabilidade-exemplo', 'Escritório de contabilidade'),
       exemplo('liga-varzea', 'Portal de futebol'),
       exemplo('plataforma-astrologia-exemplo', 'Plataforma de astrologia'),
-      {
-        slug: 'rocha-fernandes', nome: 'Grupo Rocha Fernandes', origem: 'cliente', ramo: 'Advocacia',
-        href: 'https://gruporochafernandes.adv.br/', botao: 'Abrir o site',
-        linha: 'Site de escritório de advocacia com as áreas de atuação e a chamada no WhatsApp na primeira tela.',
-        alt: 'Site do Grupo Rocha Fernandes, com as áreas de atuação e o botão do WhatsApp',
-      },
     ],
   },
   {
@@ -421,16 +421,22 @@ export const CATEGORIAS: readonly Categoria[] = [
     avaliacoes: [],
     trabalhos: [
       {
+        slug: 'redes-torra-do-bairro', nome: 'Torra do Bairro', origem: 'exemplo', ramo: 'Padaria',
+        href: '/trabalhos/redes/torra-do-bairro/', botao: 'Ver o mês inteiro', foco: 'centro',
+        linha: 'Um mês inteiro planejado, com calendário, doze posts, quatro roteiros de reel e dois carrosséis.',
+        alt: 'Posts da padaria Torra do Bairro, com um pão de casca grossa, o balcão às 5h e a manteiga na mesa',
+      },
+      {
+        slug: 'redes-eixo', nome: 'Eixo Pilates', origem: 'exemplo', ramo: 'Estúdio de pilates',
+        href: '/trabalhos/redes/eixo/', botao: 'Ver a grade', foco: 'centro',
+        linha: 'Uma linha vermelha entra no primeiro post e só termina no nono.',
+        alt: 'Posts do estúdio Eixo ligados por uma linha vermelha que passa pelas costas e pelos pés',
+      },
+      {
         slug: 'redes-brasa-baixa', nome: 'Brasa Baixa', origem: 'exemplo', ramo: 'Hamburgueria',
         href: '/trabalhos/redes/brasa-baixa/', botao: 'Ver a grade', foco: 'centro',
         linha: 'A grade inteira parece uma churrasqueira, com o fogo embaixo e a mesa servida em cima.',
         alt: 'Posts da hamburgueria Brasa Baixa, com hambúrgueres em cima e a grelha em chamas embaixo',
-      },
-      {
-        slug: 'redes-mata-miuda', nome: 'Mata Miúda', origem: 'exemplo', ramo: 'Loja de plantas',
-        href: '/trabalhos/redes/mata-miuda/', botao: 'Ver a grade', foco: 'centro',
-        linha: 'Toda foto leva a plaquinha do vaso, com o cuidado que a planta pede.',
-        alt: 'Posts da loja Mata Miúda, com plantas e uma etiqueta de vaso em cada foto',
       },
       {
         slug: 'redes-pelo-solto', nome: 'Pelo Solto', origem: 'exemplo', ramo: 'Banho e tosa',
@@ -439,10 +445,10 @@ export const CATEGORIAS: readonly Categoria[] = [
         alt: 'Posts do banho e tosa Pelo Solto, com gatos e cachorros em balões de fala coloridos',
       },
       {
-        slug: 'redes-torra-do-bairro', nome: 'Torra do Bairro', origem: 'exemplo', ramo: 'Padaria',
-        href: '/trabalhos/redes/torra-do-bairro/', botao: 'Ver o mês inteiro', foco: 'centro',
-        linha: 'Um mês inteiro planejado, com calendário, doze posts, quatro roteiros de reel e dois carrosséis.',
-        alt: 'Posts da padaria Torra do Bairro, com um pão de casca grossa, o balcão às 5h e a manteiga na mesa',
+        slug: 'redes-mare-mansa', nome: 'Pousada Maré Mansa', origem: 'exemplo', ramo: 'Pousada na praia',
+        href: '/trabalhos/redes/mare-mansa/', botao: 'Ver a grade', foco: 'centro',
+        linha: 'A onda sai de um post e continua no outro, como uma tábua de maré.',
+        alt: 'Posts da pousada Maré Mansa, com o pôr do sol e uma onda clara que atravessa os três',
       },
       {
         slug: 'redes-porta-azul', nome: 'Porta Azul', origem: 'exemplo', ramo: 'Imobiliária de bairro',
@@ -451,16 +457,10 @@ export const CATEGORIAS: readonly Categoria[] = [
         alt: 'Posts da imobiliária Porta Azul, com salas e cozinhas vistas por uma porta azul aberta',
       },
       {
-        slug: 'redes-mare-mansa', nome: 'Pousada Maré Mansa', origem: 'exemplo', ramo: 'Pousada na praia',
-        href: '/trabalhos/redes/mare-mansa/', botao: 'Ver a grade', foco: 'centro',
-        linha: 'A onda sai de um post e continua no outro, como uma tábua de maré.',
-        alt: 'Posts da pousada Maré Mansa, com o pôr do sol e uma onda clara que atravessa os três',
-      },
-      {
-        slug: 'redes-eixo', nome: 'Eixo Pilates', origem: 'exemplo', ramo: 'Estúdio de pilates',
-        href: '/trabalhos/redes/eixo/', botao: 'Ver a grade', foco: 'centro',
-        linha: 'Uma linha vermelha entra no primeiro post e só termina no nono.',
-        alt: 'Posts do estúdio Eixo ligados por uma linha vermelha que passa pelas costas e pelos pés',
+        slug: 'redes-mata-miuda', nome: 'Mata Miúda', origem: 'exemplo', ramo: 'Loja de plantas',
+        href: '/trabalhos/redes/mata-miuda/', botao: 'Ver a grade', foco: 'centro',
+        linha: 'Toda foto leva a plaquinha do vaso, com o cuidado que a planta pede.',
+        alt: 'Posts da loja Mata Miúda, com plantas e uma etiqueta de vaso em cada foto',
       },
       {
         slug: 'roteiro-canal-de-jogo', nome: 'O servidor tinha 1 jogador', origem: 'exemplo', ramo: 'Canal de jogos',
@@ -479,34 +479,22 @@ export const CATEGORIAS: readonly Categoria[] = [
     avaliacoes: [],
     trabalhos: [
       {
-        slug: 'marca-cardume', nome: 'Cardume', origem: 'exemplo', ramo: 'Peixaria',
-        href: '/trabalhos/marca/cardume/', botao: 'Ver a marca', foco: 'centro',
-        linha: 'O C é um cardume, e o peixe do dia nada para o outro lado.',
-        alt: 'Papel de embrulho da Cardume, com peixes azuis em fileira e a etiqueta da marca',
-      },
-      {
-        slug: 'marca-ponto-cheio', nome: 'Ponto Cheio', origem: 'exemplo', ramo: 'Ateliê de bordado',
-        href: '/trabalhos/marca/ponto-cheio/', botao: 'Ver a marca', foco: 'centro',
-        linha: 'Letras preenchidas fio a fio, com a linha que termina na agulha.',
-        alt: 'Logo Ponto Cheio bordado em rosa sobre tecido cru',
-      },
-      {
         slug: 'marca-segunda-bola', nome: '2ª Bola', origem: 'exemplo', ramo: 'Sorveteria',
         href: '/trabalhos/marca/segunda-bola/', botao: 'Ver a marca', foco: 'centro',
         linha: 'A gota da bola vira o ª.',
         alt: 'Marca da sorveteria de exemplo 2ª Bola, com a gota da bola formando o ª',
       },
       {
-        slug: 'marca-faisca', nome: 'Faísca', origem: 'exemplo', ramo: 'Elétrica residencial',
-        href: '/trabalhos/marca/faisca/', botao: 'Ver a marca', foco: 'centro',
-        linha: 'O acento e a cedilha do nome viraram dois raios.',
-        alt: 'Dois cartões da Faísca, um preto e um amarelo, sobre concreto',
+        slug: 'marca-cardume', nome: 'Cardume', origem: 'exemplo', ramo: 'Peixaria',
+        href: '/trabalhos/marca/cardume/', botao: 'Ver a marca', foco: 'centro',
+        linha: 'O C é um cardume, e o peixe do dia nada para o outro lado.',
+        alt: 'Papel de embrulho da Cardume, com peixes azuis em fileira e a etiqueta da marca',
       },
       {
-        slug: 'marca-encaixe', nome: 'Encaixe', origem: 'exemplo', ramo: 'Marcenaria',
-        href: '/trabalhos/marca/encaixe/', botao: 'Ver a marca', foco: 'centro',
-        linha: 'O E é uma junta de madeira, e o cartão se parte em dois e encaixa.',
-        alt: 'Placa de madeira da Encaixe pendurada na oficina',
+        slug: 'marca-tijolo', nome: 'Tijolo', origem: 'exemplo', ramo: 'Reforma e construção',
+        href: '/trabalhos/marca/tijolo/', botao: 'Ver a marca', foco: 'centro',
+        linha: 'Cada letra foi assentada como parede, com a amarração certa.',
+        alt: 'Logo Tijolo pintado num muro de tijolo aparente',
       },
       {
         slug: 'marca-pausa', nome: 'Pausa', origem: 'exemplo', ramo: 'Clínica do sono',
@@ -515,10 +503,22 @@ export const CATEGORIAS: readonly Categoria[] = [
         alt: 'Aviso de porta da clínica Pausa, com um rosto de olhos fechados',
       },
       {
-        slug: 'marca-tijolo', nome: 'Tijolo', origem: 'exemplo', ramo: 'Reforma e construção',
-        href: '/trabalhos/marca/tijolo/', botao: 'Ver a marca', foco: 'centro',
-        linha: 'Cada letra foi assentada como parede, com a amarração certa.',
-        alt: 'Logo Tijolo pintado num muro de tijolo aparente',
+        slug: 'marca-encaixe', nome: 'Encaixe', origem: 'exemplo', ramo: 'Marcenaria',
+        href: '/trabalhos/marca/encaixe/', botao: 'Ver a marca', foco: 'centro',
+        linha: 'O E é uma junta de madeira, e o cartão se parte em dois e encaixa.',
+        alt: 'Placa de madeira da Encaixe pendurada na oficina',
+      },
+      {
+        slug: 'marca-ponto-cheio', nome: 'Ponto Cheio', origem: 'exemplo', ramo: 'Ateliê de bordado',
+        href: '/trabalhos/marca/ponto-cheio/', botao: 'Ver a marca', foco: 'centro',
+        linha: 'Letras preenchidas fio a fio, com a linha que termina na agulha.',
+        alt: 'Logo Ponto Cheio bordado em rosa sobre tecido cru',
+      },
+      {
+        slug: 'marca-faisca', nome: 'Faísca', origem: 'exemplo', ramo: 'Elétrica residencial',
+        href: '/trabalhos/marca/faisca/', botao: 'Ver a marca', foco: 'centro',
+        linha: 'O acento e a cedilha do nome viraram dois raios.',
+        alt: 'Dois cartões da Faísca, um preto e um amarelo, sobre concreto',
       },
     ],
   },
@@ -660,5 +660,34 @@ export function avaliacoesDaCategoria(categoria: Categoria): (Depoimento & { not
     const depoimento = DEPOIMENTOS.find((d) => d.projeto === a.projeto)
     if (!depoimento) throw new Error(`categorias: não há depoimento de "${a.projeto}" em DEPOIMENTOS`)
     return { ...depoimento, nota: a.nota }
+  })
+}
+
+/**
+ * Protótipos da faixa da home, na ordem (15/12/2026, escolha do dono: "os mais bonitos"). Antes a faixa mostrava
+ * sozinha os seis mais novos (09/12/2026); agora entra quem chama mais atenção, e trocar é mexer só nesta lista.
+ * Cada um tem a tela grande em public/trabalhos/img/capa/<slug>.webp (scripts/capturar-vitrine.py).
+ */
+export const PROTOTIPOS_NA_HOME = [
+  'loja-moda-exemplo',
+  'atletica-associados-exemplo',
+  'sistema-ingressos-exemplo',
+  'pet-shop-whatsapp-ia-exemplo',
+  'portal-veiculos-exemplo',
+  'plataforma-nautica-exemplo',
+] as const
+
+/**
+ * Monta a faixa de protótipos da home a partir de `PROTOTIPOS_NA_HOME`.
+ *
+ * @returns cada trabalho com a categoria dele, na ordem da lista.
+ */
+export function prototiposDaHome(): { trabalho: Trabalho; categoria: Categoria }[] {
+  return PROTOTIPOS_NA_HOME.map((slug) => {
+    for (const categoria of CATEGORIAS) {
+      const trabalho = categoria.trabalhos.find((t) => t.slug === slug)
+      if (trabalho) return { trabalho, categoria }
+    }
+    throw new Error(`categorias: o protótipo ${slug} não está em nenhuma categoria`)
   })
 }
