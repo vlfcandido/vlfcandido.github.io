@@ -357,6 +357,12 @@ export const SECOES_DE_VIDEO: readonly SecaoDeVideo[] = [
         etiquetas: ['16:9', '26 s', 'narração + cenas'],
         alt: 'Homem caminha ao lado de tubos gigantes de concreto no deserto do Saara',
       },
+      {
+        slug: 'quadro-da-praca', nome: 'O quadro da praça', origem: 'exemplo', ramo: 'mistério narrado · história inventada', formato: '16:9', poster: DEITADO,
+        linha: 'Uma estudante percebe um poste de luz num quadro pintado antes de a cidade ter luz. Roteiro, voz, desenho, animação e legenda.',
+        etiquetas: ['16:9', '1 min 24 s', 'narração em português'],
+        alt: 'Capa do vídeo narrado O quadro da praça',
+      },
     ],
   },
   {
