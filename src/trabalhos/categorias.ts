@@ -462,6 +462,12 @@ export const CATEGORIAS: readonly Categoria[] = [
         linha: 'Toda foto leva a plaquinha do vaso, com o cuidado que a planta pede.',
         alt: 'Posts da loja Mata Miúda, com plantas e uma etiqueta de vaso em cada foto',
       },
+      {
+        slug: 'roteiro-canal-de-jogo', nome: 'O servidor tinha 1 jogador', origem: 'exemplo', ramo: 'Canal de jogos',
+        href: '/trabalhos/redes/roteiro-canal-de-jogo/', botao: 'Ler o roteiro', foco: 'centro',
+        linha: 'Um episódio de 5 min 31 escrito inteiro, com fala, tela, som, títulos e ideia de capa.',
+        alt: 'Capa do roteiro de um episódio para canal de jogo de blocos',
+      },
     ],
   },
   {
