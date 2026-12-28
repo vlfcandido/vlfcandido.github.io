@@ -1213,31 +1213,81 @@ body:has(.home) .flutuante { display: none; }
    32 px da faixa "Onde trabalhei" de #/projetos (Serasa saía com 99 px de altura). */
 @media (max-width: 767px) { .home > .secao { padding: 36px 20px; } }
 
-/* Abertura desenhada (27/12/2026): o ciclo inteiro do trabalho numa marca de exemplo, uma etapa por vez. As cores das
-   cenas são da marca de exemplo e não mudam com o tema; o título e a régua de etapas seguem a capa. */
+/* Abertura desenhada (08/12/2026): um pedido passa pelo WhatsApp com IA, pela loja, pela integração, pelo painel e
+   pelos testes. Cores da capa; o verde é só o cabeçalho do WhatsApp, para ele ser reconhecido de longe. */
 .bancada { margin: 0; }
-.bancada-svg { display: block; width: 100%; height: auto; max-width: 560px; margin-inline: auto; font-family: inherit; }
-.b-conta { font-size: 13px; font-weight: 500; fill: var(--capa-suave); }
-.b-nome { font-family: var(--fonte-titulo); font-size: 24px; font-weight: 700; fill: var(--capa-tinta); }
-.b-marca { fill: var(--capa-linha); transition: fill 300ms; }
-.b-marca[data-on] { fill: var(--capa-sol); }
-.b-cena { opacity: 0; visibility: hidden; transition: opacity 320ms, visibility 0s 320ms; }
-.b-cena[data-on] { opacity: 1; visibility: visible; transition: opacity 320ms; }
-.b-lapis, .b-caminho { stroke-dasharray: 1; }
-.b-barra-enche { transform-origin: 20px 0; }
-.b-pulso { opacity: 0; }
-@media (prefers-reduced-motion: no-preference) {
-  .b-cena[data-on] .b-peca { animation: b-entra 460ms var(--mov-ease, ease) both; }
-  .b-cena[data-on] :is(.b-lapis, .b-caminho) { animation: b-traca 700ms ease-out both; }
-  .b-cena[data-on] .b-pulso { animation: b-viaja 800ms ease-in-out both; }
-  .b-cena[data-on] .b-barra-enche { animation: b-enche 1300ms ease-out both; }
-  .b-cena[data-on] .b-coluna { transform-box: fill-box; transform-origin: 50% 100%; animation: b-sobe 520ms var(--mov-ease, ease) both; }
+.bancada-svg { display: block; width: 100%; height: auto; max-width: 560px; margin-inline: auto; font-family: inherit;
+  --b-whats: #1f7a55; --b-bolha-cliente: #dff5d3; }
+@media (prefers-color-scheme: dark) { :root:not([data-tema="claro"]) .bancada-svg { --b-whats: #1d5c43; --b-bolha-cliente: #23402f; } }
+:root[data-tema="escuro"] .bancada-svg { --b-whats: #1d5c43; --b-bolha-cliente: #23402f; }
+.bancada-svg .b-aparelho { fill: var(--capa-fundo); stroke: var(--capa-tinta); stroke-width: 1.6; }
+.bancada-svg .b-barra, .bancada-svg .b-faixa { fill: var(--capa-faixa); }
+.bancada-svg .b-faixa-forte { fill: var(--capa-linha); }
+.bancada-svg .b-whats { fill: var(--b-whats); }
+.bancada-svg .b-avatar { fill: var(--capa-sol); }
+.bancada-svg .b-bolha { fill: var(--capa-faixa); }
+.bancada-svg .b-bolha-cliente { fill: var(--b-bolha-cliente); }
+.bancada-svg .b-cartao { fill: var(--capa-fundo); stroke: var(--capa-linha); stroke-width: 1.2; }
+.bancada-svg .b-sol { fill: var(--capa-sol); }
+.bancada-svg .b-tinta { fill: var(--capa-tinta); }
+.bancada-svg .b-bolinha { fill: var(--capa-linha); }
+.bancada-svg .b-tenis { fill: var(--capa-fundo); stroke: var(--capa-tinta); stroke-width: 1.4; stroke-linejoin: round; }
+.bancada-svg .b-check { fill: none; stroke: var(--capa-on-sol); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.bancada-svg .b-cursor { fill: var(--capa-tinta); stroke: var(--capa-fundo); stroke-width: 1.2; stroke-linejoin: round; }
+.bancada-svg .b-anel { fill: none; stroke: var(--capa-sol); stroke-width: 2.4; }
+.bancada-svg .b-ponto { fill: var(--capa-suave); }
+.bancada-svg .b-t { font-size: 10.5px; fill: var(--capa-tinta); }
+.bancada-svg .b-t-claro { fill: #ffffff; }
+.bancada-svg .b-t-fundo { fill: var(--capa-fundo); }
+/* Refino de 08/12: tiques de lida, estrela da IA, envio, bolinha que corre no fio, ícones e testes com nome. */
+.bancada-svg .b-aparelho { filter: drop-shadow(0 8px 18px rgba(23, 24, 28, .08)); }
+.bancada-svg .b-lido { fill: none; stroke: var(--capa-suave); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round;
+  transition: stroke 300ms; }
+.bancada-svg .b-lido-azul { stroke: #3b9ae1; }
+.bancada-svg .b-estrela { fill: var(--capa-on-sol); }
+.bancada-svg .b-seta-envio { fill: none; stroke: #ffffff; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.bancada-svg .b-icone { fill: none; stroke: var(--capa-tinta); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+.bancada-svg .b-ok { fill: var(--b-whats); }
+.bancada-svg .b-check-claro { fill: none; stroke: #ffffff; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.bancada-svg .b-viajante { fill: var(--capa-sol); stroke: var(--capa-fundo); stroke-width: 1.5; opacity: 0;
+  offset-distance: 0%; offset-rotate: 0deg; }
+.bancada-svg .b-viajante[data-on] { animation: b-viaja 900ms var(--mov-ease, ease) both; }
+.bancada-svg .b-viajante-longo[data-on] { animation-duration: 1600ms; animation-iteration-count: 1; }
+@keyframes b-viaja { 0% { offset-distance: 0%; opacity: 0; } 12% { opacity: 1; } 88% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
+/* O cursor chega de baixo antes do clique, e o botão afunda um pouco no toque. */
+.bancada-svg .b-toque { opacity: 0; transform: translate(18px, 26px); transition: opacity 300ms, transform 520ms var(--mov-ease, ease); }
+.bancada-svg .b-toque[data-on] { opacity: 1; transform: none; }
+.bancada-svg .b-mini { font-size: 9.5px; }
+.bancada-svg .b-grande { font-size: 15px; }
+.bancada-svg .b-forte { font-weight: 700; }
+.bancada-svg .b-suave { fill: var(--capa-suave); }
+.bancada-svg .b-fio { fill: none; stroke: var(--capa-sol); stroke-width: 2.4; stroke-linecap: round;
+  stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 600ms var(--mov-ease, ease); }
+.bancada-svg .b-fio[data-on] { stroke-dashoffset: 0; }
+.bancada-svg .b-fio-curto { stroke: var(--capa-sol); stroke-width: 2.4; }
+/* Cada peça entra subindo 6 px quando o passo dela chega; na volta, tudo some junto. */
+.bancada-svg .b-surge { opacity: 0; transform: translateY(6px); transform-box: fill-box;
+  transition: opacity 320ms var(--mov-ease, ease), transform 320ms var(--mov-ease, ease); }
+.bancada-svg .b-surge[data-on] { opacity: 1; transform: none; }
+.bancada-svg .b-cresce { transition: y 500ms var(--mov-ease, ease), height 500ms var(--mov-ease, ease); }
+.bancada-svg .b-enche { transition: width 700ms var(--mov-ease, ease); }
+.bancada-svg .b-digitando .b-ponto { animation: b-pula 900ms ease-in-out infinite; transform-box: fill-box; }
+.bancada-svg .b-toque[data-on] .b-anel { animation: b-anel 700ms ease-out 450ms both; transform-box: fill-box; transform-origin: center; }
+@keyframes b-pula { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(-3px); } }
+@keyframes b-anel { from { transform: scale(.4); opacity: 1; } to { transform: scale(1.4); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .bancada-svg .b-surge, .bancada-svg .b-fio, .bancada-svg .b-cresce, .bancada-svg .b-enche { transition: none; }
+  .bancada-svg .b-digitando .b-ponto, .bancada-svg .b-toque .b-anel, .bancada-svg .b-viajante { animation: none; }
+  .bancada-svg .b-toque { transition: none; }
 }
-@keyframes b-entra { from { opacity: 0; transform: translateY(14px); } }
-@keyframes b-traca { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@keyframes b-viaja { 0% { offset-distance: 0%; opacity: 1; } 85% { opacity: 1; } 100% { offset-distance: 62%; opacity: 0; } }
-@keyframes b-enche { from { transform: scaleX(0); } }
-@keyframes b-sobe { from { transform: scaleY(0); } }
+/* 28/12/2026: as etapas do começo do trabalho, no mesmo traço. */
+.bancada-svg .b-traco-sol { stroke: var(--capa-sol); stroke-width: 2; }
+.bancada-svg .b-tracejado { stroke-dasharray: 3 3.6; }
+.bancada-svg .b-guia { stroke: var(--capa-linha); stroke-width: 1; }
+.bancada-svg .b-tenis-sol { fill: var(--capa-sol); }
+.bancada-svg .b-video { stroke: var(--capa-tinta); }
+/* No celular a animação usa a largura inteira (o desenho já tem margem própria): no recuo de 20 px da seção a letra
+   pequena caía para 7 px numa tela de 390 px. */
 @media (max-width: 899px) { .abertura .bancada { margin-inline: -16px; } .bancada-svg { max-width: none; } }
 
 /* ------------------------------------------------------------------------------------------------------------
@@ -1355,6 +1405,7 @@ body:has(.home) .flutuante { display: none; }
 @media (max-width: 479px) { .prova-numeros li, .prova-numeros .prova-numero-link { padding: 12px; }
   .prova-numeros strong { font-size: 1.375rem; } }
 /* 08/12/2026, revisão: no celular o desenho fica com ~390 px e a letra miúda caía para 9 px. Sobe um pouco. */
+@media (max-width: 599px) { .bancada-svg .b-t { font-size: 11.2px; } .bancada-svg .b-mini { font-size: 10.2px; } }
 
 /* 08/12/2026, dono: "deixa esse case como principal na tela inicial, faz uma parte especial pra apresentar ele".
    Seção do case em destaque (CaseEmDestaque.tsx), logo depois da abertura: um painel na cor da faixa, com o título

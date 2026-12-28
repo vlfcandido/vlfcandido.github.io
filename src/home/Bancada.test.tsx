@@ -1,39 +1,37 @@
-// Guarda da abertura desenhada. 27/12/2026, dono: "podia ter o ciclo inteiro do nosso trabalho", "colocando artes também".
-import { existsSync, statSync } from 'node:fs'
+// Guarda da abertura desenhada (08/12/2026, pedido do dono: "uma animação svg com motion... mostrar site, loja,
+// integração, ia, whatsapp", como a antiga animação do topo). Um pedido só passa por tudo que a gente constrói.
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
-import { Bancada, TEMPO_DAS_CENAS } from './Bancada'
-import { CENAS } from './CenasDaBancada'
+import { Bancada, PASSOS_DA_BANCADA } from './Bancada'
 
 const html = renderToStaticMarkup(createElement(Bancada))
-const artes = [...new Set([...html.matchAll(/href="([^"]+\.webp)"/g)].map((m) => m[1]))]
 
 describe('Bancada', () => {
-  it('conta o ciclo inteiro, do briefing ao resultado, com um tempo para cada etapa', () => {
-    expect(CENAS.map((c) => c.nome)).toEqual(['Briefing', 'Estratégia', 'Ideia', 'Concepção da marca', 'Logo e identidade',
-      'Posts e vídeo', 'Site', 'WhatsApp com IA e Pix', 'Integração', 'Testes', 'No ar', 'Resultado no painel'])
-    expect(TEMPO_DAS_CENAS).toHaveLength(CENAS.length)
+  it('é um SVG desenhado, sem foto nem print', () => {
+    expect(html).toContain('<svg')
+    expect(html).not.toContain('<img')
+    expect(html).not.toContain('<image')
   })
 
-  it('usa arte de verdade, que existe em public/ e pesa pouco', () => {
-    expect(artes.length).toBeGreaterThan(6)
-    for (const a of artes) expect(existsSync(`public${a}`), a).toBe(true)
-    expect(artes.reduce((soma, a) => soma + statSync(`public${a}`).size, 0)).toBeLessThan(220_000)
+  it('mostra o WhatsApp com IA, a loja, a integração, o painel e os testes', () => {
+    for (const parte of ['Atendimento com IA', 'loja.exemplo.com', 'Integração', 'Painel', 'Testes']) {
+      expect(html, parte).toContain(parte)
+    }
+  })
+
+  it('conta também o começo do trabalho e a publicação (dono, 28/12/2026)', () => {
+    for (const etapa of ['Briefing', 'Estratégia', 'Ideia', 'Marca', 'Arte e vídeo', 'No ar']) {
+      expect(html, etapa).toContain(`>${etapa}</text>`)
+    }
   })
 
   it('sem JavaScript, e para quem pede menos movimento, mostra o quadro final inteiro', () => {
-    expect(html).toContain(`data-cena="${CENAS.length}"`)
-    expect(html).toContain('Do briefing ao resultado')
-    expect(html.match(/class="b-cena" data-on=""/g)).toHaveLength(1)
-  })
-
-  it('diz que a marca é de exemplo', () => {
-    expect(html).toContain('Marca de exemplo: Pelo Solto')
+    expect(html).toContain(`data-passo="${PASSOS_DA_BANCADA.length}"`)
   })
 
   it('o leitor de tela ouve uma frase só, não o texto de enfeite', () => {
     expect(html).toContain('role="img"')
-    expect(html).toMatch(/aria-label="[^"]*briefing[^"]*resultado[^"]*"/)
+    expect(html).toMatch(/aria-label="[^"]*WhatsApp[^"]*"/)
   })
 })
