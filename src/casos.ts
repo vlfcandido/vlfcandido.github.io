@@ -618,7 +618,7 @@ export function listarCasos(): CaseDetalhe[] {
           titulo: 'O que foi feito',
           // 14/10/2026 (fix final): antes citava a galeria, a demonstração de atendimento e os diagramas do site velho.
           texto:
-            'A página inicial abre com a prova, com anos, empresas e projetos contados na fonte, e leva a um protótipo navegável para clicar antes de fechar. O detalhe de cada trabalho ganha uma marcação de caneta que se desenha na tela. Celular e PC têm versões próprias, cada uma com o seu limite de rolagem. Funciona no teclado e respeita quem pede menos movimento no sistema.',
+            'A página inicial abre com o que eu faço, a prova do 99Freelas e um desenho para tocar, que mostra o caminho da ideia até a venda. O detalhe de cada trabalho ganha uma marcação de caneta que se desenha na tela. Celular e PC têm versões próprias, cada uma com o seu limite de rolagem. Funciona no teclado e respeita quem pede menos movimento no sistema.',
         },
         {
           titulo: 'Por que tanto teste num site',

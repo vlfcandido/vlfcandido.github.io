@@ -274,15 +274,15 @@ export function listarProjetos(): ItemProjeto[] {
       // tema pronto: a galeria de projetos com link compartilhável, a demonstração de atendimento, os diagramas desenhados
       // por um motor próprio em SVG e o tema claro e escuro. Funciona no teclado e com leitor de tela, e respeita quem
       // pede menos movimento no sistema.'; print com a seção "Interfaces que eu construo", que saiu.
-      resultado: 'A prova na frente, um exemplo para clicar e versões próprias para celular e PC.',
+      resultado: 'A prova na frente, um desenho para tocar e versões próprias para celular e PC.',
       tipos: ['frontend'],
       status: 'producao',
       etiquetas: ['React', 'TypeScript', 'Tailwind'],
       stack: ['React 19', 'TypeScript', 'Vite', 'Tailwind 4', 'Vitest', 'Playwright'],
       feito:
-        'Feito do zero, sem tema pronto. A página inicial abre com a prova, com anos, empresas e projetos contados na fonte, e leva a um protótipo navegável para clicar antes de fechar. O detalhe de cada trabalho ganha uma marcação de caneta que se desenha na tela. Celular e PC têm versões próprias, cada uma com o seu limite de rolagem. Antes de publicar, um robô abre o site no navegador em três larguras e nos dois temas e mede rolagem lateral, alvos de toque e salto de layout.',
+        'Feito do zero, sem tema pronto. A página inicial abre com o que eu faço, a prova do 99Freelas e um desenho para tocar, que mostra o caminho da ideia até a venda. O detalhe de cada trabalho ganha uma marcação de caneta que se desenha na tela. Celular e PC têm versões próprias, cada uma com o seu limite de rolagem. Antes de publicar, um robô abre o site no navegador em três larguras e nos dois temas e mede rolagem lateral, alvos de toque e salto de layout.',
       numeros: ['Testes automáticos travam o conteúdo publicado', 'Medido no navegador em 390, 1280 e 1440 px'],
-      print: { arquivo: 'prints/este-site.webp', alt: 'Página inicial deste site no PC, com o que o cliente procura e a prova do 99Freelas à esquerda e um site sendo montado à direita' },
+      print: { arquivo: 'prints/este-site.webp', alt: 'Página inicial deste site no PC, com a frase de abertura e a prova do 99Freelas à esquerda e o desenho do caminho da ideia até a venda à direita' },
       repositorio: 'https://github.com/vlfcandido/vlfcandido.github.io',
     },
     {
