@@ -215,8 +215,8 @@ describe('home por demanda', () => {
   })
   it('a faixa de prova é a do 99Freelas e os anos de programação, sem número solto', () => {
     expect(c.promessa.prova.map((x) => x.valor)).toEqual(['5,0', 'Talent', '13'])
-    expect(c.promessa.prova[0].rotulo).toBe('em 20 avaliações no 99Freelas')
-    expect(c.promessa.prova[1].rotulo).toBe('selo do 99Freelas, com 20 projetos concluídos')
+    expect(c.promessa.prova[0].rotulo).toBe('em 36 avaliações no 99Freelas')
+    expect(c.promessa.prova[1].rotulo).toBe('selo do 99Freelas, com 36 projetos concluídos')
     expect(c.promessa.prova[2].rotulo).toBe('anos de programação')
     // Os dois itens do 99 levam ao perfil público; os anos não têm link.
     expect(c.promessa.prova.map((x) => x.href)).toEqual([PERFIL_99, PERFIL_99, undefined])
@@ -268,16 +268,16 @@ describe('home por demanda', () => {
       expect(/#2440ff|#ff4a2e|#1fc46b|#ffd21f/i.test(texto), arquivo).toBe(false)
     }
   })
-  it('depoimentos: três ou quatro, com tipo do projeto e mês, e o bloco leva a nota do perfil', () => {
+  it('depoimentos: de três a cinco, com tipo do projeto e mês, e o bloco leva a nota do perfil', () => {
     expect(DEPOIMENTOS.length).toBeGreaterThanOrEqual(3)
-    expect(DEPOIMENTOS.length).toBeLessThanOrEqual(4)
+    expect(DEPOIMENTOS.length).toBeLessThanOrEqual(5)
     for (const d of DEPOIMENTOS) {
       expect(d.frase.length, d.projeto).toBeGreaterThan(40)
       expect(d.projeto.length, d.projeto).toBeGreaterThan(8)
       expect(d.quando, d.projeto).toMatch(/^(jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)\/20\d\d$/)
     }
     expect(new Set(DEPOIMENTOS.map((d) => d.projeto)).size).toBe(DEPOIMENTOS.length)
-    expect(c.depoimentos.nota).toBe('5,0 em 20 avaliações')
+    expect(c.depoimentos.nota).toBe('5,0 em 36 avaliações')
     expect(c.depoimentos.titulo).toContain('99Freelas')
   })
 })

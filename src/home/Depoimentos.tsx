@@ -21,8 +21,8 @@ export function Depoimentos() {
         </a>
       </p>
       <ul className="depoimentos-grade">
-        {/* 02/12/2026 (capa nova): duas avaliações só, para a capa caber em três telas. As outras seguem no perfil. */}
-        {DEPOIMENTOS.slice(0, 2).map((d) => (
+        {/* 28/12/2026, pedido do dono: quatro avaliações (antes duas). As outras seguem no perfil. */}
+        {DEPOIMENTOS.slice(0, 4).map((d) => (
           <li key={d.projeto}>
             <figure className="depoimento">
               <blockquote>

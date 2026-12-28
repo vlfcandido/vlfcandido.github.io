@@ -139,8 +139,9 @@ export const PERFIL_99 = 'https://www.99freelas.com.br/user/vinicius-candido-ia'
  */
 // 02/12/2026: perfil público do 99 diz 5,0 em 11 avaliações e 13 concluídos (antes 12).
 // 07/12/2026: perfil público com "5.0 - 12 avaliações" e "Projetos concluídos: 14". Antes: 11 e 13.
-// 15/12/2026: print do perfil mandado pelo dono, com 20 concluídos, 20 recomendações e 20 avaliações. Antes: 12 e 14.
-export const PROVA_99 = { nota: '5,0', avaliacoes: 20, concluidos: 20, selo: 'Talent', perfil: PERFIL_99 } as const
+// 15/12/2026: print do perfil mandado pelo dono, com 20 em cada contagem. Antes: 12 e 14.
+// 28/12/2026: perfil público com 36 avaliações, 36 concluídos e 36 recomendações. Antes: 20 e 20.
+export const PROVA_99 = { nota: '5,0', avaliacoes: 36, concluidos: 36, selo: 'Talent', perfil: PERFIL_99 } as const
 
 /**
  * Abertura da capa nova (02/12/2026, decisão do dono: "o problema primeiro").
@@ -175,12 +176,16 @@ export const DEPOIMENTOS: readonly Depoimento[] = [
     projeto: 'Correção de loja WooCommerce', quando: 'nov/2026',
   },
   {
-    frase: 'Disposto, agil, proativo, e excepcional profissional tecnico, entregou o que eu precisava e um pouco mais, RECOMENDO!!',
-    projeto: 'Agentes de IA em Python', quando: 'out/2026',
+    frase: 'O que eu tinha em mente era apenas um rascunho que, em suas mãos, se transformou em um projeto de excelência.',
+    projeto: 'Planilha online de fornecedores de moda', quando: 'nov/2026',
   },
   {
-    frase: 'O que eu tinha em mente era apenas um rascunho que, em suas mãos, se transformou em um projeto de excelência.',
-    projeto: 'Planilha online com acesso restrito', quando: 'nov/2026',
+    frase: 'Entendeu meu negócio e propôs soluções que nem eu tinha imaginado.',
+    projeto: 'Divulgação de aulas de português e espanhol', quando: 'dez/2026',
+  },
+  {
+    frase: 'Disposto, agil, proativo, e excepcional profissional tecnico, entregou o que eu precisava e um pouco mais, RECOMENDO!!',
+    projeto: 'Agentes de IA em Python', quando: 'out/2026',
   },
 ]
 

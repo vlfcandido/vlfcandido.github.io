@@ -207,7 +207,7 @@ export const CATEGORIAS: readonly Categoria[] = [
     // Nota 5,0 nas duas, lida do perfil público (freelas-99/conhecimento/perfil/avaliacoes-99.md, 17/11/2026).
     avaliacoes: [
       { projeto: 'Web app para eventos', nota: '5,0' },
-      { projeto: 'Planilha online com acesso restrito', nota: '5,0' },
+      { projeto: 'Planilha online de fornecedores de moda', nota: '5,0' },
     ],
     trabalhos: [
       // 15/12/2026: protótipos de 08 a 15/12 com marca inventada, escolhidos pelo dono e sem o que era conversa com o cliente.
