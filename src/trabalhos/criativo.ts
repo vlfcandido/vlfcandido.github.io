@@ -32,6 +32,8 @@ export interface PaginaDoVideo {
   /** Linha curta debaixo do vídeo. */
   legenda: string
   rodape: string
+  /** Convite curto para pedir um vídeo assim, antes do botão. */
+  convite?: string
   /** Outros vídeos da mesma série, no formato da peça, em `<arquivo>.mp4` e `<arquivo>.jpg` na pasta da peça. */
   serie?: readonly { arquivo: string; nome: string; linha: string }[]
   /** Cores da página: fundo claro, texto e marca. */
@@ -506,6 +508,31 @@ export const SECOES_DE_VIDEO: readonly SecaoDeVideo[] = [
         linha: 'Uma estudante percebe um poste de luz num quadro pintado antes de a cidade ter luz. Roteiro, voz, desenho, animação e legenda.',
         etiquetas: ['16:9', '1 min 24 s', 'narração em português'],
         alt: 'Capa do vídeo narrado O quadro da praça',
+      },
+      {
+        slug: 'elevador-3h17', nome: '3h17', origem: 'exemplo', ramo: 'terror narrado · história inventada', formato: '9:16', poster: EM_PE,
+        linha: 'Toda noite, às 3h17, o elevador sobe vazio até o sexto andar. Roteiro, voz, cenas em 3D, som e legenda, feitos com inteligência artificial.',
+        etiquetas: ['9:16', '52 s', 'narração em português'],
+        alt: 'Corredor de prédio à noite, com o elevador fechado no fundo e o título 3h17',
+        pagina: {
+          descricao: 'Vídeo vertical de terror narrado, com 52 segundos: roteiro, voz, cenas em 3D, som e legenda. História inventada, feita com IA.',
+          sobre: 'terror narrado · vídeo para canal',
+          titulo: ['3h17,', 'o elevador vazio'],
+          desafio: 'Prender quem assiste do primeiro ao último segundo, sem sangue, sem susto fácil e sem mostrar ninguém.',
+          ideia: 'Um elevador que sobe sozinho toda noite, visto pela câmera do prédio. O que assusta é um detalhe que só aparece na tela.',
+          feito: 'Roteiro, narração em português com voz sintética, prédio e corredor em 3D, imagem de câmera de segurança, ambiente e efeitos de som, e legenda no tempo da fala.',
+          roteiro: [
+            ['0 a 7 s', 'O título e a pergunta: por que o elevador sobe vazio toda noite?'],
+            ['7 a 17 s', 'O síndico, o técnico e o porteiro, cada um com a sua resposta.'],
+            ['17 a 29 s', 'A câmera mostra a porta abrindo no sexto, sem ninguém.'],
+            ['29 a 52 s', 'O olho mágico, o corredor vazio e o detalhe do fim.'],
+          ],
+          ficha: ['vertical', '52 segundos', 'narração em português', 'cenas em 3D', 'legenda'],
+          legenda: 'Toda noite, às 3h17, o elevador sobe vazio até o sexto andar. História inventada, feita com inteligência artificial. A voz é sintética, e o prédio foi criado em 3D. Nada aqui aconteceu de verdade.',
+          convite: 'Quer um vídeo assim no seu canal? Me mande o tema ou o roteiro, e eu cuido da voz, das cenas, do som e da legenda.',
+          rodape: 'História inventada, feita com inteligência artificial. Não há filmagem nem pessoa real neste vídeo.',
+          cores: { fundo: '#eef0ec', tinta: '#1a1c1a', marca: '#2f5d50' },
+        },
       },
     ],
   },

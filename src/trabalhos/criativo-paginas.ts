@@ -385,6 +385,9 @@ ${g.serie.map((v) => `    <figure><div class="tela">${video(`${v.arquivo}.mp4`, 
   </div>
 </section>`
     : ''
+  const convite = g.convite ? `
+    <p class="convite">${esc(g.convite)}</p>` : ''
+  const estiloDoConvite = g.convite ? '\n  .convite { margin-top: 34px; font-size: 1.1rem; font-weight: 700; }' : ''
   const estiloDaSerie = g.serie?.length
     ? `
   .serie { max-width: 1200px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 56px) 72px; }
@@ -450,7 +453,7 @@ ${g.serie.map((v) => `    <figure><div class="tela">${video(`${v.arquivo}.mp4`, 
     border-radius: 999px; background: var(--marca); color: #fff; font-size: .95rem; }
   .btn.sec { background: transparent; color: var(--tinta); border: 2px solid rgba(0,0,0,.35); }
   .rodape { border-top: 2px solid rgba(0,0,0,.14); padding: 24px clamp(20px, 5vw, 56px); font-size: .86rem; color: #5f5f5f; text-align: center; }
-  @media (max-width: 780px) { main { grid-template-columns: minmax(0, 1fr); } }${estiloDaSerie}
+  @media (max-width: 780px) { main { grid-template-columns: minmax(0, 1fr); } }${estiloDoConvite}${estiloDaSerie}
 </style>
 </head>
 <body>
@@ -486,7 +489,7 @@ ${AVISO}
     <div class="roteiro">
 ${g.roteiro.map(([quando, oQue]) => `      <div><b>${esc(quando)}</b><span>${esc(oQue)}</span></div>`).join('\n')}
     </div>
-    <div class="ficha">${g.ficha.map((f) => `<span>${esc(f)}</span>`).join('')}</div>
+    <div class="ficha">${g.ficha.map((f) => `<span>${esc(f)}</span>`).join('')}</div>${convite}
     <div class="acoes">
       <a class="btn" href="${BASE}">Ver as outras peças</a>
     </div>
