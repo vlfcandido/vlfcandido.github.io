@@ -330,7 +330,7 @@ ${ESTILO_DO_INDICE}
   ${AVISO}
   <p class="abre">anúncio, reel e vídeo de produto</p>
   <h1>vídeos que explicam <br>e vendem</h1>
-  <p class="abre-texto">Cada peça leva um selo: <b>cliente</b> é trabalho feito para a marca que aparece no vídeo, <b>exemplo</b> é peça feita por minha conta para mostrar o formato. Toque na capa para assistir.</p>
+  <p class="abre-texto">Cada peça leva um selo: <b>cliente</b> é trabalho encomendado por um cliente, <b>exemplo</b> é peça feita por minha conta para mostrar o formato. Toque na capa para assistir.</p>
 ${montarDestaque()}
 ${montarMelhores()}
   <h2 class="titulo-grade escolha">ou escolha pelo tipo de vídeo</h2>
@@ -343,7 +343,7 @@ ${secoes.map(quadroDoTipo).join('\n')}
 ${secoes.map(montarSecao).join('\n')}
   <p class="veja">Procura ilustração? <a href="/trabalhos/arte/">Ver Arte e design</a></p>
   <footer class="nota">
-    <p><b>Cliente:</b> vídeo feito para a marca que aparece nele.</p>
+    <p><b>Cliente:</b> vídeo encomendado por um cliente.</p>
     <p><b>Exemplo:</b> marca inventada, produto meu ou prévia para mostrar uma ideia. Nas marcas inventadas, os horários, os preços e as pessoas são de exemplo, e as pessoas dos vídeos não são reais.</p>
   </footer>
 </main>
