@@ -376,6 +376,24 @@ export function montarPaginaDaPeca(p: PecaDeVideo & { pagina: PaginaDoVideo }): 
     </div>
     <p class="legenda">a mesma peça em 9:16, para Instagram e TikTok</p>`
     : ''
+  const serie = g.serie?.length
+    ? `
+<section class="serie" aria-label="Os outros vídeos da série">
+  <h2>os outros da série</h2>
+  <div class="grade">
+${g.serie.map((v) => `    <figure><div class="tela">${video(`${v.arquivo}.mp4`, `${v.arquivo}.jpg`, emPe ? [540, 960] : [960, 540], v.nome)}</div><figcaption><b>${esc(v.nome)}</b>${esc(v.linha)}</figcaption></figure>`).join('\n')}
+  </div>
+</section>`
+    : ''
+  const estiloDaSerie = g.serie?.length
+    ? `
+  .serie { max-width: 1200px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 56px) 72px; }
+  .serie h2 { font-family: "Anton", Impact, sans-serif; font-weight: 400; text-transform: lowercase; font-size: clamp(1.6rem, 3vw, 2.2rem); color: var(--marca); }
+  .grade { margin-top: 22px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, ${emPe ? '220px' : '420px'}), 1fr)); gap: 28px 24px; }
+  .serie figcaption { margin-top: 14px; font-size: .92rem; color: #33363d; }
+  .serie figcaption b { display: block; color: var(--tinta); font-size: 1rem; }
+  ${emPe ? '@media (max-width: 560px) { .grade { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; } }' : ''}`
+    : ''
   return `<!doctype html>
 <html lang="pt-BR">
 <head>
@@ -432,7 +450,7 @@ export function montarPaginaDaPeca(p: PecaDeVideo & { pagina: PaginaDoVideo }): 
     border-radius: 999px; background: var(--marca); color: #fff; font-size: .95rem; }
   .btn.sec { background: transparent; color: var(--tinta); border: 2px solid rgba(0,0,0,.35); }
   .rodape { border-top: 2px solid rgba(0,0,0,.14); padding: 24px clamp(20px, 5vw, 56px); font-size: .86rem; color: #5f5f5f; text-align: center; }
-  @media (max-width: 780px) { main { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 780px) { main { grid-template-columns: minmax(0, 1fr); } }${estiloDaSerie}
 </style>
 </head>
 <body>
@@ -473,7 +491,7 @@ ${g.roteiro.map(([quando, oQue]) => `      <div><b>${esc(quando)}</b><span>${esc
       <a class="btn" href="${BASE}">Ver as outras peças</a>
     </div>
   </div>
-</main>
+</main>${serie}
 <footer class="rodape">${esc(g.rodape)}</footer>
 </body>
 </html>

@@ -32,6 +32,8 @@ export interface PaginaDoVideo {
   /** Linha curta debaixo do vídeo. */
   legenda: string
   rodape: string
+  /** Outros vídeos da mesma série, no formato da peça, em `<arquivo>.mp4` e `<arquivo>.jpg` na pasta da peça. */
+  serie?: readonly { arquivo: string; nome: string; linha: string }[]
   /** Cores da página: fundo claro, texto e marca. */
   cores: { fundo: string; tinta: string; marca: string }
 }
@@ -166,6 +168,36 @@ export const SECOES_DE_VIDEO: readonly SecaoDeVideo[] = [
         alt: 'Fecho do reel da TM Engenharia com a placa do logo e o maquinário no canteiro',
       },
       {
+        slug: 'stylehome-reels', nome: 'Style Home Impianti, a série de reels', origem: 'cliente', ramo: 'instalações e energia solar · Itália', formato: '9:16', poster: EM_PE,
+        linha: 'Seis vídeos curtos que transformam foto de obra em pergunta: o que tem embaixo do piso?',
+        etiquetas: ['9:16', '6 vídeos', 'foto animada', 'série'],
+        alt: 'Reel da Style Home com um banheiro de espelho iluminado e a frase para apagar tudo menos o espelho',
+        pagina: {
+          descricao: 'Série de seis reels para uma empresa italiana de instalações, feita a partir das fotos das obras dela.',
+          sobre: 'style home impianti · série para o Instagram',
+          titulo: ['a obra que', 'ninguém vê'],
+          desafio: 'Instalação boa fica escondida na parede, no piso e no telhado. Era preciso mostrar o serviço com as fotos que a empresa já tinha.',
+          ideia: 'Fazer uma pergunta simples por vídeo e deixar a resposta aparecer na própria foto: conte as tomadas, apague a luz, olhe embaixo do piso.',
+          feito: 'Ideia, roteiro em dois idiomas, animação das fotos, trilha, efeito no quadro de cada gesto e uma cor de fundo por assunto.',
+          roteiro: [
+            ['0 a 3 s', 'A pergunta aparece inteira, com a foto limpa embaixo.'],
+            ['meio', 'A foto responde: a luz apaga, o piso abre, os círculos contam.'],
+            ['fim', 'O logo e o contato da empresa.'],
+          ],
+          ficha: ['vertical', '17 a 23 segundos', 'fotos reais', 'trilha e efeitos'],
+          legenda: 'apague tudo, menos o espelho · 18 s · com som',
+          serie: [
+            { arquivo: 'telhado', nome: 'O telhado', linha: 'Os painéis solares entram em cena.' },
+            { arquivo: 'piso', nome: 'O que tem embaixo do piso?', linha: 'Os tubos do aquecimento, metro a metro.' },
+            { arquivo: 'tomadas', nome: 'Quantas tomadas você conta?', linha: 'Um jogo rápido com a parede de pedra.' },
+            { arquivo: 'lago', nome: 'O que este telhado vê?', linha: 'A vista de quem trabalha lá em cima.' },
+            { arquivo: 'piscina', nome: 'Domingo à noite', linha: 'A luz da piscina se acende.' },
+          ],
+          rodape: 'Série feita para a Style Home Impianti, com fotos de obras diferentes da empresa.',
+          cores: { fundo: '#f3efe6', tinta: '#15262a', marca: '#1f747c' },
+        },
+      },
+      {
         slug: 'reels-pilates', nome: 'Estúdio Alonga', origem: 'exemplo', ramo: 'estúdio de pilates', formato: '9:16', poster: [540, 960],
         linha: 'Captação para aula experimental em três cenas: a dor, a grade de horários e o convite no WhatsApp.',
         etiquetas: ['9:16', '9 s', 'roteiro + edição'],
@@ -207,6 +239,91 @@ export const SECOES_DE_VIDEO: readonly SecaoDeVideo[] = [
           legenda: 'vídeo 16:9 · 48 s · italiano e inglês · com som',
           rodape: 'Peça feita para a Viveras Life. As imagens dos ambientes e da fachada pronta são do projeto: a obra ainda não terminou.',
           cores: { fundo: '#eef5f4', tinta: '#12211f', marca: '#0f7a74' },
+        },
+      },
+      {
+        slug: 'viveras-reels', nome: 'Viveras Life, a série de reels', origem: 'cliente', ramo: 'residência universitária · Itália', formato: '9:16', poster: EM_PE,
+        linha: 'Onze vídeos curtos em italiano: a obra, o bairro e a vida que ainda vai começar ali.',
+        etiquetas: ['9:16', '11 vídeos', 'italiano', 'série'],
+        alt: 'Reel da Viveras Life com um cachorro preto na calçada e o logo da residência em um bloco verde',
+        pagina: {
+          descricao: 'Série de onze reels em italiano para uma residência universitária em obra perto de Bérgamo, na Itália.',
+          sobre: 'viveras life · série para o Instagram',
+          titulo: ['uma obra contada', 'com bom humor'],
+          desafio: 'A residência só abre em julho de 2027. Faltava assunto para manter o perfil vivo enquanto a casa ainda é canteiro.',
+          ideia: 'Cada vídeo parte de uma pergunta ou de uma cena pequena: a parede que vai sumir, os alarmes do colega de quarto, os pratos em cima da mesa.',
+          feito: 'Ideia, roteiro, edição das gravações da obra e do bairro, animação, trilha, efeitos e a mesma identidade em todos.',
+          roteiro: [
+            ['começo', 'A frase curta, junto da cena que ela comenta.'],
+            ['meio', 'Uma ideia só por vídeo.'],
+            ['fim', 'A casa ilustrada e a data de abertura.'],
+          ],
+          ficha: ['vertical', '14 a 63 segundos', 'italiano', 'trilha e efeitos'],
+          legenda: 'churros atravessa para 2027 · 22 s · com som',
+          serie: [
+            { arquivo: 'parede', nome: 'A parede que some', linha: 'Os canos aparecem agora, antes de a parede fechar.' },
+            { arquivo: 'arredores', nome: 'Um pouco de Dalmine', linha: 'O que existe em volta da residência.' },
+            { arquivo: 'muro', nome: 'Quem escreveu no muro?', linha: 'Uma marca de obra vira assunto.' },
+            { arquivo: 'despertar', nome: 'Alguém vai acordar aqui', linha: 'Os olhos se abrem dentro do quarto ainda em obra.' },
+            { arquivo: 'seis-alarmes', nome: 'Seis alarmes', linha: 'Dividir o quarto com quem adia o despertador.' },
+            { arquivo: 'pratos', nome: 'Os pratos na mesa', linha: 'Às 14h é reunião. Às 23h já é monumento.' },
+            { arquivo: 'inspecao', nome: 'Inspeção do bairro', linha: 'Um cachorro confere calçada, grama e trânsito.' },
+            { arquivo: 'biblioteca', nome: 'A biblioteca', linha: 'Onde estudar perto da residência.' },
+            { arquivo: 'mensa', nome: 'Onde se come bem', linha: 'O restaurante da universidade, com o prato na mesa.' },
+            { arquivo: 'cidade', nome: 'A cidade em volta', linha: 'Praça, campus e o centro de Dalmine, a pé.' },
+          ],
+          rodape: 'Série feita para a Viveras Life. As imagens dos ambientes prontos são do projeto: a obra ainda não terminou.',
+          cores: { fundo: '#eef5f4', tinta: '#12211f', marca: '#0f7a74' },
+        },
+      },
+      {
+        slug: 'acropesaro', nome: 'AcroPesaro 2026', origem: 'cliente', ramo: 'evento esportivo · Itália', formato: '16:9', poster: DEITADO,
+        linha: 'O institucional do Mundial de Ginástica Acrobática em Pesaro, da cidade que se prepara ao pódio.',
+        etiquetas: ['16:9', '3 min 12 s', 'inglês', 'evento'],
+        alt: 'Vista aérea da praia de Pesaro com a frase The AcroDream went beyond the arena',
+        pagina: {
+          descricao: 'Vídeo institucional de pouco mais de três minutos sobre o Mundial de Ginástica Acrobática de 2026, em Pesaro, na Itália.',
+          sobre: 'acropesaro 2026 · filme do evento',
+          titulo: ['um mundial', 'e a cidade em volta dele'],
+          desafio: 'Contar um evento inteiro, com milhares de fotos e gravações de muita gente, em um vídeo só.',
+          ideia: 'Começar pela cidade, e não pelo placar. A competição aparece junto com a escola, a torcida e quem trabalhou para ela acontecer.',
+          feito: 'Roteiro, seleção do material, edição, animação dos textos e números, narração, trilha e efeitos. O filme tem versões em inglês e italiano.',
+          roteiro: [
+            ['começo', 'Pesaro se prepara para receber o mundo.'],
+            ['meio', 'Os países, a arena e o esforço por trás de cada série.'],
+            ['fim', 'O que o evento deixou fora da arena.'],
+          ],
+          ficha: ['horizontal', '3 min 12 s', 'inglês e italiano', 'narração, trilha e efeitos'],
+          legenda: 'versão em inglês · 3 min 12 s · com som',
+          rodape: 'Filme feito para o AcroPesaro 2026. As marcas e as imagens do evento pertencem aos seus donos.',
+          cores: { fundo: '#f4eff8', tinta: '#1f1233', marca: '#7a2c9c' },
+        },
+      },
+      {
+        slug: 'comegym', nome: 'COMEGYM, três anos em um quebra-cabeça', origem: 'cliente', ramo: 'federação esportiva · Mediterrâneo', formato: '16:9', poster: DEITADO,
+        linha: 'Três vídeos para a confederação de ginástica do Mediterrâneo, com textos em inglês, francês e árabe.',
+        etiquetas: ['16:9', '3 vídeos', '3 idiomas', 'evento'],
+        alt: 'Quebra-cabeça em relevo com ginasta, fita e medalha, ao lado da frase We connect. We belong.',
+        pagina: {
+          descricao: 'Três vídeos para a confederação de ginástica do Mediterrâneo: a história da comunicação, o resumo de 2026 e o jogo do evento.',
+          sobre: 'comegym · vídeos institucionais',
+          titulo: ['cada ano', 'é uma peça'],
+          desafio: 'Falar com delegações de muitos países na mesma tela, sem depender de um idioma só.',
+          ideia: 'Um quebra-cabeça que se completa. Cada ano encaixa uma peça, e no jogo do evento cada pessoa procura quem tem a outra metade.',
+          feito: 'Roteiro, desenho das peças, animação, edição das fotos e gravações do evento e textos em inglês, francês e árabe.',
+          roteiro: [
+            ['começo', 'O quebra-cabeça vazio.'],
+            ['meio', 'Cada edição do evento encaixa uma peça.'],
+            ['fim', 'A figura completa e a frase da campanha.'],
+          ],
+          ficha: ['horizontal', '72 a 114 segundos', 'inglês, francês e árabe', 'evento'],
+          legenda: 'três anos, uma comunidade · 72 s',
+          serie: [
+            { arquivo: 'assembleia', nome: 'O ano de 2026', linha: 'As duas cidades, os países e os encontros, em 81 segundos.' },
+            { arquivo: 'jogo', nome: 'O jogo do evento', linha: 'Como cada pessoa acha a peça que completa a sua.' },
+          ],
+          rodape: 'Vídeos feitos para a COMEGYM. As marcas e as imagens do evento pertencem aos seus donos.',
+          cores: { fundo: '#edf4f5', tinta: '#0c2530', marca: '#15707c' },
         },
       },
       {
@@ -301,6 +418,33 @@ export const SECOES_DE_VIDEO: readonly SecaoDeVideo[] = [
           legenda: 'vídeo 16:9 · 30 s · português · sem áudio',
           rodape: 'O painel é um produto próprio. As empresas, os sites e os contatos do vídeo foram inventados para a demonstração.',
           cores: { fundo: '#edf3f2', tinta: '#10201e', marca: '#13766a' },
+        },
+      },
+      {
+        slug: 'neurovend-reels', nome: 'Neurovend, toc, toc', origem: 'exemplo', ramo: 'produto próprio · prospecção com IA', formato: '9:16', poster: EM_PE,
+        linha: 'Três reels animados de um produto nosso: uma rua de lojas, uma porta e a primeira conversa.',
+        etiquetas: ['9:16', '3 vídeos', 'ilustração animada', 'produto próprio'],
+        alt: 'Casa verde desenhada com janelas acesas e a frase Toc, toc. Quem é?',
+        pagina: {
+          descricao: 'Três reels animados da Neurovend, um produto próprio de prospecção com IA, com a mesma rua desenhada em todos.',
+          sobre: 'neurovend · campanha de lançamento',
+          titulo: ['toc, toc.', 'quem é?'],
+          desafio: 'Explicar prospecção para quem nunca usou essa palavra e tem vergonha de oferecer o próprio serviço.',
+          ideia: 'Bater na porta. A rua de lojas é a cidade, a casa é o cliente e a mensagem certa é a que diz quem está ali.',
+          feito: 'Conceito, ilustração, roteiro, animação e som, com o mesmo cenário nos posts e nas telas do sistema.',
+          roteiro: [
+            ['0 a 3 s', 'Alguém bate na porta e ninguém sabe quem é.'],
+            ['meio', 'A mesma visita, agora com nome e motivo.'],
+            ['fim', 'A marca e o convite.'],
+          ],
+          ficha: ['vertical', '16 a 18 segundos', 'ilustração', 'animação e som'],
+          legenda: 'toc, toc. quem é? · 18 s · com som',
+          serie: [
+            { arquivo: 'rua', nome: 'Ela começa a conversa', linha: 'As janelas da rua se acendem, uma a uma.' },
+            { arquivo: 'domingo', nome: 'Domingo, 22h', linha: 'A hora em que o dono do negócio ainda está trabalhando.' },
+          ],
+          rodape: 'A Neurovend é um produto próprio que ainda vai abrir. As empresas e as conversas dos vídeos são inventadas.',
+          cores: { fundo: '#ecf3f1', tinta: '#12211f', marca: '#0f6b60' },
         },
       },
       {

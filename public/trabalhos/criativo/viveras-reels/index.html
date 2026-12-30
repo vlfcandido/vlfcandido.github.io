@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viveras Life, a série de reels · residência universitária · Itália · Vinicius Candido</title>
+<meta name="description" content="Série de onze reels em italiano para uma residência universitária em obra perto de Bérgamo, na Itália.">
+<link rel="canonical" href="https://vlfcandido.github.io/trabalhos/criativo/viveras-reels/">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="Viveras Life, a série de reels">
+<meta property="og:description" content="Série de onze reels em italiano para uma residência universitária em obra perto de Bérgamo, na Itália.">
+<meta property="og:image" content="https://vlfcandido.github.io/trabalhos/criativo/viveras-reels/poster.jpg">
+<meta property="og:video" content="https://vlfcandido.github.io/trabalhos/criativo/viveras-reels/video.mp4">
+<meta name="theme-color" content="#eef5f4">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;700&display=swap">
+<style>
+  :root { --fundo: #eef5f4; --tinta: #12211f; --marca: #0f7a74; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--fundo); color: var(--tinta); font-family: "Inter Tight", system-ui, sans-serif; line-height: 1.55; }
+  a { color: inherit; }
+  .topo { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px clamp(20px, 5vw, 56px);
+    border-bottom: 2px solid rgba(0,0,0,.14); font-size: .92rem; }
+  .topo a { text-decoration: none; font-weight: 600; }
+  .topo span { color: #5f5f5f; }
+  main { display: grid; grid-template-columns: minmax(280px, 420px) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px);
+    align-items: start; padding: clamp(28px, 6vw, 80px) clamp(20px, 5vw, 56px) 64px; max-width: 1200px; margin: 0 auto; }
+  .tela { position: relative; border-radius: 22px; overflow: hidden; background: var(--tinta);
+    box-shadow: 0 2px 0 rgba(0,0,0,.06), 0 30px 60px -24px rgba(0,0,0,.45); }
+  .tela video { display: block; width: 100%; height: auto; }
+  .em-pe { max-width: 360px; margin-left: auto; margin-right: auto; }
+  .tela + .legenda { margin-bottom: 32px; }
+  .legenda { margin-top: 12px; font-size: .82rem; letter-spacing: .04em; color: #5f5f5f; text-align: center; }
+  .sobre { font-family: "Anton", Impact, sans-serif; text-transform: lowercase; font-size: clamp(1.1rem, 2vw, 1.5rem); color: var(--marca); }
+  h1 { font-family: "Anton", Impact, sans-serif; font-weight: 400; text-transform: lowercase; font-size: clamp(2.2rem, 5vw, 3.4rem);
+    line-height: .95; margin-top: 12px; letter-spacing: -.01em; }
+  h1 em { font-style: normal; color: var(--marca); }
+  .pedido { margin-top: 26px; padding: 20px 24px; border-left: 8px solid var(--marca); background: rgba(255,255,255,.55); font-size: .98rem; }
+  .pedido b, dl dt { display: block; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; }
+  .pedido b { color: #5f5f5f; margin-bottom: 8px; }
+  dl { margin-top: 30px; display: grid; gap: 22px; }
+  dl dt { color: var(--marca); }
+  dd { margin-top: 4px; font-size: .98rem; color: #33363d; }
+  .roteiro { margin-top: 30px; border: 2px solid rgba(0,0,0,.16); border-radius: 18px; overflow: hidden; }
+  .roteiro div { display: grid; grid-template-columns: 92px 1fr; gap: 14px; padding: 14px 18px; font-size: .92rem; }
+  .roteiro div + div { border-top: 2px solid rgba(0,0,0,.1); }
+  .roteiro b { font-variant-numeric: tabular-nums; color: var(--marca); }
+  .ficha { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .ficha span { border: 2px solid rgba(0,0,0,.2); border-radius: 999px; padding: 6px 14px; font-size: .8rem; font-weight: 600; }
+  .acoes { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; padding: 14px 22px;
+    border-radius: 999px; background: var(--marca); color: #fff; font-size: .95rem; }
+  .btn.sec { background: transparent; color: var(--tinta); border: 2px solid rgba(0,0,0,.35); }
+  .rodape { border-top: 2px solid rgba(0,0,0,.14); padding: 24px clamp(20px, 5vw, 56px); font-size: .86rem; color: #5f5f5f; text-align: center; }
+  @media (max-width: 780px) { main { grid-template-columns: minmax(0, 1fr); } }
+  .serie { max-width: 1200px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 56px) 72px; }
+  .serie h2 { font-family: "Anton", Impact, sans-serif; font-weight: 400; text-transform: lowercase; font-size: clamp(1.6rem, 3vw, 2.2rem); color: var(--marca); }
+  .grade { margin-top: 22px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 28px 24px; }
+  .serie figcaption { margin-top: 14px; font-size: .92rem; color: #33363d; }
+  .serie figcaption b { display: block; color: var(--tinta); font-size: 1rem; }
+  @media (max-width: 560px) { .grade { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; } }
+</style>
+</head>
+<body>
+<!-- Página montada por src/trabalhos/criativo-paginas.ts (npm run trabalhos). Não edite à mão: mude criativo.ts. -->
+<header class="topo">
+  <a href="/trabalhos/criativo/">← Peças de vídeo</a>
+  <span>trabalho de cliente</span>
+</header>
+<main>
+  <div class="midia">
+    <div class="tela em-pe">
+      <video src="video.mp4" poster="poster.jpg" width="720" height="1280" controls playsinline preload="none" aria-label="Viveras Life, a série de reels"></video>
+    </div>
+    <p class="legenda">churros atravessa para 2027 · 22 s · com som</p>
+  </div>
+  <div class="texto">
+    <p class="sobre">viveras life · série para o Instagram</p>
+    <h1>uma obra contada <em>com bom humor</em></h1>
+    <div class="pedido">
+      <b>o desafio</b>
+      A residência só abre em julho de 2027. Faltava assunto para manter o perfil vivo enquanto a casa ainda é canteiro.
+    </div>
+    <dl>
+      <div>
+        <dt>A ideia</dt>
+        <dd>Cada vídeo parte de uma pergunta ou de uma cena pequena: a parede que vai sumir, os alarmes do colega de quarto, os pratos em cima da mesa.</dd>
+      </div>
+      <div>
+        <dt>O que foi feito</dt>
+        <dd>Ideia, roteiro, edição das gravações da obra e do bairro, animação, trilha, efeitos e a mesma identidade em todos.</dd>
+      </div>
+    </dl>
+    <div class="roteiro">
+      <div><b>começo</b><span>A frase curta, junto da cena que ela comenta.</span></div>
+      <div><b>meio</b><span>Uma ideia só por vídeo.</span></div>
+      <div><b>fim</b><span>A casa ilustrada e a data de abertura.</span></div>
+    </div>
+    <div class="ficha"><span>vertical</span><span>14 a 63 segundos</span><span>italiano</span><span>trilha e efeitos</span></div>
+    <div class="acoes">
+      <a class="btn" href="/trabalhos/criativo/">Ver as outras peças</a>
+    </div>
+  </div>
+</main>
+<section class="serie" aria-label="Os outros vídeos da série">
+  <h2>os outros da série</h2>
+  <div class="grade">
+    <figure><div class="tela"><video src="parede.mp4" poster="parede.jpg" width="540" height="960" controls playsinline preload="none" aria-label="A parede que some"></video></div><figcaption><b>A parede que some</b>Os canos aparecem agora, antes de a parede fechar.</figcaption></figure>
+    <figure><div class="tela"><video src="arredores.mp4" poster="arredores.jpg" width="540" height="960" controls playsinline preload="none" aria-label="Um pouco de Dalmine"></video></div><figcaption><b>Um pouco de Dalmine</b>O que existe em volta da residência.</figcaption></figure>
+    <figure><div class="tela"><video src="muro.mp4" poster="muro.jpg" width="540" height="960" controls playsinline preload="none" aria-label="Quem escreveu no muro?"></video></div><figcaption><b>Quem escreveu no muro?</b>Uma marca de obra vira assunto.</figcaption></figure>
+    <figure><div class="tela"><video src="despertar.mp4" poster="despertar.jpg" width="540" height="960" controls playsinline preload="none" aria-label="Alguém vai acordar aqui"></video></div><figcaption><b>Alguém vai acordar aqui</b>Os olhos se abrem dentro do quarto ainda em obra.</figcaption></figure>
+    <figure><div class="tela"><video src="seis-alarmes.mp4" poster="seis-alarmes.jpg" width="540" height="960" controls playsinline preload="none" aria-label="Seis alarmes"></video></div><figcaption><b>Seis alarmes</b>Dividir o quarto com quem adia o despertador.</figcaption></figure>
+    <figure><div class="tela"><video src="pratos.mp4" poster="pratos.jpg" width="540" height="960" controls playsinline preload="none" aria-label="Os pratos na mesa"></video></div><figcaption><b>Os pratos na mesa</b>Às 14h é reunião. Às 23h já é monumento.</figcaption></figure>
+    <figure><div class="tela"><video src="inspecao.mp4" poster="inspecao.jpg" width="540" height="960" controls playsinline preload="none" aria-label="Inspeção do bairro"></video></div><figcaption><b>Inspeção do bairro</b>Um cachorro confere calçada, grama e trânsito.</figcaption></figure>
+    <figure><div class="tela"><video src="biblioteca.mp4" poster="biblioteca.jpg" width="540" height="960" controls playsinline preload="none" aria-label="A biblioteca"></video></div><figcaption><b>A biblioteca</b>Onde estudar perto da residência.</figcaption></figure>
+    <figure><div class="tela"><video src="mensa.mp4" poster="mensa.jpg" width="540" height="960" controls playsinline preload="none" aria-label="Onde se come bem"></video></div><figcaption><b>Onde se come bem</b>O restaurante da universidade, com o prato na mesa.</figcaption></figure>
+    <figure><div class="tela"><video src="cidade.mp4" poster="cidade.jpg" width="540" height="960" controls playsinline preload="none" aria-label="A cidade em volta"></video></div><figcaption><b>A cidade em volta</b>Praça, campus e o centro de Dalmine, a pé.</figcaption></figure>
+  </div>
+</section>
+<footer class="rodape">Série feita para a Viveras Life. As imagens dos ambientes prontos são do projeto: a obra ainda não terminou.</footer>
+</body>
+</html>
